@@ -1,0 +1,467 @@
+{
+  "topic": "供需事件：中國雲端大廠下修預測與NAND現貨轉弱說法（股癌 EP718 19:11求證）",
+  "one_line": "主持人說中國雲端業者與 AI 用量大戶已下修預測、NAND 現貨價下調、中系廠商在 DRAM 簽約轉保守：可以對上的是 NAND 現貨價約兩週重挫逾 20%（512Gb TLC 晶圓 10/19 到 11/9 −23.3%），以及 TrendForce（11/16 報告、11/19 新聞稿）稱中國雲端業者因 GPU 短缺、庫存偏高、AI 變現偏弱大砍 2027 年企業級 SSD 訂單，並把 4Q26 NAND 合約價預測由季增 15%～20% 下修為 8%～13%、1Q27 與 2Q27 各 −0%～−5%；對不上或沒查到的是位元組跳動下修（反向資料：路透 10/20 稱字節、阿里、騰訊訂購逾 300 萬張 RTX PRO 5500）、BIS 後調整的因果、DRAM 簽約轉保守（TrendForce 9/30 預估 4Q26 DRAM 合約價仍季增 10%～15%）；研調摘要未見點名公司與砍單幅度，即使預測成真 2Q27 合約價水位仍在 3Q26 末的 97.5～113（算術）。標旺宏、群聯、威剛受傷（推論），南亞科、華邦電、力積電中性。",
+  "status": "混合",
+  "horizon": "中期（3-12個月）",
+  "layers": [
+    {
+      "layer": "需求端：中國雲端業者的 AI 與儲存採購",
+      "description": "TrendForce（11/16 研究報告、11/19 新聞稿）稱中國雲端業者因 GPU 短缺、庫存偏高、AI 變現偏弱（另有報導加上 AI token 價格戰）大砍 2027 年企業級 SSD 訂單，抵銷北美 CSP 增量；摘要未見公司名稱、未量化。路透 10/20（匿名消息來源）稱字節、阿里、騰訊合計訂購逾 300 萬張 RTX PRO 5500，供貨恐僅能滿足 5%～10%。",
+      "global_players": [
+        "字節跳動",
+        "阿里巴巴",
+        "騰訊",
+        "輝達"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "NAND 供給：原廠與中國擴產",
+      "description": "TrendForce 估 2027 年 NAND 位元供給成長約 25%～30%；長江存儲持續擴產、舊世代產線仍供應通用型市場；現貨價約兩週 −20%、現貨與合約價差逾 20%；4Q26 合約價預測由季增 15%～20% 下修為 8%～13%，1Q27 與 2Q27 各 −0%～−5%。",
+      "global_players": [
+        "長江存儲",
+        "三星",
+        "SK 海力士",
+        "鎧俠",
+        "美光",
+        "SanDisk"
+      ],
+      "tw_stocks": [
+        {
+          "code": "2337",
+          "name": "旺宏",
+          "role": "NOR 約 48%、NAND（含 eMMC）約 43%（庫內研究）；11/18 收 70.3 元（−2.23%）；以 SLC／MLC 為主，直接受影響程度不確定（推論）",
+          "impact": "受傷"
+        }
+      ]
+    },
+    {
+      "layer": "控制晶片、SSD 與模組（庫存與價差）",
+      "description": "現貨下跌時，持有庫存的控制晶片與模組廠面臨跌價風險；群聯稱已掌握 2027 年供貨並增加庫存、威剛 Q3 底存貨 549.5 億元（庫內研究）；是否受長約保護要看條款。",
+      "global_players": [],
+      "tw_stocks": [
+        {
+          "code": "8299",
+          "name": "群聯",
+          "role": "NAND 控制晶片與 SSD；庫存跌價與價格下行風險（推論）；11/6 標題稱春節後中國 AI 需求爆發，方向相反（庫內研究，未核對）",
+          "impact": "受傷"
+        },
+        {
+          "code": "3260",
+          "name": "威剛",
+          "role": "DRAM／NAND 模組與 SSD；Q3 底存貨 549.5 億元、已簽多家原廠長約（庫內研究）；庫存跌價風險（推論）",
+          "impact": "受傷"
+        }
+      ]
+    },
+    {
+      "layer": "DRAM（對照：公開數字未同步轉弱）",
+      "description": "TrendForce 9/30 預估 4Q26 一般型 DRAM 合約價季增 10%～15%（趨緩）、供給仍緊；11/17 DDR4 1Gx8 現貨 −1.43% 至 US$44.25、買方觀望；聯合新聞網引述 TrendForce：明年 DRAM 供給持續吃緊、NAND 轉寬鬆。沒查到 2027 年第一季 DRAM 合約預測。",
+      "global_players": [],
+      "tw_stocks": [
+        {
+          "code": "2408",
+          "name": "南亞科",
+          "role": "利基型 DRAM；10 月營收 464.76 億元、年增 487.73%；股價較報導的高點 −42%～−46%；DRAM 合約價預測仍上漲",
+          "impact": "中性"
+        },
+        {
+          "code": "2344",
+          "name": "華邦電",
+          "role": "利基型 DRAM、NOR 與 SLC NAND；11/18 收 108 元（−0.46%）；沒有逐家新數字",
+          "impact": "中性"
+        },
+        {
+          "code": "6770",
+          "name": "力積電",
+          "role": "記憶體代工與利基型 DRAM；沒有逐家新數字",
+          "impact": "中性"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "NAND",
+    "企業級SSD",
+    "中國雲端業者",
+    "TrendForce",
+    "現貨價",
+    "合約價",
+    "記憶體",
+    "南亞科",
+    "群聯",
+    "Podcast說法求證"
+  ],
+  "catalysts": [
+    "TrendForce 新聞稿與研究報告全文：是否點名公司、砍單幅度、起跌點（1Q27 或 2Q27）",
+    "TrendForce 後續 NAND 現貨週報與 12 月合約價：現貨是否止穩、合約價是否按預測",
+    "台廠 11 月營收（12/10 前）：南亞科、華邦電、旺宏、群聯、威剛",
+    "中國雲端業者季報與資本支出指引；原廠 NAND 指引與減產動作",
+    "美國 BIS 規則過渡期結束（約 2027 年 2 月中旬）前後的中國採購行為"
+  ],
+  "risks": [
+    "TrendForce 新聞稿、研究報告與週報只看到搜尋摘要；摘要與網址對應未逐一確認；逐字稿為語音轉文字",
+    "研調摘要未見點名公司、沒有量化砍單幅度；『位元組跳動』『BIS 後調整』『DRAM 簽約轉保守』沒有查到",
+    "起跌點各來源不同（1Q27 或 2Q27）；現貨週別標示衝突；11/19 之後沒有現貨資料",
+    "南亞科高點各來源不一致（569 元對約 532 元）；大摩下修個股的說法未確認",
+    "個股受傷程度為推論：旺宏以 SLC／MLC 與 NOR 為主、群聯公司端說法相反、威剛有長約保護"
+  ],
+  "spec_tables": [
+    {
+      "title": "表一：主持人說法逐項對照（Podcast 逐字稿為語音轉文字；以下全部出自搜尋摘要）",
+      "columns": [
+        "說法",
+        "查到的內容",
+        "來源",
+        "判斷與算術"
+      ],
+      "rows": [
+        [
+          "NAND 現貨價格下調",
+          "屬實：TrendForce 稱 NAND 現貨價約兩週重挫逾 20%（中國貿易商拋售庫存、消費性需求乾涸）；512Gb TLC 晶圓均價由 10/19 的 US$18.592 降到 11/9 的 US$14.267，分週 −9.19%、−4.33%、−11.67%；現貨與合約價差擴大到逾 20%；美銀 11/13 資料：512Gb 晶圓約 US$14.30，週降 12%、較上季降 32%；11/18 週報摘要：最新一週僅 −0.20%（均價 US$14.238；摘要把週別標成 11/9 當週，與上列 11/9 的 −11.67% 衝突，應是下一週，未確認）",
+          "TechSpot、TechPowerUp、overclock3d、xenospectrum、hwbusters、TrendForce 週報（搜尋摘要）",
+          "已證實（現貨）；算術 14.267 ÷ 18.592 − 1 = −23.3%；最新一週跌幅縮小，但 11/19 之後的週報沒查到，不能說已止穩"
+        ],
+        [
+          "中國 CSP 與 AI 用量大戶已下修預測",
+          "部分屬實：TrendForce（11/16 研究報告、11/17 稿、11/19 新聞稿）稱中國雲端業者因 GPU 短缺、庫存偏高、AI 變現偏弱（另有報導加上 AI token 價格戰）大砍 2027 年企業級 SSD 訂單，砍幅完全抵銷北美 CSP 的增量；摘要沒有量化砍單幅度、也未見公司名稱；10/28 週報摘要仍稱企業級 SSD 會率先議定價格且漲幅可觀，不到三週後轉向",
+          "TrendForce 新聞稿與研究報告、evertiq、iconnect007、FourWeekMBA（搜尋摘要）",
+          "『下修企業級 SSD 訂單』有研調機構說法（不是公司公告）；『AI 預測下修』與『SSD 訂單下修』不是同一件事"
+        ],
+        [
+          "位元組跳動的 Forecast 有調整",
+          "沒查到：搜尋沒有找到位元組跳動下修的報導；相反方向的資料：路透（匿名消息來源）稱字節、阿里、騰訊合計訂購逾 300 萬張 RTX PRO 5500（標價逾 350 億美元），輝達已告知客戶無法保證滿足訂單、供貨恐僅能滿足 5%～10%（日期為 10/20，年份摘要未載）",
+          "inside（路透轉述；搜尋摘要）",
+          "未證實；若為真，更像『拿不到 GPU』而不是『不想買』（推論，與 TrendForce 列的 GPU 短缺原因一致）"
+        ],
+        [
+          "BIS 新禁令出來後中國出現不少訂單調整",
+          "因果沒查到：TrendForce 摘要列的原因是 GPU 短缺、庫存與變現，沒有提 BIS 規則；研究報告日期（11/16）與 BIS 臨時最終規則（11/16 規則、11/19 刊登；見庫內《美AI晶片禁令升級／惠譽示警亞太AIDC融資趨緊》）同日，訂單下修不可能全是規則的結果（推論）；規則本身對『向中國或澳門公司供應合計超過 1,200 萬 TPP 的資料中心』要求許可，機制上可能加深中國業者取得 GPU 的困難（推論）；TrendForce 把『海外 GPU 採購限制的變動』列為後續變數",
+          "TrendForce 研究報告與新聞稿（搜尋摘要）",
+          "因果未證實；規則可能加深謹慎，但不是 TrendForce 列名的原因"
+        ],
+        [
+          "DRAM 簽約中系廠商轉保守（借錢蓋資料中心、資金成本高）",
+          "沒查到來源；DRAM 的公開數字未見轉弱：TrendForce 9/30 預估 4Q26 一般型 DRAM 合約價季增 10%～15%（漲勢趨緩）、供給仍緊、PC OEM 因預期 2027 年供給緊仍積極採購；11/4 現貨更新：DDR4 1Gx8 小跌 0.09%、DDR5 買方因交貨壓力調高目標價；11/17 現貨：DDR4 1Gx8 由 US$44.89 降到 US$44.25（−1.43%）、買方觀望；沒查到 2027 年第一季的 DRAM 合約預測",
+          "TrendForce 新聞稿與現貨更新、聯合新聞網（搜尋摘要）",
+          "未證實；DRAM 與 NAND 分化（聯合新聞網引述 TrendForce：明年 DRAM 供給持續吃緊、NAND 轉寬鬆）；DDR4 現貨小跌是利基型訊號，不等於合約價轉保守"
+        ],
+        [
+          "記憶體是通用品，中國需求縮會外溢，除非美國封殺中國料",
+          "機制有跡象：報導稱長江存儲持續擴產，舊世代 NAND 產線仍供應通用型市場、壓低現貨報價；TrendForce 估 2027 年 NAND 位元供給成長約 25%～30%；『大型 CSP 或蘋果預先驗證中國料』『美國是否封殺中國記憶體』沒查到",
+          "旺得富、FourWeekMBA（搜尋摘要）",
+          "機制合理，但沒有量化外溢規模（推論）；封殺與否沒有資料"
+        ],
+        [
+          "理由是資金成本高、借錢蓋資料中心",
+          "TrendForce 列的三個原因不含資金成本；資金面的證據見庫內《美AI晶片禁令升級／惠譽示警亞太AIDC融資趨緊》《AI基建融資浮現裂痕》",
+          "TrendForce 新聞稿；庫內研究",
+          "與研調機構列的原因不同；主持人的解釋是他的推論"
+        ]
+      ],
+      "note": "全部數字來自搜尋摘要；TrendForce 新聞稿、研究報告與週報本輪只看到搜尋摘要，沒開全文；逐字稿是語音轉文字。"
+    },
+    {
+      "title": "表二：擴產與稼動檢核（NAND 價格下行：供給還在擴、需求端先鬆，不是缺貨）",
+      "columns": [
+        "公司",
+        "瓶頸環節",
+        "現況稼動",
+        "擴產與資本支出",
+        "投產或放量時點",
+        "主要限制",
+        "證據等級"
+      ],
+      "rows": [
+        [
+          "長江存儲（中國）",
+          "NAND 供給（通用型市場）",
+          "沒查到",
+          "報導稱持續擴產，舊世代 NAND 產線仍供應通用型市場（摘要；沒有數字）",
+          "沒查到",
+          "沒查到",
+          "媒體報導（搜尋摘要）"
+        ],
+        [
+          "NAND 原廠整體（TrendForce 模型）",
+          "位元供給成長對需求",
+          "沒查到",
+          "TrendForce：2027 年位元供給成長約 25%～30%，產能持續爬坡（摘要）",
+          "2027 年",
+          "需求端：中國 CSP 企業級 SSD 訂單下修、消費性降規；全文沒開，沒有各廠數字",
+          "數據報告（搜尋摘要）"
+        ],
+        [
+          "旺宏（2337）",
+          "NOR 與 SLC／MLC NAND",
+          "沒查到最新稼動",
+          "資本支出合計約 380 億元；12 吋廠月產能目標由約 2 萬片增到 3 萬片，新產能 2026 下半年裝機、2027 上半年增加 NOR（庫內研究，9 月資料）",
+          "2026 下半年至 2027 年",
+          "大摩 11/11 示警利基型記憶體定價優勢不足（摘要；不含主流 DDR5 與 TLC／QLC NAND，未見個股數字）；NAND 約占產品組合 43%（庫內研究）",
+          "媒體報導與庫內研究"
+        ],
+        [
+          "群聯（8299）",
+          "NAND 控制晶片與 SSD 方案",
+          "沒查到",
+          "公司稱 2027 年供貨已掌握 70% 以上並增加庫存（庫內研究，11 月初）",
+          "沒查到",
+          "庫存跌價與價格下行（推論）；Q3 財報與 10 月營收庫內研究查不到",
+          "媒體報導與庫內研究"
+        ],
+        [
+          "威剛（3260）",
+          "DRAM／NAND 模組與 SSD",
+          "沒查到",
+          "Q3 底存貨 549.5 億元、沒有降庫存規劃；已簽多家原廠長約（庫內研究）",
+          "沒查到",
+          "現貨下跌時庫存跌價風險上升（庫內研究已列為風險）",
+          "媒體報導與庫內研究"
+        ],
+        [
+          "南亞科（2408）",
+          "利基型 DRAM",
+          "沒查到稼動；10 月營收 464.76 億元、年增 487.73%（旺得富，摘要）",
+          "庫內研究：5A 新廠；長鑫擴產是競爭變數；淨現金約 2,700 億元",
+          "沒查到",
+          "4Q26 DRAM 合約價漲幅趨緩（季增 10%～15%）；股價被族群情緒修正",
+          "媒體報導與庫內研究"
+        ]
+      ],
+      "note": "逐列檢查：需求端撐不撐得住新增位元（中國 CSP 下修加消費降規）、庫存是否已堆在通路（現貨拋售）、擴產是否仍在爬坡（長江存儲等）、價格訊號是現貨先行還是合約已確認（價差逾 20%）；多數欄位沒查到，不要當成數字。"
+    },
+    {
+      "title": "表三：價格與水位的算術（不是預測）",
+      "columns": [
+        "項目",
+        "數字",
+        "算術",
+        "備註"
+      ],
+      "rows": [
+        [
+          "512Gb TLC 晶圓現貨",
+          "10/19 US$18.592 → 11/9 US$14.267；分週 −9.19%、−4.33%、−11.67%",
+          "14.267 ÷ 18.592 − 1 = −23.3%；三週連乘 0.9081 × 0.9567 × 0.8833 ≈ 0.767（吻合）",
+          "最新一週 −0.20%（14.267 → 14.238），週別標示有出入；11/19 後沒查到"
+        ],
+        [
+          "美銀資料：晶圓現貨對上季",
+          "約 US$21 → US$14.30",
+          "14.30 ÷ 21 − 1 = −31.9%（來源稱約 −32%）",
+          "hwbusters 圖表標題轉述美銀 11/13 資料"
+        ],
+        [
+          "TrendForce 4Q26 NAND 合約價預測",
+          "原預估季增 15%～20% → 下修為 8%～13%（11/19）",
+          "上下限各下修 7 個百分點；中點 17.5% → 10.5%",
+          "仍是『漲』，只是漲幅縮小"
+        ],
+        [
+          "合約價水位推算（3Q26 末 = 100）",
+          "4Q26 +8%～+13%；1Q27 −0%～−5%；2Q27 −0%～−5%（FourWeekMBA 摘要的預測表）",
+          "低情境 100 × 1.08 × 0.95 × 0.95 = 97.5；高情境 100 × 1.13 = 113；中點 100 × 1.105 × 0.975 × 0.975 ≈ 105.0",
+          "即使預測成真，2Q27 合約價水位仍在 3Q26 末的 97.5～113，不是回到原點；起跌點 1Q27（新聞稿與預測表）或 2Q27（研究報告標題）各來源不同"
+        ],
+        [
+          "現貨與合約價差",
+          "TrendForce 11/18：逾 20%",
+          "—",
+          "價差大代表合約價有向現貨靠攏的壓力（推論）；時間點沒有資料"
+        ],
+        [
+          "南亞科股價",
+          "報導稱高點 569 元 → 11/18 最低 307 元、收 328 元",
+          "307 ÷ 569 − 1 = −46.0%；328 ÷ 569 − 1 = −42.4%",
+          "庫內 11/3 研究以約 532 元為高點（−22.7% 反推），與 569 元不一致，以收盤價核對"
+        ],
+        [
+          "2027 年位元供給",
+          "TrendForce：+25%～30%",
+          "沒有需求成長數字，算不出缺口",
+          "摘要沒有量化中國 CSP 砍單幅度"
+        ]
+      ],
+      "note": "只用來看量級與路徑；價格預測來自 TrendForce 的摘要，沒有開全文；沒有任何公司財務預測。"
+    }
+  ],
+  "evolution": [
+    {
+      "name": "第一階段：缺貨漲價（2025～2026 年）",
+      "composition": "AI 伺服器需求加供給受限，原廠漲價、台廠簽長約與增加庫存",
+      "spec": "合約價逐季上漲；企業級 SSD 看漲（TrendForce 9/15 報告標題）",
+      "application": "台廠營收與毛利創高"
+    },
+    {
+      "name": "第二階段：現貨先跌、合約漲幅收斂（2026 年 10 月下旬～）",
+      "composition": "消費性降規加中國貿易商拋售庫存",
+      "spec": "512Gb TLC 晶圓 10/19 到 11/9 −23.3%；4Q26 合約價預測 15%～20% → 8%～13%",
+      "application": "記憶體類股 11/18 −3.89%"
+    },
+    {
+      "name": "第三階段（TrendForce 預測）：2027 年供過於求",
+      "composition": "中國 CSP 砍企業級 SSD 訂單、位元供給成長 25%～30%",
+      "spec": "1Q27 與 2Q27 合約價各 −0%～−5%（各來源起跌點不同）",
+      "application": "庫存跌價與長約條款成為關鍵"
+    }
+  ],
+  "concepts": [
+    {
+      "title": "產業鏈因果（垂直）",
+      "points": [
+        "一行鏈：中國雲端業者（GPU 短缺、庫存偏高、AI 變現偏弱）→ 企業級 SSD 訂單下修 → NAND 原廠與控制晶片／模組廠 → 現貨先跌、合約價轉折 → 台灣記憶體族群",
+        "確認時間差：現貨已跌兩成，合約價 4Q26 仍預測上漲 8%～13%；價差逾 20% 代表向現貨靠攏的壓力（推論）",
+        "DRAM 與 NAND 分化：DRAM 公開數字未見轉弱"
+      ]
+    },
+    {
+      "title": "相關推進力（水平）",
+      "points": [
+        "TrendForce 預測轉向很快：9/15 看漲、10/28 仍看漲、11/16 起轉為中國 CSP 砍單抵銷北美增量",
+        "美國對中國 GPU 出口限制（TrendForce 列為變數）",
+        "消費端降規與中國手機折扣",
+        "長江存儲擴產壓低現貨報價",
+        "AI 資料中心融資與資本支出（庫內研究）"
+      ]
+    },
+    {
+      "title": "慣性、痛點與限制（思辯）",
+      "points": [
+        "供需缺口：2026 年缺貨 → 2027 年位元供給成長 25%～30%、需求端先鬆而轉為供過於求（TrendForce 模型）；證據停在現貨與研調預測",
+        "慣性：現貨跌兩成當合約價崩；研調說法當公司下修；NAND 當 DRAM；股價修正當基本面崩壞；把 BIS 當原因",
+        "痛點與解法：TrendForce 全文、11/19 後的現貨週報、台廠 11 月營收（12/10 前）、財測與資本支出指引",
+        "限制：只看到摘要；起跌點各來源不同；摘要未見點名公司與砍單幅度",
+        "擴產與稼動檢核：見表二（供給仍在爬坡、需求端先鬆）",
+        "敘事陷阱自查：研調說法不是公司公告、時序上報告與規則同日、DRAM 簽約沒有來源、資金成本是主持人的解釋、價格預測仍是小幅下跌"
+      ]
+    },
+    {
+      "title": "誰受惠、誰受傷",
+      "points": [
+        "旺宏、群聯、威剛標受傷（推論）：NAND 價格下行與庫存跌價；旺宏以 SLC／MLC 與 NOR 為主、群聯公司端說法相反、威剛有長約",
+        "南亞科、華邦電、力積電標中性：DRAM 合約價預測仍上漲，股價被族群情緒修正",
+        "沒有列受惠個股"
+      ]
+    },
+    {
+      "title": "怎麼驗證",
+      "points": [
+        "TrendForce 新聞稿與研究報告全文",
+        "後續現貨週報與 12 月合約價",
+        "台廠 11 月營收（12/10 前）",
+        "中國雲端業者季報與資本支出指引；原廠 NAND 指引",
+        "BIS 規則過渡期結束前後的採購行為"
+      ]
+    }
+  ],
+  "conclusion": [
+    "NAND 現貨價約兩週重挫逾 20%、TrendForce 稱中國雲端業者大砍 2027 年企業級 SSD 訂單並下修 4Q26 合約價預測（15%～20% → 8%～13%）：這部分有研調數據支持；但摘要未見點名公司或量化砍單幅度。",
+    "『位元組跳動下修』『BIS 後調整』『DRAM 簽約轉保守』沒查到：DRAM 公開數字未見轉弱（4Q26 合約價仍預測季增 10%～15%）；TrendForce 列的原因是 GPU 短缺、庫存與變現，不是資金成本或 BIS。",
+    "價格路徑：4Q26 +8%～13%、1Q27 與 2Q27 各 −0%～−5%，2Q27 水位仍在 3Q26 末的 97.5～113（算術）；要補：TrendForce 全文、11/19 後現貨週報、台廠 11 月營收；標旺宏、群聯、威剛受傷（推論）。"
+  ],
+  "sources": [
+    {
+      "title": "股癌 EP718（待檢視清單；19:11 段，同集 08:30–10:42 段為前段說法；逐字稿為語音轉文字，可能有同音錯字；個人說法，未證實）",
+      "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/dd46aac0-dc98-49c4-b467-7799fb9abce6"
+    },
+    {
+      "title": "Press Center（TrendForce 新聞稿；網址日期 20261119；標題未顯示，搜尋摘要稱 NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth；內文沒開）",
+      "url": "https://www.trendforce.com/presscenter/news/20261119-13314.html"
+    },
+    {
+      "title": "Enterprise SSD Cuts Pull NAND Price Drop to 2Q27（TrendForce 研究報告；搜尋結果標題；內文沒開）",
+      "url": "https://www.trendforce.com/research/download/RP261116WI"
+    },
+    {
+      "title": "NAND Flash Market Bulletin - Nov. 18, 2026（TrendForce 週報；搜尋結果標題；內文沒開）",
+      "url": "https://www.trendforce.com/research/download/RP261118TU"
+    },
+    {
+      "title": "NAND Flash Market Bulletin - Oct. 28, 2026（TrendForce 週報；搜尋結果標題；內文沒開）",
+      "url": "https://www.trendforce.com/research/download/RP261028TH"
+    },
+    {
+      "title": "2027 NAND: Enterprise SSD Soars, Consumer Stalls（TrendForce 研究報告；網址日期 2026-09-15；搜尋結果標題；內文沒開）",
+      "url": "https://www.trendforce.com/research/download/RP260915MC"
+    },
+    {
+      "title": "TrendForce: NAND Prices Turn Down in Q1 After an 8-13% Rise（FourWeekMBA；搜尋結果標題）",
+      "url": "https://fourweekmba.com/ai-trendforce-nand-prices-turn-down-in-q1-after-an-8-13-rise/"
+    },
+    {
+      "title": "2026 11 19 nand flash prices set to fall in 2027 as chinese cloud firms cut orders（evertiq；搜尋結果標題）",
+      "url": "https://evertiq.com/news/2026-11-19-nand-flash-prices-set-to-fall-in-2027-as-chinese-cloud-firms-cut-orders"
+    },
+    {
+      "title": "iconnect007.com（網址 nand-flash-prices-to-fall-in-2027-on-chinese-csp-order-cuts；標題未顯示；摘要與網址對應未確認）",
+      "url": "https://iconnect007.com/article/152454/nand-flash-prices-to-fall-in-2027-on-chinese-csp-order-cuts/152451/ein"
+    },
+    {
+      "title": "114630 nand flash prices fell 20 last two weeks（TechSpot；搜尋結果標題）",
+      "url": "https://techspot.com/news/114630-nand-flash-prices-fell-20-last-two-weeks.html"
+    },
+    {
+      "title": "Thursday, November 19th 2026（TechPowerUp；標題顯示為日期，網址為 nand-spot-prices-slide-20-in-weeks-as-consumer-demand-dries-up）",
+      "url": "https://www.techpowerup.com/355039/nand-spot-prices-slide-20-in-weeks-as-consumer-demand-dries-up"
+    },
+    {
+      "title": "NAND spot prices drop 20% in two weeks, and further declines are expected（overclock3d；搜尋結果標題）",
+      "url": "https://overclock3d.net/?p=316963"
+    },
+    {
+      "title": "NAND spot prices fall as memory-module makers clear inventories（techenclave；搜尋結果標題）",
+      "url": "https://techenclave.com/news/items/nand-spot-prices-fall-as-memory-module-makers-clear-inventories"
+    },
+    {
+      "title": "nand contract price forecast cut（xenospectrum；搜尋結果標題）",
+      "url": "https://xenospectrum.com/en/nand-contract-price-forecast-cut/"
+    },
+    {
+      "title": "nand wafer spot price drop（xenospectrum；搜尋結果標題）",
+      "url": "https://xenospectrum.com/en/nand-wafer-spot-price-drop/"
+    },
+    {
+      "title": "Bar chart showing the 512Gb NAND wafer spot price falling 32% from about $21 last quarter to $14.30（hwbusters；搜尋結果標題）",
+      "url": "https://hwbusters.com/?p=124402"
+    },
+    {
+      "title": "About TrendForce News（TrendForce 現貨價更新；網址日期 2026-10-28；標題未顯示，網址稱 NAND 現貨價降幅擴大、中國手機折扣、512Gb TLC 下跌 9–19%；內文沒開）",
+      "url": "https://www.trendforce.com/news/2026-10-28/insights-memory-spot-price-update-nand-spot-price-cuts-accelerate-amid-china-phone-discounts-512gb-tlc-sink-9-19"
+    },
+    {
+      "title": "About TrendForce News（TrendForce 現貨價更新；網址日期 2026-11-04；標題未顯示，網址稱主流 DDR4 價格小跌 0.09%、現貨溢價使買方觀望；內文沒開）",
+      "url": "https://www.trendforce.com/news/2026-11-04/insights-memory-spot-price-update-mainstream-ddr4-prices-dip-0-09-as-spot-premium-keeps-buyers-on-sidelines"
+    },
+    {
+      "title": "About TrendForce News（TrendForce 新聞；網址 ?p=66723；標題未顯示；可能是 11/17 的 DRAM 現貨價更新，摘要與網址對應未確認）",
+      "url": "https://www.trendforce.com/news/?p=66723"
+    },
+    {
+      "title": "Press Center（TrendForce 新聞稿；網址日期 20260930；標題未顯示，搜尋摘要稱 4Q26 一般型 DRAM 合約價季增 10–15%；內文沒開）",
+      "url": "https://www.trendforce.com/presscenter/news/20260930-13258.html"
+    },
+    {
+      "title": "TrendForce:明年記憶體市況分化 DRAM 供給持續吃緊、NAND 轉趨寬鬆（聯合新聞網；搜尋結果標題；日期未顯示）",
+      "url": "https://udn.com/news/story/7240/9660689"
+    },
+    {
+      "title": "wantrich.chinatimes.com（旺得富；網址日期 20261118；標題未顯示；記憶體類股 11/18 下跌與三檔收盤；摘要與網址對應未確認）",
+      "url": "https://wantrich.chinatimes.com/news/20261118900236-420101"
+    },
+    {
+      "title": "wantrich.chinatimes.com（旺得富；網址日期 20261109；標題未顯示；南亞科 10 月營收；摘要與網址對應未確認）",
+      "url": "https://wantrich.chinatimes.com/news/20261109900002-420101"
+    },
+    {
+      "title": "wantrich.chinatimes.com（旺得富；網址日期 20261111；標題未顯示；可能為大摩 11/11 利基型記憶體報告；摘要與網址對應未確認）",
+      "url": "https://wantrich.chinatimes.com/news/20261111900384-420101"
+    },
+    {
+      "title": "字節跳動、阿里、騰訊訂逾 350 億美元 NVIDIA RTX PRO 5500,Reuters 稱供貨恐僅滿足 5% 至 10%（inside；搜尋結果標題）",
+      "url": "https://www.inside.com.tw/article/42711-bytedance-alibaba-tencent-nvidia-rtx-pro-5500-35-billion-orders-reuters"
+    }
+  ],
+  "evidence": "數據報告",
+  "report": "# 供需事件：中國雲端大廠下修預測與NAND現貨轉弱說法（股癌 EP718 19:11求證）——NAND 現貨跌兩成、TrendForce 稱中國雲端業者大砍 2027 年企業級 SSD 訂單：屬實；但『位元組跳動』『BIS 後下修』『DRAM 簽約轉保守』沒查到，合約價預測也只是 1Q27 起小幅轉跌（2026-11-29）\n\n> 資料說明：寫於 **2026-11-29 早上（台北時間，07:52 輪）**。來源是待檢視清單的 Podcast 段落（股癌 EP718，19:11，**未證實**；逐字稿為語音轉文字，公司名與數字可能有同音錯字）；以下對照全部來自搜尋摘要，TrendForce 新聞稿、研究報告與各報導頁面本輪只看到摘要、沒開全文；搜尋摘要與網址的對應未逐一確認；不是投資建議。逐字稿原文不轉載。\n\n## 0. 一句話\n**一句話**：主持人說中國的雲端業者與 AI 用量大戶已下修需求預測、NAND 現貨價下調、中系廠商在 DRAM 簽約轉保守。**可以對上的部分**：NAND 現貨價約兩週重挫逾 20%（512Gb TLC 晶圓均價 10/19 到 11/9 −23.3%），TrendForce（11/16 研究報告、11/19 新聞稿）稱中國雲端業者因 GPU 短缺、庫存偏高、AI 變現偏弱，大砍 2027 年企業級 SSD 訂單，砍幅抵銷北美 CSP 的增量，並把 4Q26 NAND 合約價預測由季增 15%～20% 下修為 8%～13%、1Q27 與 2Q27 各 −0%～−5%。**對不上或沒查到的部分**：『位元組跳動下修』沒有報導（反向資料是 10/20 路透稱字節、阿里、騰訊合計訂購逾 300 萬張 RTX PRO 5500）；『BIS 新禁令後調整』沒有因果證據，TrendForce 列的原因不含 BIS；『DRAM 簽約中系廠商轉保守』沒有來源，DRAM 公開數字未見轉弱（TrendForce 9/30：4Q26 合約價季增 10%～15%、供給仍緊）；『資金成本高』是主持人的解釋，與 TrendForce 列的原因不同。**要記得的限制**：研調摘要未見點名公司、也沒有量化砍單幅度；現貨先跌、合約價仍預測 4Q26 續漲；即使預測成真，2Q27 合約價水位仍在 3Q26 末的 97.5～113（算術）。標旺宏、群聯、威剛受傷（推論），南亞科、華邦電、力積電中性（DRAM 數字未轉弱）。\n\n## 1. 訊號是什麼\n- **來源**：股癌 EP718（『🦝』）19:11 段（同集 08:30–10:42 段有更詳細的說法）：中國雲端業者與 AI 用量大戶下修預測、記憶體是通用品所以中國需求縮會外溢、資金成本高；同集前段還談 NAND 現貨價下調、DRAM 簽約中系廠商轉保守、BIS 新禁令後中國訂單調整、CDS 與軟銀等資金面訊號——後者是主持人的總體看法，本檔不逐項求證。\n- **為什麼值得求證**：台股記憶體族群 11/18 重挫（記憶體類股 −3.89%），南亞科較報導的高點修正逾 4 成；『中國需求縮、料外流』若成立，會改變 2027 年 NAND 供需，也牽涉台廠庫存跌價與長約。\n- **既有研究對照**：庫內有《記憶體供需》《DRAM供需》《NAND-快閃記憶體-SLC-與長約需求》（早期佇列研究，主軸是缺貨漲價）、《長料漲價故事滅失與資料中心建置推遲（股癌 EP717）》（11/25）、《CSP資本支出見頂時點》（11/24）、《SemiAnalysis下修AI加速器出貨與資本支出預測》，以及南亞科、華邦電、旺宏、力積電、群聯、威剛個股研究；**沒有專題處理『NAND 現貨轉弱與中國 CSP 砍企業級 SSD 訂單』**（檢查了記憶體相關的個股與供需檔內文，沒有一檔談這件事）。\n\n## 2. 逐項對照\n| 說法 | 查到的內容 | 來源 | 判斷與算術 |\n|---|---|---|---|\n| NAND 現貨價格下調 | 屬實：TrendForce 稱 NAND 現貨價約兩週重挫逾 20%（中國貿易商拋售庫存、消費性需求乾涸）；512Gb TLC 晶圓均價由 10/19 的 US$18.592 降到 11/9 的 US$14.267，分週 −9.19%、−4.33%、−11.67%；現貨與合約價差擴大到逾 20%；美銀 11/13 資料：512Gb 晶圓約 US$14.30，週降 12%、較上季降 32%；11/18 週報摘要：最新一週僅 −0.20%（均價 US$14.238；摘要把週別標成 11/9 當週，與上列 11/9 的 −11.67% 衝突，應是下一週，未確認） | TechSpot、TechPowerUp、overclock3d、xenospectrum、hwbusters、TrendForce 週報（搜尋摘要） | 已證實（現貨）；算術 14.267 ÷ 18.592 − 1 = −23.3%；最新一週跌幅縮小，但 11/19 之後的週報沒查到，不能說已止穩 |\n| 中國 CSP 與 AI 用量大戶已下修預測 | 部分屬實：TrendForce（11/16 研究報告、11/17 稿、11/19 新聞稿）稱中國雲端業者因 GPU 短缺、庫存偏高、AI 變現偏弱（另有報導加上 AI token 價格戰）大砍 2027 年企業級 SSD 訂單，砍幅完全抵銷北美 CSP 的增量；摘要沒有量化砍單幅度、也未見公司名稱；10/28 週報摘要仍稱企業級 SSD 會率先議定價格且漲幅可觀，不到三週後轉向 | TrendForce 新聞稿與研究報告、evertiq、iconnect007、FourWeekMBA（搜尋摘要） | 『下修企業級 SSD 訂單』有研調機構說法（不是公司公告）；『AI 預測下修』與『SSD 訂單下修』不是同一件事 |\n| 位元組跳動的 Forecast 有調整 | 沒查到：搜尋沒有找到位元組跳動下修的報導；相反方向的資料：路透（匿名消息來源）稱字節、阿里、騰訊合計訂購逾 300 萬張 RTX PRO 5500（標價逾 350 億美元），輝達已告知客戶無法保證滿足訂單、供貨恐僅能滿足 5%～10%（日期為 10/20，年份摘要未載） | inside（路透轉述；搜尋摘要） | 未證實；若為真，更像『拿不到 GPU』而不是『不想買』（推論，與 TrendForce 列的 GPU 短缺原因一致） |\n| BIS 新禁令出來後中國出現不少訂單調整 | 因果沒查到：TrendForce 摘要列的原因是 GPU 短缺、庫存與變現，沒有提 BIS 規則；研究報告日期（11/16）與 BIS 臨時最終規則（11/16 規則、11/19 刊登；見庫內《美AI晶片禁令升級／惠譽示警亞太AIDC融資趨緊》）同日，訂單下修不可能全是規則的結果（推論）；規則本身對『向中國或澳門公司供應合計超過 1,200 萬 TPP 的資料中心』要求許可，機制上可能加深中國業者取得 GPU 的困難（推論）；TrendForce 把『海外 GPU 採購限制的變動』列為後續變數 | TrendForce 研究報告與新聞稿（搜尋摘要） | 因果未證實；規則可能加深謹慎，但不是 TrendForce 列名的原因 |\n| DRAM 簽約中系廠商轉保守（借錢蓋資料中心、資金成本高） | 沒查到來源；DRAM 的公開數字未見轉弱：TrendForce 9/30 預估 4Q26 一般型 DRAM 合約價季增 10%～15%（漲勢趨緩）、供給仍緊、PC OEM 因預期 2027 年供給緊仍積極採購；11/4 現貨更新：DDR4 1Gx8 小跌 0.09%、DDR5 買方因交貨壓力調高目標價；11/17 現貨：DDR4 1Gx8 由 US$44.89 降到 US$44.25（−1.43%）、買方觀望；沒查到 2027 年第一季的 DRAM 合約預測 | TrendForce 新聞稿與現貨更新、聯合新聞網（搜尋摘要） | 未證實；DRAM 與 NAND 分化（聯合新聞網引述 TrendForce：明年 DRAM 供給持續吃緊、NAND 轉寬鬆）；DDR4 現貨小跌是利基型訊號，不等於合約價轉保守 |\n| 記憶體是通用品，中國需求縮會外溢，除非美國封殺中國料 | 機制有跡象：報導稱長江存儲持續擴產，舊世代 NAND 產線仍供應通用型市場、壓低現貨報價；TrendForce 估 2027 年 NAND 位元供給成長約 25%～30%；『大型 CSP 或蘋果預先驗證中國料』『美國是否封殺中國記憶體』沒查到 | 旺得富、FourWeekMBA（搜尋摘要） | 機制合理，但沒有量化外溢規模（推論）；封殺與否沒有資料 |\n| 理由是資金成本高、借錢蓋資料中心 | TrendForce 列的三個原因不含資金成本；資金面的證據見庫內《美AI晶片禁令升級／惠譽示警亞太AIDC融資趨緊》《AI基建融資浮現裂痕》 | TrendForce 新聞稿；庫內研究 | 與研調機構列的原因不同；主持人的解釋是他的推論 |\n\n## 3. 產業鏈因果（垂直）\n\n**一行鏈**：中國雲端業者（GPU 短缺、庫存偏高、AI 變現偏弱）→ 2027 年企業級 SSD 訂單下修 → NAND 原廠與控制晶片／模組廠（位元供給成長 25%～30%，需求端先鬆）→ 現貨價先跌（約兩週 −20%）、合約價 4Q26 漲幅收斂、1Q27～2Q27 小幅轉跌 → 台灣記憶體族群（庫存跌價與長約條件）。**瓶頸在需求端的『確認時間差』**：現貨已經在跌，合約價還在 4Q26 上漲；現貨與合約價差逾 20%，合約價有向現貨靠攏的壓力（推論），但幅度與時點沒有資料。\n\n- **DRAM 與 NAND 分化**：TrendForce 的說法（聯合新聞網轉述）是明年 DRAM 供給持續吃緊、NAND 轉寬鬆；DRAM 目前公開數字未見轉弱，只有 DDR4 現貨小跌。\n- **消費端先降規**：PC 與手機品牌因前期漲幅過高減少單機搭載容量或延後拉貨，是 NAND 轉弱的另一半原因（搜尋摘要）。\n- **供給端沒有減速**：長江存儲持續擴產、舊世代產線仍供應通用型市場（摘要）。\n\n## 4. 相關推進力（水平）\n- **TrendForce 的轉向很快**：9/15 的研究報告標題還是『2027 NAND: Enterprise SSD Soars, Consumer Stalls』（企業級 SSD 看漲），10/28 週報摘要仍稱企業級 SSD 率先議定價格、漲幅可觀，11/16 起轉為中國 CSP 砍單抵銷北美增量。\n- **美國對中國 GPU 出口限制**：TrendForce 把『海外 GPU 採購限制的變動』列為變數；BIS 臨時最終規則（11/16）的內容與過渡期見庫內《美AI晶片禁令升級／惠譽示警亞太AIDC融資趨緊》。\n- **AI 資料中心融資與資本支出**：見庫內《CSP資本支出見頂時點》《AWS與TPU 2027～2028年下修及東南亞算力說法》《AI基建融資浮現裂痕》；本題的原因欄位是 GPU 短缺與變現，不是資金成本。\n- **中國 GPU 取得困難**：庫內《中國AI算力『買不到、租更貴』》與路透 10/20 的 RTX PRO 5500 報導，方向一致：中國大廠想買、卻拿不到卡。\n\n## 5. 慣性、痛點與限制（思辯）\n\n**供需缺口怎麼來的**：2026 年 NAND 的缺貨來自 AI 伺服器需求與供給受限；2027 年 TrendForce 估位元供給成長約 25%～30%，需求端卻出現中國 CSP 企業級 SSD 訂單下修與消費性降規，因此由缺貨轉為供過於求（TrendForce 模型）。**缺口反轉的證據目前停在現貨與研調預測**，沒有原廠減產或公司財測下修的資料。\n\n**慣性**：\n1. **現貨跌兩成＝合約價崩**：TrendForce 仍預估 4Q26 合約價季增 8%～13%，1Q27 與 2Q27 各 −0%～−5%（算術水位 97.5～113）。\n2. **研調說法＝公司下修**：TrendForce 摘要未見點名公司，也沒有量化砍單幅度；『位元組跳動』沒有報導。\n3. **NAND＝DRAM**：DRAM 公開數字未見轉弱；兩者供需分化。\n4. **股價修正＝基本面崩壞**：南亞科 10 月營收 464.76 億元仍年增 487.73%，股價是在反映轉折預期。\n5. **把 BIS 當原因**：TrendForce 列的原因是 GPU 短缺、庫存與變現。\n\n**痛點與最快的解法**（標時點與卡點）：\n- **TrendForce 新聞稿與研究報告全文**：卡點是本輪只看到摘要，不知道砍單幅度與是否點名；看 TrendForce 官網。\n- **11/19 之後的現貨週報**：卡點是 11/23、11/26 的週報沒查到，最新一週 −0.20% 能否代表止穩未知。\n- **台廠 11 月營收**（12/10 前）與 12 月初 TrendForce 合約價更新：看庫存與價格是否同步轉弱。\n- **原廠與中國雲端業者的財測與資本支出指引**：本輪沒有查到。\n\n**限制**：沒讀到新聞稿與研究報告全文與主持人前後文以外的上下文；摘要與網址的對應未逐一確認；各來源對 1Q27 或 2Q27 起跌的說法不同。\n\n**擴產與稼動檢核**：見第 6 節表二（供給仍在爬坡、需求端先鬆）。\n\n**敘事陷阱自查**：\n1. **『中國 CSP 下修』**：是 TrendForce 對企業級 SSD 訂單的說法，不是公司公告；也不是 AI 預測本身。\n2. **『BIS 之後』**：時序上研究報告與規則同日，TrendForce 摘要不是這樣歸因。\n3. **『DRAM 簽約轉保守』**：沒有來源；DRAM 合約價預測仍上漲。\n4. **『資金成本高』**：是主持人的解釋，TrendForce 的原因不同。\n5. **『跌很多＝要崩』**：價格預測仍是 4Q26 上漲、1Q27 與 2Q27 小幅下跌。\n\n## 6. 擴產與稼動檢核\n| 公司 | 瓶頸環節 | 現況稼動 | 擴產與資本支出 | 投產或放量時點 | 主要限制 | 證據等級 |\n|---|---|---|---|---|---|---|\n| 長江存儲（中國） | NAND 供給（通用型市場） | 沒查到 | 報導稱持續擴產，舊世代 NAND 產線仍供應通用型市場（摘要；沒有數字） | 沒查到 | 沒查到 | 媒體報導（搜尋摘要） |\n| NAND 原廠整體（TrendForce 模型） | 位元供給成長對需求 | 沒查到 | TrendForce：2027 年位元供給成長約 25%～30%，產能持續爬坡（摘要） | 2027 年 | 需求端：中國 CSP 企業級 SSD 訂單下修、消費性降規；全文沒開，沒有各廠數字 | 數據報告（搜尋摘要） |\n| 旺宏（2337） | NOR 與 SLC／MLC NAND | 沒查到最新稼動 | 資本支出合計約 380 億元；12 吋廠月產能目標由約 2 萬片增到 3 萬片，新產能 2026 下半年裝機、2027 上半年增加 NOR（庫內研究，9 月資料） | 2026 下半年至 2027 年 | 大摩 11/11 示警利基型記憶體定價優勢不足（摘要；不含主流 DDR5 與 TLC／QLC NAND，未見個股數字）；NAND 約占產品組合 43%（庫內研究） | 媒體報導與庫內研究 |\n| 群聯（8299） | NAND 控制晶片與 SSD 方案 | 沒查到 | 公司稱 2027 年供貨已掌握 70% 以上並增加庫存（庫內研究，11 月初） | 沒查到 | 庫存跌價與價格下行（推論）；Q3 財報與 10 月營收庫內研究查不到 | 媒體報導與庫內研究 |\n| 威剛（3260） | DRAM／NAND 模組與 SSD | 沒查到 | Q3 底存貨 549.5 億元、沒有降庫存規劃；已簽多家原廠長約（庫內研究） | 沒查到 | 現貨下跌時庫存跌價風險上升（庫內研究已列為風險） | 媒體報導與庫內研究 |\n| 南亞科（2408） | 利基型 DRAM | 沒查到稼動；10 月營收 464.76 億元、年增 487.73%（旺得富，摘要） | 庫內研究：5A 新廠；長鑫擴產是競爭變數；淨現金約 2,700 億元 | 沒查到 | 4Q26 DRAM 合約價漲幅趨緩（季增 10%～15%）；股價被族群情緒修正 | 媒體報導與庫內研究 |\n\n## 7. 價格與水位的算術\n| 項目 | 數字 | 算術 | 備註 |\n|---|---|---|---|\n| 512Gb TLC 晶圓現貨 | 10/19 US$18.592 → 11/9 US$14.267；分週 −9.19%、−4.33%、−11.67% | 14.267 ÷ 18.592 − 1 = −23.3%；三週連乘 0.9081 × 0.9567 × 0.8833 ≈ 0.767（吻合） | 最新一週 −0.20%（14.267 → 14.238），週別標示有出入；11/19 後沒查到 |\n| 美銀資料：晶圓現貨對上季 | 約 US$21 → US$14.30 | 14.30 ÷ 21 − 1 = −31.9%（來源稱約 −32%） | hwbusters 圖表標題轉述美銀 11/13 資料 |\n| TrendForce 4Q26 NAND 合約價預測 | 原預估季增 15%～20% → 下修為 8%～13%（11/19） | 上下限各下修 7 個百分點；中點 17.5% → 10.5% | 仍是『漲』，只是漲幅縮小 |\n| 合約價水位推算（3Q26 末 = 100） | 4Q26 +8%～+13%；1Q27 −0%～−5%；2Q27 −0%～−5%（FourWeekMBA 摘要的預測表） | 低情境 100 × 1.08 × 0.95 × 0.95 = 97.5；高情境 100 × 1.13 = 113；中點 100 × 1.105 × 0.975 × 0.975 ≈ 105.0 | 即使預測成真，2Q27 合約價水位仍在 3Q26 末的 97.5～113，不是回到原點；起跌點 1Q27（新聞稿與預測表）或 2Q27（研究報告標題）各來源不同 |\n| 現貨與合約價差 | TrendForce 11/18：逾 20% | — | 價差大代表合約價有向現貨靠攏的壓力（推論）；時間點沒有資料 |\n| 南亞科股價 | 報導稱高點 569 元 → 11/18 最低 307 元、收 328 元 | 307 ÷ 569 − 1 = −46.0%；328 ÷ 569 − 1 = −42.4% | 庫內 11/3 研究以約 532 元為高點（−22.7% 反推），與 569 元不一致，以收盤價核對 |\n| 2027 年位元供給 | TrendForce：+25%～30% | 沒有需求成長數字，算不出缺口 | 摘要沒有量化中國 CSP 砍單幅度 |\n\n## 8. 誰受惠、誰受傷\n- **旺宏（2337）標受傷（推論）**：產品組合 NOR 約 48%、NAND（含 eMMC）約 43%（庫內研究，9 月資料）；11/18 收 70.3 元（−2.23%，記憶體三檔中跌幅最大）；大摩 11/11 報告示警利基型記憶體（DDR3／4、SLC／MLC、NOR）定價優勢不足（摘要；只談利基型、不含主流 DDR5 與 TLC／QLC NAND，未見個股數字）；但 TrendForce 談的下行主要是企業級 SSD 與消費性 NAND，旺宏以 SLC／MLC 與 NOR 為主，直接程度不確定。\n- **群聯（8299）標受傷（推論）**：NAND 價格下行與庫存跌價風險；庫內研究記載公司稱 2027 年供貨已掌握 70% 以上並增加庫存；但庫內研究也記載 11/6 有標題寫『春節後中國 AI 需求爆發』（未核對內文），方向與 TrendForce 相反，後續法說要看。\n- **威剛（3260）標受傷（推論）**：Q3 底存貨 549.5 億元、沒有降庫存規劃（庫內研究）；現貨下跌時庫存跌價風險上升；公司稱已簽多家原廠長約，影響程度要看長約條款。\n- **南亞科（2408）、華邦電（2344）、力積電（6770）標中性**：DRAM 合約價預測仍上漲（4Q26 季增 10%～15%）；股價因族群情緒被修正（南亞科較報導的高點 −42%～−46%），10 月營收等基本面數字未見轉弱；華邦電與力積電另含 NOR／SLC NAND 與代工業務，沒有逐家數字。\n- **沒有列受惠個股**：PC 與手機品牌的記憶體成本壓力可能減輕（推論），但搜尋沒有查到個股資料。\n\n## 9. 怎麼驗證\n1. **TrendForce 新聞稿與研究報告全文**：是否點名公司、砍單幅度、起跌點是 1Q27 還是 2Q27。\n2. **TrendForce 後續現貨週報與 12 月合約價**：現貨是否止穩、合約價是否按預測（4Q26 +8%～13%）。\n3. **台廠 11 月營收**（12/10 前）：南亞科、華邦電、旺宏、群聯、威剛；看是否出現年增放緩或庫存上升。\n4. **中國雲端業者季報與資本支出指引**：是否有下修；搜尋沒有查到位元組跳動資料。\n5. **原廠 NAND 指引與減產動作**：本輪沒有查到。\n6. **BIS 規則過渡期結束前後**（約 2027 年 2 月中旬，見庫內《美AI晶片禁令升級》）：中國雲端業者採購行為是否改變。\n\n## 10. 舉一反三：和研究庫相鄰題材對照\n- **《長料漲價故事滅失與資料中心建置推遲（股癌 EP717）》（11/25）**：上一集同樣談『漲價故事』的轉折，本檔補上 NAND 的數據。\n- **《CSP資本支出見頂時點》（11/24）與《SemiAnalysis下修AI加速器出貨與資本支出預測》**：資本支出預期是記憶體需求的上限。\n- **《AWS與TPU 2027～2028年下修及東南亞算力說法》（11/27）**：同為『下修』類小道消息，結論是搜尋沒有找到直接證據（傳聞）；本檔的 TrendForce 說法屬於研調機構層級，證據等級較高但仍未開全文。\n- **《美AI晶片禁令升級／惠譽示警亞太AIDC融資趨緊》（11/27）**：BIS 規則內容與融資壓力。\n- **《中國AI算力『買不到、租更貴』》**：中國 GPU 短缺，與 TrendForce 列的原因一致。\n- **南亞科、華邦電、旺宏、力積電、群聯、威剛個股研究**：各自的產品組合與缺貨敘事需要加上『NAND 轉折』這個變數。\n\n## 11. 傳聞與未證實\n- **『位元組跳動已下修 Forecast』**：沒有報導。\n- **『BIS 新禁令後中國出現不少訂單調整』**：只有時序對照，沒有因果證據。\n- **『DRAM 簽約中系廠商轉保守』**：沒有來源。\n- **『大型 CSP 或蘋果預先驗證中國記憶體料』**：沒有查到。\n- **『大摩下修華邦電、旺宏、力積電、群聯等 6 檔目標價』**：一則搜尋摘要有這個說法，專查後只找到大摩 11/11 針對利基型記憶體的示警，沒有個股目標價數字，未確認。\n- **『群聯春節後中國 AI 需求爆發』**：庫內研究記載的標題，未核對內文；與 TrendForce 說法相反。\n\n## 12. 風險與矛盾\n- TrendForce 的起跌點各來源不同：新聞稿與預測表是 1Q27，研究報告標題是 2Q27；摘要稱『所有 NAND 類別自 2Q27 起進入下行』。\n- 現貨週別標示衝突：11/9 當週既寫 −11.67% 又寫 −0.20%，後者應是下一週；11/19 之後沒有資料。\n- 南亞科高點：報導稱 569 元，庫內 11/3 研究以約 532 元推算，兩者不一致。\n- 搜尋摘要把幾個說法綜合在一起（如大摩下修個股），網址對應未確認；旺得富網址只顯示網域。\n- 主持人把『中國需求縮』與『資金成本高』連在一起；TrendForce 的原因是 GPU 短缺、庫存與變現。\n\n## 資料來源\n- [股癌 EP718（待檢視清單；19:11 段，同集 08:30–10:42 段為前段說法；逐字稿為語音轉文字，可能有同音錯字；個人說法，未證實）](https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/dd46aac0-dc98-49c4-b467-7799fb9abce6)\n- [Press Center（TrendForce 新聞稿；網址日期 20261119；標題未顯示，搜尋摘要稱 NAND Flash Prices Set to Decline in 2027 as Chinese CSP Order Cuts Outweigh North American Demand Growth；內文沒開）](https://www.trendforce.com/presscenter/news/20261119-13314.html)\n- [Enterprise SSD Cuts Pull NAND Price Drop to 2Q27（TrendForce 研究報告；搜尋結果標題；內文沒開）](https://www.trendforce.com/research/download/RP261116WI)\n- [NAND Flash Market Bulletin - Nov. 18, 2026（TrendForce 週報；搜尋結果標題；內文沒開）](https://www.trendforce.com/research/download/RP261118TU)\n- [NAND Flash Market Bulletin - Oct. 28, 2026（TrendForce 週報；搜尋結果標題；內文沒開）](https://www.trendforce.com/research/download/RP261028TH)\n- [2027 NAND: Enterprise SSD Soars, Consumer Stalls（TrendForce 研究報告；網址日期 2026-09-15；搜尋結果標題；內文沒開）](https://www.trendforce.com/research/download/RP260915MC)\n- [TrendForce: NAND Prices Turn Down in Q1 After an 8-13% Rise（FourWeekMBA；搜尋結果標題）](https://fourweekmba.com/ai-trendforce-nand-prices-turn-down-in-q1-after-an-8-13-rise/)\n- [2026 11 19 nand flash prices set to fall in 2027 as chinese cloud firms cut orders（evertiq；搜尋結果標題）](https://evertiq.com/news/2026-11-19-nand-flash-prices-set-to-fall-in-2027-as-chinese-cloud-firms-cut-orders)\n- [iconnect007.com（網址 nand-flash-prices-to-fall-in-2027-on-chinese-csp-order-cuts；標題未顯示；摘要與網址對應未確認）](https://iconnect007.com/article/152454/nand-flash-prices-to-fall-in-2027-on-chinese-csp-order-cuts/152451/ein)\n- [114630 nand flash prices fell 20 last two weeks（TechSpot；搜尋結果標題）](https://techspot.com/news/114630-nand-flash-prices-fell-20-last-two-weeks.html)\n- [Thursday, November 19th 2026（TechPowerUp；標題顯示為日期，網址為 nand-spot-prices-slide-20-in-weeks-as-consumer-demand-dries-up）](https://www.techpowerup.com/355039/nand-spot-prices-slide-20-in-weeks-as-consumer-demand-dries-up)\n- [NAND spot prices drop 20% in two weeks, and further declines are expected（overclock3d；搜尋結果標題）](https://overclock3d.net/?p=316963)\n- [NAND spot prices fall as memory-module makers clear inventories（techenclave；搜尋結果標題）](https://techenclave.com/news/items/nand-spot-prices-fall-as-memory-module-makers-clear-inventories)\n- [nand contract price forecast cut（xenospectrum；搜尋結果標題）](https://xenospectrum.com/en/nand-contract-price-forecast-cut/)\n- [nand wafer spot price drop（xenospectrum；搜尋結果標題）](https://xenospectrum.com/en/nand-wafer-spot-price-drop/)\n- [Bar chart showing the 512Gb NAND wafer spot price falling 32% from about $21 last quarter to $14.30（hwbusters；搜尋結果標題）](https://hwbusters.com/?p=124402)\n- [About TrendForce News（TrendForce 現貨價更新；網址日期 2026-10-28；標題未顯示，網址稱 NAND 現貨價降幅擴大、中國手機折扣、512Gb TLC 下跌 9–19%；內文沒開）](https://www.trendforce.com/news/2026-10-28/insights-memory-spot-price-update-nand-spot-price-cuts-accelerate-amid-china-phone-discounts-512gb-tlc-sink-9-19)\n- [About TrendForce News（TrendForce 現貨價更新；網址日期 2026-11-04；標題未顯示，網址稱主流 DDR4 價格小跌 0.09%、現貨溢價使買方觀望；內文沒開）](https://www.trendforce.com/news/2026-11-04/insights-memory-spot-price-update-mainstream-ddr4-prices-dip-0-09-as-spot-premium-keeps-buyers-on-sidelines)\n- [About TrendForce News（TrendForce 新聞；網址 ?p=66723；標題未顯示；可能是 11/17 的 DRAM 現貨價更新，摘要與網址對應未確認）](https://www.trendforce.com/news/?p=66723)\n- [Press Center（TrendForce 新聞稿；網址日期 20260930；標題未顯示，搜尋摘要稱 4Q26 一般型 DRAM 合約價季增 10–15%；內文沒開）](https://www.trendforce.com/presscenter/news/20260930-13258.html)\n- [TrendForce:明年記憶體市況分化 DRAM 供給持續吃緊、NAND 轉趨寬鬆（聯合新聞網；搜尋結果標題；日期未顯示）](https://udn.com/news/story/7240/9660689)\n- [wantrich.chinatimes.com（旺得富；網址日期 20261118；標題未顯示；記憶體類股 11/18 下跌與三檔收盤；摘要與網址對應未確認）](https://wantrich.chinatimes.com/news/20261118900236-420101)\n- [wantrich.chinatimes.com（旺得富；網址日期 20261109；標題未顯示；南亞科 10 月營收；摘要與網址對應未確認）](https://wantrich.chinatimes.com/news/20261109900002-420101)\n- [wantrich.chinatimes.com（旺得富；網址日期 20261111；標題未顯示；可能為大摩 11/11 利基型記憶體報告；摘要與網址對應未確認）](https://wantrich.chinatimes.com/news/20261111900384-420101)\n- [字節跳動、阿里、騰訊訂逾 350 億美元 NVIDIA RTX PRO 5500,Reuters 稱供貨恐僅滿足 5% 至 10%（inside；搜尋結果標題）](https://www.inside.com.tw/article/42711-bytedance-alibaba-tencent-nvidia-rtx-pro-5500-35-billion-orders-reuters)\n",
+  "trigger": "2026-11-29 待檢視清單（未證實）：Podcast 股癌 EP718『🦝』19:11（score 3，系統 2026-11-28 23:45 看到；同集 08:30–10:42 段有更詳細的說法）——主持人說他們得知中國的雲端業者與 AI 用量大戶（提到位元組跳動）已下修需求預測、BIS 新禁令出來後中國出現不少訂單調整、NAND 現貨價下調、中系廠商在 DRAM 簽約上轉保守（理由：借錢蓋資料中心、資金成本高），並擔心中國需求縮減後通用型記憶體外溢到外面（逐字稿為語音轉文字，可能有同音錯字；個人說法，沒核對，不要當成事實）｜https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/dd46aac0-dc98-49c4-b467-7799fb9abce6"
+}
