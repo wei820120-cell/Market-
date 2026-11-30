@@ -1,0 +1,491 @@
+{
+  "topic": "供需事件：AI行業好日子要到頭了？輝達未來3天迎四場關鍵事",
+  "one_line": "鉅亨網 11/30 標題稱輝達未來 3 天迎四場關鍵事件（摘要提到國會問詢、GTC 主題演講換人、股價與調查），本檔逐項核對。12/1 眾議院外交、情報與美中戰略競爭特別委員會閉門、逐字記錄訪談黃仁勳，12/2 訪談法務長 Teter：11/17 聯合聲明與多家報導一致（『同意出席』已證實，是否如期未知）；12/3 參議院銀行委員會公開聽證：Scott 11/12 函邀，11/18 報導稱黃已接受，另一則稱最終日期仍在討論，委員會公告沒找到（部分證實）；GTC 華府場 11/30～12/3，官方頁（搜尋摘要）列主題演講為黃仁勳、12/1 美東 14:00（台北 12/2 03:00，算術），Ian Buck 只列為一般講者，『撤下、改由 Buck 接棒』只見鉅亨網摘要（未證實）；11/13 收 162.85 → 11/20 收約 125.53 = −22.9%（算術，吻合『單週跌逾 22%』），11/20 單日 −14% 只有庫內單一來源、11/19 收盤沒查到；SEC、司法部、加州傳票都已在庫內，這次沒有新增調查。這是政策與治理事件，不是供需缺口：沒有訂單或出貨變動的資料，輝達 FY2027 Q3 營收 1,158 億美元（年增 103%）、Q4 指引 1,300 億美元 ±3%（庫內研究）；『好日子到頭了？』是標題問句。台北 12/2 開盤 = 美東 12/1 20:00（算術）。台積電、鴻海、廣達、緯創、緯穎標中性。全部是搜尋摘要，官方頁與國會公告沒讀到。",
+  "status": "混合",
+  "horizon": "短期（3個月內）",
+  "layers": [
+    {
+      "layer": "國會與行政部門（日程與調查）",
+      "description": "12/1 眾議院外交、情報與美中戰略競爭特別委員會閉門訪談黃仁勳、12/2 法務長 Teter（11/17 聯合聲明）；12/3 參議院銀行委員會公開聽證（Scott 函邀、日期仍在討論）、Kessler 12/3、盧特尼克 12/10；SEC、司法部、加州檢察長的調查各自進行。",
+      "global_players": [
+        "眾議院外交委員會",
+        "眾議院情報委員會",
+        "美中戰略競爭特別委員會",
+        "參議院銀行委員會（Tim Scott）",
+        "商務部（盧特尼克、Kessler）",
+        "SEC",
+        "司法部",
+        "加州司法部"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "輝達公司事件與治理（GTC 華府場、董事會調查）",
+      "description": "GTC 華府場 11/30～12/3，主題演講官方頁（搜尋摘要）列黃仁勳、12/1 美東 14:00（台北 12/2 03:00）；『撤下、改由 Ian Buck 接棒』只見鉅亨網摘要；董事會獨立調查（外國情報行動目標）尚無結論；11/23 董事會恢復黃仁勳職務。",
+      "global_players": [
+        "輝達（董事會、法務長 Tim Teter）",
+        "副總裁 Ian Buck"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "美股 AI 交易與評價",
+      "description": "11/13 收 162.85 → 11/20 收約 125.53（−22.9%，算術）→ 11/23 +31.48% 至 165.05 → 11/24 −5.86% 至 155.38；11/20 單日 −14% 單一來源；11/25 以後沒查到；FY2027 Q3 營收 1,158 億美元、Q4 指引 1,300 億美元 ±3%（庫內研究）。",
+      "global_players": [
+        "輝達",
+        "費城半導體指數"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "台灣 AI 供應鏈（評價與出貨審查）",
+      "description": "沒有台廠被點名；影響是風險溢價與東南亞出貨的審查時程（推論）；沒有曝險比例與訂單變動資料。",
+      "global_players": [],
+      "tw_stocks": [
+        {
+          "code": "2330",
+          "name": "台積電",
+          "role": "輝達先進製程與封裝核心供應商；沒有訂單變動的證據，影響是風險溢價（推論）",
+          "impact": "中性"
+        },
+        {
+          "code": "2317",
+          "name": "鴻海",
+          "role": "AI 伺服器 ODM；曝險比例沒查到",
+          "impact": "中性"
+        },
+        {
+          "code": "2382",
+          "name": "廣達",
+          "role": "AI 伺服器 ODM；曝險比例沒查到",
+          "impact": "中性"
+        },
+        {
+          "code": "3231",
+          "name": "緯創",
+          "role": "AI 伺服器 ODM；東南亞據點的出貨審查曝險沒查到",
+          "impact": "中性"
+        },
+        {
+          "code": "6669",
+          "name": "緯穎",
+          "role": "雲端資料中心伺服器 ODM；曝險比例沒查到",
+          "impact": "中性"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "輝達",
+    "黃仁勳",
+    "國會聽證",
+    "眾議院",
+    "參議院銀行委員會",
+    "GTC華府",
+    "Ian Buck",
+    "SEC",
+    "Megaspeed",
+    "出口管制",
+    "12月1日",
+    "12月3日"
+  ],
+  "catalysts": [
+    "12/1（二）GTC 華府場主題演講，美東 14:00（台北 12/2 03:00）：講者是黃仁勳或 Ian Buck、是否有公告說明",
+    "12/1（二）眾議院三委員會閉門訪談黃仁勳、12/2（三）法務長 Teter：是否如期、逐字稿是否公開、議員會後說法",
+    "12/3（四）參議院銀行委員會公開聽證：黃仁勳是否出席、是否發傳票；商務部次長 Kessler 同日；12/10 盧特尼克",
+    "董事會獨立調查結論；SEC 調查是否獲公司證實；加州傳票回覆；12 月出口管制法案協商（庫內研究）",
+    "11/25 以後的輝達收盤價與最新評價（本輪沒取得）"
+  ],
+  "risks": [
+    "全是搜尋摘要；鉅亨網全文、NVIDIA 官方活動頁、國會公告原文都沒讀到；『四場』的確切定義不明",
+    "『GTC 主題演講撤下、改由 Ian Buck 接棒』只有鉅亨網摘要，官方頁（搜尋摘要）仍列黃仁勳，沒有第二來源",
+    "11/20 單日 −14% 單一來源，11/19、11/20 的直接報價沒查到；11/25 以後的輝達股價沒查到；11/13 收盤的對應來源未確認",
+    "聽證日期可能變動（一則報導稱最終日期仍在討論）；閉門訪談內容未必公開",
+    "政策與治理事件，不是供需缺口；台廠標中性是推論（沒有曝險比例與訂單變動資料）"
+  ],
+  "spec_tables": [
+    {
+      "title": "表一：未來三天（11/30～12/3）日程與核實狀態（日期為美東，台北時間另註）",
+      "columns": [
+        "日期",
+        "事件",
+        "鉅亨網摘要的說法",
+        "查到的資料",
+        "核實狀態"
+      ],
+      "rows": [
+        [
+          "11/30（一）～12/3（四）",
+          "GTC 華府場（Ronald Reagan Building 與市區場地）",
+          "稱『GTC 大會』主題演講撤下",
+          "NVIDIA 活動頁（搜尋摘要）標示 November 30–December 3, 2026；本輪無法直接開啟官方頁（網路白名單不含 www.nvidia.com）",
+          "日期：摘要層級已核對"
+        ],
+        [
+          "12/1（二）14:00 ET；台北 12/2 03:00",
+          "GTC 主題演講",
+          "黃仁勳撤下，改由副總裁 Ian Buck 接棒",
+          "官方頁（搜尋摘要）仍列黃仁勳、Tuesday December 1、2 p.m. ET；Ian Buck 列為一般講者（VP, Hyperscale and HPC），頁面稱講者名單持續增加；沒有任何變更報導",
+          "撤下與接棒：未證實（只有鉅亨網摘要）；與同日眾院訪談衝突只是推論"
+        ],
+        [
+          "12/1（二）；時間沒查到",
+          "眾議院外交、情報與美中戰略競爭特別委員會閉門、逐字記錄訪談黃仁勳",
+          "閉門問詢",
+          "11/17 聯合聲明（Axios、The Next Web 等多家一致）：自願同意、轉錄訪談、不是公開聽證、聲明沒提傳票",
+          "『同意出席』已證實；是否如期與內容是否公開：未知"
+        ],
+        [
+          "12/2（三）",
+          "輝達法務長 Tim Teter 訪談（同三委員會）",
+          "摘要沒提",
+          "同 11/17 聯合聲明",
+          "『同意出席』已證實"
+        ],
+        [
+          "12/3（四）",
+          "參議院銀行委員會公開聽證（主席 Tim Scott）",
+          "公開聽證",
+          "Scott 11/12 函邀黃 12/3、盧特尼克 12/10，並稱拒絕可能發傳票；11/18 報導稱 Scott 辦公室說黃已接受；另有報導稱最終日期仍在討論；委員會正式公告本輪沒找到",
+          "部分證實（二手；官方公告未見）"
+        ],
+        [
+          "12/3（四）",
+          "商務部次長 Kessler 受邀（參議院銀行委員會）",
+          "摘要沒提",
+          "庫內研究與本輪搜尋摘要提到受邀；官方公告未見",
+          "二手"
+        ],
+        [
+          "12/10（四）",
+          "商務部長盧特尼克（參議院銀行委員會）",
+          "摘要沒提",
+          "Scott 函邀；11/18 報導稱盧特尼克同意作證；日期仍在討論",
+          "二手"
+        ]
+      ],
+      "note": "星期以算術核對（2026-11-30 為週一）；美東（冬令）與台北差 13 小時（算術）：美東 12/1 14:00 即台北 12/2 03:00，台北 12/2 09:00 開盤即美東 12/1 20:00，台北 13:30 收盤即美東 00:30。『四場』在摘要裡沒有逐一列名，本表是依標題與副標整理，不一定與原文相同。"
+    },
+    {
+      "title": "表二：輝達股價核對（美元；來源與算術）",
+      "columns": [
+        "日期（美東）",
+        "數字",
+        "來源",
+        "算術與備註"
+      ],
+      "rows": [
+        [
+          "11/13（五）",
+          "收 162.85；當週約 −13%、連六週下跌",
+          "roic.ai 與其他搜尋摘要（對應未確認）",
+          "單一搜尋摘要；用來和 11/20 對照"
+        ],
+        [
+          "11/20（五）",
+          "收約 125.53；單日約 −14%",
+          "庫內《董事會恢復黃仁勳…》（單一來源）；由 11/23 數字反推",
+          "165.05 ÷ 1.3148 = 125.53（算術）；若單日跌幅為 13.5%～14.5%，則 11/19 收約 145.1～146.8（反推；11/19 收盤沒查到）"
+        ],
+        [
+          "11/13→11/20",
+          "−22.9%",
+          "算術",
+          "125.53 ÷ 162.85 − 1 = −22.9%，與鉅亨網『單週跌逾 22%』吻合；兩個端點各有來源（11/13 搜尋摘要、11/20 由 CNBC『+31%』反推），但沒有 11/20 的直接報價"
+        ],
+        [
+          "11/23（一）",
+          "+31.48% 至 165.05",
+          "CNBC（標題『skyrockets 31%』）、庫內",
+          "125.53 × 1.3148 = 165.05（算術）；165.05 ÷ 125.53 − 1 = +31.48%"
+        ],
+        [
+          "11/24（二）",
+          "−5.86% 至 155.38；費半 −7.88%",
+          "KuCoin、庫內",
+          "165.05 × (1 − 0.0586) = 155.38（算術）；較 11/20 +23.8%、較 11/13 −4.6%（算術）"
+        ],
+        [
+          "11/25 以後",
+          "沒查到",
+          "—",
+          "11/26（四）為感恩節（11 月第四個週四，算術）；11/25、11/27 與 11/30 盤前沒取得，不能用本表當現價"
+        ]
+      ],
+      "note": "摘要寫的是『11/20 重挫 14%』，本輪搜尋沒有找到 11/20 的直接報導；搜尋摘要裡能對上 14% 的是 11/12（前一週的週四）盤中跌幅 14.3%，收盤跌幅小很多，兩者不要混用。全部是搜尋摘要與庫內數字。"
+    },
+    {
+      "title": "表三：調查與執法狀態（本輪只做標題層級核對；細節見庫內研究）",
+      "columns": [
+        "機關或單位",
+        "內容",
+        "時間",
+        "來源狀態",
+        "備註"
+      ],
+      "rows": [
+        [
+          "SEC",
+          "民事調查：審查輝達的揭露是否誤導投資人（WSJ 引知情人士）；路透稱執法人員的焦點含會計處理",
+          "WSJ 11/17；路透 11/20",
+          "二手轉述；SEC 與輝達都沒證實（搜尋摘要）",
+          "沒有指控；調查範圍與時間未公開"
+        ],
+        [
+          "司法部（Megaspeed 案）",
+          "商務部與司法部聯合聲明：調查始於 2024 年，後轉為刑事調查、由司法部主導",
+          "11/16（美東）",
+          "多家轉述（庫內）",
+          "沒有宣布起訴；也沒有證實晶片流入中國"
+        ],
+        [
+          "司法部（其他）",
+          "鉅亨網摘要稱『司法部調查』；是指 Megaspeed 刑事案或庫內提到的反壟斷說法，摘要沒區分",
+          "—",
+          "未核對",
+          "只有標題層級"
+        ],
+        [
+          "加州檢察長",
+          "對輝達送達調查傳票：先進晶片是否流入中國、是否誤導投資人",
+          "11/19",
+          "加州司法部新聞稿標題（庫內）",
+          "初步調查，不是違法認定"
+        ],
+        [
+          "輝達董事會",
+          "獨立調查『黃仁勳是否為外國情報行動目標』；11/23 公告稱將進行到結論",
+          "約 11/9 啟動；11/23 公告",
+          "公司公告（庫內，搜尋摘要）",
+          "結論未公布"
+        ],
+        [
+          "國會（反應）",
+          "議員對復職過程表達憤怒與懷疑，並推進聽證",
+          "11/23 起",
+          "PBS、NBC（庫內，搜尋摘要）",
+          "摘要稱關切 Megaspeed 採購與復職過程，原文沒讀到"
+        ]
+      ],
+      "note": "這張表只回答『哪些調查已經存在』；內容與範圍都沒讀到原文。本輪沒有發現新的調查。"
+    },
+    {
+      "title": "表四：擴產與稼動檢核（政策與治理事件，不適用於產能；僅列審查與時程卡點）",
+      "columns": [
+        "公司",
+        "瓶頸環節",
+        "現況稼動",
+        "擴產與資本支出",
+        "投產或放量時點",
+        "主要限制",
+        "證據等級"
+      ],
+      "rows": [
+        [
+          "輝達（出貨與客戶審查）",
+          "客戶盡職調查與出口許可（BIS 遠端存取新規、Megaspeed 案；庫內研究）",
+          "沒有稼動資料；FY2027 Q3 營收 1,158 億美元（年增 103%）、Q4 指引 1,300 億美元 ±3%（庫內研究）",
+          "未揭露",
+          "12/1～12/3 國會與 GTC 時程；董事會獨立調查尚無結論",
+          "聽證與調查的時程不確定；12 月出口管制法案協商（庫內研究）",
+          "公司公告與媒體（庫內研究）"
+        ],
+        [
+          "台灣 AI 伺服器 ODM（鴻海、廣達、緯創、緯穎）與晶圓代工（台積電）",
+          "東南亞出貨的許可與審查",
+          "未揭露",
+          "未揭露",
+          "—",
+          "曝險比例沒查到；沒有台廠被點名",
+          "無資料（推論）"
+        ]
+      ],
+      "note": "逐列檢查四項：稼動滿載卻沒擴廠——沒有資料；擴產但上游材料沒擴——不適用；產能被單一客戶專供——不適用；設計產能不等於可出貨——本題卡點是『聽證、調查與許可的時間』，不是產能。"
+    }
+  ],
+  "evolution": [
+    {
+      "name": "11/9～11/13：調查與辭職",
+      "composition": "董事會獨立調查（外國情報行動目標）、股東訴訟、黃仁勳辭職（11/12）、國會函邀（11/12）",
+      "spec": "11/13 收 162.85、當週約 −13%（搜尋摘要）",
+      "application": "領導真空與監管風險的第一波評價調整"
+    },
+    {
+      "name": "11/15～11/23：白宮與國會施壓、董事會恢復職務",
+      "composition": "貝森特要求外聘（11/15）、Megaspeed 聯合聲明（11/16）、財報（11/17）、SEC 報導（11/17、11/20）、加州傳票（11/19）、董事會恢復（11/22～11/23）",
+      "spec": "11/20 收約 125.53（單週 −22.9%，算術）→ 11/23 +31.48% 至 165.05",
+      "application": "單日波動遠大於營運訊號；風險從領導真空換成調查與聽證時程"
+    },
+    {
+      "name": "11/30～12/10：國會與 GTC 窗口",
+      "composition": "GTC 華府場（11/30～12/3）、眾院訪談（12/1、12/2）、參院聽證（12/3）、盧特尼克（12/10）",
+      "spec": "12/1 14:00 ET 主題演講（官方頁，搜尋摘要）；『換人』未證實",
+      "application": "時程不確定性；台北 12/2 開盤才反映 12/1 美東白天的事（算術）"
+    }
+  ],
+  "concepts": [
+    {
+      "title": "產業鏈因果（垂直）",
+      "points": [
+        "一行鏈：國會調查與聽證 → 出口管制法案與客戶審查 → 輝達出貨與客戶結構 → 台灣 AI 伺服器 ODM 與晶圓代工；目前只核對到第一環（時程）",
+        "評價端：11/20 收約 125.53 → 11/23 +31.48% → 11/24 −5.86% 至 155.38，單日波動遠大於營運訊號（算術）",
+        "客戶端：二線雲端與新興雲端的審查與融資風險（庫內研究、永擎研究），沒有訂單變動資料"
+      ]
+    },
+    {
+      "title": "相關推進力（水平）",
+      "points": [
+        "12 月出口管制法案與 BIS 遠端存取新規（庫內研究）",
+        "SEC、司法部、加州檢察長、董事會獨立調查各自進行",
+        "白宮內部分歧與 11/23 恢復職務時的政府高層意見（庫內研究）",
+        "AI 資本支出與融資疑慮放大任何負面消息的反應（推論）"
+      ]
+    },
+    {
+      "title": "慣性、痛點與限制（思辯）",
+      "points": [
+        "供需缺口：沒有供需缺口，缺的是資訊與時程的確定性（是否出席、說了什麼、是否公開、會不會觸發立法或執法）",
+        "慣性：標題問句當結論；−14%、−22% 當新聞（11/23 已 +31.48%）；撤下主題演講當營運訊號；聽證日當終點；美東日期當台北日期",
+        "痛點與解法：GTC 主題演講是否照表（官方公告）、眾院訪談是否如期與逐字稿、參院聽證通知、11/19～11/20 與 11/25 以後收盤價",
+        "限制：搜尋摘要層級；鉅亨網全文與官方頁沒讀到；11/20 單日跌幅單一來源",
+        "擴產與稼動檢核：見表四（不適用；卡點是聽證、調查與許可的時間，不是產能）",
+        "敘事陷阱自查：聽證利空出盡或新利空都是預測；閉門訪談不一定公開；GTC 換人未證實；股價下跌不等於需求變差；四件事性質不同不能加總"
+      ]
+    },
+    {
+      "title": "誰受惠、誰受傷",
+      "points": [
+        "台積電、鴻海、廣達、緯創、緯穎標中性：沒有點名台廠，沒有訂單或出貨變動證據",
+        "情境（推論）：聽證後若推動更嚴出口審查，東南亞出貨許可時間拉長，AI 伺服器 ODM 與二線雲端客戶先承壓；若只是程序性訪談，焦點回到財報與資本支出"
+      ]
+    },
+    {
+      "title": "怎麼驗證",
+      "points": [
+        "NVIDIA 新聞室與 GTC 華府場直播頁：12/1 美東 14:00 主題演講講者",
+        "眾院三委員會新聞稿：12/1、12/2 是否如期、逐字稿與議員說法",
+        "banking.senate.gov：12/3 聽證通知與證人名單",
+        "輝達 8-K 與新聞稿：董事會調查結論、SEC 調查是否獲證實",
+        "交易所歷史行情：11/19、11/20 與 11/25 以後收盤價"
+      ]
+    }
+  ],
+  "conclusion": [
+    "四件事逐項核對：12/1 眾院三委員會訪談黃仁勳與 12/2 法務長 Teter 有 11/17 聯合聲明與多家報導（『同意出席』已證實）；12/3 參院銀行委公開聽證部分證實（11/18 報導稱黃已接受、日期仍在討論、委員會公告未見）；GTC 華府場 11/30～12/3、主題演講官方頁（搜尋摘要）仍列黃仁勳（12/1 美東 14:00 = 台北 12/2 03:00），『撤下、改由 Buck 接棒』只有鉅亨網摘要（未證實）。",
+    "股價：11/13 收 162.85 → 11/20 收約 125.53 = −22.9%（算術，與『逾 22%』吻合）；11/20 單日 −14% 單一來源，11/19 與 11/25 以後的收盤沒查到。SEC、司法部、加州傳票與董事會調查都已在庫內，這次沒有新增調查。",
+    "這是政策與治理事件，不是供需缺口：沒有訂單或出貨變動資料，輝達 FY2027 Q3 營收 1,158 億美元（年增 103%）、Q4 指引 1,300 億美元 ±3%（庫內研究）；台灣供應鏈標中性。要補：官方公告與逐字稿、11/19～11/20 與 11/25 以後的收盤價。"
+  ],
+  "sources": [
+    {
+      "title": "鉅亨網：AI行業好日子要到頭了？輝達未來3天迎四場關鍵事件　黃仁勳國會作證牽動AI交易（2026-11-30 11:05；佇列觸發摘要；全文沒讀到）",
+      "url": "https://news.cnyes.com/news/id/6675158"
+    },
+    {
+      "title": "Axios：Jensen Huang agrees to face Congress over Nvidia scandal（2026-11-17；只看到標題與搜尋摘要）",
+      "url": "https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates"
+    },
+    {
+      "title": "Let's Data Science：Ousted Nvidia CEO Jensen Huang Agrees to Appear Before Congress Dec. 1（僅搜尋摘要）",
+      "url": "https://letsdatascience.com/news/ousted-nvidia-ceo-jensen-huang-agrees-to-testify-dec-1-a09df9c6"
+    },
+    {
+      "title": "The Next Web：Jensen Huang agrees to face three House committees on 1 December（僅搜尋摘要）",
+      "url": "https://thenextweb.com/news/jensen-huang-house-committees-december-1-tim-teter"
+    },
+    {
+      "title": "Fortune：senate banking committee nvidia jensen huang howard lutnick（2026-11-13；標題取自網址；僅搜尋摘要）",
+      "url": "https://fortune.com/2026/11/13/senate-banking-committee-nvidia-jensen-huang-howard-lutnick/"
+    },
+    {
+      "title": "Al Jazeera：US Senate summons Nvidia's Huang, Lutnick to testify（2026-11-13；僅搜尋摘要）",
+      "url": "https://aljazeera.com/news/2026/11/13/nvidias-huang-lutnick-summoned-to-testify-to-us-senate"
+    },
+    {
+      "title": "The Next Web：Jensen Huang agrees to testify before the Senate Banking Committee（僅搜尋摘要）",
+      "url": "https://thenextweb.com/news/jensen-huang-senate-banking-committee-lutnick-tim-scott"
+    },
+    {
+      "title": "Bloomberg Government：Jensen Huang Agrees to Testify in Senate, Politico Says（僅搜尋摘要）",
+      "url": "https://news.bgov.com/artificial-intelligence/jensen-huang-agrees-to-testify-in-senate-politico-says"
+    },
+    {
+      "title": "nvidias jensen huang and commerce secretary lutnick face public senate hearings over china（The Wealth Advisor；標題取自網址；僅搜尋摘要）",
+      "url": "https://www.thewealthadvisor.com/article/nvidias-jensen-huang-and-commerce-secretary-lutnick-face-public-senate-hearings-over-china"
+    },
+    {
+      "title": "The Hill：Nvidia CEO Jensen Huang is set to testify before Senate Banking Committee（庫內研究；僅搜尋摘要）",
+      "url": "https://thehill.com/homenews/senate/6238064-nvidia-ceo-ai-hearing-december/"
+    },
+    {
+      "title": "聯合新聞網：美證管會出手！傳要調查輝達會計帳目 黃仁勳12月兩度赴國會（庫內研究；僅搜尋摘要）",
+      "url": "https://udn.com/news/story/125066/9893897"
+    },
+    {
+      "title": "NVIDIA：November 30–December 3, 2026（GTC 華府場活動首頁；搜尋結果標題；本輪無法直接開啟，網路白名單不含 www.nvidia.com；講者名單含 Ian Buck 的說法來自搜尋摘要）",
+      "url": "https://www.nvidia.com/gtc/dc/"
+    },
+    {
+      "title": "NVIDIA：November 30–December 3, 2026（GTC 華府場 attend 頁；搜尋結果標題；同標題另一網址；僅搜尋摘要）",
+      "url": "https://www.nvidia.com/en-us/gtc-dc/attend/"
+    },
+    {
+      "title": "NVIDIA：NVIDIA GTC Washington, D.C. Keynote（主題演講頁；僅搜尋摘要；日期與講者以摘要為準）",
+      "url": "https://www.nvidia.com/gtc/dc/keynote"
+    },
+    {
+      "title": "www.elevenforum.com（論壇串；標題未顯示；網址 slug 為 watch-nvidia-gtc-ai-conference-keynote-on-december-1-2026；內容沒讀到，對應未確認）",
+      "url": "https://www.elevenforum.com/t/watch-nvidia-gtc-ai-conference-keynote-on-december-1-2026.50345/latest"
+    },
+    {
+      "title": "roic.ai：nvidia extends rout to sixth straight weekly loss as leadership crisis deepens ahead of earnings 11 16 2026（標題取自網址；僅搜尋摘要；11/13 收 162.85 與當週約 −13% 的對應未確認）",
+      "url": "https://www.roic.ai/news/nvidia-extends-rout-to-sixth-straight-weekly-loss-as-leadership-crisis-deepens-ahead-of-earnings-11-16-2026"
+    },
+    {
+      "title": "CNBC：Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%（庫內研究；僅搜尋摘要）",
+      "url": "https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html"
+    },
+    {
+      "title": "KuCoin：U.S. tech stocks plunge as the Philadelphia Semiconductor Index drops 7.88%, Nvidia falls 5.86%（快訊整理；庫內研究；僅搜尋摘要）",
+      "url": "https://www.kucoin.com/news/flash/u-s-tech-stocks-tumble-as-philly-semicon-index-falls-7-88-nvidia-loses-5-86"
+    },
+    {
+      "title": "InvestmentNews：Embattled Nvidia faces SEC probe as California attorney general eyes action（僅搜尋摘要）",
+      "url": "https://www.investmentnews.com/equities/embattled-nvidia-faces-sec-probe-as-california-attorney-general-eyes-action/269054"
+    },
+    {
+      "title": "Crowdfund Insider：SEC Opens Inquiry into Nvidia's Disclosures Following Jensen Huang's Exit（僅搜尋摘要）",
+      "url": "https://www.crowdfundinsider.com/?p=323680"
+    },
+    {
+      "title": "Business Recorder：Nvidia's accounting is a focus of US SEC investigation, sources say（Reuters 稿；庫內研究；僅搜尋摘要）",
+      "url": "https://www.brecorder.com/news/40450203/nvidias-accounting-is-a-focus-of-us-sec-investigation-sources-say"
+    },
+    {
+      "title": "Bloomberg：Wall Street Regulator Probes Nvidia Accounting, Reuters Says（庫內研究；僅搜尋摘要）",
+      "url": "https://www.bloomberg.com/news/articles/2026-11-20/wall-street-regulator-probing-nvidia-s-accounting-reuters-says"
+    },
+    {
+      "title": "CNBC：U.S. agencies say they initiated investigation into Nvidia partner Megaspeed in 2024（2026-11-17；庫內研究；僅看到標題與搜尋摘要）",
+      "url": "https://www.cnbc.com/2026/11/17/megaspeed-investigation-nvidia-jensen-huang.html"
+    },
+    {
+      "title": "加州司法部（檢察長辦公室）：Attorney General Bonta Serves Investigative Subpoena on Nvidia（2026-11-19；庫內研究；僅搜尋結果列出標題與摘要）",
+      "url": "https://oag.ca.gov/news/press-releases/attorney-general-bonta-serves-investigative-subpoena-nvidia"
+    },
+    {
+      "title": "GlobeNewswire：NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director（輝達新聞稿，2026-11-23；庫內研究；僅搜尋摘要）",
+      "url": "https://www.globenewswire.com/news-release/2026/11/23/3408381/0/en/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director.html"
+    },
+    {
+      "title": "PBS：Huang's reinstatement at Nvidia sparks fury in Congress as lawmakers move forward with hearings（庫內研究；僅搜尋摘要）",
+      "url": "https://www.pbs.org/newshour/politics/huangs-reinstatement-at-nvidia-sparks-fury-in-congress-as-lawmakers-move-forward-with-hearings"
+    },
+    {
+      "title": "NBC News：Congress reacts with anger and skepticism about Jensen Huang reinstatement（庫內研究；僅搜尋摘要）",
+      "url": "https://www.nbcnews.com/politics/congress/congress-criticism-jensen-huang-nvidia-reinstated-ceo-trump-rcna610926"
+    }
+  ],
+  "evidence": "媒體報導",
+  "report": "# 輝達『未來 3 天四場關鍵事件』核對——12/1～12/2 眾院閉門訪談有聯合聲明與多家報導，12/3 參院聽證日期仍在討論，GTC 主題演講換人只見鉅亨網摘要；11/20 單週 −22% 算術吻合、單日 −14% 單一來源；政策與治理事件，不是供需缺口（2026-11-30）\n\n> 資料說明：寫於 **2026-11-30 中午（台北時間，11:52 輪）**。佇列觸發是鉅亨網 11/30 11:05 的報導，**全文沒讀到**（只有佇列摘要）；以下全是搜尋摘要，多為二手轉述；NVIDIA 活動頁本輪**無法直接開啟**（網路白名單不含 www.nvidia.com），只有搜尋結果摘要；國會與委員會的官方公告沒找到；不是投資建議。\n\n## 0. 一句話\n**一句話**：鉅亨網標題稱輝達未來 3 天迎四場關鍵事件，摘要提到國會問詢、GTC 主題演講換人、股價與調查。**逐項核對**：（1）**12/1（二）眾議院外交、情報與美中戰略競爭特別委員會閉門、逐字記錄訪談黃仁勳，12/2 訪談法務長 Teter**——11/17 聯合聲明與多家報導一致（已證實『同意出席』，是否如期未知）；（2）**12/3（四）參議院銀行委員會公開聽證**——Scott 11/12 函邀，11/18 報導稱黃已接受，但另一則稱最終日期仍在討論、委員會正式公告沒找到（部分證實）；（3）**GTC 華府場 11/30～12/3**——NVIDIA 活動頁（搜尋摘要）列主題演講為黃仁勳、12/1 美東 14:00（= 台北 12/2 03:00，算術），Ian Buck 只列為一般講者；**『撤下、改由 Buck 接棒』只見鉅亨網摘要，沒有第二來源（未證實）**；（4）**股價與調查**——11/13 收 162.85 → 11/20 收約 125.53 = **−22.9%**（算術，和『單週跌逾 22%』吻合），**11/20 單日 −14% 只有庫內單一來源、11/19 收盤沒查到**；SEC 民事調查、司法部主導的 Megaspeed 刑事調查、加州傳票都已在庫內，**這次摘要沒有新增調查**。**判斷**：這是政策與治理事件，**不是供需缺口**——沒有看到任何訂單或出貨變動的資料；輝達 FY2027 Q3 營收 1,158 億美元（年增 103%）、Q4 指引 1,300 億美元 ±3%（庫內研究）；『AI 好日子到頭了？』是標題問句，不是核對後的結論。**時差**：台北 12/2 09:00 開盤 = 美東 12/1 20:00，12/1 美東白天的事件台股最早 12/2 才反映（算術）。台灣供應鏈標中性。\n\n## 1. 觸發與要核的說法\n- **觸發**：佇列『政策管制』；鉅亨網 11/30 11:05 標題『AI行業好日子要到頭了？輝達未來3天迎四場關鍵事件　黃仁勳國會作證牽動AI交易』。\n- **摘要的三條副標**：（a）黃仁勳本周赴華府出席眾院 3 委員會閉門問詢及 12/3 參院銀行委公開聽證，聚焦出口管制與晶片流向；（b）GTC 大會主題演講撤下、黃仁勳改由副總裁 Ian Buck 接棒，議員關切 Megaspeed 採購及復職過程；（c）輝達股價 11/20 重挫 14%、單週跌逾 22%，SEC 與司法部調查同步進行，市場憂監管升溫壓估值。\n- **本檔做法**：逐條核對日程、股價與調查，**不預測聽證結果、不給回任或股價機率**；『四場』在摘要裡沒有逐一列名，下列整理不一定與原文相同。\n\n## 2. 日程核對\n| 日期 | 事件 | 鉅亨網摘要的說法 | 查到的資料 | 核實狀態 |\n|---|---|---|---|---|\n| 11/30（一）～12/3（四） | GTC 華府場（Ronald Reagan Building 與市區場地） | 稱『GTC 大會』主題演講撤下 | NVIDIA 活動頁（搜尋摘要）標示 November 30–December 3, 2026；本輪無法直接開啟官方頁（網路白名單不含 www.nvidia.com） | 日期：摘要層級已核對 |\n| 12/1（二）14:00 ET；台北 12/2 03:00 | GTC 主題演講 | 黃仁勳撤下，改由副總裁 Ian Buck 接棒 | 官方頁（搜尋摘要）仍列黃仁勳、Tuesday December 1、2 p.m. ET；Ian Buck 列為一般講者（VP, Hyperscale and HPC），頁面稱講者名單持續增加；沒有任何變更報導 | 撤下與接棒：未證實（只有鉅亨網摘要）；與同日眾院訪談衝突只是推論 |\n| 12/1（二）；時間沒查到 | 眾議院外交、情報與美中戰略競爭特別委員會閉門、逐字記錄訪談黃仁勳 | 閉門問詢 | 11/17 聯合聲明（Axios、The Next Web 等多家一致）：自願同意、轉錄訪談、不是公開聽證、聲明沒提傳票 | 『同意出席』已證實；是否如期與內容是否公開：未知 |\n| 12/2（三） | 輝達法務長 Tim Teter 訪談（同三委員會） | 摘要沒提 | 同 11/17 聯合聲明 | 『同意出席』已證實 |\n| 12/3（四） | 參議院銀行委員會公開聽證（主席 Tim Scott） | 公開聽證 | Scott 11/12 函邀黃 12/3、盧特尼克 12/10，並稱拒絕可能發傳票；11/18 報導稱 Scott 辦公室說黃已接受；另有報導稱最終日期仍在討論；委員會正式公告本輪沒找到 | 部分證實（二手；官方公告未見） |\n| 12/3（四） | 商務部次長 Kessler 受邀（參議院銀行委員會） | 摘要沒提 | 庫內研究與本輪搜尋摘要提到受邀；官方公告未見 | 二手 |\n| 12/10（四） | 商務部長盧特尼克（參議院銀行委員會） | 摘要沒提 | Scott 函邀；11/18 報導稱盧特尼克同意作證；日期仍在討論 | 二手 |\n\n## 3. 股價核對\n| 日期（美東） | 數字 | 來源 | 算術與備註 |\n|---|---|---|---|\n| 11/13（五） | 收 162.85；當週約 −13%、連六週下跌 | roic.ai 與其他搜尋摘要（對應未確認） | 單一搜尋摘要；用來和 11/20 對照 |\n| 11/20（五） | 收約 125.53；單日約 −14% | 庫內《董事會恢復黃仁勳…》（單一來源）；由 11/23 數字反推 | 165.05 ÷ 1.3148 = 125.53（算術）；若單日跌幅為 13.5%～14.5%，則 11/19 收約 145.1～146.8（反推；11/19 收盤沒查到） |\n| 11/13→11/20 | −22.9% | 算術 | 125.53 ÷ 162.85 − 1 = −22.9%，與鉅亨網『單週跌逾 22%』吻合；兩個端點各有來源（11/13 搜尋摘要、11/20 由 CNBC『+31%』反推），但沒有 11/20 的直接報價 |\n| 11/23（一） | +31.48% 至 165.05 | CNBC（標題『skyrockets 31%』）、庫內 | 125.53 × 1.3148 = 165.05（算術）；165.05 ÷ 125.53 − 1 = +31.48% |\n| 11/24（二） | −5.86% 至 155.38；費半 −7.88% | KuCoin、庫內 | 165.05 × (1 − 0.0586) = 155.38（算術）；較 11/20 +23.8%、較 11/13 −4.6%（算術） |\n| 11/25 以後 | 沒查到 | — | 11/26（四）為感恩節（11 月第四個週四，算術）；11/25、11/27 與 11/30 盤前沒取得，不能用本表當現價 |\n\n## 4. 調查與執法狀態\n| 機關或單位 | 內容 | 時間 | 來源狀態 | 備註 |\n|---|---|---|---|---|\n| SEC | 民事調查：審查輝達的揭露是否誤導投資人（WSJ 引知情人士）；路透稱執法人員的焦點含會計處理 | WSJ 11/17；路透 11/20 | 二手轉述；SEC 與輝達都沒證實（搜尋摘要） | 沒有指控；調查範圍與時間未公開 |\n| 司法部（Megaspeed 案） | 商務部與司法部聯合聲明：調查始於 2024 年，後轉為刑事調查、由司法部主導 | 11/16（美東） | 多家轉述（庫內） | 沒有宣布起訴；也沒有證實晶片流入中國 |\n| 司法部（其他） | 鉅亨網摘要稱『司法部調查』；是指 Megaspeed 刑事案或庫內提到的反壟斷說法，摘要沒區分 | — | 未核對 | 只有標題層級 |\n| 加州檢察長 | 對輝達送達調查傳票：先進晶片是否流入中國、是否誤導投資人 | 11/19 | 加州司法部新聞稿標題（庫內） | 初步調查，不是違法認定 |\n| 輝達董事會 | 獨立調查『黃仁勳是否為外國情報行動目標』；11/23 公告稱將進行到結論 | 約 11/9 啟動；11/23 公告 | 公司公告（庫內，搜尋摘要） | 結論未公布 |\n| 國會（反應） | 議員對復職過程表達憤怒與懷疑，並推進聽證 | 11/23 起 | PBS、NBC（庫內，搜尋摘要） | 摘要稱關切 Megaspeed 採購與復職過程，原文沒讀到 |\n\n## 5. 產業鏈因果（垂直）\n\n**一行鏈**：國會調查與聽證 → 出口管制法案與客戶審查（許可、盡職調查、終端用戶查核）→ 輝達出貨與客戶結構 → 台灣 AI 伺服器 ODM 與晶圓代工的訂單與評價。**目前能核對到的只有第一環（時程）**；後面三環沒有訂單或出貨變動的資料，傳導是風險溢價與審查時間（推論）。\n\n- **評價端**：11/20 收約 125.53 → 11/23 +31.48% → 11/24 −5.86% 至 155.38，單日波動遠大於任何營運訊號（算術，見表二）。\n- **政策端**：12 月出口管制法案協商與 BIS 遠端存取新規在庫內研究；聽證可能影響的是法案與審查力道，不是已簽的訂單（推論）。\n- **客戶端**：二線雲端與新興雲端的審查與融資風險，見庫內《新興雲端 Nebius、CoreWeave 重挫》《美AI晶片禁令升級／惠譽示警亞太AIDC融資趨緊》與同輪《永擎（7711）題材與產業》。\n\n## 6. 相關推進力（水平）\n- **12 月出口管制法案與 BIS 規則**（庫內研究）：聽證後是否推動立法或加嚴審查。\n- **調查各自的進程**：SEC、司法部、加州檢察長、董事會獨立調查互不依賴聽證日期（表三）。\n- **白宮內部分歧**：川普不介意黃仁勳回任、貝森特要求外聘（庫內研究）；11/23 董事會恢復職務時公告稱收到政府高層意見。\n- **AI 資本支出與融資**：SemiAnalysis 下修、CSP 資本支出見頂時點等說法在庫內，與本次事件無直接關係，但會放大任何負面消息的股價反應（推論）。\n\n## 7. 慣性、痛點與限制（思辯）\n\n**供需缺口怎麼來的**：本題**沒有供需缺口**——沒有訂單取消、出貨延遲或產能數字；缺的是**資訊與時程的確定性**：黃仁勳是否如期出席、說了什麼、內容是否公開、會不會觸發立法或執法。\n\n**慣性**：\n1. **把標題問句當結論**：『好日子到頭了？』沒有需求面的證據；FY2027 Q3 營收年增 103%、Q4 指引 1,300 億美元（庫內研究）。\n2. **把 −14%、−22% 當新聞**：那是 11/20 以前的數字；11/23 已 +31.48%、11/24 −5.86%，現價以最新收盤為準（11/25 以後沒查到）。\n3. **把『撤下主題演講』當營運訊號**：摘要沒說原因；日程衝突只是推論之一（官方頁仍列 12/1 14:00 ET，同日有眾院訪談，時間沒查到）。\n4. **把聽證日當事件終點**：SEC、司法部、加州傳票與董事會調查才是長尾（表三）。\n5. **把美東日期當台北日期**：12/1 美東白天的事，台股最早 12/2 開盤才反映（算術）。\n\n**痛點與最快的解法**（標時點與卡點）：\n- **GTC 主題演講是否照表**：NVIDIA 新聞室與直播頁，12/1 美東 14:00（台北 12/2 03:00）；卡點是本輪無法開啟官方頁。\n- **眾院訪談是否如期、逐字稿是否公開**：三委員會新聞稿；卡點是閉門。\n- **參院聽證是否確定**：banking.senate.gov 的聽證通知與證人名單；卡點是只有二手報導。\n- **11/19、11/20 與 11/25 以後的收盤價**：交易所歷史行情；卡點是本輪沒有取得直接報價。\n\n**限制**：搜尋摘要層級；鉅亨網全文沒讀到；官方頁無法開啟；國會公告沒找到；11/20 單日跌幅單一來源。\n\n**擴產與稼動檢核**：見第 8 節表四（不適用）。\n\n**敘事陷阱自查**：\n1. **『聽證＝利空出盡』或『聽證＝新利空』**：都是預測；已知的只有時程。\n2. **『閉門訪談＝內容會公開』**：聯合聲明稱逐字記錄，公開與否未知。\n3. **『GTC 換人＝黃仁勳出事』**：未證實；原因摘要沒說。\n4. **『股價下跌＝需求變差』**：下跌來自治理與監管風險，營運指引沒有改變（庫內研究）。\n5. **『一週三場＝連環風險』**：四件事性質不同（日程、說法、數字、調查），不能加總。\n\n## 8. 擴產與稼動檢核\n| 公司 | 瓶頸環節 | 現況稼動 | 擴產與資本支出 | 投產或放量時點 | 主要限制 | 證據等級 |\n|---|---|---|---|---|---|---|\n| 輝達（出貨與客戶審查） | 客戶盡職調查與出口許可（BIS 遠端存取新規、Megaspeed 案；庫內研究） | 沒有稼動資料；FY2027 Q3 營收 1,158 億美元（年增 103%）、Q4 指引 1,300 億美元 ±3%（庫內研究） | 未揭露 | 12/1～12/3 國會與 GTC 時程；董事會獨立調查尚無結論 | 聽證與調查的時程不確定；12 月出口管制法案協商（庫內研究） | 公司公告與媒體（庫內研究） |\n| 台灣 AI 伺服器 ODM（鴻海、廣達、緯創、緯穎）與晶圓代工（台積電） | 東南亞出貨的許可與審查 | 未揭露 | 未揭露 | — | 曝險比例沒查到；沒有台廠被點名 | 無資料（推論） |\n\n## 9. 誰受惠、誰受傷\n- **台積電、鴻海、廣達、緯創、緯穎標中性**：本事件沒有點名台廠，也沒有訂單或出貨變動的證據；影響是風險溢價與審查時程（推論）。與庫內《川普不排除赦免黃仁勳》《黃仁勳國會約談時程更新》的標記一致。\n- **情境（推論）**：聽證後若推動更嚴的出口審查，東南亞據點出貨的許可時間拉長，AI 伺服器 ODM 與二線雲端客戶先承壓；若只是程序性訪談且沒有新事實，市場焦點回到財報與資本支出。\n\n## 10. 怎麼驗證\n1. **NVIDIA 新聞室與 GTC 華府場直播頁**：12/1 美東 14:00 主題演講的講者；若換人，看公告說明。\n2. **眾院三委員會新聞稿**：12/1、12/2 訪談是否如期，逐字稿是否公開，議員會後說法。\n3. **banking.senate.gov**：12/3 聽證通知、證人名單、是否發傳票。\n4. **輝達 8-K 與新聞稿**：董事會獨立調查結論、SEC 調查是否獲公司證實。\n5. **交易所歷史行情**：11/19、11/20 與 11/25 以後的收盤價。\n\n## 11. 舉一反三：和研究庫相鄰題材對照\n- **《黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請）》**：本檔日程的底稿，聯合聲明與函邀細節在那裡。\n- **《川普不排除赦免黃仁勳 敦促他赴國會據實作證》**：11/23～11/25 的市場數字與催化劑清單。\n- **《輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》**：11/20 收 125.53 與 11/23 +31% 的出處。\n- **《《路透》SEC調查輝達會計處理》《美商務部、司法部為Megaspeed案發聯合聲明》《加州檢察長向輝達發傳票》**：表三各項調查的細節。\n- **《永擎（7711）題材與產業》（本輪）**：二線雲端客戶的審查與融資風險是間接曝險。\n\n## 12. 傳聞與未證實\n- **『GTC 主題演講撤下、改由 Ian Buck 接棒』**：只有鉅亨網摘要；官方頁（搜尋摘要）仍列黃仁勳。\n- **『11/20 單日重挫 14%』**：庫內單一來源；本輪搜尋沒有直接報導；單週 −22.9% 由兩個端點算術吻合。\n- **『黃仁勳會出席 12/3 參院聽證』**：11/18 報導稱已接受，另一則稱日期仍在討論，委員會公告沒找到。\n- **『議員關切 Megaspeed 採購與復職過程』**：PBS、NBC 的標題層級可對上議員對復職的憤怒，採購細節原文沒讀到。\n\n## 13. 風險與矛盾\n- 全是搜尋摘要；官方活動頁、國會公告、輝達公告原文本輪都沒讀到。\n- 『四場』的確切定義不明；本檔的整理不一定與原文相同。\n- 11/13 收 162.85 的對應來源未確認；11/20 單日跌幅單一來源；11/25 以後的股價沒查到。\n- 有搜尋摘要把 14% 說成 11/12 的盤中跌幅，與鉅亨網的 11/20 說法不同；本輪無法判定是否混淆。\n- 台廠標中性是推論：沒有曝險比例，也沒有訂單變動資料。\n\n## 資料來源\n- [鉅亨網：AI行業好日子要到頭了？輝達未來3天迎四場關鍵事件　黃仁勳國會作證牽動AI交易（2026-11-30 11:05；佇列觸發摘要；全文沒讀到）](https://news.cnyes.com/news/id/6675158)\n- [Axios：Jensen Huang agrees to face Congress over Nvidia scandal（2026-11-17；只看到標題與搜尋摘要）](https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates)\n- [Let's Data Science：Ousted Nvidia CEO Jensen Huang Agrees to Appear Before Congress Dec. 1（僅搜尋摘要）](https://letsdatascience.com/news/ousted-nvidia-ceo-jensen-huang-agrees-to-testify-dec-1-a09df9c6)\n- [The Next Web：Jensen Huang agrees to face three House committees on 1 December（僅搜尋摘要）](https://thenextweb.com/news/jensen-huang-house-committees-december-1-tim-teter)\n- [Fortune：senate banking committee nvidia jensen huang howard lutnick（2026-11-13；標題取自網址；僅搜尋摘要）](https://fortune.com/2026/11/13/senate-banking-committee-nvidia-jensen-huang-howard-lutnick/)\n- [Al Jazeera：US Senate summons Nvidia's Huang, Lutnick to testify（2026-11-13；僅搜尋摘要）](https://aljazeera.com/news/2026/11/13/nvidias-huang-lutnick-summoned-to-testify-to-us-senate)\n- [The Next Web：Jensen Huang agrees to testify before the Senate Banking Committee（僅搜尋摘要）](https://thenextweb.com/news/jensen-huang-senate-banking-committee-lutnick-tim-scott)\n- [Bloomberg Government：Jensen Huang Agrees to Testify in Senate, Politico Says（僅搜尋摘要）](https://news.bgov.com/artificial-intelligence/jensen-huang-agrees-to-testify-in-senate-politico-says)\n- [nvidias jensen huang and commerce secretary lutnick face public senate hearings over china（The Wealth Advisor；標題取自網址；僅搜尋摘要）](https://www.thewealthadvisor.com/article/nvidias-jensen-huang-and-commerce-secretary-lutnick-face-public-senate-hearings-over-china)\n- [The Hill：Nvidia CEO Jensen Huang is set to testify before Senate Banking Committee（庫內研究；僅搜尋摘要）](https://thehill.com/homenews/senate/6238064-nvidia-ceo-ai-hearing-december/)\n- [聯合新聞網：美證管會出手！傳要調查輝達會計帳目 黃仁勳12月兩度赴國會（庫內研究；僅搜尋摘要）](https://udn.com/news/story/125066/9893897)\n- [NVIDIA：November 30–December 3, 2026（GTC 華府場活動首頁；搜尋結果標題；本輪無法直接開啟，網路白名單不含 www.nvidia.com；講者名單含 Ian Buck 的說法來自搜尋摘要）](https://www.nvidia.com/gtc/dc/)\n- [NVIDIA：November 30–December 3, 2026（GTC 華府場 attend 頁；搜尋結果標題；同標題另一網址；僅搜尋摘要）](https://www.nvidia.com/en-us/gtc-dc/attend/)\n- [NVIDIA：NVIDIA GTC Washington, D.C. Keynote（主題演講頁；僅搜尋摘要；日期與講者以摘要為準）](https://www.nvidia.com/gtc/dc/keynote)\n- [www.elevenforum.com（論壇串；標題未顯示；網址 slug 為 watch-nvidia-gtc-ai-conference-keynote-on-december-1-2026；內容沒讀到，對應未確認）](https://www.elevenforum.com/t/watch-nvidia-gtc-ai-conference-keynote-on-december-1-2026.50345/latest)\n- [roic.ai：nvidia extends rout to sixth straight weekly loss as leadership crisis deepens ahead of earnings 11 16 2026（標題取自網址；僅搜尋摘要；11/13 收 162.85 與當週約 −13% 的對應未確認）](https://www.roic.ai/news/nvidia-extends-rout-to-sixth-straight-weekly-loss-as-leadership-crisis-deepens-ahead-of-earnings-11-16-2026)\n- [CNBC：Jensen Huang reinstated as Nvidia CEO. Stock skyrockets 31%（庫內研究；僅搜尋摘要）](https://www.cnbc.com/2026/11/23/nvidia-jensen-huang-ceo.html)\n- [KuCoin：U.S. tech stocks plunge as the Philadelphia Semiconductor Index drops 7.88%, Nvidia falls 5.86%（快訊整理；庫內研究；僅搜尋摘要）](https://www.kucoin.com/news/flash/u-s-tech-stocks-tumble-as-philly-semicon-index-falls-7-88-nvidia-loses-5-86)\n- [InvestmentNews：Embattled Nvidia faces SEC probe as California attorney general eyes action（僅搜尋摘要）](https://www.investmentnews.com/equities/embattled-nvidia-faces-sec-probe-as-california-attorney-general-eyes-action/269054)\n- [Crowdfund Insider：SEC Opens Inquiry into Nvidia's Disclosures Following Jensen Huang's Exit（僅搜尋摘要）](https://www.crowdfundinsider.com/?p=323680)\n- [Business Recorder：Nvidia's accounting is a focus of US SEC investigation, sources say（Reuters 稿；庫內研究；僅搜尋摘要）](https://www.brecorder.com/news/40450203/nvidias-accounting-is-a-focus-of-us-sec-investigation-sources-say)\n- [Bloomberg：Wall Street Regulator Probes Nvidia Accounting, Reuters Says（庫內研究；僅搜尋摘要）](https://www.bloomberg.com/news/articles/2026-11-20/wall-street-regulator-probing-nvidia-s-accounting-reuters-says)\n- [CNBC：U.S. agencies say they initiated investigation into Nvidia partner Megaspeed in 2024（2026-11-17；庫內研究；僅看到標題與搜尋摘要）](https://www.cnbc.com/2026/11/17/megaspeed-investigation-nvidia-jensen-huang.html)\n- [加州司法部（檢察長辦公室）：Attorney General Bonta Serves Investigative Subpoena on Nvidia（2026-11-19；庫內研究；僅搜尋結果列出標題與摘要）](https://oag.ca.gov/news/press-releases/attorney-general-bonta-serves-investigative-subpoena-nvidia)\n- [GlobeNewswire：NVIDIA Board Reinstates Jensen Huang as President, CEO and Board Director（輝達新聞稿，2026-11-23；庫內研究；僅搜尋摘要）](https://www.globenewswire.com/news-release/2026/11/23/3408381/0/en/nvidia-board-reinstates-jensen-huang-as-president-ceo-and-board-director.html)\n- [PBS：Huang's reinstatement at Nvidia sparks fury in Congress as lawmakers move forward with hearings（庫內研究；僅搜尋摘要）](https://www.pbs.org/newshour/politics/huangs-reinstatement-at-nvidia-sparks-fury-in-congress-as-lawmakers-move-forward-with-hearings)\n- [NBC News：Congress reacts with anger and skepticism about Jensen Huang reinstatement（庫內研究；僅搜尋摘要）](https://www.nbcnews.com/politics/congress/congress-criticism-jensen-huang-nvidia-reinstated-ceo-trump-rcna610926)\n",
+  "trigger": "2026-11-30 供需失衡（政策管制）：AI行業好日子要到頭了？輝達未來3天迎四場關鍵事件　黃仁勳國會作證牽動AI交易\n黃仁勳本周赴華府出席眾院3委員會閉門問詢及12/3參院銀行委公開聽證，聚焦出口管制與晶片流向&#10;輝達GTC大會主題演講撤下，黃仁勳改由副總裁Ian Buck接棒；議員關切Megaspeed採購及復職過程&#10;輝達股價11/20重挫14%、單週跌逾22%，SEC與司法部調查同步進行，市場憂監管升溫壓估值\nhttps://news.cnyes.com/news/id/6675158"
+}
