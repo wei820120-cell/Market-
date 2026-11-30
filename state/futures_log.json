@@ -2528,6 +2528,72 @@
     "capital": 1000000
    },
    "finished": true
+  },
+  {
+   "date": "2026-11-30N",
+   "session": "night",
+   "source": "即時",
+   "events": [
+    {
+     "ts": "2026-11-30T15:41:23+08:00",
+     "time": "15:41",
+     "kind": "進場",
+     "price": 41293.0,
+     "text": "🔻 做空試單 1 口微台 41,293：跌破本場低點 41,303。停損 41,354.9（平均成本外 62 點，0.15%；這一單停損約虧 619 元，快市場會滑價、實際可能更大）。盤面還沒到真正行情（振幅未達 0.7%），先只試單、不要太積極，也不要加碼。本場只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-30T15:50:10+08:00",
+     "time": "15:50",
+     "kind": "停損",
+     "price": 41359.0,
+     "text": "🛑 停損全出 41,359：突破平均成本 41,293.0 的停損 41,354.9。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -66 點）",
+     "lots_after": 0,
+     "pts_after": -66.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -66.0,
+    "open_pts": 0.0,
+    "pts": -66.0,
+    "twd": -660,
+    "open": 41420.0,
+    "high": 41489.0,
+    "low": 41259.0,
+    "close": 41359.0,
+    "range_pct": 0.56,
+    "qualified": false,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 0.7,
+    "early_trend_pct": 0.6,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 0.75,
+    "tick_jump_pct": 0.2,
+    "daily_loss_pct": 3.0,
+    "entry_start": "15:15",
+    "entry_until": "03:30",
+    "exit_times": [
+     "04:35",
+     "04:50"
+    ],
+    "max_entries": 2,
+    "min_open_range_pct": 0.2,
+    "unit_lots": 1,
+    "max_lots": 4,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   }
   }
  ]
 }
