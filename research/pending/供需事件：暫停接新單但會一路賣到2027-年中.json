@@ -1,0 +1,389 @@
+{
+  "topic": "供需事件：暫停接新單但會一路賣到2027 年中",
+  "one_line": "中國限定的入門顯卡 AMD Radeon RX 7650 GRE（RDNA 3、Navi 33、8GB GDDR6）傳停產（原傳聞：2027 年 1 月後無新晶片、庫存最多的品牌不超過 5,000 顆）；博板堂稱不準確，AMD 仍計劃供貨延續到 2027 年第二季度、之後重新評估，但 AMD 暫時不接受板卡廠追加訂單（理由：GPU 晶片與顯存價格可能再漲、產能跟不上）。標題『停產傳聞是假的』只對了一半：終點從 2027 年 1 月移到第二季（約晚 5.9 個月、距 11/30 約 7.0 個月，算術），不是取消；全部是供應鏈管道轉述，沒有 AMD 官方公告，AMD 官網驅動頁仍列出該卡。根因是顯存成本與配給：AMD 通知板卡夥伴 2026 年 7 月起晶片加顯存套件約漲 10%，指導價 2,359 → 2,499 元（+5.9%，另一報導 +400 元到 2,999 元，不一致）；『2028 年前沒有新卡』與其他 RDNA 5 時程報導衝突。台股標華擎、華碩、撼訊中性：曾被報導有該卡庫存，但單一品牌最多 5,000 顆、營收沒有 Radeon 單獨數字。",
+  "status": "傳聞",
+  "horizon": "中期（3-12個月）",
+  "layers": [
+    {
+      "layer": "GPU 晶片：Navi 33（RDNA 3）與型號布局",
+      "description": "RX 7650 GRE 是中國限定的 RDNA 3 顯卡（Navi 33，與 RX 7600／7600 XT 同晶片），8GB GDDR6、170W，2025 年 2 月推出（2,049 元人民幣），定位消化庫存；AMD 官網仍列出，博板堂稱 AMD 計劃供貨到 2027 年第二季度；AMD 可供銷售的型號有限；新卡（RDNA 5）預期延到 2027 年底或 2028 年初（Wccftech 引述 Tweakers）。",
+      "global_players": [
+        "AMD"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "顯存（GDDR6）與套件配給",
+      "description": "AMD 與 NVIDIA 以『晶片加顯存』成套供貨，顯存成本直接轉嫁板卡廠；AMD 通知板卡夥伴 2026 年 7 月起套件約漲 10%、RX 7650 GRE 指導價 2,359 → 2,499 元；AMD 暫時不接受追加訂單，供貨規劃偏向 8GB 型號（博板堂與媒體轉述）；供應商名單沒查。",
+      "global_players": [
+        "AMD"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "板卡廠（AIB）：貨源靠庫存與既有訂單",
+      "description": "曾被報導有 RX 7650 GRE 庫存的品牌：華擎、華碩、撼訊、藍寶石（TweakTown 2025）；原傳聞稱庫存最多的品牌不超過 5,000 顆；追加訂單暫停；2025 年 AMD 調價消息，法人評板卡廠受益有限。華擎 10 月營收 46.13 億元（年增 23.2%），Q3 EPS 6.54 元；沒有 Radeon 單獨數字。",
+      "global_players": [
+        "藍寶石（Sapphire）"
+      ],
+      "tw_stocks": [
+        {
+          "code": "3515",
+          "name": "華擎",
+          "role": "曾被報導有 RX 7650 GRE 庫存；10 月營收 46.13 億元（年增 23.2%）、Q3 EPS 6.54 元，沒有 Radeon 單獨數字",
+          "impact": "中性"
+        },
+        {
+          "code": "2357",
+          "name": "華碩",
+          "role": "曾被報導有該卡庫存；顯卡以 RTX 50 系列為主（2025 年報導稱第三季底占八成），Radeon 影響小",
+          "impact": "中性"
+        },
+        {
+          "code": "6150",
+          "name": "撼訊",
+          "role": "Radeon 品牌（PowerColor），曾被報導有該卡庫存；營收與 Radeon 占比沒查到",
+          "impact": "中性"
+        }
+      ]
+    },
+    {
+      "layer": "中國通路與終端",
+      "description": "RX 7650 GRE 只在中國市場；指導價 2,359 → 2,499 元（另一報導 +400 元到 2,999 元）；AMD 暫停追加訂單後貨源收斂；RX 6500 XT 是否恢復供貨未證實。",
+      "global_players": [],
+      "tw_stocks": []
+    }
+  ],
+  "keywords": [
+    "RX 7650 GRE",
+    "AMD",
+    "Radeon",
+    "停產傳聞",
+    "暫停接新單",
+    "GDDR6",
+    "顯存",
+    "板卡廠",
+    "博板堂",
+    "供需事件"
+  ],
+  "catalysts": [
+    "AMD 官網產品頁與終止通知（PCN）是否公告 RX 7650 GRE 供貨終點",
+    "華擎、華碩、撼訊的月營收、存貨與法說：Radeon 說法與占比",
+    "中國通路 RX 7650 GRE 價格與庫存、RX 6500 XT 是否恢復供貨",
+    "GDDR6 與 DRAM 價格走勢（TrendForce 合約價預測）",
+    "2027 年第二季度的供貨重新評估與 RDNA 5 時程"
+  ],
+  "risks": [
+    "原傳聞與更正都出自供應鏈管道（博板堂），沒有 AMD 官方說法；原始貼文沒找到",
+    "各報導頁面只看到標題與摘要；價格數字不一致（+5.9% 對 +15.4%）；2,359 的時點沒查到",
+    "『2028 年前沒有新卡』與 RDNA 5 的其他時程報導衝突",
+    "中國限定入門卡，不能推到整個 Radeon 產品線；板卡廠的 Radeon 占比沒有數字",
+    "鉅亨網的 AMD 調價報導是 2025 年事件，只作板卡廠股價反應的歷史對照"
+  ],
+  "spec_tables": [
+    {
+      "title": "表一：傳聞與更正逐項對照（全部出自搜尋摘要；原始管道為博板堂，非 AMD 官方）",
+      "columns": [
+        "說法",
+        "查到的內容",
+        "來源",
+        "判斷與算術"
+      ],
+      "rows": [
+        [
+          "原傳聞：RX 7650 GRE 停產",
+          "中國大陸的 RX 7650 GRE 晶片供應已中斷，2027 年 1 月後不再有新晶片供應，庫存最多的品牌也不超過 5,000 顆（原始出處沒找到，是博板堂更正文中轉述）",
+          "快科技、新浪、VideoCardz（搜尋摘要）",
+          "單一管道、無 AMD 官方說法；5,000 顆只有『最多的品牌』上限，其他品牌與總量沒有數字"
+        ],
+        [
+          "更正：沒有停產",
+          "博板堂稱該消息不準確，AMD 仍計劃把該系列產品延續到 2027 年第二季度；2Q27 後再依產能與價格重新評估",
+          "快科技、新浪微博新聞、VideoCardz、Runet（搜尋摘要）",
+          "『延續到 2Q27』仍是終點：2027-01-01 到 2027-06-30 約 5.9 個月、距 11/30 約 7.0 個月（算術）；標題『停產傳聞是假的』只對了一半——終點從 1 月移到第二季，不是取消"
+        ],
+        [
+          "AMD 暫停接受板卡廠追加訂單",
+          "博板堂稱 AMD 暫時不接受 AIB 板卡廠商追加訂單，主因是 GPU 晶片與顯存價格可能再漲、產能跟不上",
+          "快科技、新浪、Runet、TechSpace（搜尋摘要）",
+          "與『一路賣到 2027 年中』可並存：已下的訂單與庫存賣到 2Q27、不再追加（推論）"
+        ],
+        [
+          "為什麼不立即停產",
+          "AMD 可供銷售的顯卡型號有限，RX 7650 GRE 在低階產品布局仍重要；AMD 在 2028 年前沒有新顯卡計劃（博板堂說法）",
+          "快科技、新浪（搜尋摘要）；Wccftech（引述 Tweakers：板卡夥伴預期 RDNA 5 延到 2027 年底或 2028 年初）",
+          "「2028 年前沒有新卡」與較早報導的『RDNA 5 在 2027 年 Q2』衝突，但與板卡夥伴的延後預期方向一致（推論）；單一管道"
+        ],
+        [
+          "RX 6500 XT 可能恢復供貨",
+          "渠道消息，目前沒有證實",
+          "快科技、新浪（搜尋摘要）",
+          "未證實"
+        ],
+        [
+          "產品背景",
+          "RX 7650 GRE 是中國限定的 RDNA 3 顯卡（Navi 33），8GB GDDR6、170W；2025 年 2 月推出，定價 2,049 元人民幣（約 280 美元）；定位是消化 RX 7600／7600 XT 的庫存；AMD 官網驅動頁仍列出，摘要稱最新驅動日期 2026-10-30",
+          "Tom's Hardware、TweakTown、AMD 官網（搜尋摘要）",
+          "官網仍在支援，表示 AMD 尚未公告產品終止；驅動日期未開頁核對"
+        ],
+        [
+          "價格與顯存成本",
+          "AMD 通知板卡夥伴自 2026 年 7 月起，GPU 晶片加 GDDR 顯存套件約漲 10%（TrendForce 引述快科技）；RX 7650 GRE 在中國的指導價由 2,359 元上調到 2,499 元；另一報導（Guru3D）稱上調 400 元到 2,999 元",
+          "TrendForce、Guru3D、Digital Citizen（搜尋摘要）",
+          "2,499 ÷ 2,359 − 1 = +5.9%（摘要寫約 5.6%，那是 140 ÷ 2,499）；2,499 ÷ 2,049 − 1 = +22.0%；Guru3D：2,999 − 400 = 2,599 → +15.4%，兩份數字不一致"
+        ],
+        [
+          "8GB 優先與型號取捨",
+          "傳 AMD 把供貨規劃偏向 8GB 型號（RX 9060 XT 8GB、RX 7650 GRE），板卡廠預期再次調價",
+          "Windows Report（搜尋摘要；轉述博板堂）",
+          "傳聞層級；與顯存成本上升的方向一致（推論）"
+        ]
+      ],
+      "note": "全部數字來自搜尋摘要；TechSpace、VideoCardz、快科技等頁面本輪只看到標題與摘要，沒開全文；博板堂的原始貼文沒找到。"
+    },
+    {
+      "title": "表二：擴產與稼動檢核（GPU 套件配給：卡在顯存與 AMD 的供貨分配，不是板卡廠產能）",
+      "columns": [
+        "公司",
+        "瓶頸環節",
+        "現況稼動",
+        "擴產與資本支出",
+        "投產或放量時點",
+        "主要限制",
+        "證據等級"
+      ],
+      "rows": [
+        [
+          "AMD（RX 7650 GRE，Navi 33）",
+          "GPU 晶片加顯存套件的配給",
+          "沒查到",
+          "不適用；暫停接受板卡廠追加訂單（博板堂說法）",
+          "供貨延續到 2027 年第二季度，之後重新評估",
+          "GPU 晶片與顯存價格可能再漲、產能跟不上（博板堂）",
+          "社群傳聞（供應鏈管道，媒體轉述）"
+        ],
+        [
+          "顯存供應商（GDDR6）",
+          "顯存供給與報價",
+          "沒查到",
+          "沒查到",
+          "沒查到",
+          "AI 帶動記憶體需求，顯存成本大增；AMD 與 NVIDIA 把晶片與顯存成套供應，成本直接轉嫁板卡廠（鉅亨網 2025 年報導）",
+          "媒體報導（搜尋摘要）"
+        ],
+        [
+          "華擎（3515）、華碩（2357）、撼訊（6150）等板卡廠",
+          "取得晶片與顯存套件、庫存",
+          "沒查到",
+          "不適用",
+          "不適用",
+          "追加訂單暫停，貨源靠既有庫存（單一品牌最多 5,000 顆，博板堂）；這三家曾被報導有 RX 7650 GRE 庫存（TweakTown 2025，另有藍寶石）",
+          "社群傳聞與媒體報導"
+        ]
+      ],
+      "note": "逐列檢查四項：需求滿載卻沒擴廠（沒有 RX 7650 GRE 的需求數字）、擴產但上游沒擴（顯存是共同瓶頸）、單一客戶專供（中國限定產品）、設計產能不等於可出貨（AMD 暫停追加訂單）；多數欄位沒查到，不要當成數字。"
+    },
+    {
+      "title": "表三：價格、日期與台系板卡廠的量級（算術，不是預測）",
+      "columns": [
+        "項目",
+        "數字",
+        "算術",
+        "備註"
+      ],
+      "rows": [
+        [
+          "RX 7650 GRE 中國指導價",
+          "上市價 2,049 元 → 2,359 元 → 2,499 元人民幣；Guru3D：+400 元到 2,999 元",
+          "2,499 ÷ 2,049 − 1 = +22.0%；2,499 ÷ 2,359 − 1 = +5.9%；400 ÷ 2,599 = 15.4%",
+          "2,359 的時點沒查到；Guru3D 的數字與其他來源不一致，可能是不同產品或時點（推論）"
+        ],
+        [
+          "傳聞終點與更正終點",
+          "原傳聞：2027 年 1 月後無新晶片；更正：延續到 2027 年第二季度",
+          "2027-01-01 到 2027-06-30 = 180 天 ≈ 5.9 個月；2026-11-30 到 2027-06-30 = 212 天 ≈ 7.0 個月",
+          "更正延長的是供貨終點，不是取消終點；2Q27 後重新評估"
+        ],
+        [
+          "庫存上限",
+          "庫存最多的品牌不超過 5,000 顆",
+          "—",
+          "其他品牌與總量沒有數字"
+        ],
+        [
+          "華擎（3515）2026 年 10 月營收",
+          "46.13 億元（月減 29.2%、年增 23.2%）；前 10 月 450.17 億元（年增 18.9%）；Q3 EPS 6.54 元（季增 121%、年增 50%）",
+          "46.13 ÷ 0.7077 = 65.18 億元（9 月，與前一則報導相符）；46.13 ÷ 1.2316 ≈ 37.46 億元（去年 10 月，與報導的 37.45 差 0.01，四捨五入）；6.54 ÷ 2.21 ≈ 2.96 元（Q2 EPS）；6.54 ÷ 1.5 ≈ 4.36 元（去年 Q3）",
+          "整體營收，沒有 Radeon 顯卡或 RX 7650 GRE 的單獨數字；本題對華擎的直接影響無法由此推論"
+        ]
+      ],
+      "note": "價格與營收都是搜尋摘要；華碩與撼訊本輪沒有查營收；板卡廠的 Radeon 占比沒有數字。"
+    }
+  ],
+  "evolution": [
+    {
+      "name": "RDNA 3 入門庫存消化（2025 年）",
+      "composition": "Navi 33 晶片：RX 7600、RX 7600 XT → RX 7650 GRE（中國限定）",
+      "spec": "8GB GDDR6、170W；2,049 元人民幣",
+      "application": "消化 Navi 33 庫存，板卡廠含華擎、華碩、撼訊、藍寶石"
+    },
+    {
+      "name": "顯存成本上升與 8GB 取向（2026 年）",
+      "composition": "GPU 晶片加 GDDR 套件成套供貨",
+      "spec": "套件約漲 10%（7 月起）；RX 7650 GRE 指導價 2,359 → 2,499 元；暫停追加訂單",
+      "application": "偏向 8GB 型號（RX 9060 XT 8GB、RX 7650 GRE）"
+    },
+    {
+      "name": "新品延後（預期）",
+      "composition": "RDNA 5",
+      "spec": "較早報導 2027 年 Q2；板卡夥伴預期延到 2027 年底或 2028 年初",
+      "application": "低階供給靠既有型號撐到 2027 年中以後"
+    }
+  ],
+  "concepts": [
+    {
+      "title": "產業鏈因果（垂直）",
+      "points": [
+        "一行鏈：晶片製造（Navi 33）→ GDDR6 顯存 → AMD 晶片加顯存套件 → 板卡廠 → 中國通路 → 玩家；瓶頸在顯存價格與 AMD 的套件配給",
+        "暫停追加訂單使貨源變成既有庫存與已下訂單；單一品牌最多 5,000 顆（博板堂）",
+        "指導價 2,359 → 2,499 元與套件調價方向一致（推論）"
+      ]
+    },
+    {
+      "title": "相關推進力（水平）",
+      "points": [
+        "記憶體大漲（本庫 DRAM 供需、記憶體供需與本日 NAND 研究）",
+        "AMD 與 NVIDIA 的調價（AMD 下半年 10%～15%、RX 9000 Q3 最多 +20%；NVIDIA 傳再漲 20%～30%，未證實）",
+        "RDNA 5 延後預期",
+        "8GB 取向與 RX 9070 GRE 16GB 取消傳聞"
+      ]
+    },
+    {
+      "title": "慣性、痛點與限制（思辯）",
+      "points": [
+        "供需缺口：來自顯存成本與配給，AMD 型號少、新卡延後；規模沒有數字，只知庫存最多的品牌不超過 5,000 顆",
+        "慣性：暫停接新單當停產；賣到 2Q27 當長期供貨；管道爆料當官方；中國限定卡套到整個 Radeon；板卡廠漲價當利多",
+        "痛點與解法：AMD 官方通知、中國通路價與庫存、板卡廠月營收與法說、2Q27 重新評估",
+        "限制：只看到摘要；博板堂原始貼文沒找到；價格數字不一致；沒有 Radeon 占比",
+        "擴產與稼動檢核：見表二（卡在顯存與配給）",
+        "敘事陷阱自查：停產傳聞是假的只對一半、都是管道說法、5,000 顆是上限、漲價不等於受惠、台系板卡廠影響沒有數字"
+      ]
+    },
+    {
+      "title": "誰受惠、誰受傷",
+      "points": [
+        "華擎、華碩、撼訊標中性：曾被報導有庫存，但單一品牌最多 5,000 顆、營收沒有 Radeon 單獨數字",
+        "相對受傷（情境，推論）：中國低階玩家、被暫停追加訂單的板卡品牌",
+        "相對受惠（情境，推論）：同價位替代品（NVIDIA 入門卡）；沒有個股數字，不列"
+      ]
+    },
+    {
+      "title": "怎麼驗證",
+      "points": [
+        "AMD 官網產品頁與終止通知",
+        "華擎、華碩、撼訊月營收、存貨與法說",
+        "中國通路價格與庫存、RX 6500 XT 供貨",
+        "GDDR6 與 DRAM 報價",
+        "2Q27 重新評估與 RDNA 5 時程"
+      ]
+    }
+  ],
+  "conclusion": [
+    "RX 7650 GRE 停產傳聞被博板堂更正：AMD 計劃供貨延續到 2027 年第二季度，但暫停接板卡廠追加訂單；終點從 2027 年 1 月移到第二季（約晚 5.9 個月，算術），不是取消；全部是管道說法，沒有 AMD 官方公告。",
+    "根因是顯存成本與配給：套件約漲 10%（7 月起）、指導價 2,359 → 2,499 元（+5.9%；另一報導 +400 元到 2,999 元，不一致）；AMD 偏向 8GB 型號；『2028 年前沒有新卡』與 RDNA 5 時程報導衝突。",
+    "台股標華擎、華碩、撼訊中性（曾被報導有庫存，單一品牌最多 5,000 顆，營收沒有 Radeon 單獨數字）；要補：AMD 官方通知、板卡廠 Radeon 占比、中國通路價與庫存、GDDR6 報價。"
+  ],
+  "sources": [
+    {
+      "title": "AMD Radeon RX 7650 GRE 停產傳聞是假的？供應鏈揭真相：暫停接新單但會一路賣到 2027 年中（TechSpace 鐵客空間；搜尋結果標題；內文沒開）",
+      "url": "https://jctechspace.com/radeon-rx-7650-gre-discontinuation-rumors/"
+    },
+    {
+      "title": "AMD Radeon RX 7650 GRE 停產傳聞是假的？供應鏈揭真相：暫停接新單但會一路賣到2027 年中  TechSpace 鐵客空間（Google News；佇列觸發標題；內文沒開）",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE45cFUtVEJKbjJaeDZzRXFMZi1yS080WmdOd0xwSW9VZF9wakFUUEt1VmVkdGpkRGYyVG90LXhQMWhpWGNDU3ZjUUVNNFVvWXlyeUFzNVdxVExsRGNCS0VBWk5EY3JQOGtjNE5rd2IxZ21Fd2cy?oc=5"
+    },
+    {
+      "title": "AMD Radeon RX 7650 GRE reportedly remains in production until Q2 2027 - VideoCardz.com（搜尋結果標題；內文沒開）",
+      "url": "https://videocardz.com/newz/amd-radeon-rx-7650-gre-reportedly-remains-in-production-until-q2-2027"
+    },
+    {
+      "title": "入门显卡独苗！AMD RX 7650 GRE还要继续战：暂不会退场_新浪科技_新浪网（新浪科技 2026-11-29；搜尋結果標題；內文沒開）",
+      "url": "https://finance.sina.com.cn/tech/roll/2026-11-29/doc-inkamesa8497827.shtml"
+    },
+    {
+      "title": "入门显卡独苗！AMD RX 7650 GRE还要继续战：暂不会退场--快科技--科技改变未来（快科技 mydrivers；搜尋結果標題；內文沒開）",
+      "url": "https://news.mydrivers.com/1/1169/1169439.htm"
+    },
+    {
+      "title": "【AMD RX 7650 GRE还要继续战：暂不会退场】（新浪微博新聞；搜尋結果標題；正文引述博板堂稱停產消息不準確、AMD 仍計劃延續至 2027 年第二季度）",
+      "url": "https://www.sina.cn/weibo/detail/5370678405762964.html"
+    },
+    {
+      "title": "AMD перестала принимать заказы на Radeon RX 7650 GRE, но производство модели сохранится — Runet（搜尋結果標題；內文沒開）",
+      "url": "https://runet.news/news/91878"
+    },
+    {
+      "title": "RX 7650 GRE reportedly leverages Navi 33 GPU — Radeon GPU rumored to skip CES 2025 but launch shortly afterward in China（Tom's Hardware；搜尋結果標題）",
+      "url": "https://www.tomshardware.com/pc-components/gpus/rx-7650-gre-reportedly-leverages-navi-33-gpu-radeon-gpu-rumored-to-skip-ces-2025-but-launch-shortly-afterward-in-china"
+    },
+    {
+      "title": "AMD launches new RDNA 3 GPU in China, the Radeon RX 7650 GRE（TweakTown；搜尋結果標題）",
+      "url": "https://www.tweaktown.com/news/103148/amd-launches-new-rdna-3-gpu-in-china-the-radeon-rx-7650-gre/index.html"
+    },
+    {
+      "title": "AMD Radeon™ RX 7650 GRE Drivers and Downloads - Latest Version（AMD 官網驅動頁，繁中；搜尋結果標題；摘要稱最新驅動日期 2026-10-30）",
+      "url": "https://www.amd.com/zh-tw/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-7000-series/amd-radeon-rx-7650-gre.html"
+    },
+    {
+      "title": "About TrendForce News（TrendForce 新聞；網址 ?p=60043；標題未顯示；AMD 通知板卡夥伴 2026 年 7 月起晶片加顯存套件約漲 10% 的說法可能出自它，對應未確認）",
+      "url": "https://www.trendforce.com/news/?p=60043"
+    },
+    {
+      "title": "AMD May Prioritize 8GB Radeon GPUs as Board Partners Report Price Hikes（Windows Report；搜尋結果標題）",
+      "url": "https://windowsreport.com/amd-may-prioritize-8gb-radeon-gpus-as-board-partners-report-price-hikes/"
+    },
+    {
+      "title": "www.tweaktown.com（TweakTown；網址 news/112276；標題未顯示，網址稱 AMD 計劃 2026 下半年顯卡漲價 10–15%；內文沒開）",
+      "url": "https://www.tweaktown.com/news/112276/amd-plans-to-increase-the-price-of-its-graphics-cards-by-10-15-percent-in-the-second-half-of-2026/index.html?type=News"
+    },
+    {
+      "title": "your next nvidia gpu could cost up to 30 more and ai is to blame（科技新報英文版；網址日期 2026-07-31；搜尋結果標題）",
+      "url": "https://technews.tw/2026/07/31/your-next-nvidia-gpu-could-cost-up-to-30-more-and-ai-is-to-blame/"
+    },
+    {
+      "title": "Notebookcheck Logo（Notebookcheck；標題顯示為站名，網址稱 AMD could cancel RX 9070 GRE 16 GB due to explosive increase in memory prices）",
+      "url": "https://www.notebookcheck.net/AMD-could-cancel-RX-9070-GRE-16-GB-due-to-explosive-increase-in-memory-prices.1170444.0.html"
+    },
+    {
+      "title": "amd radeon rx 9000 graphics card prices reportedly on the rise again as vram costs increase（Guru3D；搜尋結果標題）",
+      "url": "https://www.guru3d.com/story/amd-radeon-rx-9000-graphics-card-prices-reportedly-on-the-rise-again-as-vram-costs-increase/"
+    },
+    {
+      "title": "AMD Radeon RX 9000 GPU Prices Rise by Up to 20 Percent in Q3 2026（Digital Citizen；搜尋結果標題）",
+      "url": "https://www.digitalcitizen.life/amd-radeon-rx-9000-gpu-prices-rise-by-up-to-20-percent-in-q3-2026/"
+    },
+    {
+      "title": "AMD’s Radeon RDNA 5 Gaming GPUs Slip to Late 2027 or Early 2028 as Memory Shortages Choke the PC Market（Wccftech；搜尋結果標題）",
+      "url": "https://wccftech.com/amds-radeon-rdna-5-gaming-gpus-slip-to-late-2027-or-early-2028/"
+    },
+    {
+      "title": "gpu supply tightens again rising memory costs drive sharp（研華 Advantech 繁中新聞；搜尋結果標題；摘要稱 2026 年 10 月文章）",
+      "url": "https://www.advantech.com/zh-tw/resources/news/gpu-supply-tightens-again-rising-memory-costs-drive-sharp"
+    },
+    {
+      "title": "記憶體大漲推升顯示卡迎第三波漲價潮 板卡廠平均出貨單價激增進補（優分析 uanalyze；搜尋結果標題）",
+      "url": "https://uanalyze.com.tw/articles/6516753049"
+    },
+    {
+      "title": "〈焦點股〉記憶體漲勢傳導 AMD顯卡傳二度調價 板卡廠股價齊步上攻（鉅亨網；搜尋結果標題；內容為 2025-11-25，是前一年的 AMD 調價事件）",
+      "url": "https://news.cnyes.com/news/id/6243070"
+    },
+    {
+      "title": "華擎(3515)今(10)日公布 10 月營收,達 46.13 億元,較 9 月成長 -29.2%,較去年同期成長 23.2%,累計前 10 月營收為 450.17 億元,年增 18.9%。（科技新報；搜尋結果標題）",
+      "url": "https://finance.technews.tw/2026/11/10/asrock-3515-202610-financial-report/"
+    }
+  ],
+  "evidence": "社群傳聞",
+  "report": "# 供需事件：暫停接新單但會一路賣到2027 年中——AMD RX 7650 GRE『停產』傳聞：博板堂稱不準確、AMD 計劃供貨到 2027 年第二季，但暫停接板卡廠追加訂單；『延續』只是把終點從 2027 年 1 月移到第二季，不是取消（2026-11-30）\n\n> 資料說明：寫於 **2026-11-30 上午（台北時間，09:52 輪）**。來源是佇列題材（Google News 標題，TechSpace 鐵客空間；原因分類『減產停產』），原始管道為中國硬體供應鏈博板堂（Board Channels），**不是 AMD 官方說法**；以下全部來自搜尋摘要，各報導頁面本輪只看到標題與摘要，沒開全文；博板堂原始貼文沒找到；不是投資建議。\n\n## 0. 一句話\n**一句話**：中國限定的入門顯卡 **AMD Radeon RX 7650 GRE**（RDNA 3、Navi 33、8GB GDDR6）傳停產；博板堂稱**該消息不準確**，AMD 仍計劃把該系列供貨**延續到 2027 年第二季度**，之後依產能與價格重新評估。但同一說法也指出 **AMD 暫時不接受板卡廠追加訂單**（理由：GPU 晶片與顯存價格可能再漲、產能跟不上）——所以標題『停產傳聞是假的』**只對了一半**：原傳聞稱 2027 年 1 月後無新晶片、庫存最多的品牌不超過 5,000 顆；更正把終點移到第二季（約晚 5.9 個月、距今約 7.0 個月，算術），不是取消。**全部來自供應鏈管道的轉述，沒有 AMD 官方公告**；AMD 官網驅動頁仍列出該卡（最新驅動日期摘要稱 2026-10-30）。**根因**是顯存成本與配給：AMD 通知板卡夥伴 2026 年 7 月起 GPU 晶片加顯存套件約漲 10%，RX 7650 GRE 中國指導價 2,359 → 2,499 元（+5.9%，算術；另一報導說 +400 元到 2,999 元，不一致）。台股標華擎、華碩、撼訊中性：它們曾被報導有該卡庫存，但單一品牌最多 5,000 顆、整體營收沒有 Radeon 單獨數字。\n\n## 1. 事件\n- **傳聞**：RX 7650 GRE 停產（原始出處沒找到）：中國大陸晶片供應中斷、2027 年 1 月後不再有新晶片、庫存最多的品牌不超過 5,000 顆。\n- **更正**：博板堂（新浪 2026-11-29 報導；快科技、VideoCardz、Runet 等轉述的日期未顯示）稱不準確：AMD 仍計劃延續到 2027 年第二季度，2Q27 後再評估；原因包括 AMD 可供銷售的顯卡型號有限、RX 7650 GRE 在低階布局仍重要、AMD 在 2028 年前沒有新顯卡計劃（博板堂說法）。\n- **暫停接新單**：AMD 暫時不接受 AIB 板卡廠追加訂單；另有渠道消息稱 RX 6500 XT 可能恢復供貨填補空缺，**未證實**。\n- **產品背景**：2025 年 2 月在中國推出，2,049 元人民幣（約 280 美元），定位是消化 Navi 33（RX 7600／7600 XT）庫存；當時報導的庫存品牌含華擎、華碩、撼訊、藍寶石。\n\n## 2. 逐項對照\n| 說法 | 查到的內容 | 來源 | 判斷與算術 |\n|---|---|---|---|\n| 原傳聞：RX 7650 GRE 停產 | 中國大陸的 RX 7650 GRE 晶片供應已中斷，2027 年 1 月後不再有新晶片供應，庫存最多的品牌也不超過 5,000 顆（原始出處沒找到，是博板堂更正文中轉述） | 快科技、新浪、VideoCardz（搜尋摘要） | 單一管道、無 AMD 官方說法；5,000 顆只有『最多的品牌』上限，其他品牌與總量沒有數字 |\n| 更正：沒有停產 | 博板堂稱該消息不準確，AMD 仍計劃把該系列產品延續到 2027 年第二季度；2Q27 後再依產能與價格重新評估 | 快科技、新浪微博新聞、VideoCardz、Runet（搜尋摘要） | 『延續到 2Q27』仍是終點：2027-01-01 到 2027-06-30 約 5.9 個月、距 11/30 約 7.0 個月（算術）；標題『停產傳聞是假的』只對了一半——終點從 1 月移到第二季，不是取消 |\n| AMD 暫停接受板卡廠追加訂單 | 博板堂稱 AMD 暫時不接受 AIB 板卡廠商追加訂單，主因是 GPU 晶片與顯存價格可能再漲、產能跟不上 | 快科技、新浪、Runet、TechSpace（搜尋摘要） | 與『一路賣到 2027 年中』可並存：已下的訂單與庫存賣到 2Q27、不再追加（推論） |\n| 為什麼不立即停產 | AMD 可供銷售的顯卡型號有限，RX 7650 GRE 在低階產品布局仍重要；AMD 在 2028 年前沒有新顯卡計劃（博板堂說法） | 快科技、新浪（搜尋摘要）；Wccftech（引述 Tweakers：板卡夥伴預期 RDNA 5 延到 2027 年底或 2028 年初） | 「2028 年前沒有新卡」與較早報導的『RDNA 5 在 2027 年 Q2』衝突，但與板卡夥伴的延後預期方向一致（推論）；單一管道 |\n| RX 6500 XT 可能恢復供貨 | 渠道消息，目前沒有證實 | 快科技、新浪（搜尋摘要） | 未證實 |\n| 產品背景 | RX 7650 GRE 是中國限定的 RDNA 3 顯卡（Navi 33），8GB GDDR6、170W；2025 年 2 月推出，定價 2,049 元人民幣（約 280 美元）；定位是消化 RX 7600／7600 XT 的庫存；AMD 官網驅動頁仍列出，摘要稱最新驅動日期 2026-10-30 | Tom's Hardware、TweakTown、AMD 官網（搜尋摘要） | 官網仍在支援，表示 AMD 尚未公告產品終止；驅動日期未開頁核對 |\n| 價格與顯存成本 | AMD 通知板卡夥伴自 2026 年 7 月起，GPU 晶片加 GDDR 顯存套件約漲 10%（TrendForce 引述快科技）；RX 7650 GRE 在中國的指導價由 2,359 元上調到 2,499 元；另一報導（Guru3D）稱上調 400 元到 2,999 元 | TrendForce、Guru3D、Digital Citizen（搜尋摘要） | 2,499 ÷ 2,359 − 1 = +5.9%（摘要寫約 5.6%，那是 140 ÷ 2,499）；2,499 ÷ 2,049 − 1 = +22.0%；Guru3D：2,999 − 400 = 2,599 → +15.4%，兩份數字不一致 |\n| 8GB 優先與型號取捨 | 傳 AMD 把供貨規劃偏向 8GB 型號（RX 9060 XT 8GB、RX 7650 GRE），板卡廠預期再次調價 | Windows Report（搜尋摘要；轉述博板堂） | 傳聞層級；與顯存成本上升的方向一致（推論） |\n\n## 3. 產業鏈因果（垂直）\n\n**一行鏈**：晶片製造（Navi 33，RDNA 3）→ GDDR6 顯存 → AMD 以『GPU 晶片加顯存』成套供貨 → 板卡廠（華擎、華碩、撼訊、藍寶石等）→ 中國通路 → 玩家。**瓶頸在顯存價格與 AMD 的套件配給**：記憶體大漲使成本直接轉嫁板卡廠（鉅亨網 2025 年報導，晶片與顯存成套供應），AMD 因而暫停接追加訂單、偏向 8GB 型號（推論）。\n\n- **為什麼是 RX 7650 GRE**：它是用舊晶片（Navi 33）消化庫存的中國限定卡，不是新平台；沒有後續替代品時（2028 年前沒有新卡，博板堂說法），低階供給靠它與 RX 9060 XT 8GB 撐場。\n- **暫停追加訂單的效果**：貨源變成既有庫存與已下訂單；單一品牌最多 5,000 顆（博板堂），代表可賣量有上限（推論）。\n- **價格訊號**：指導價 2,359 → 2,499 元，與 AMD 對板卡夥伴的套件調價方向一致。\n\n## 4. 相關推進力（水平）\n- **記憶體大漲**：本庫《DRAM供需》《記憶體供需》與本日《中國雲端大廠下修預測與NAND現貨轉弱說法》（NAND 與 DRAM 走勢不同，見該檔）；研華 2026 年 10 月文章稱第四季顯卡再漲價、記憶體是瓶頸，AMD 的 RDNA 4 仍用 GDDR6、庫存被擠壓。\n- **AMD 與 NVIDIA 的調價**：AMD 2026 年下半年調價 10%～15%、RX 9000 系列 Q3 最多 +20%（報導）；NVIDIA 消費級顯卡傳再漲 20%～30%（第三次，未證實）。\n- **新品延後**：板卡夥伴預期 RDNA 5 延到 2027 年底或 2028 年初（Wccftech 引述 Tweakers）；較早報導是 2027 年 Q2。\n- **8GB 取向與 16GB 取消傳聞**：博板堂與媒體轉述 AMD 偏向 8GB 型號，並傳 RX 9070 GRE 16GB 可能取消（傳聞）。\n\n## 5. 慣性、痛點與限制（思辯）\n\n**供需缺口怎麼來的**：缺口來自**顯存成本與配給**：記憶體大漲使 GPU 晶片加顯存套件變貴、變難拿；AMD 的低階型號少、新卡延後，因此把有限配給放在仍可賣的型號上並暫停追加訂單。**缺口的規模沒有數字**：只知道庫存最多的品牌不超過 5,000 顆，沒有需求或出貨量。\n\n**慣性**：\n1. **把『暫停接新單』當『停產』**：兩者不同；貨源還在，但不補。\n2. **把『賣到 2Q27』當『長期供貨』**：終點仍在約 7 個月後，之後重新評估。\n3. **把管道爆料當官方**：停產與更正都出自供應鏈管道；AMD 官網仍在支援。\n4. **把中國限定卡的消息套到整個 Radeon**：RX 7650 GRE 只在中國市場，其他型號是另一組供需。\n5. **把板卡廠漲價當利多**：2025 年同類事件，法人評為『扣除成本後受益有限』，板卡廠股價先漲後跌（鉅亨網 2025-11-25）。\n\n**痛點與最快的解法**（標時點與卡點）：\n- **AMD 官方產品終止通知（PCN）或公告**：卡點是目前只有管道說法；看 AMD 官網與板卡夥伴公告。\n- **中國通路價與庫存**：看 RX 7650 GRE 價格是否續漲、是否缺貨。\n- **華擎、華碩、撼訊的月營收與法說**：看 Radeon 占比與存貨。\n- **2Q27 的重新評估**：看供貨是否延長或結束。\n\n**限制**：只看到摘要；博板堂原始貼文沒找到；價格數字各來源不一致；沒有板卡廠的 Radeon 占比；『2028 年前沒有新卡』與其他報導衝突。\n\n**擴產與稼動檢核**：見第 6 節表二（卡在顯存與配給）。\n\n**敘事陷阱自查**：\n1. **『停產傳聞是假的』**：終點只是從 2027 年 1 月移到第二季。\n2. **『AMD 決定停產／續產』**：都是管道說法，不是 AMD 公告。\n3. **『5,000 顆』**：只是庫存最多品牌的上限。\n4. **『漲價＝板卡廠受惠』**：成本同步上升，歷史上受益有限。\n5. **『台系板卡廠受影響大』**：沒有 Radeon 占比或 RX 7650 GRE 的單獨數字。\n\n## 6. 擴產與稼動檢核\n| 公司 | 瓶頸環節 | 現況稼動 | 擴產與資本支出 | 投產或放量時點 | 主要限制 | 證據等級 |\n|---|---|---|---|---|---|---|\n| AMD（RX 7650 GRE，Navi 33） | GPU 晶片加顯存套件的配給 | 沒查到 | 不適用；暫停接受板卡廠追加訂單（博板堂說法） | 供貨延續到 2027 年第二季度，之後重新評估 | GPU 晶片與顯存價格可能再漲、產能跟不上（博板堂） | 社群傳聞（供應鏈管道，媒體轉述） |\n| 顯存供應商（GDDR6） | 顯存供給與報價 | 沒查到 | 沒查到 | 沒查到 | AI 帶動記憶體需求，顯存成本大增；AMD 與 NVIDIA 把晶片與顯存成套供應，成本直接轉嫁板卡廠（鉅亨網 2025 年報導） | 媒體報導（搜尋摘要） |\n| 華擎（3515）、華碩（2357）、撼訊（6150）等板卡廠 | 取得晶片與顯存套件、庫存 | 沒查到 | 不適用 | 不適用 | 追加訂單暫停，貨源靠既有庫存（單一品牌最多 5,000 顆，博板堂）；這三家曾被報導有 RX 7650 GRE 庫存（TweakTown 2025，另有藍寶石） | 社群傳聞與媒體報導 |\n\n## 7. 價格、日期與台系板卡廠的量級\n| 項目 | 數字 | 算術 | 備註 |\n|---|---|---|---|\n| RX 7650 GRE 中國指導價 | 上市價 2,049 元 → 2,359 元 → 2,499 元人民幣；Guru3D：+400 元到 2,999 元 | 2,499 ÷ 2,049 − 1 = +22.0%；2,499 ÷ 2,359 − 1 = +5.9%；400 ÷ 2,599 = 15.4% | 2,359 的時點沒查到；Guru3D 的數字與其他來源不一致，可能是不同產品或時點（推論） |\n| 傳聞終點與更正終點 | 原傳聞：2027 年 1 月後無新晶片；更正：延續到 2027 年第二季度 | 2027-01-01 到 2027-06-30 = 180 天 ≈ 5.9 個月；2026-11-30 到 2027-06-30 = 212 天 ≈ 7.0 個月 | 更正延長的是供貨終點，不是取消終點；2Q27 後重新評估 |\n| 庫存上限 | 庫存最多的品牌不超過 5,000 顆 | — | 其他品牌與總量沒有數字 |\n| 華擎（3515）2026 年 10 月營收 | 46.13 億元（月減 29.2%、年增 23.2%）；前 10 月 450.17 億元（年增 18.9%）；Q3 EPS 6.54 元（季增 121%、年增 50%） | 46.13 ÷ 0.7077 = 65.18 億元（9 月，與前一則報導相符）；46.13 ÷ 1.2316 ≈ 37.46 億元（去年 10 月，與報導的 37.45 差 0.01，四捨五入）；6.54 ÷ 2.21 ≈ 2.96 元（Q2 EPS）；6.54 ÷ 1.5 ≈ 4.36 元（去年 Q3） | 整體營收，沒有 Radeon 顯卡或 RX 7650 GRE 的單獨數字；本題對華擎的直接影響無法由此推論 |\n\n## 8. 誰受惠、誰受傷\n- **華擎（3515）標中性**：曾被報導有 RX 7650 GRE 庫存；10 月營收 46.13 億元（年增 23.2%）、Q3 EPS 6.54 元，但沒有 Radeon 顯卡的單獨數字；2025 年 AMD 調價消息曾使其股價漲約 6%，同日法人評為受益有限。\n- **華碩（2357）標中性**：曾被報導有該卡庫存；華碩的顯卡以 RTX 50 系列為主（2025 年報導稱第三季底占八成），Radeon 影響小（庫內有《華碩（2357）題材與產業》）。\n- **撼訊（6150）標中性**：Radeon 專業品牌（PowerColor），曾被報導有該卡庫存；本輪沒有查到它的營收與 Radeon 占比。\n- **相對受傷（情境，推論）**：中國低階玩家（價格上調、貨源收斂）；追加訂單被暫停的板卡品牌（只能賣庫存）。\n- **相對受惠（情境，推論）**：同價位的替代品（NVIDIA 入門顯卡）；沒有查到具體型號與台廠數字，不列個股。\n\n## 9. 怎麼驗證\n1. **AMD 官方**：官網產品頁、驅動頁與 PCN／終止通知；是否公告 RX 7650 GRE 供貨終點。\n2. **板卡廠**：華擎、華碩、撼訊的月營收、存貨與法說中 Radeon 的說法。\n3. **中國通路**：RX 7650 GRE 價格與庫存、RX 6500 XT 是否恢復供貨。\n4. **顯存價格**：GDDR6 報價與 TrendForce 的 DRAM 價格預測（本日 NAND 研究另列）。\n5. **2Q27**：AMD 是否延長或結束供貨；RDNA 5 的時程。\n\n## 10. 舉一反三：和研究庫相鄰題材對照\n- **《供需事件：AI搶產能！輝達旗艦顯卡 RTX 5090 傳…》**：同為顯卡供給取捨（晶片改配專業卡），台股影響以板卡廠兩面效應為主。\n- **《供需事件：中國雲端大廠下修預測與NAND現貨轉弱說法》（本日 07:52 輪）**：記憶體題材的另一面（NAND 現貨走弱、DRAM 仍緊）。\n- **《DRAM供需》《記憶體供需》**：顯存成本上升的上游背景。\n- **《華碩（2357）》《技嘉（2376）》《微星（2377）題材與產業》**：板卡廠的 AI 伺服器與電競本業；Radeon 占比都不大。\n\n## 11. 傳聞與未證實\n- **『RX 7650 GRE 在 2027 年 1 月後沒有新晶片』**：原傳聞，出處沒找到。\n- **『AMD 計劃延續到 2027 年第二季度』與『暫停接追加訂單』**：博板堂說法，沒有 AMD 公告。\n- **『RX 6500 XT 恢復供貨』**：渠道消息，未證實。\n- **『AMD 在 2028 年前沒有新顯卡』**：博板堂說法；與較早的 RDNA 5 時程報導衝突。\n- **『RX 9070 GRE 16GB 可能取消』**：媒體轉述，未證實。\n\n## 12. 風險與矛盾\n- 原傳聞與更正都出自供應鏈管道，沒有 AMD 官方說法；博板堂原始貼文沒找到。\n- 價格數字不一致：+5.9%（2,359 → 2,499）、+400 元到 2,999 元（+15.4%）；2,359 的時點沒查到。\n- 『2028 年前沒有新卡』與『RDNA 5 在 2027 年 Q2』、『延到 2027 年底或 2028 年初』三種說法並存。\n- 搜尋摘要與網址的對應未逐一確認；鉅亨網報導是 2025 年的事件；華碩與撼訊的營收沒有查。\n- 這是中國限定的入門卡，不能推到整個 Radeon 產品線。\n\n## 資料來源\n- [AMD Radeon RX 7650 GRE 停產傳聞是假的？供應鏈揭真相：暫停接新單但會一路賣到 2027 年中（TechSpace 鐵客空間；搜尋結果標題；內文沒開）](https://jctechspace.com/radeon-rx-7650-gre-discontinuation-rumors/)\n- [AMD Radeon RX 7650 GRE 停產傳聞是假的？供應鏈揭真相：暫停接新單但會一路賣到2027 年中  TechSpace 鐵客空間（Google News；佇列觸發標題；內文沒開）](https://news.google.com/rss/articles/CBMidEFVX3lxTE45cFUtVEJKbjJaeDZzRXFMZi1yS080WmdOd0xwSW9VZF9wakFUUEt1VmVkdGpkRGYyVG90LXhQMWhpWGNDU3ZjUUVNNFVvWXlyeUFzNVdxVExsRGNCS0VBWk5EY3JQOGtjNE5rd2IxZ21Fd2cy?oc=5)\n- [AMD Radeon RX 7650 GRE reportedly remains in production until Q2 2027 - VideoCardz.com（搜尋結果標題；內文沒開）](https://videocardz.com/newz/amd-radeon-rx-7650-gre-reportedly-remains-in-production-until-q2-2027)\n- [入门显卡独苗！AMD RX 7650 GRE还要继续战：暂不会退场_新浪科技_新浪网（新浪科技 2026-11-29；搜尋結果標題；內文沒開）](https://finance.sina.com.cn/tech/roll/2026-11-29/doc-inkamesa8497827.shtml)\n- [入门显卡独苗！AMD RX 7650 GRE还要继续战：暂不会退场--快科技--科技改变未来（快科技 mydrivers；搜尋結果標題；內文沒開）](https://news.mydrivers.com/1/1169/1169439.htm)\n- [【AMD RX 7650 GRE还要继续战：暂不会退场】（新浪微博新聞；搜尋結果標題；正文引述博板堂稱停產消息不準確、AMD 仍計劃延續至 2027 年第二季度）](https://www.sina.cn/weibo/detail/5370678405762964.html)\n- [AMD перестала принимать заказы на Radeon RX 7650 GRE, но производство модели сохранится — Runet（搜尋結果標題；內文沒開）](https://runet.news/news/91878)\n- [RX 7650 GRE reportedly leverages Navi 33 GPU — Radeon GPU rumored to skip CES 2025 but launch shortly afterward in China（Tom's Hardware；搜尋結果標題）](https://www.tomshardware.com/pc-components/gpus/rx-7650-gre-reportedly-leverages-navi-33-gpu-radeon-gpu-rumored-to-skip-ces-2025-but-launch-shortly-afterward-in-china)\n- [AMD launches new RDNA 3 GPU in China, the Radeon RX 7650 GRE（TweakTown；搜尋結果標題）](https://www.tweaktown.com/news/103148/amd-launches-new-rdna-3-gpu-in-china-the-radeon-rx-7650-gre/index.html)\n- [AMD Radeon™ RX 7650 GRE Drivers and Downloads - Latest Version（AMD 官網驅動頁，繁中；搜尋結果標題；摘要稱最新驅動日期 2026-10-30）](https://www.amd.com/zh-tw/support/downloads/drivers.html/graphics/radeon-rx/radeon-rx-7000-series/amd-radeon-rx-7650-gre.html)\n- [About TrendForce News（TrendForce 新聞；網址 ?p=60043；標題未顯示；AMD 通知板卡夥伴 2026 年 7 月起晶片加顯存套件約漲 10% 的說法可能出自它，對應未確認）](https://www.trendforce.com/news/?p=60043)\n- [AMD May Prioritize 8GB Radeon GPUs as Board Partners Report Price Hikes（Windows Report；搜尋結果標題）](https://windowsreport.com/amd-may-prioritize-8gb-radeon-gpus-as-board-partners-report-price-hikes/)\n- [www.tweaktown.com（TweakTown；網址 news/112276；標題未顯示，網址稱 AMD 計劃 2026 下半年顯卡漲價 10–15%；內文沒開）](https://www.tweaktown.com/news/112276/amd-plans-to-increase-the-price-of-its-graphics-cards-by-10-15-percent-in-the-second-half-of-2026/index.html?type=News)\n- [your next nvidia gpu could cost up to 30 more and ai is to blame（科技新報英文版；網址日期 2026-07-31；搜尋結果標題）](https://technews.tw/2026/07/31/your-next-nvidia-gpu-could-cost-up-to-30-more-and-ai-is-to-blame/)\n- [Notebookcheck Logo（Notebookcheck；標題顯示為站名，網址稱 AMD could cancel RX 9070 GRE 16 GB due to explosive increase in memory prices）](https://www.notebookcheck.net/AMD-could-cancel-RX-9070-GRE-16-GB-due-to-explosive-increase-in-memory-prices.1170444.0.html)\n- [amd radeon rx 9000 graphics card prices reportedly on the rise again as vram costs increase（Guru3D；搜尋結果標題）](https://www.guru3d.com/story/amd-radeon-rx-9000-graphics-card-prices-reportedly-on-the-rise-again-as-vram-costs-increase/)\n- [AMD Radeon RX 9000 GPU Prices Rise by Up to 20 Percent in Q3 2026（Digital Citizen；搜尋結果標題）](https://www.digitalcitizen.life/amd-radeon-rx-9000-gpu-prices-rise-by-up-to-20-percent-in-q3-2026/)\n- [AMD’s Radeon RDNA 5 Gaming GPUs Slip to Late 2027 or Early 2028 as Memory Shortages Choke the PC Market（Wccftech；搜尋結果標題）](https://wccftech.com/amds-radeon-rdna-5-gaming-gpus-slip-to-late-2027-or-early-2028/)\n- [gpu supply tightens again rising memory costs drive sharp（研華 Advantech 繁中新聞；搜尋結果標題；摘要稱 2026 年 10 月文章）](https://www.advantech.com/zh-tw/resources/news/gpu-supply-tightens-again-rising-memory-costs-drive-sharp)\n- [記憶體大漲推升顯示卡迎第三波漲價潮 板卡廠平均出貨單價激增進補（優分析 uanalyze；搜尋結果標題）](https://uanalyze.com.tw/articles/6516753049)\n- [〈焦點股〉記憶體漲勢傳導 AMD顯卡傳二度調價 板卡廠股價齊步上攻（鉅亨網；搜尋結果標題；內容為 2025-11-25，是前一年的 AMD 調價事件）](https://news.cnyes.com/news/id/6243070)\n- [華擎(3515)今(10)日公布 10 月營收,達 46.13 億元,較 9 月成長 -29.2%,較去年同期成長 23.2%,累計前 10 月營收為 450.17 億元,年增 18.9%。（科技新報；搜尋結果標題）](https://finance.technews.tw/2026/11/10/asrock-3515-202610-financial-report/)\n",
+  "trigger": "2026-11-30 供需失衡（減產停產）：AMD Radeon RX 7650 GRE 停產傳聞是假的？供應鏈揭真相：暫停接新單但會一路賣到2027 年中 - TechSpace 鐵客空間\nAMD Radeon RX 7650 GRE 停產傳聞是假的？供應鏈揭真相：暫停接新單但會一路賣到2027 年中&nbsp;&nbsp;TechSpace 鐵客空間\nhttps://news.google.com/rss/articles/CBMidEFVX3lxTE45cFUtVEJKbjJaeDZzRXFMZi1yS080WmdOd0xwSW9VZF9wakFUUEt1VmVkdGpkRGYyVG90LXhQMWhpWGNDU3ZjUUVNNFVvWXlyeUFzNVdxVExsRGNCS0VBWk5EY3JQOGtjNE5rd2IxZ21Fd2cy?oc=5"
+}
