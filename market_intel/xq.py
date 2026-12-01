@@ -4,8 +4,10 @@ XQ 沒有讓外部程式寫入自選股的介面，所以做法是每天產生�
 再到 XQ 的「自選股 → 修改商品 → 匯入（綠色箭頭）」選這個檔（步驟出自 CMoney 2023-11 的教學筆記，目前只有這一個來源）。
 檔案格式照那篇教學：單欄 CSV、沒有標題列、每行一檔「代號.TW」。
 
+代號後綴：XQ 官方論壇有一則回覆（搜尋結果摘要，沒能開原頁核對）寫上市、上櫃商品都是 .TW、興櫃是 .TE，
+所以預設全部用 .TW；有檔匯入後找不到商品時，才用 settings.yaml 的 xq_watchlist.otc_suffix 另外指定。
+
 還沒有查證的地方（第一次用請先試一份，不對就改 settings.yaml 的 xq_watchlist）：
-  - 上櫃股在 XQ 要寫 .TW 還是 .TWO：預設全部用 .TW（教學筆記整欄加 .TW）；
   - 匯入是「加入」還是「取代」目前的清單：建議先在 XQ 建一個空清單專門放這個，每天重新匯入。
 """
 from __future__ import annotations
@@ -99,4 +101,4 @@ def caption(label: str, n: int, suffix: str = DEFAULT_SUFFIX, otc_suffix: str | 
     sfx = f"上市{suffix}、上櫃{otc_suffix}" if otc_suffix and otc_suffix != suffix else suffix
     return (f"📥 XQ 自選股匯入檔｜{label}｜{n} 檔（代號後綴 {sfx}，每行一檔）\n"
             "匯入：XQ 自選股 → 修改商品 → 匯入（綠色箭頭）→ 選這個檔。\n"
-            "建議先在 XQ 建一個空的清單專門放，每天重新匯入；上櫃股若找不到商品，改 settings.yaml 的 xq_watchlist.otc_suffix（例如 .TWO）。")
+            "建議先在 XQ 建一個空的清單專門放，每天重新匯入；上櫃股也寫 .TW，若有檔匯入後找不到商品，再改 settings.yaml 的 xq_watchlist.otc_suffix。")

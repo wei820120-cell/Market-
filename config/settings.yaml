@@ -70,7 +70,7 @@ xq_watchlist:                 # XQ 全球贏家自選股匯入檔（market_intel
   premarket_time: "08:50"
   top: 10                     # 最多放幾檔（照選股分數排序）
   suffix: ".TW"               # 每行「代號.TW」（教學筆記整欄用 .TW）
-  otc_suffix: null            # 上櫃股另外用的後綴；null＝同 suffix。上櫃股在 XQ 是否要 .TWO 還沒查證，匯入後找不到商品時填 ".TWO"
+  otc_suffix: null            # 上櫃股另外用的後綴；null＝同 suffix（XQ 官方論壇回覆：上市、上櫃商品都是 .TW、興櫃是 .TE）。匯入後有檔找不到商品時才需要填
 
 futures_day:                  # 台指期日內順勢突破（@pingyunhuang 手法，筆記：knowledge/methods/）：盤面合格才叫你進場／加碼／出場，只發訊號不下單
   enabled: true
