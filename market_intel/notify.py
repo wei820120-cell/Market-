@@ -342,3 +342,50 @@ def send_photos(paths: list, caption: str = "", channel: str = "market") -> None
                                   files={"file": f}, timeout=60)
             except (requests.RequestException, OSError) as e:
                 log.warning("Discord 圖片推播失敗：%s", e)
+
+
+def _post_document(token: str, chat: str, path, caption: str) -> requests.Response:
+    with open(path, "rb") as f:
+        return requests.post(f"https://api.telegram.org/bot{token}/sendDocument",
+                             data={"chat_id": chat, "caption": caption[:1024]}, files={"document": f}, timeout=60)
+
+
+def send_document(path, caption: str = "", channel: str = "market") -> bool:
+    """推播一個檔案（Telegram sendDocument；有設定 Discord 就另外附檔）。一定會印在終端機。
+
+    回傳 True＝送到了（或根本沒設定要送去哪）、False＝有設定的管道送失敗。檔案不重送（呼叫端只當附件，
+    主訊息已經先送出）；金鑰無效（401／404）時和 send 一樣改用備援機器人。"""
+    print(f"[檔案] {os.path.basename(str(path))} {caption[:80]}", flush=True)
+    ok: bool | None = None
+    token, chat = _telegram(channel)
+    if token and chat:
+        ok = True
+        alts = _fallbacks(channel)
+        while True:
+            try:
+                r = _post_document(token, chat, path, caption)
+            except (requests.RequestException, OSError) as e:
+                log.warning("Telegram（%s）檔案推播失敗：%s", channel, e)
+                ok = False
+                break
+            if r.ok:
+                break
+            if r.status_code in (401, 404) and alts:
+                log.warning("Telegram（%s）金鑰無效（%s），檔案改用備援機器人送出", channel, r.status_code)
+                token, chat = alts.pop(0)
+                continue
+            log.warning("Telegram（%s）檔案推播被拒：%s %s", channel, r.status_code, r.text[:200])
+            ok = False
+            break
+    hook = _discord(channel)
+    if hook:
+        discord_ok = True
+        try:
+            with open(path, "rb") as f:
+                requests.post(hook, data={"content": caption[:1900]}, files={"file": f}, timeout=60)
+        except (requests.RequestException, OSError) as e:
+            log.warning("Discord 檔案推播失敗：%s", e)
+            discord_ok = False
+        if ok is None:
+            ok = discord_ok
+    return ok is not False

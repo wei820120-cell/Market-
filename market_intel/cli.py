@@ -21,7 +21,7 @@ from datetime import datetime, time as dtime, timedelta
 
 import pandas as pd
 
-from . import ai, config, net, notify, overnight, prefetch, research, signals, theme_card
+from . import ai, config, net, notify, overnight, prefetch, research, signals, theme_card, xq
 from .analysis import news_signals, picks, sector_flow, target_price
 from .fetchers import macro, news, podcast, ptt, stock_futures, taifex, telegram_channel, threads, tw_daily, tw_realtime, txf, yahoo
 from .report import md_table, news_table
@@ -229,6 +229,10 @@ def cmd_daily(args) -> None:
     if not picks_df.empty:
         notify.send(picks.picks_message(picks_df, f"🎯 盤後強勢標的 {today:%m/%d}", n=10)
                     + f"\n\n完整報告：{_report_url(today)}", channel="picks")
+        try:  # 附一份 XQ 自選股匯入檔（隔天盤前觀察用）
+            _send_xq_watchlist(picks_df, f"盤後 {today:%m/%d}，明天盤前觀察", f"{today:%Y%m%d}_close", "after_close", listings)
+        except Exception as e:  # noqa: BLE001
+            log.warning("XQ 自選股匯入檔（盤後）產生失敗：%s", e)
     try:  # 全市場強勢股、營收爆發股，不在任何族群的 → 排入研究
         scan_new_themes(day, listings, stock_futures.load_stock_futures())
     except Exception as e:  # noqa: BLE001
@@ -237,6 +241,21 @@ def cmd_daily(args) -> None:
         push_theme_cards(theme_df, picks_df, listings, "盤後")
     except Exception as e:  # noqa: BLE001
         log.warning("盤後題材卡推播失敗：%s", e)
+
+
+def _send_xq_watchlist(picks_df: pd.DataFrame, label: str, tag: str, when: str, listings: dict | None = None) -> None:
+    """選股組的強勢標的 → XQ 自選股匯入檔（CSV），用選股機器人傳出去。when＝after_close／first_intraday，
+    對應 settings.yaml xq_watchlist 的開關；失敗只記警告，不影響選股推播。"""
+    cfg = config.settings().get("xq_watchlist") or {}
+    if not cfg.get("enabled", True) or not cfg.get(when, True):
+        return
+    suffix = str(cfg.get("suffix") or xq.DEFAULT_SUFFIX)
+    otc = str(cfg.get("otc_suffix") or "") or None
+    codes = xq.codes_from_picks(picks_df, int(cfg.get("top") or xq.DEFAULT_TOP))
+    path = xq.write_watchlist(CACHE_DIR / "xq" / f"xq_picks_{tag}.csv", codes, suffix, otc, listings)
+    if path is None:
+        return
+    notify.send_document(path, xq.caption(label, len(codes), suffix, otc), channel="picks")
 
 
 def daily_picks(day: pd.DataFrame, listings: dict, hist: dict, inst: pd.DataFrame, closes: dict,
@@ -646,6 +665,7 @@ def cmd_realtime(args) -> None:
     alerted: set[str] = set()
     pushed_times: set[str] = set()
     env_done = False
+    xq_done = False
     last_news = 0.0
     first_news = True
     checked_open = False
@@ -703,6 +723,12 @@ def cmd_realtime(args) -> None:
                     if not picks_df.empty:
                         body = picks.picks_message(picks_df, f"🎯 {now:%H:%M} 強勢標的")
                         notify.send((env_line + "\n\n" if env_line else "") + body, channel="picks")
+                        if not xq_done:  # 每天第一則盤中選股（約 09:15）附一份 XQ 自選股匯入檔
+                            xq_done = True
+                            try:
+                                _send_xq_watchlist(picks_df, f"{now:%m/%d} {now:%H:%M} 強勢標的", f"{now:%Y%m%d}_{now:%H%M}", "first_intraday", listings)
+                            except Exception as e:  # noqa: BLE001
+                                log.warning("XQ 自選股匯入檔（盤中）產生失敗：%s", e)
                     elif env_line and "🟢" not in env_line:  # 沒有強勢標的時，只有黃燈／紅燈才單獨提醒
                         notify.send(env_line, channel="picks")
                 # 漲價題材＋資金湧入＋上漲：立即推播（每檔每天一次）
