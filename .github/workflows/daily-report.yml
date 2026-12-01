@@ -1,14 +1,15 @@
-# 每個交易日收盤後自動產生盤後報告，並存進 reports/ 資料夾。
+# 每個交易日收盤後自動產生盤後報告，並存進 reports/ 資料夾（選股組的盤後強勢標的與 XQ 匯入檔也是這一步推的）。
 # 也可以在 GitHub 的 Actions 頁面按「Run workflow」手動執行。
 name: daily-report
 
 on:
   schedule:
-    - cron: "40 7 * * 1-5"   # 台北時間 15:40（UTC 07:40），週一到週五
+    - cron: "35 8 * * 1-5"   # 台北時間 16:35（UTC 08:35），週一到週五。三大法人 16:15 左右才公布，早於這個時間跑會拿到前一天的法人資料（10 月準時跑的幾天，15:49～16:08 開跑的法人日期都是前一天）
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: read              # 開頭的『排程補跑檢查』要列出 daily-report 的執行
 
 concurrency:
   group: daily-report
@@ -20,14 +21,41 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+      # GitHub 排程這段時間常拖到隔天凌晨才跑（11/30 的拖到 04:28），watch.yml 的常駐監看會在 16:35 後檢查、沒起來就補啟動；
+      # 補跑之後遲到的排程不要再跑一次（會重複推播盤後強勢標的與 XQ 匯入檔）：最近一份報告 16 小時內產生的、或已經有一個在跑的，就略過。手動執行不檢查。
+      - name: 排程補跑檢查
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          skip=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            gen=$(grep -m1 -o '產生時間 [0-9-]* [0-9:]*' reports/latest.md 2>/dev/null | sed 's/產生時間 //')
+            gen_ts=""
+            if [ -n "$gen" ]; then gen_ts=$(date -d "$gen +0800" +%s 2>/dev/null) || gen_ts=""; fi
+            if [ -n "$gen_ts" ]; then
+              age=$(( $(date +%s) - gen_ts ))
+              if [ "$age" -ge 0 ] && [ "$age" -lt 57600 ]; then skip=true; echo "最近一份盤後報告是 $gen（$((age / 3600)) 小時前）"; fi
+            fi
+            if [ "$skip" != "true" ]; then
+              n=$(gh run list --workflow daily-report.yml --limit 10 --json databaseId,status -q "[.[] | select(.databaseId != ${{ github.run_id }} and (.status == \"in_progress\" or .status == \"queued\"))] | length" 2>/dev/null) || n=0
+              if [ "$n" != "0" ]; then skip=true; echo "已經有盤後報告的執行在跑"; fi
+            fi
+          fi
+          echo "skip=$skip" >> "$GITHUB_OUTPUT"
+          if [ "$skip" = "true" ]; then echo "這次排程略過"; fi
       - uses: actions/setup-python@v5
+        if: ${{ steps.gate.outputs.skip != 'true' }}
         with:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
+        if: ${{ steps.gate.outputs.skip != 'true' }}
       - name: 安裝中文字型（題材卡圖片）
+        if: ${{ steps.gate.outputs.skip != 'true' }}
         run: fc-list | grep -qi "Noto Sans CJK" || sudo apt-get install -y -q fonts-noto-cjk >/dev/null || (sudo apt-get update -q >/dev/null && sudo apt-get install -y -q fonts-noto-cjk >/dev/null)
       - name: 產生盤後報告
+        if: ${{ steps.gate.outputs.skip != 'true' }}
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -43,6 +71,7 @@ jobs:
           SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: python -m market_intel daily
       - name: 存檔報告
+        if: ${{ steps.gate.outputs.skip != 'true' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -57,5 +86,5 @@ jobs:
           exit 1
       # 測試放在最後：失敗仍會讓這次執行變紅（看得到），但不再擋住盤後報告與存檔（之前測試壞掉時，報告連續好幾天沒產生）
       - name: 測試
-        if: always()
+        if: ${{ always() && steps.gate.outputs.skip != 'true' }}
         run: python -m pytest -q

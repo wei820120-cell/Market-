@@ -255,12 +255,12 @@ def _args(**kw):
     return argparse.Namespace(**{"auto": False, "now": False, **kw})
 
 
-def test_premarket_sends_once_per_weekday_between_0850_and_0915(monkeypatch, tmp_path):
+def test_premarket_sends_once_per_weekday_between_0730_and_0915(monkeypatch, tmp_path):
     sent = _setup_pre(monkeypatch, tmp_path)
-    _at(monkeypatch, 2026, 12, 2, 8, 49)                      # 週三 08:49：還沒到
+    _at(monkeypatch, 2026, 12, 2, 7, 29)                      # 週三 07:29：還沒到
     cli.cmd_xq(_args(auto=True))
     assert sent == []
-    _at(monkeypatch, 2026, 12, 2, 8, 52)
+    _at(monkeypatch, 2026, 12, 2, 7, 32)
     cli.cmd_xq(_args(auto=True))
     assert len(sent) == 1 and sent[0][0] == b"5283.TW\r\n2413.TW\r\n2330.TW\r\n" and sent[0][2] == "picks"
     assert "盤前版" in sent[0][1] and "12-01" in sent[0][1] and "3 檔" in sent[0][1]

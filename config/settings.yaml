@@ -79,7 +79,7 @@ xq_watchlist:                 # XQ 全球贏家自選股匯入檔（market_intel
   after_close: true           # 盤後選股推播後附一份（隔天盤前觀察用）
   first_intraday: true        # 每天第一則盤中選股推播（約 09:15）後附一份
   premarket: true             # 盤前版：平日 premarket_time 到 09:15 之間，用最近一份盤後報告的強勢標的附一份（常駐監看呼叫 xq --auto）
-  premarket_time: "08:50"
+  premarket_time: "07:30"
   top: 10                     # 最多放幾檔（照選股分數排序）
   suffix: ".TW"               # 每行「代號.TW」（教學筆記整欄用 .TW）
   otc_suffix: null            # 上櫃股另外用的後綴；null＝同 suffix（XQ 官方論壇回覆：上市、上櫃商品都是 .TW、興櫃是 .TE）。2026-12-01 使用者實測含上櫃股的檔案匯入正常。萬一有檔找不到商品時才需要填
