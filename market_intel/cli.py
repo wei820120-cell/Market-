@@ -22,7 +22,7 @@ from datetime import datetime, time as dtime, timedelta
 import pandas as pd
 
 from . import ai, config, net, notify, overnight, prefetch, research, signals, theme_card, xq
-from .analysis import news_signals, picks, sector_flow, target_price
+from .analysis import group_surge, news_signals, picks, sector_flow, target_price
 from .fetchers import macro, news, podcast, ptt, stock_futures, taifex, telegram_channel, threads, tw_daily, tw_realtime, txf, yahoo
 from .report import md_table, news_table
 from .utils import CACHE_DIR, REPORT_DIR, ensure_dirs, now_tw
@@ -216,6 +216,7 @@ def cmd_daily(args) -> None:
     sections[2:2] = [
         "## 0. 今日強勢標的（資金流入＋題材＋漲價，附股票期貨／小型股票期貨）\n",
         "_分數＝量比×2（上限 10）＋法人買超每 5 億 1 分＋新聞題材分數＋漲價 4 分＋所屬族群資金流入 2 分；當天下跌打五折。"
+        "同族群 ≥3 檔漲 ≥5% 時，這組裡漲 ≥5% 的成員再加 2～4 分（拉升檔數越多加越多），族群內漲停的量比不計。"
         "股票期貨欄：CDF＝一般股票期貨代碼、小型＝小型股票期貨、夜盤＝有盤後交易時段。_\n\n",
         md_table(picks_df, 20) + "\n",
     ] + ([weak_md] if weak_md else [])
@@ -306,9 +307,16 @@ def cmd_xq(args) -> None:
         slots_path.write_text(json.dumps({"premarket": today}), encoding="utf-8")
 
 
+def _picks_conf() -> dict:
+    """選股族群加權的設定（settings.yaml 的 picks.group_boost；analysis/picks.py 的 GROUP_BOOST 是預設）。"""
+    return picks.boost_conf((config.settings().get("picks") or {}).get("group_boost"))
+
+
 def daily_picks(day: pd.DataFrame, listings: dict, hist: dict, inst: pd.DataFrame, closes: dict,
                 theme_df: pd.DataFrame, themes_tw: dict, ranked: list, n_top_value: int = 150) -> pd.DataFrame:
-    """盤後強勢標的：成交金額前 N 名＋族群成分股＋有正面新聞的個股，綜合評分。"""
+    """盤後強勢標的：成交金額前 N 名＋族群成分股＋有正面新聞的個股，綜合評分。
+    族群加權（picks.group_boost）：同族群 ≥3 檔漲 ≥5% 時成員加分、領漲股保留名額，族群內漲停不被量比篩掉。"""
+    conf = _picks_conf()
     futures = stock_futures.load_stock_futures()
     nb = picks.news_by_code(ranked, themes_tw)
     theme_map = picks.themes_of(themes_tw)
@@ -347,8 +355,14 @@ def daily_picks(day: pd.DataFrame, listings: dict, hist: dict, inst: pd.DataFram
             news_score=n.get("score", 0.0), price_hike=n.get("hike", False), headline=n.get("headline", ""),
             price_letter=n.get("letter", False), theme_hike=n.get("theme_hike", False),
             themes=ths, theme_inflow=any(t in inflow for t in ths),
+            limit_up=pct is not None and not pd.isna(pct) and float(pct) >= float(conf["lock_pct"]),
         ))
-    return picks.rank_picks(cands, futures)
+    groups = []
+    if conf["enabled"]:
+        names = {c: (listings.get(c) or {}).get("name", c) for c in theme_map}
+        groups = group_surge.detect_pcts(pct_map, themes_tw, names)     # pct_map 已用日 K 修正過
+    leaders = picks.apply_group_surge(cands, groups, conf)
+    return picks.rank_picks(cands, futures, group_leaders=leaders, conf=conf)
 
 
 def _index_pct() -> float | None:
@@ -498,8 +512,10 @@ def _flow_message(flow: pd.DataFrame, now: datetime, n: int = 5) -> str:
 
 
 def intraday_picks(quotes: dict, listings: dict, flow: pd.DataFrame, theme_map: dict, news_map: dict,
-                   futures: dict, now: datetime) -> pd.DataFrame:
-    """盤中強勢標的：個股量能步調＋漲跌＋今日新聞題材／漲價＋所屬族群是否資金流入。"""
+                   futures: dict, now: datetime, themes_tw: dict | None = None) -> pd.DataFrame:
+    """盤中強勢標的：個股量能步調＋漲跌＋今日新聞題材／漲價＋所屬族群是否資金流入。
+    themes_tw（族群→成分股）給了才做族群加權（picks.group_boost）：同族群 ≥3 檔漲 ≥5% 時成員加分、領漲股保留名額，族群內漲停不被量比篩掉。"""
+    conf = _picks_conf()
     frac = sector_flow.expected_fraction(now)
     inflow = set()
     if flow is not None and not flow.empty:
@@ -515,8 +531,11 @@ def intraday_picks(quotes: dict, listings: dict, flow: pd.DataFrame, theme_map: 
             news_score=n.get("score", 0.0), price_hike=n.get("hike", False), headline=n.get("headline", ""),
             price_letter=n.get("letter", False), theme_hike=n.get("theme_hike", False),
             themes=ths, theme_inflow=any(t in inflow for t in ths),
+            limit_up=group_surge.at_limit_up(q),
         ))
-    return picks.rank_picks(cands, futures, min_ratio=1.5)
+    groups = group_surge.detect(quotes, themes_tw) if (themes_tw and conf["enabled"]) else []
+    leaders = picks.apply_group_surge(cands, groups, conf)
+    return picks.rank_picks(cands, futures, min_ratio=1.5, group_leaders=leaders, conf=conf)
 
 
 GROUP_SURGE_DEFAULTS = {"enabled": True, "start": "09:05", "pct": 5.0, "min_stocks": 3, "min_share": 0.25, "max_per_day": 8}
@@ -759,7 +778,7 @@ def cmd_realtime(args) -> None:
             print(f"\n===== {now:%H:%M:%S}  {head}  （同時段正常量比例 {sector_flow.expected_fraction(now):.0%}）=====")
             if not flow.empty:
                 print(flow.head(top_n).to_string(index=False))
-                picks_df = intraday_picks(quotes, listings, flow, theme_map, news_map, futures, now)
+                picks_df = intraday_picks(quotes, listings, flow, theme_map, news_map, futures, now, themes_tw=themes_tw)
                 due = [t for t in flow_times if t <= f"{now:%H:%M}" and t not in pushed_times]
                 if due:
                     pushed_times.update(due)
@@ -2969,6 +2988,29 @@ def _backtest_eventgroup(data, futures, index_df, rates, capital: float, range_:
     print(f"\n已寫入 {p}")
 
 
+def _backtest_picksgroup(data, range_: str) -> None:
+    """選股族群加權（A＋B）回測（analysis/picks_backtest.py；使用者 2026-12-01 要求 A＋B，上線前先回測）。
+    用日 K 重現盤後排名（量能＋族群資金流入＋族群加權），比較加權前後的前 5／前 10 名，以及被加進來／被換掉的股票隔天開盤買進後 1／3／5 日報酬。
+    寫到 research/picks_group_backtest.md 與 research/backtest/picks_group.json。"""
+    from .analysis import picks_backtest
+    themes_tw = {k: [str(c) for c in v] for k, v in (config.load("themes").get("tw") or {}).items()}
+    frames = {k: pd.DataFrame({c: d[k] for c, d in data.items() if len(d) > 80}) for k in ("open", "close", "volume")}
+    log.info("族群加權回測：%d 檔、%d 個手動族群", frames["close"].shape[1], len(themes_tw))
+    res = picks_backtest.run(frames, themes_tw)
+    for title, key in (("名單比較", "summary"), ("加進來的 vs 被換掉的", "delta"), ("族群拉升第幾天", "wave"), ("B：漲停股買不買得到", "lock")):
+        print(f"\n【{title}】")
+        print(res[key].to_string(index=False) if not res[key].empty else "沒有資料")
+    md = picks_backtest.markdown(res, range_, f"{now_tw():%Y-%m-%d %H:%M}", _md_table)
+    out = research.RESEARCH_DIR / "backtest"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "picks_group.json").write_text(
+        json.dumps({k: json.loads(res[k].to_json(orient="records", force_ascii=False)) for k in ("summary", "delta", "wave", "lock")},
+                   ensure_ascii=False, indent=1), encoding="utf-8")
+    p = research.ROOT / "research" / "picks_group_backtest.md"
+    p.write_text(md, encoding="utf-8")
+    print(f"\n已寫入 {p}")
+
+
 def _md_table(df: pd.DataFrame) -> str:
     """DataFrame → Markdown 表格（不依賴 tabulate）。"""
     cols = [str(c) for c in df.columns]
@@ -3206,7 +3248,7 @@ def cmd_backtest(args) -> None:
     listings = _listings()
     futures = stock_futures.load_stock_futures()
     codes = [c for c, v in futures.items() if c in listings and not c.startswith("00") and (v.get("std") or v.get("mini"))]
-    if getattr(args, "eventgroup", False):  # 事件族群：要看整個族群同日拉升（很多成分股沒有股期），只用手動族群、避免研究題材的後見之明
+    if getattr(args, "eventgroup", False) or getattr(args, "picksgroup", False):  # 事件族群／選股族群加權：要看整個族群同日拉升（很多成分股沒有股期），只用手動族群、避免研究題材的後見之明
         extra = {str(c) for v in (config.load("themes").get("tw") or {}).values() for c in v}
         codes = sorted(set(codes) | {x for x in extra if x in listings and not x.startswith("00")})
     if getattr(args, "volprice", False):  # 量增價未漲：標的要涵蓋題材成分股和所有研究過的股票（很多小型題材股沒有股票期貨）
@@ -3254,6 +3296,9 @@ def cmd_backtest(args) -> None:
         return
     if getattr(args, "eventgroup", False):
         _backtest_eventgroup(data, futures, index_df, rates, args.capital, args.range)
+        return
+    if getattr(args, "picksgroup", False):
+        _backtest_picksgroup(data, args.range)
         return
     if args.launch:
         _backtest_launch(data, futures, index_df, rates, args.capital, args.range)
@@ -3757,6 +3802,7 @@ def main(argv: list[str] | None = None) -> None:
     bk.add_argument("--launch", action="store_true", help="短線發動機率研究：條件分組發動率、合成分數的樣本外提升倍數")
     bk.add_argument("--early2", action="store_true", help="提前進場第二輪：專用名額、強度濾網、盤中突破強度門檻")
     bk.add_argument("--eventgroup", action="store_true", help="事件族群進場規則：族群同日 ≥3 檔漲 ≥5% 後的補漲／追價，訊號品質、組合回測、低軌衛星個案")
+    bk.add_argument("--picksgroup", action="store_true", help="選股族群加權（A＋B）：加權前後的前 5／前 10 名，被加進來／被換掉的股票隔天開盤買進後的報酬")
     bk.add_argument("--speed", action="store_true", help="翻倍速度：不同風險／持倉數、不同起點，多久翻倍與回撤")
     bk.set_defaults(func=cmd_backtest)
     xqp = sub.add_parser("xq", help="XQ 自選股匯入檔（盤前版：最近一份盤後報告的強勢標的）")

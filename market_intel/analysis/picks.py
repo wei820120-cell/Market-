@@ -12,6 +12,12 @@
 價量確認（2026-11-27）：新聞、漲價、漲價信、族群漲價這四項「故事分」要有價格（漲幅 ≥ 2%）或量能（量比 ≥ 1.5）支持才給足；
 價量都有 ×1.0、只有一項 ×0.6、都沒有 ×0.3。原因：11/26 低軌衛星族群集體漲停，前 5 名卻被整天不變的題材／漲價標籤占滿，
 有漲價信的股票不用漲也贏過漲停股。另外前 5 名保留名額給「漲幅 ≥ 5% 且量能達標」最強的（rank_picks 的 reserve）。
+
+族群加權（2026-12-01，使用者要求 A＋B）：同一族群 ≥3 檔漲 ≥5%（analysis/group_surge.py 的偵測）時，
+  A. 這組裡漲 ≥5% 的成員加分：base＋step×(拉升檔數−3)（預設 2.0＋0.5×，上限 4.0）；前 5 名至少保留 2 個給最強族群的領漲股（reserve_strong 的 leaders）。
+  B. 這組裡漲停（漲幅 ≥ 9.4%）的成員，量比至少當 2.5 算，也不會被「量比 ≥ 1.2」的門檻篩掉。
+原因：11/26～11/30 低軌衛星整組漲停，名單卻被量大的其他漲停股和題材標籤占滿，一字鎖死的成交量小、量比低；
+舊規則只給「族群資金流入」固定 2 分，不分族群有多強。設定在 config/settings.yaml 的 picks.group_boost（可關），回測見 README。
 """
 from __future__ import annotations
 
@@ -28,6 +34,24 @@ STORY_FACTOR = {2: 1.0, 1: 0.6, 0: 0.3}   # 價量確認幾項 → 故事分（�
 STRONG_PCT = 5.0        # 保留名額的門檻：漲幅 ≥ 5%（量比要達 rank_picks 的 min_ratio）
 SLOTS = 5               # 推播列前幾名（picks_message 的預設）
 RESERVE = 2             # 前 SLOTS 名裡最多保留幾個給量價最強的
+MIN_SURGE = 3           # 同族群至少幾檔拉升才加權（和 group_surge.MIN_STOCKS 一致）
+RESERVE_CAP = 3         # 有族群領漲股時，保留名額（領漲股＋量價最強）合計最多幾個
+# 族群加權（A：group_bonus＋領漲股保留名額；B：lock_keep）；settings.yaml 的 picks.group_boost 可覆蓋
+GROUP_BOOST = {"enabled": True, "group_bonus": True, "lock_keep": True, "base": 2.0, "step": 0.5, "max": 4.0,
+               "reserve": 2, "lock_floor_ratio": 2.5, "lock_pct": 9.4}
+
+
+def boost_conf(cfg: dict | None = None) -> dict:
+    """預設值加上設定檔的覆蓋（只認 GROUP_BOOST 裡有的鍵）。"""
+    return {**GROUP_BOOST, **{k: v for k, v in (cfg or {}).items() if k in GROUP_BOOST}}
+
+
+def group_bonus(n_up: int, conf: dict | None = None) -> float:
+    """同族群拉升 n_up 檔時，漲 ≥5% 的成員加幾分；不到 MIN_SURGE 檔不加。"""
+    conf = boost_conf(conf)
+    if n_up < MIN_SURGE:
+        return 0.0
+    return min(float(conf["base"]) + float(conf["step"]) * (n_up - MIN_SURGE), float(conf["max"]))
 
 
 @dataclass
@@ -44,6 +68,9 @@ class Candidate:
     themes: list[str] = field(default_factory=list)
     theme_inflow: bool = False
     headline: str = ""
+    surge_n: int = 0                  # 所屬族群拉升的檔數（只有自己也漲 ≥5% 的成員才設；0＝不在拉升族群裡）
+    surge_theme: str = ""
+    limit_up: bool = False            # 漲停（盤後用漲幅 ≥9.4% 近似；盤中用漲停價）
 
 
 def news_by_code(ranked: list, themes: dict[str, list] | None = None) -> dict[str, dict]:
@@ -90,15 +117,22 @@ def confirmations(c: Candidate) -> int | None:
     return int(c.pct is not None and c.pct >= CONFIRM_PCT) + int(c.ratio is not None and c.ratio >= CONFIRM_RATIO)
 
 
-def score(c: Candidate) -> tuple[float, list[str]]:
+def score(c: Candidate, conf: dict | None = None) -> tuple[float, list[str]]:
     s, why = 0.0, []
+    conf = boost_conf(conf)
+    on = bool(conf.get("enabled", True))
     k = confirmations(c)
     f = 1.0 if k is None else STORY_FACTOR[k]     # 故事分的價量確認係數
     story = 0.0
-    if c.ratio is not None:
-        s += min(max(c.ratio, 0), 5) * 2
-        if c.ratio >= 1.5:
-            why.append(f"量{c.ratio:.1f}倍")
+    ratio = c.ratio
+    if on and conf.get("lock_keep", True) and c.limit_up and c.surge_n >= MIN_SURGE and (ratio is None or ratio < conf["lock_floor_ratio"]):
+        ratio = float(conf["lock_floor_ratio"])    # B：族群內漲停（鎖死的量很小），量比不能代表強度
+        s += min(ratio, 5) * 2
+        why.append("族群內漲停（量比不計）")
+    elif ratio is not None:
+        s += min(max(ratio, 0), 5) * 2
+        if ratio >= 1.5:
+            why.append(f"量{ratio:.1f}倍")
     if c.inst is not None:
         s += min(max(c.inst / 5, -3), 6)
         if c.inst >= 1:
@@ -121,20 +155,38 @@ def score(c: Candidate) -> tuple[float, list[str]]:
     if c.theme_inflow:
         s += 2
         why.append("族群資金流入")
+    if on and conf.get("group_bonus", True) and c.surge_n >= MIN_SURGE and c.pct is not None and c.pct >= STRONG_PCT:
+        s += group_bonus(c.surge_n, conf)           # A：強勢族群裡也在漲的成員
+        why.append(f"族群拉升{c.surge_n}檔")
     if c.pct is not None and c.pct < 0:
         s *= 0.5
     return round(s, 1), why
 
 
-def reserve_strong(df: pd.DataFrame, slots: int = SLOTS, reserve: int = RESERVE, min_ratio: float = 1.2) -> pd.DataFrame:
-    """前 slots 名保留名額給量價最強的（漲幅 ≥ STRONG_PCT 且量比 ≥ min_ratio，依漲幅、量比排序取前 reserve 檔）。
-    這些股票若沒進前 slots 名，就換掉前 slots 名裡分數最低、又不是量價最強的幾檔；換進來的理由標「量價最強」。"""
-    if df.empty or reserve <= 0 or len(df) <= slots:
+def reserve_strong(df: pd.DataFrame, slots: int = SLOTS, reserve: int = RESERVE, min_ratio: float = 1.2,
+                   leaders: list[str] | None = None, leader_n: int = 2) -> pd.DataFrame:
+    """前 slots 名保留名額給量價最強的（漲幅 ≥ STRONG_PCT 且量比 ≥ min_ratio，依漲幅、量比排序取前 reserve 檔），
+    以及最強族群的領漲股（leaders：已依漲幅排好的代號，最多 leader_n 檔，不看量比）。
+    這些股票若沒進前 slots 名，就換掉前 slots 名裡分數最低、又不在保留名單的幾檔；換進來的理由標「族群領漲」或「量價最強」。"""
+    leaders = list(leaders or [])
+    if df.empty or (reserve <= 0 and not leaders) or len(df) <= slots:
         return df
     pct = pd.to_numeric(df["漲跌%"], errors="coerce").fillna(-99)
     ratio = pd.to_numeric(df["量比"], errors="coerce").fillna(0)
-    strong = df[(pct >= STRONG_PCT) & (ratio >= min_ratio)].assign(_p=pct, _r=ratio)
-    keep = list(strong.sort_values(["_p", "_r"], ascending=False).head(reserve).index)
+    codes = df["代號"].astype(str)
+    lead_idx = []
+    for c in leaders:
+        hit = list(df.index[codes == str(c)])
+        if hit and hit[0] not in lead_idx:
+            lead_idx.append(hit[0])
+    lead_idx = lead_idx[:max(0, int(leader_n))]
+    ok = (pct >= STRONG_PCT) & (ratio >= min_ratio)
+    # 不用 df[ok].assign(...)：沒有任何一檔達標時 df[ok] 是空表，pandas 會把整條 Series 的索引接過去，變成「全部都是量價最強」
+    strong_idx = list(pd.DataFrame({"_p": pct[ok], "_r": ratio[ok]}).sort_values(["_p", "_r"], ascending=False)
+                      .head(max(reserve, 0)).index)
+    keep = lead_idx + [i for i in strong_idx if i not in lead_idx]
+    if lead_idx:
+        keep = keep[:max(reserve, RESERVE_CAP)]
     head = list(df.index[:slots])
     missing = [i for i in keep if i not in head]
     if not missing:
@@ -154,19 +206,23 @@ def reserve_strong(df: pd.DataFrame, slots: int = SLOTS, reserve: int = RESERVE,
     out = df.loc[head + rest].copy()
     for i in moved:
         why = str(out.at[i, "理由"])
-        out.at[i, "理由"] = (why + "、" if why else "") + "量價最強"
+        out.at[i, "理由"] = (why + "、" if why else "") + ("族群領漲" if i in lead_idx else "量價最強")
     return out.reset_index(drop=True)
 
 
 def rank_picks(cands: list[Candidate], futures: dict[str, dict], top: int = 20,
-               min_ratio: float = 1.2, slots: int = SLOTS, reserve: int = RESERVE) -> pd.DataFrame:
+               min_ratio: float = 1.2, slots: int = SLOTS, reserve: int = RESERVE,
+               group_leaders: list[str] | None = None, conf: dict | None = None) -> pd.DataFrame:
+    conf = boost_conf(conf)
+    on = bool(conf.get("enabled", True))
+    lock_keep = on and bool(conf.get("lock_keep", True))
     rows = []
     for c in cands:
-        # 至少要有資金（量增或法人買）或題材，且當天沒有明顯下跌
-        has_money = (c.ratio or 0) >= min_ratio or (c.inst or 0) >= 1
+        # 至少要有資金（量增或法人買）或題材，且當天沒有明顯下跌；B：拉升族群裡的漲停（量小）也算有資金
+        has_money = (c.ratio or 0) >= min_ratio or (c.inst or 0) >= 1 or (lock_keep and c.limit_up and c.surge_n >= MIN_SURGE)
         if not (has_money or c.news_score > 0 or c.price_letter) or (c.pct is not None and c.pct < -1):
             continue
-        sc, why = score(c)
+        sc, why = score(c, conf)
         rows.append({
             "代號": c.code,
             "名稱": c.name,
@@ -185,7 +241,28 @@ def rank_picks(cands: list[Candidate], futures: dict[str, dict], top: int = 20,
     if df.empty:
         return df
     df = df.sort_values("分數", ascending=False).reset_index(drop=True)
-    return reserve_strong(df, slots, reserve, min_ratio).head(top).reset_index(drop=True)
+    leaders = list(group_leaders or []) if (on and conf.get("group_bonus", True)) else []
+    return reserve_strong(df, slots, reserve, min_ratio, leaders=leaders,
+                          leader_n=int(conf.get("reserve", 2))).head(top).reset_index(drop=True)
+
+
+def apply_group_surge(cands: list[Candidate], groups: list[dict], conf: dict | None = None) -> list[str]:
+    """把拉升族群（group_surge.detect／detect_pcts 的結果，已去重、檔數多的在前）標到候選股上，回傳領漲股代號。
+    只有「自己也漲 ≥ 門檻」的成員（group 裡 up＝True）才標 surge_n；同一檔在多個族群時取拉升檔數最多的。
+    領漲股＝最強族群（第一個）的成員，依漲幅、量比由高到低。關閉（enabled＝False）時什麼都不標、回傳空清單。"""
+    conf = boost_conf(conf)
+    if not conf.get("enabled", True):
+        return []
+    by_code = {c.code: c for c in cands}
+    leaders: list[str] = []
+    for gi, g in enumerate(groups):
+        up = [by_code[m["code"]] for m in g["members"] if m.get("up") and m["code"] in by_code]
+        for c in up:
+            if c.surge_n < g["n_up"]:
+                c.surge_n, c.surge_theme = g["n_up"], g["theme"]
+        if gi == 0 and up:
+            leaders = [c.code for c in sorted(up, key=lambda c: (-(c.pct or 0), -(c.ratio or 0)))]
+    return leaders
 
 
 def themes_of(themes: dict[str, list]) -> dict[str, list[str]]:
