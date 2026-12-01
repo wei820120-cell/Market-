@@ -1,0 +1,77 @@
+"""XQ 全球贏家「自選股」匯入檔：把選股組的強勢標的做成 CSV，早上在 XQ 匯入就能直接觀察。
+
+XQ 沒有讓外部程式寫入自選股的介面，所以做法是每天產生一份匯入檔、由選股機器人傳到手機／電腦，
+再到 XQ 的「自選股 → 修改商品 → 匯入（綠色箭頭）」選這個檔（步驟出自 CMoney 2023-11 的教學筆記，目前只有這一個來源）。
+檔案格式照那篇教學：單欄 CSV、沒有標題列、每行一檔「代號.TW」。
+
+還沒有查證的地方（第一次用請先試一份，不對就改 settings.yaml 的 xq_watchlist）：
+  - 上櫃股在 XQ 要寫 .TW 還是 .TWO：預設全部用 .TW（教學筆記整欄加 .TW）；
+  - 匯入是「加入」還是「取代」目前的清單：建議先在 XQ 建一個空清單專門放這個，每天重新匯入。
+"""
+from __future__ import annotations
+
+import re
+from collections.abc import Iterable
+from pathlib import Path
+
+DEFAULT_SUFFIX = ".TW"
+DEFAULT_TOP = 10
+_CODE = re.compile(r"[0-9]{4,6}[A-Z]?")   # 4 位數股票、5 位數 ETF、含字母的 ETF（例如 00981A）；其他一律略過
+
+
+def symbol(code, suffix: str = DEFAULT_SUFFIX, otc_suffix: str | None = None, market: str | None = None) -> str | None:
+    """「2330」→「2330.TW」；不像股票代號的回傳 None。上櫃股（market＝"otc"）可以另外指定後綴（otc_suffix）。"""
+    c = str(code).strip().upper()
+    if not _CODE.fullmatch(c):
+        return None
+    return c + (otc_suffix if market == "otc" and otc_suffix else suffix)
+
+
+def codes_from_picks(df, top: int = DEFAULT_TOP) -> list[str]:
+    """選股清單（DataFrame、欄位「代號」，已依分數排序）取前 top 檔；去掉重複、不是股票代號的。"""
+    if df is None or getattr(df, "empty", True) or "代號" not in df:
+        return []
+    limit = max(0, int(top))
+    out: list[str] = []
+    for c in df["代號"].tolist():
+        if len(out) >= limit:
+            break
+        c = str(c).strip().upper()
+        if _CODE.fullmatch(c) and c not in out:
+            out.append(c)
+    return out
+
+
+def watchlist_text(codes: Iterable[str], suffix: str = DEFAULT_SUFFIX, otc_suffix: str | None = None,
+                   listings: dict | None = None) -> str:
+    """每行一檔、換行用 CRLF（Windows 的 XQ 讀取最保險）；沒有標題列。
+
+    listings＝{代號: {"market": "tse"/"otc", ...}}（上市櫃清單）；有給 otc_suffix 時，上櫃股改用那個後綴。"""
+    listings = listings or {}
+    syms = []
+    for c in codes:
+        key = str(c).strip().upper()
+        market = (listings.get(key) or {}).get("market")
+        s = symbol(key, suffix, otc_suffix, market)
+        if s:
+            syms.append(s)
+    return "".join(s + "\r\n" for s in dict.fromkeys(syms))
+
+
+def write_watchlist(path, codes: Iterable[str], suffix: str = DEFAULT_SUFFIX, otc_suffix: str | None = None,
+                    listings: dict | None = None) -> Path | None:
+    """寫成匯入檔（只有 ASCII，不用煩惱 Big5／UTF-8）；沒有任何有效代號就不寫、回傳 None。"""
+    text = watchlist_text(codes, suffix, otc_suffix, listings)
+    if not text:
+        return None
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_bytes(text.encode("ascii"))
+    return p
+
+
+def caption(label: str, n: int, suffix: str = DEFAULT_SUFFIX, otc_suffix: str | None = None) -> str:
+    sfx = f"上市{suffix}、上櫃{otc_suffix}" if otc_suffix and otc_suffix != suffix else suffix
+    return (f"📥 XQ 自選股匯入檔｜{label}｜{n} 檔（代號後綴 {sfx}，每行一檔）\n"
+            "匯入：XQ 自選股 → 修改商品 → 匯入（綠色箭頭）→ 選這個檔。\n"
+            "建議先在 XQ 建一個空的清單專門放，每天重新匯入；上櫃股若找不到商品，改 settings.yaml 的 xq_watchlist.otc_suffix（例如 .TWO）。")
