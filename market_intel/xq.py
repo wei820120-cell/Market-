@@ -42,6 +42,31 @@ def codes_from_picks(df, top: int = DEFAULT_TOP) -> list[str]:
     return out
 
 
+def codes_from_report(text: str, top: int = DEFAULT_TOP) -> list[str]:
+    """盤後報告（reports/latest.md）「## 0. 今日強勢標的」表格裡的代號（表格已依分數排序）；離開第 0 節就停。"""
+    out: list[str] = []
+    in_section = False
+    limit = max(0, int(top))
+    for line in text.splitlines():
+        if line.startswith("## "):
+            if in_section:
+                break
+            in_section = line.startswith("## 0.")
+            continue
+        if not in_section or not line.startswith("|") or len(out) >= limit:
+            continue
+        first = line.strip().strip("|").split("|")[0].strip().upper()
+        if _CODE.fullmatch(first) and first not in out:
+            out.append(first)
+    return out
+
+
+def report_date(text: str) -> str | None:
+    """報告標題「# 盤後情報 2026-12-01」的日期；找不到回傳 None。"""
+    m = re.search(r"^# 盤後情報 (\d{4}-\d{2}-\d{2})", text, re.M)
+    return m.group(1) if m else None
+
+
 def watchlist_text(codes: Iterable[str], suffix: str = DEFAULT_SUFFIX, otc_suffix: str | None = None,
                    listings: dict | None = None) -> str:
     """每行一檔、換行用 CRLF（Windows 的 XQ 讀取最保險）；沒有標題列。

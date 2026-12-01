@@ -243,19 +243,67 @@ def cmd_daily(args) -> None:
         log.warning("盤後題材卡推播失敗：%s", e)
 
 
+def _xq_deliver(codes: list[str], label: str, tag: str, cfg: dict, listings: dict | None = None) -> bool:
+    """代號清單 → XQ 自選股匯入檔（CSV），用選股機器人傳出去；沒有有效代號就不送（回傳 False）。"""
+    suffix = str(cfg.get("suffix") or xq.DEFAULT_SUFFIX)
+    otc = str(cfg.get("otc_suffix") or "") or None
+    path = xq.write_watchlist(CACHE_DIR / "xq" / f"xq_picks_{tag}.csv", codes, suffix, otc, listings)
+    if path is None:
+        return False
+    notify.send_document(path, xq.caption(label, len(codes), suffix, otc), channel="picks")
+    return True
+
+
 def _send_xq_watchlist(picks_df: pd.DataFrame, label: str, tag: str, when: str, listings: dict | None = None) -> None:
     """選股組的強勢標的 → XQ 自選股匯入檔（CSV），用選股機器人傳出去。when＝after_close／first_intraday，
     對應 settings.yaml xq_watchlist 的開關；失敗只記警告，不影響選股推播。"""
     cfg = config.settings().get("xq_watchlist") or {}
     if not cfg.get("enabled", True) or not cfg.get(when, True):
         return
-    suffix = str(cfg.get("suffix") or xq.DEFAULT_SUFFIX)
-    otc = str(cfg.get("otc_suffix") or "") or None
     codes = xq.codes_from_picks(picks_df, int(cfg.get("top") or xq.DEFAULT_TOP))
-    path = xq.write_watchlist(CACHE_DIR / "xq" / f"xq_picks_{tag}.csv", codes, suffix, otc, listings)
-    if path is None:
+    _xq_deliver(codes, label, tag, cfg, listings)
+
+
+XQ_PRE_DEFAULT_TIME, XQ_PRE_END, XQ_PRE_MAX_AGE_DAYS = "08:50", "09:15", 4
+
+
+def cmd_xq(args) -> None:
+    """XQ 自選股匯入檔「盤前版」：用最近一份盤後報告（reports/latest.md）的強勢標的前 N 檔。
+    --auto：常駐監看用，平日到了 xq_watchlist.premarket_time（預設 08:50）、09:15 盤中版之前推一次（每天一次，標記在 state/xq/slots.json）；
+    --now：立刻推（不看時間與每天一次的限制，手動測試用）。"""
+    from .trade import paper
+    cfg = config.settings().get("xq_watchlist") or {}
+    now = now_tw()
+    today = f"{now:%Y-%m-%d}"
+    slots_path = research.ROOT / "state" / "xq" / "slots.json"
+    if not args.now:
+        if not (args.auto and cfg.get("enabled", True) and cfg.get("premarket", True) and paper.is_weekday(now)):
+            return
+        if not (str(cfg.get("premarket_time") or XQ_PRE_DEFAULT_TIME) <= f"{now:%H:%M}" < XQ_PRE_END):
+            return
+        try:
+            done = json.loads(slots_path.read_text(encoding="utf-8")) if slots_path.exists() else {}
+        except (OSError, ValueError):
+            done = {}
+        if done.get("premarket") == today:
+            return
+    report = REPORT_DIR / "latest.md"
+    text = report.read_text(encoding="utf-8") if report.exists() else ""
+    rdate = xq.report_date(text)
+    codes = xq.codes_from_report(text, int(cfg.get("top") or xq.DEFAULT_TOP))
+    stale = not rdate or (now.date() - datetime.strptime(rdate, "%Y-%m-%d").date()).days > XQ_PRE_MAX_AGE_DAYS
+    if stale or not codes:
+        log.info("XQ 盤前匯入檔：最近的盤後報告（%s）太舊或沒有強勢標的，不送", rdate)
+        if not args.now:   # 今天不用再試了
+            slots_path.parent.mkdir(parents=True, exist_ok=True)
+            slots_path.write_text(json.dumps({"premarket": today}), encoding="utf-8")
         return
-    notify.send_document(path, xq.caption(label, len(codes), suffix, otc), channel="picks")
+    otc = str(cfg.get("otc_suffix") or "")
+    ok = _xq_deliver(codes, f"盤前版（{rdate[5:]} 盤後強勢標的；09:15 起另有依盤中資金流入更新的一份）", f"{today.replace('-', '')}_pre",
+                     cfg, _listings() if otc else None)
+    if ok and not args.now:
+        slots_path.parent.mkdir(parents=True, exist_ok=True)
+        slots_path.write_text(json.dumps({"premarket": today}), encoding="utf-8")
 
 
 def daily_picks(day: pd.DataFrame, listings: dict, hist: dict, inst: pd.DataFrame, closes: dict,
@@ -3711,6 +3759,10 @@ def main(argv: list[str] | None = None) -> None:
     bk.add_argument("--eventgroup", action="store_true", help="事件族群進場規則：族群同日 ≥3 檔漲 ≥5% 後的補漲／追價，訊號品質、組合回測、低軌衛星個案")
     bk.add_argument("--speed", action="store_true", help="翻倍速度：不同風險／持倉數、不同起點，多久翻倍與回撤")
     bk.set_defaults(func=cmd_backtest)
+    xqp = sub.add_parser("xq", help="XQ 自選股匯入檔（盤前版：最近一份盤後報告的強勢標的）")
+    xqp.add_argument("--auto", action="store_true", help="常駐監看用：平日 08:50（xq_watchlist.premarket_time）到 09:15 之間推一次")
+    xqp.add_argument("--now", action="store_true", help="立刻推（不看時間與每天一次的限制）")
+    xqp.set_defaults(func=cmd_xq)
     tr = sub.add_parser("trade", help="進出場機器人（模擬）")
     tr.add_argument("--auto", action="store_true", help="常駐監看用：到時間才執行")
     tr.add_argument("--pre", action="store_true", help="立即推盤前計劃")
