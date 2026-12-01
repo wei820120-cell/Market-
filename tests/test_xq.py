@@ -182,3 +182,145 @@ def test_real_settings_enable_the_feature_with_documented_defaults():
     cfg = config.settings()["xq_watchlist"]
     assert cfg["enabled"] is True and cfg["after_close"] is True and cfg["first_intraday"] is True
     assert cfg["top"] == xq.DEFAULT_TOP and cfg["suffix"] == xq.DEFAULT_SUFFIX and cfg["otc_suffix"] is None
+
+
+# ---------- 盤前版：解析盤後報告、cli.cmd_xq ----------
+
+from datetime import datetime  # noqa: E402
+
+from market_intel import research  # noqa: E402
+from market_intel.utils import TW_TZ  # noqa: E402
+
+REPORT = """# 盤後情報 2026-12-01
+
+_產生時間 2026-12-01 04:29 (台北)_
+
+## 0. 今日強勢標的（資金流入＋題材＋漲價，附股票期貨／小型股票期貨）
+
+_分數＝量比×2…_
+
+| 代號 | 名稱 | 漲跌% | 量比 | 法人(億) | 族群 | 漲價 | 股票期貨 | 分數 | 理由 | 新聞 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 5283 | 禾聯碩 | 0.8 | 0.71 | -0.0 |  | 漲價信 | 無 | 15.4 | 題材、漲價、漲價信 | x |
+| 2413 | 環科 | 9.98 | 7.47 | 0.4 | 研究:環科（2413）題材與產業 |  | 無 | 12.1 | 量7.5倍 |  |
+| ABCD | 壞資料 | 1 | 1 | 1 |  |  | 無 | 1 | x |  |
+| 2330 | 台積電 | 1.63 | 0.72 | 108.1 | 研究:A、研究:B |  | 無 | 10.0 | x |  |
+| 5283 | 重複 | 0 | 0 | 0 |  |  | 無 | 1 | x |  |
+
+## 0b. 大跌日逆勢榜
+
+| 代號 | 名稱 |
+|---|---|
+| 9999 | 不該被讀到 |
+
+## 1. 台股族群資金流向
+
+| 族群 | 檔數 |
+|---|---|
+| 低軌衛星 | 8 |
+"""
+
+
+def test_codes_from_report_reads_only_section_0_in_order():
+    assert xq.codes_from_report(REPORT, 10) == ["5283", "2413", "2330"]       # 略過標題列、分隔列、壞代號、重複；不讀 0b 與其他節
+    assert xq.codes_from_report(REPORT, 2) == ["5283", "2413"]
+    assert xq.codes_from_report(REPORT, 0) == []
+    assert xq.codes_from_report("", 10) == [] and xq.codes_from_report("沒有第 0 節\n| 1234 | x |", 10) == []
+
+
+def test_report_date():
+    assert xq.report_date(REPORT) == "2026-12-01"
+    assert xq.report_date("沒有標題") is None
+
+
+def _setup_pre(monkeypatch, tmp_path, cfg=None, report=REPORT):
+    sent = []
+    (tmp_path / "reports").mkdir(exist_ok=True)
+    if report is not None:
+        (tmp_path / "reports" / "latest.md").write_text(report, encoding="utf-8")
+    monkeypatch.setattr(cli, "REPORT_DIR", tmp_path / "reports")
+    monkeypatch.setattr(cli, "CACHE_DIR", tmp_path / "cache")
+    monkeypatch.setattr(research, "ROOT", tmp_path)
+    monkeypatch.setattr(config, "settings", lambda: {"xq_watchlist": cfg or {}})
+    monkeypatch.setattr(notify, "send_document", lambda path, caption="", channel="market": sent.append((open(path, "rb").read(), caption, channel)))
+    return sent
+
+
+def _at(monkeypatch, y, m, d, hh, mm):
+    monkeypatch.setattr(cli, "now_tw", lambda: datetime(y, m, d, hh, mm, tzinfo=TW_TZ))
+
+
+def _args(**kw):
+    import argparse
+    return argparse.Namespace(**{"auto": False, "now": False, **kw})
+
+
+def test_premarket_sends_once_per_weekday_between_0850_and_0915(monkeypatch, tmp_path):
+    sent = _setup_pre(monkeypatch, tmp_path)
+    _at(monkeypatch, 2026, 12, 2, 8, 49)                      # 週三 08:49：還沒到
+    cli.cmd_xq(_args(auto=True))
+    assert sent == []
+    _at(monkeypatch, 2026, 12, 2, 8, 52)
+    cli.cmd_xq(_args(auto=True))
+    assert len(sent) == 1 and sent[0][0] == b"5283.TW\r\n2413.TW\r\n2330.TW\r\n" and sent[0][2] == "picks"
+    assert "盤前版" in sent[0][1] and "12-01" in sent[0][1] and "3 檔" in sent[0][1]
+    cli.cmd_xq(_args(auto=True))                              # 同一天第二次：不再送
+    assert len(sent) == 1
+    _at(monkeypatch, 2026, 12, 3, 9, 15)                      # 隔天 09:15：已經是盤中版的時間
+    cli.cmd_xq(_args(auto=True))
+    assert len(sent) == 1
+    _at(monkeypatch, 2026, 12, 3, 8, 55)                      # 隔天 08:55：送（用同一份報告，還沒超過 4 天）
+    cli.cmd_xq(_args(auto=True))
+    assert len(sent) == 2
+
+
+def test_premarket_skips_weekends_switches_and_requires_auto(monkeypatch, tmp_path):
+    sent = _setup_pre(monkeypatch, tmp_path)
+    _at(monkeypatch, 2026, 12, 5, 8, 55)                      # 週六
+    cli.cmd_xq(_args(auto=True))
+    _at(monkeypatch, 2026, 12, 2, 8, 55)
+    cli.cmd_xq(_args())                                       # 沒有 --auto 也沒有 --now：什麼都不做
+    assert sent == []
+    for cfg in ({"enabled": False}, {"premarket": False}):
+        sent = _setup_pre(monkeypatch, tmp_path, cfg)
+        cli.cmd_xq(_args(auto=True))
+        assert sent == []
+    sent = _setup_pre(monkeypatch, tmp_path, {"premarket_time": "09:00"})      # 自訂時間：08:55 還沒到
+    cli.cmd_xq(_args(auto=True))
+    assert sent == []
+
+
+def test_premarket_skips_stale_or_missing_reports_and_does_not_retry_all_morning(monkeypatch, tmp_path):
+    sent = _setup_pre(monkeypatch, tmp_path, report=REPORT.replace("2026-12-01", "2026-11-20"))
+    _at(monkeypatch, 2026, 12, 2, 8, 52)
+    cli.cmd_xq(_args(auto=True))
+    assert sent == []
+    assert (tmp_path / "state" / "xq" / "slots.json").exists()               # 今天標記為處理過，不會每 2 分鐘再試
+    cli.cmd_xq(_args(auto=True))
+    assert sent == []
+
+
+def test_premarket_now_ignores_time_and_does_not_mark(monkeypatch, tmp_path):
+    sent = _setup_pre(monkeypatch, tmp_path)
+    _at(monkeypatch, 2026, 12, 5, 20, 0)                      # 週六晚上也能手動送（報告 12/01，距今 4 天，還不算太舊）
+    cli.cmd_xq(_args(now=True))
+    assert len(sent) == 1
+    assert not (tmp_path / "state" / "xq" / "slots.json").exists()
+
+
+def test_premarket_uses_otc_suffix_with_listings(monkeypatch, tmp_path):
+    sent = _setup_pre(monkeypatch, tmp_path, {"otc_suffix": ".TWO"})
+    monkeypatch.setattr(cli, "_listings", lambda: {"5283": {"market": "otc"}, "2413": {"market": "tse"}})
+    _at(monkeypatch, 2026, 12, 2, 8, 52)
+    cli.cmd_xq(_args(auto=True))
+    assert sent[0][0] == b"5283.TWO\r\n2413.TW\r\n2330.TW\r\n"
+
+
+def test_xq_command_is_wired_into_the_watch_loop_and_parser(monkeypatch):
+    from pathlib import Path
+    wf = (Path(__file__).resolve().parent.parent / ".github" / "workflows" / "watch.yml").read_text(encoding="utf-8")
+    assert "python -m market_intel xq --auto" in wf
+    got = []
+    monkeypatch.setattr(cli, "cmd_xq", lambda a: got.append(a))
+    cli.main(["xq", "--auto"])
+    assert got and got[0].auto is True and got[0].now is False

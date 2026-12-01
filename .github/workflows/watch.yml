@@ -3,6 +3,7 @@
 #   - 追蹤的 Threads 帳號新貼文（含他們回覆的原貼文）：不推播；供應鏈換料、轉單只排求證研究，值得看的貼文放進 state/threads_inbox/ 讓研究員檢視
 #   - 新聞、漲價信 → 新聞機器人（假日也推）
 #   - 進出場機器人：你回報的成交（記帳、停損）；平日 08:30 盤前計劃、15:30 後盤後結算與出場提醒
+#   - 選股機器人：平日 08:50 的 XQ 自選股匯入檔（盤前版，用最近一份盤後報告的強勢標的；market_intel/xq.py）
 #   - 開發分支 research/pending 的研究（Claude 研究好的）→ 發布並推研究圖表
 #   - 你傳給研究機器人的指令：「研究 XXX」「題材 XXX」「族群 XXX」「目標價 XXX」
 #   - 資金流入題材的研究佇列、14:05／21:05 從新聞自動偵測新題材（需要 ANTHROPIC_API_KEY）
@@ -113,6 +114,7 @@ jobs:
             timeout 600 python -m market_intel news --push || echo "news 失敗"
             timeout 300 python -m market_intel macro || echo "macro 失敗"
             timeout 900 python -m market_intel trade --auto --commands || echo "trade 失敗"
+            timeout 120 python -m market_intel xq --auto || echo "xq 失敗"
             # Claude 研究好的題材放在開發分支，拿過來發布（同一份只發布一次）
             if git fetch -q origin "$RESEARCH_BRANCH" 2>/dev/null; then
               git checkout FETCH_HEAD -- research/pending 2>/dev/null && git reset -q research/pending || true

@@ -62,6 +62,24 @@ def is_locked(q) -> bool:
     return at_limit_up(q) and getattr(q, "ask", None) is None
 
 
+def _group_from_members(theme: str, members: list[dict], pct: float, min_n: int, min_share: float) -> dict | None:
+    """成分股（已有漲幅）→ 達標族群的描述；沒達標回 None。"""
+    if len(members) < min_n:
+        return None
+    need = max(min_n, math.ceil(min_share * len(members)))
+    for m in members:
+        m["up"] = m["pct"] >= pct
+    up = [m for m in members if m["up"]]
+    if len(up) < need:
+        return None
+    members.sort(key=lambda m: m["pct"], reverse=True)
+    return {"theme": theme, "n": len(members), "n_up": len(up), "need": need,
+            "n_locked": sum(m["locked"] for m in up),
+            "avg_up": sum(m["pct"] for m in up) / len(up), "members": members,
+            "up_codes": [m["code"] for m in up],
+            "level": 2 if len(up) >= BIG_LEVEL else 1}
+
+
 def detect(quotes: dict, themes: dict, pct: float = SURGE_PCT, min_n: int = MIN_STOCKS,
            min_share: float = MIN_SHARE) -> list[dict]:
     """目前達標的族群（已去重）。quotes＝{代號: Quote}，themes＝{族群: [代號]}。"""
@@ -74,20 +92,29 @@ def detect(quotes: dict, themes: dict, pct: float = SURGE_PCT, min_n: int = MIN_
                 continue
             members.append({"code": c, "name": q.name or c, "pct": float(q.change_pct), "price": float(q.price),
                             "locked": is_locked(q), "limit_up": at_limit_up(q)})
-        if len(members) < min_n:
-            continue
-        need = max(min_n, math.ceil(min_share * len(members)))
-        for m in members:
-            m["up"] = m["pct"] >= pct
-        up = [m for m in members if m["up"]]
-        if len(up) < need:
-            continue
-        members.sort(key=lambda m: m["pct"], reverse=True)
-        found.append({"theme": theme, "n": len(members), "n_up": len(up), "need": need,
-                      "n_locked": sum(m["locked"] for m in up),
-                      "avg_up": sum(m["pct"] for m in up) / len(up), "members": members,
-                      "up_codes": [m["code"] for m in up],
-                      "level": 2 if len(up) >= BIG_LEVEL else 1})
+        g = _group_from_members(theme, members, pct, min_n, min_share)
+        if g:
+            found.append(g)
+    return dedupe(found)
+
+
+def detect_pcts(pcts: dict, themes: dict, names: dict | None = None, pct: float = SURGE_PCT, min_n: int = MIN_STOCKS,
+                min_share: float = MIN_SHARE) -> list[dict]:
+    """同 detect，但只有漲幅（盤後選股、回測用）：pcts＝{代號: 漲幅%}。沒有報價就沒有鎖死資訊（locked 一律 False），
+    漲停用漲幅近似（≥ LOCK_PCT）。"""
+    names = names or {}
+    found = []
+    for theme, codes in themes.items():
+        members = []
+        for c in dict.fromkeys(str(c) for c in codes):
+            p = pcts.get(c)
+            if p is None or p != p:     # 沒資料或 NaN
+                continue
+            members.append({"code": c, "name": names.get(c, c), "pct": float(p), "price": None,
+                            "locked": False, "limit_up": float(p) >= LOCK_PCT})
+        g = _group_from_members(theme, members, pct, min_n, min_share)
+        if g:
+            found.append(g)
     return dedupe(found)
 
 

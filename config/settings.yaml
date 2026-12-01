@@ -62,13 +62,27 @@ premarket:                    # 開盤前環境：台指期夜盤、美股收盤
   vix_red: 30
   bull_night: 0.8             # 沒有黃紅燈、且夜盤漲幅達此值（或那指 +1.2%）時標示「隔夜偏多」
 
+picks:                        # 強勢標的（選股組）的評分設定；公式見 market_intel/analysis/picks.py 檔頭
+  group_boost:                # 族群加權（2026-12-01，使用者要求 A＋B）：同族群 ≥3 檔漲 ≥5% 時
+    enabled: true             # 總開關；關掉＝回到 11/27 的規則
+    group_bonus: true         # A：這組裡漲 ≥5% 的成員加 base＋step×(拉升檔數−3) 分（上限 max），前 5 名至少保留 reserve 個給最強族群的領漲股
+    lock_keep: true           # B：這組裡漲停（≥ lock_pct）的成員，量比至少當 lock_floor_ratio 算，也不會被量比門檻篩掉
+    base: 2.0
+    step: 0.5
+    max: 4.0
+    reserve: 2
+    lock_floor_ratio: 2.5
+    lock_pct: 9.4
+
 xq_watchlist:                 # XQ 全球贏家自選股匯入檔（market_intel/xq.py）：選股組的強勢標的做成 CSV 傳到選股機器人；XQ 沒有外部寫入介面，要在 XQ 自選股 → 修改商品 → 匯入選這個檔
   enabled: true
   after_close: true           # 盤後選股推播後附一份（隔天盤前觀察用）
   first_intraday: true        # 每天第一則盤中選股推播（約 09:15）後附一份
+  premarket: true             # 盤前版：平日 premarket_time 到 09:15 之間，用最近一份盤後報告的強勢標的附一份（常駐監看呼叫 xq --auto）
+  premarket_time: "08:50"
   top: 10                     # 最多放幾檔（照選股分數排序）
   suffix: ".TW"               # 每行「代號.TW」（教學筆記整欄用 .TW）
-  otc_suffix: null            # 上櫃股另外用的後綴；null＝同 suffix。上櫃股在 XQ 是否要 .TWO 還沒查證，匯入後找不到商品時填 ".TWO"
+  otc_suffix: null            # 上櫃股另外用的後綴；null＝同 suffix（XQ 官方論壇回覆：上市、上櫃商品都是 .TW、興櫃是 .TE）。2026-12-01 使用者實測含上櫃股的檔案匯入正常。萬一有檔找不到商品時才需要填
 
 futures_day:                  # 台指期日內順勢突破（@pingyunhuang 手法，筆記：knowledge/methods/）：盤面合格才叫你進場／加碼／出場，只發訊號不下單
   enabled: true

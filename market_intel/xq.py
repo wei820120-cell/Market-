@@ -4,9 +4,13 @@ XQ 沒有讓外部程式寫入自選股的介面，所以做法是每天產生�
 再到 XQ 的「自選股 → 修改商品 → 匯入（綠色箭頭）」選這個檔（步驟出自 CMoney 2023-11 的教學筆記，目前只有這一個來源）。
 檔案格式照那篇教學：單欄 CSV、沒有標題列、每行一檔「代號.TW」。
 
-還沒有查證的地方（第一次用請先試一份，不對就改 settings.yaml 的 xq_watchlist）：
-  - 上櫃股在 XQ 要寫 .TW 還是 .TWO：預設全部用 .TW（教學筆記整欄加 .TW）；
-  - 匯入是「加入」還是「取代」目前的清單：建議先在 XQ 建一個空清單專門放這個，每天重新匯入。
+代號後綴：XQ 官方論壇有一則回覆（搜尋結果摘要，沒能開原頁核對）寫上市、上櫃商品都是 .TW、興櫃是 .TE，
+2026-12-01 使用者實測：匯入含昇達科（3491）、穩懋（3105）等上櫃股的檔案，截圖裡名稱都正常顯示。
+所以預設全部用 .TW；萬一有檔匯入後找不到商品，才用 settings.yaml 的 xq_watchlist.otc_suffix 另外指定。
+
+匯入是「加入」：2026-12-01 使用者實測（匯入到原本就有股票的「看盤重點」清單），清單原有、檔案裡沒有的商品都還在，
+檔案裡已經在清單的（例如台積電）看起來沒有重複加。所以每天匯入會一直累積，昨天的標的不會自己消失；
+想每天只看當天的標的，請用專用清單、匯入前先把它清空。
 """
 from __future__ import annotations
 
@@ -42,6 +46,31 @@ def codes_from_picks(df, top: int = DEFAULT_TOP) -> list[str]:
     return out
 
 
+def codes_from_report(text: str, top: int = DEFAULT_TOP) -> list[str]:
+    """盤後報告（reports/latest.md）「## 0. 今日強勢標的」表格裡的代號（表格已依分數排序）；離開第 0 節就停。"""
+    out: list[str] = []
+    in_section = False
+    limit = max(0, int(top))
+    for line in text.splitlines():
+        if line.startswith("## "):
+            if in_section:
+                break
+            in_section = line.startswith("## 0.")
+            continue
+        if not in_section or not line.startswith("|") or len(out) >= limit:
+            continue
+        first = line.strip().strip("|").split("|")[0].strip().upper()
+        if _CODE.fullmatch(first) and first not in out:
+            out.append(first)
+    return out
+
+
+def report_date(text: str) -> str | None:
+    """報告標題「# 盤後情報 2026-12-01」的日期；找不到回傳 None。"""
+    m = re.search(r"^# 盤後情報 (\d{4}-\d{2}-\d{2})", text, re.M)
+    return m.group(1) if m else None
+
+
 def watchlist_text(codes: Iterable[str], suffix: str = DEFAULT_SUFFIX, otc_suffix: str | None = None,
                    listings: dict | None = None) -> str:
     """每行一檔、換行用 CRLF（Windows 的 XQ 讀取最保險）；沒有標題列。
@@ -74,4 +103,4 @@ def caption(label: str, n: int, suffix: str = DEFAULT_SUFFIX, otc_suffix: str | 
     sfx = f"上市{suffix}、上櫃{otc_suffix}" if otc_suffix and otc_suffix != suffix else suffix
     return (f"📥 XQ 自選股匯入檔｜{label}｜{n} 檔（代號後綴 {sfx}，每行一檔）\n"
             "匯入：XQ 自選股 → 修改商品 → 匯入（綠色箭頭）→ 選這個檔。\n"
-            "建議先在 XQ 建一個空的清單專門放，每天重新匯入；上櫃股若找不到商品，改 settings.yaml 的 xq_watchlist.otc_suffix（例如 .TWO）。")
+            "匯入是「加入」：不會清掉清單原有的股票，已在清單裡的會略過；想每天只看當天的標的，請用專用清單、匯入前先清空。上櫃股也寫 .TW（實測正常）。")
