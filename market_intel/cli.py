@@ -265,12 +265,12 @@ def _send_xq_watchlist(picks_df: pd.DataFrame, label: str, tag: str, when: str, 
     _xq_deliver(codes, label, tag, cfg, listings)
 
 
-XQ_PRE_DEFAULT_TIME, XQ_PRE_END, XQ_PRE_MAX_AGE_DAYS = "08:50", "09:15", 4
+XQ_PRE_DEFAULT_TIME, XQ_PRE_END, XQ_PRE_MAX_AGE_DAYS = "07:30", "09:15", 4
 
 
 def cmd_xq(args) -> None:
     """XQ 自選股匯入檔「盤前版」：用最近一份盤後報告（reports/latest.md）的強勢標的前 N 檔。
-    --auto：常駐監看用，平日到了 xq_watchlist.premarket_time（預設 08:50）、09:15 盤中版之前推一次（每天一次，標記在 state/xq/slots.json）；
+    --auto：常駐監看用，平日到了 xq_watchlist.premarket_time（預設 07:30）、09:15 盤中版之前推一次（每天一次，標記在 state/xq/slots.json）；
     --now：立刻推（不看時間與每天一次的限制，手動測試用）。"""
     from .trade import paper
     cfg = config.settings().get("xq_watchlist") or {}
@@ -3806,7 +3806,7 @@ def main(argv: list[str] | None = None) -> None:
     bk.add_argument("--speed", action="store_true", help="翻倍速度：不同風險／持倉數、不同起點，多久翻倍與回撤")
     bk.set_defaults(func=cmd_backtest)
     xqp = sub.add_parser("xq", help="XQ 自選股匯入檔（盤前版：最近一份盤後報告的強勢標的）")
-    xqp.add_argument("--auto", action="store_true", help="常駐監看用：平日 08:50（xq_watchlist.premarket_time）到 09:15 之間推一次")
+    xqp.add_argument("--auto", action="store_true", help="常駐監看用：平日 07:30（xq_watchlist.premarket_time）到 09:15 之間推一次")
     xqp.add_argument("--now", action="store_true", help="立刻推（不看時間與每天一次的限制）")
     xqp.set_defaults(func=cmd_xq)
     tr = sub.add_parser("trade", help="進出場機器人（模擬）")
