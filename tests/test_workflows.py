@@ -47,8 +47,13 @@ def test_cron_runs_after_the_institutional_data_is_published():
     cron = load("daily-report.yml")[True]["schedule"][0]["cron"]
     minute, hour = cron.split()[:2]
     taipei = (int(hour) + 8) * 60 + int(minute)
-    assert taipei >= 16 * 60 + 30                  # 三大法人 16:15 左右才公布；更早跑（10 月 15:49～16:08 開跑的）法人日期都是前一天
+    assert taipei >= 16 * 60 + 30                  # 收盤後留一段資料整理的時間；三大法人更晚才公布，daily 開跑後會等（見 test_daily_institutional）
     assert cron.split()[4] == "1-5"
+
+
+def test_daily_report_job_timeout_covers_waiting_for_institutional_data():
+    job = next(iter(load("daily-report.yml")["jobs"].values()))
+    assert job["timeout-minutes"] >= 90                    # 等三大法人最多 60 分鐘，再加報告本身約 5～25 分鐘
 
 
 def test_daily_report_steps_after_the_gate_are_all_guarded():

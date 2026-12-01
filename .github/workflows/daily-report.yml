@@ -4,7 +4,7 @@ name: daily-report
 
 on:
   schedule:
-    - cron: "35 8 * * 1-5"   # 台北時間 16:35（UTC 08:35），週一到週五。三大法人 16:15 左右才公布，早於這個時間跑會拿到前一天的法人資料（10 月準時跑的幾天，15:49～16:08 開跑的法人日期都是前一天）
+    - cron: "35 8 * * 1-5"   # 台北時間 16:35（UTC 08:35），週一到週五。三大法人收盤後要一段時間才公布（10 月 15:49～16:08 開跑的報告拿到前一天的，12/1 17:09 還沒公布今天的），daily 會等到公布（最多 60 分鐘，settings.yaml 的 daily.inst_wait）
   workflow_dispatch:
 
 permissions:
@@ -18,7 +18,7 @@ concurrency:
 jobs:
   report:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 100          # 含等三大法人公布（最多 60 分鐘）
     steps:
       - uses: actions/checkout@v4
       # GitHub 排程這段時間常拖到隔天凌晨才跑（11/30 的拖到 04:28），watch.yml 的常駐監看會在 16:35 後檢查、沒起來就補啟動；

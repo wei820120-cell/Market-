@@ -118,6 +118,45 @@ def compute_targets(listings: dict[str, dict], valuation: pd.DataFrame | None = 
 
 # ---------------------------------------------------------------- daily
 
+INST_WAIT_DEFAULTS = {"max_minutes": 60, "until": "19:00", "poll_seconds": 150}
+
+
+def _market_date(day):
+    """日行情（tw_daily.fetch_day_all）的資料日期；沒有或讀不懂就回傳 None。"""
+    raw = str(getattr(day, "attrs", {}).get("date") or "")
+    try:
+        return datetime.strptime(raw[:10], "%Y-%m-%d").date()
+    except ValueError:
+        return None
+
+
+def _inst_is_fresh(day, inst_date) -> bool:
+    """三大法人是不是當天的：有資料，而且和日行情的資料日期一致（行情日期讀不到就當作是）。"""
+    md = _market_date(day)
+    return bool(inst_date) and (md is None or md == inst_date)
+
+
+def _institutional_when_ready(day, sleep=time.sleep):
+    """三大法人要收盤後一段時間才公布：10 月 15:49～16:08 開跑的盤後報告拿到前一天的，16:14 之後的才是當天的；12/1 17:09 還沒公布今天的。
+    今天是交易日（行情資料日期＝今天）但抓到的是前一天時，每 poll_seconds 秒重抓一次，最多等 max_minutes 分鐘、最晚到 until（台北時間），
+    等到就用；等不到就回傳前一天的（呼叫端用 _inst_is_fresh 判斷，不是當天的就不計入選股分數）。休市日、行情日期不是今天（行情還沒更新或讀不到）不等。
+    設定在 settings.yaml 的 daily.inst_wait（max_minutes 設 0＝不等）。"""
+    conf = {**INST_WAIT_DEFAULTS, **((config.settings().get("daily") or {}).get("inst_wait") or {})}
+    inst_date, inst = tw_daily.fetch_latest_institutional()
+    today = now_tw().date()
+    if _market_date(day) != today or inst_date == today or int(conf["max_minutes"]) <= 0:
+        return inst_date, inst
+    t0 = time.monotonic()
+    while f"{now_tw():%H:%M}" < str(conf["until"]) and time.monotonic() - t0 < int(conf["max_minutes"]) * 60:
+        log.info("三大法人（%s）還沒公布（目前最新是 %s），%s 秒後再抓", today, inst_date, conf["poll_seconds"])
+        sleep(int(conf["poll_seconds"]))
+        inst_date, inst = tw_daily.fetch_latest_institutional()
+        if inst_date == today:
+            log.info("三大法人已公布，等了 %.0f 分鐘", (time.monotonic() - t0) / 60)
+            break
+    return inst_date, inst
+
+
 def cmd_daily(args) -> None:
     ensure_dirs()
     today = now_tw()
@@ -142,8 +181,11 @@ def cmd_daily(args) -> None:
 
     # 3. 三大法人
     log.info("抓取三大法人買賣超…")
-    inst_date, inst = tw_daily.fetch_latest_institutional()
+    inst_date, inst = _institutional_when_ready(day)
+    inst_fresh = _inst_is_fresh(day, inst_date)
     sections.append(f"\n## 3. 三大法人買賣超（上市，{inst_date or '無資料'}）\n")
+    if inst_date and not inst_fresh:
+        sections.append(f"_今天（{_market_date(day):%Y-%m-%d}）的三大法人還沒公布，以下是 {inst_date} 的資料；選股分數沒有計入法人買超。_\n")
     sections.append("### 依族群加總\n")
     inst_theme = sector_flow.institutional_by_theme(inst, closes, themes_tw)
     sections.append(md_table(inst_theme))
@@ -207,7 +249,7 @@ def cmd_daily(args) -> None:
 
     # 0. 強勢標的（放在報告最前面）
     log.info("計算強勢標的…")
-    picks_df = daily_picks(day, listings, hist, inst, closes, theme_df, themes_tw, ranked)
+    picks_df = daily_picks(day, listings, hist, inst if inst_fresh else None, closes, theme_df, themes_tw, ranked)   # 前一天的法人不算進分數
     weak_md = ""
     try:  # 大盤大跌的日子：多列一節「逆勢榜」（只列名單供觀察，不影響上面的分數）
         weak_md = weak_day_markdown(day, _index_pct(), hist, inst, closes, themes_tw)

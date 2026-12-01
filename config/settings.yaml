@@ -62,6 +62,12 @@ premarket:                    # 開盤前環境：台指期夜盤、美股收盤
   vix_red: 30
   bull_night: 0.8             # 沒有黃紅燈、且夜盤漲幅達此值（或那指 +1.2%）時標示「隔夜偏多」
 
+daily:                        # 盤後報告（.github/workflows/daily-report.yml，16:35 起由常駐監看補啟動）
+  inst_wait:                  # 三大法人要收盤後一段時間才公布（12/1 17:09 還沒公布今天的）：今天是交易日但抓到前一天的，就等
+    max_minutes: 60           # 最多等幾分鐘；0＝不等，直接出名單（法人沒公布就不計入選股分數）
+    until: "19:00"            # 最晚等到幾點（台北時間）
+    poll_seconds: 150
+
 picks:                        # 強勢標的（選股組）的評分設定；公式見 market_intel/analysis/picks.py 檔頭
   group_boost:                # 族群加權（2026-12-01，使用者要求 A＋B）：同族群 ≥3 檔漲 ≥5% 時
     enabled: true             # 總開關；關掉＝回到 11/27 的規則
