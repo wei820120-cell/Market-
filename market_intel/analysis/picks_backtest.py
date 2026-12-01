@@ -81,7 +81,8 @@ def run(frames: dict[str, pd.DataFrame], themes: dict[str, list], variants: dict
             leaders = picks.apply_group_surge(cands, groups, conf)
             by_code = {c.code: c for c in cands}
             df = picks.rank_picks(cands, {}, min_ratio=min_ratio, group_leaders=leaders, conf=conf)
-            picked[name] = {n: [(code, by_code[code].surge_theme) for code in df["代號"].head(n)] for n in top_ns}
+            codes = list(df["代號"]) if not df.empty else []       # 整天沒有任何候選時 rank_picks 回傳沒有欄位的空表
+            picked[name] = {n: [(code, by_code[code].surge_theme) for code in codes[:n]] for n in top_ns}
         for name, by_n in picked.items():
             for n, lst in by_n.items():
                 base_set = {c for c, _ in picked[BASE][n]} if BASE in picked else set()
@@ -121,7 +122,8 @@ def _tables(pk: pd.DataFrame, variants: dict, top_ns, horizons, bench: dict) -> 
             added = s[s["added"]]
             ba = pk[(pk["variant"] == BASE) & (pk["n"] == n)]
             keys = set(zip(s["date"], s["code"]))
-            dropped = ba[[(d, c) not in keys for d, c in zip(ba["date"], ba["code"])]]
+            gone = pd.Series([(d, c) not in keys for d, c in zip(ba["date"], ba["code"])], index=ba.index, dtype=bool)
+            dropped = ba[gone]                       # 不能用 list 當篩選：ba 是空表時 ba[[]] 會變成「選 0 個欄位」
             ab, db = added[added["buyable"]], dropped[dropped["buyable"]]
             delta.append({"名單": name, "前幾名": n, "加進來的筆數": len(added), "被換掉的筆數": len(dropped),
                           **{f"加進來｜買得到｜{h}日%": v for h, v in zip(horizons, _mean_cols(ab, horizons).values())},

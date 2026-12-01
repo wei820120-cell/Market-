@@ -243,12 +243,12 @@ def test_real_settings_group_boost_matches_the_code_defaults():
 
 # ---------------------------------------------------------------- 回測（合成資料）
 
-def synthetic_frames(n=140, seed=3):
+def synthetic_frames(n=140, seed=3, jumps=True):
     import numpy as np
     rng = np.random.default_rng(seed)
     idx = pd.date_range("2025-01-01", periods=n, freq="B")
     codes = LEO_CODES + [f"20{i:02d}" for i in range(1, 25)]
-    jump_days = (60, 61, 100)                   # 族群整組拉升的日子（連續兩天＋單獨一天）
+    jump_days = (60, 61, 100) if jumps else ()  # 族群整組拉升的日子（連續兩天＋單獨一天）
     close, open_, vol = {}, {}, {}
     for k, c in enumerate(codes):
         r = rng.normal(0.0005, 0.01, n)
@@ -308,3 +308,22 @@ def test_backtest_picksgroup_command_writes_report_and_json(tmp_path, monkeypatc
     monkeypatch.setattr(cli.yahoo, "fetch_chart", lambda *a, **k: (pd.DataFrame(), None))
     cli.main(["backtest", "--picksgroup", "--range", "1y"])
     assert got == ["1y"]
+
+
+def test_picks_group_backtest_survives_days_without_any_candidate():
+    """量能都沒放大的日子 rank_picks 回傳沒有欄位的空表（GitHub 上第一次跑就是這樣掛掉的：KeyError '代號'）；
+    現行規則整段期間都沒有候選時，『被換掉的』比較也不能因為空表而出錯。"""
+    from market_intel.analysis import picks_backtest
+    fr = synthetic_frames()
+    fr["volume"] = fr["volume"] * 0 + 3_000_000.0          # 全部股票每天成交量一樣 → 量比＝1 <1.2，現行規則沒有任何候選
+    res = picks_backtest.run(fr, THEMES)
+    pk = res["picks"]
+    assert not (pk["variant"] == picks_backtest.BASE).any()                              # 現行規則一檔都沒選
+    assert set(pk["variant"]) == {"B：族群內漲停不被量比篩掉", "A＋B"}                      # 只有 B 能在量比不夠時把族群內漲停放進來
+    assert res["days"].shape[0] >= 1 and not res["summary"].empty and not res["delta"].empty
+    md = picks_backtest.markdown(res, "2y", "2026-12-01 12:00", cli._md_table)
+    assert "## 名單比較" in md
+    quiet = picks_backtest.run(synthetic_frames(jumps=False) | {"volume": synthetic_frames(jumps=False)["volume"] * 0 + 3_000_000.0}, THEMES)
+    assert quiet["picks"].empty and quiet["summary"].empty and quiet["days"].empty         # 完全沒有候選、也沒有族群拉升
+    md = picks_backtest.markdown(quiet, "2y", "2026-12-01 12:00", cli._md_table)
+    assert "沒有資料。" in md and "評估天數 0" in md

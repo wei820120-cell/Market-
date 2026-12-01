@@ -2,6 +2,7 @@
 # 用日 K 重現盤後排名（量能＋族群資金流入＋族群加權），比較加權前後的前 5／前 10 名，以及被加進來／被換掉的股票隔天開盤買進後 1／3／5 日報酬。
 # Yahoo 日 K 在雲端沙盒抓不到，所以在 GitHub 上跑，結果 commit 回去（research/picks_group_backtest.md，也印在日誌裡）。
 # 手動執行（workflow_dispatch，只在預設分支）；開發分支改這個檔時也會跑一次（push 觸發，方便檢查）。
+# 第二版（2026-12-01 14:2x）：第一版在『整天沒有候選股』的日子掛掉（KeyError '代號'），已修。
 name: picks-group-backtest
 on:
   workflow_dispatch:
