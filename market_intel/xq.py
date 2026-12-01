@@ -8,8 +8,9 @@ XQ 沒有讓外部程式寫入自選股的介面，所以做法是每天產生�
 2026-12-01 使用者實測：匯入含昇達科（3491）、穩懋（3105）等上櫃股的檔案，截圖裡名稱都正常顯示。
 所以預設全部用 .TW；萬一有檔匯入後找不到商品，才用 settings.yaml 的 xq_watchlist.otc_suffix 另外指定。
 
-還沒有查證的地方（第一次用請先試一份，不對就改 settings.yaml 的 xq_watchlist）：
-  - 匯入是「加入」還是「取代」目前的清單：建議先在 XQ 建一個空清單專門放這個，每天重新匯入。
+匯入是「加入」：2026-12-01 使用者實測（匯入到原本就有股票的「看盤重點」清單），清單原有、檔案裡沒有的商品都還在，
+檔案裡已經在清單的（例如台積電）看起來沒有重複加。所以每天匯入會一直累積，昨天的標的不會自己消失；
+想每天只看當天的標的，請用專用清單、匯入前先把它清空。
 """
 from __future__ import annotations
 
@@ -102,4 +103,4 @@ def caption(label: str, n: int, suffix: str = DEFAULT_SUFFIX, otc_suffix: str | 
     sfx = f"上市{suffix}、上櫃{otc_suffix}" if otc_suffix and otc_suffix != suffix else suffix
     return (f"📥 XQ 自選股匯入檔｜{label}｜{n} 檔（代號後綴 {sfx}，每行一檔）\n"
             "匯入：XQ 自選股 → 修改商品 → 匯入（綠色箭頭）→ 選這個檔。\n"
-            "建議先在 XQ 建一個空的清單專門放，每天重新匯入；上櫃股也寫 .TW，若有檔匯入後找不到商品，再改 settings.yaml 的 xq_watchlist.otc_suffix。")
+            "匯入是「加入」：不會清掉清單原有的股票，已在清單裡的會略過；想每天只看當天的標的，請用專用清單、匯入前先清空。上櫃股也寫 .TW（實測正常）。")

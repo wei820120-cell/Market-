@@ -5,7 +5,7 @@
 ; 說明與使用步驟：README.md
 ; 熱鍵：Ctrl+Alt+R 開始／結束錄製　Ctrl+Alt+F 錄製中手動插入「選檔」步驟
 ;       Ctrl+Alt+I 匯入最新的檔案　Ctrl+Alt+T 看錄到的步驟　Ctrl+Alt+Q 結束小幫手
-; 注意：這個程式沒有在 XQ 上實測過；第一次請在休市時段試，並先確認 XQ 的清單是專門放選股用的空清單。
+; 注意：這個程式沒有在 XQ 上實測過；第一次請在休市時段試，並先確認 XQ 的清單是專門放選股用的清單（匯入是「加入」，不會清掉原有的）。
 
 CoordMode("Mouse", "Screen")
 SetTitleMatchMode(2)           ; 視窗標題「包含」比對
