@@ -178,3 +178,97 @@ def test_ensure_daily_is_called_in_every_watch_loop_round():
     loop = script[script.index("while ["):]
     assert re.search(r"^\s+ensure_realtime\n\s+ensure_night\n\s+ensure_daily\n", loop, re.M)
     assert "workflow: daily-report" not in script and load("watch.yml")["permissions"].get("actions") == "write"
+
+
+# ---------------------------------------------------------------- watch.yml 的 ensure_realtime、realtime.yml 開頭的排程檢查
+
+def run_ensure_realtime(tmp_path, dow: int, hm: str, runs_today: int, ref: str = "main") -> tuple[list[str], str]:
+    """回傳 (ensure_realtime 呼叫的 gh workflow 指令, 傳給 gh run list 的參數)。dow＝星期幾（1～7）、hm＝台北時間 HHMM、runs_today＝『今天』的 realtime 執行數。"""
+    script = subst(script_of("watch.yml", "監看（約"), **{"default_branch": "main", "inputs.minutes": "345"})
+    prefix = script[:script.index("end=$((")]
+    log = tmp_path / "gh.log"
+    runlog = tmp_path / "run_args.log"
+    log.write_text("", encoding="utf-8")
+    runlog.write_text("", encoding="utf-8")
+    stubs = f'''
+git() {{ :; }}
+date() {{
+  case "$*" in
+    "+%u") echo "{dow}" ;;
+    "+%H%M") echo "{hm}" ;;
+    "+%F") echo "2026-12-02" ;;
+    *) command date "$@" ;;
+  esac
+}}
+gh() {{
+  if [ "$1" = "run" ]; then echo "$*" >> "{runlog}"; echo "{runs_today}"; return 0; fi
+  echo "$*" >> "{log}"
+}}
+export GITHUB_REF_NAME="{ref}"
+'''
+    r = subprocess.run(["bash", "-c", stubs + prefix + "\nensure_realtime\n"], cwd=tmp_path, text=True, capture_output=True)
+    assert r.returncode == 0, r.stderr
+    cmds = [line for line in log.read_text(encoding="utf-8").splitlines() if line]
+    return cmds, runlog.read_text(encoding="utf-8")
+
+
+def test_ensure_realtime_dispatches_on_weekday_mornings_without_a_run_today(tmp_path):
+    assert run_ensure_realtime(tmp_path, 3, "0840", 0)[0] == ["workflow run realtime.yml --ref main"]
+    assert run_ensure_realtime(tmp_path, 5, "1320", 0)[0] == ["workflow run realtime.yml --ref main"]
+
+
+def test_ensure_realtime_counts_only_runs_created_since_0800_taipei(tmp_path):
+    _, args = run_ensure_realtime(tmp_path, 3, "0840", 0)
+    assert "2026-12-02T00:00:00Z" in args          # 08:00 +0800 ＝ 00:00Z；昨天排程拖到 00:31 才跑的那一場不能算今天的
+    assert "2026-12-01T16:00:00Z" not in args       # 以前用 00:00 起算（＝前一天 16:00Z），會把那一場算進去而擋住補啟動
+
+
+def test_ensure_realtime_stays_quiet_when_early_late_already_ran_or_not_a_weekday(tmp_path):
+    assert run_ensure_realtime(tmp_path, 3, "0835", 0)[0] == []                # 還沒到 08:36
+    assert run_ensure_realtime(tmp_path, 3, "1321", 0)[0] == []                # 過了 13:20
+    assert run_ensure_realtime(tmp_path, 3, "0840", 1)[0] == []                # 今天已經有執行
+    assert run_ensure_realtime(tmp_path, 6, "0840", 0)[0] == []                # 週六
+    assert run_ensure_realtime(tmp_path, 3, "0840", 0, ref="claude/funny-goodall-fft1u6")[0] == []   # 只在預設分支補啟動
+
+
+def run_realtime_gate(tmp_path, event: str, hm: str) -> str:
+    """回傳 realtime.yml 開頭的排程檢查寫進 GITHUB_OUTPUT 的 skip 值（沒寫＝不略過，回傳 false）。"""
+    script = subst(script_of("realtime.yml", "排程補跑檢查"), **{"github.event_name": event})
+    out = tmp_path / "out.txt"
+    out.write_text("", encoding="utf-8")
+    stubs = f'''
+date() {{
+  case "$*" in
+    "+%H%M") echo "{hm}" ;;
+    *) command date "$@" ;;
+  esac
+}}
+'''
+    r = subprocess.run(["bash", "-e", "-c", stubs + script], cwd=tmp_path, env={**os.environ, "GITHUB_OUTPUT": str(out)}, text=True, capture_output=True)
+    assert r.returncode == 0, r.stderr
+    return "true" if "skip=true" in out.read_text(encoding="utf-8") else "false"
+
+
+def test_realtime_gate_skips_schedules_that_arrive_after_the_close_or_before_0800(tmp_path):
+    assert run_realtime_gate(tmp_path, "schedule", "0031") == "true"           # 2026-12-02：前一天的排程拖到半夜才跑，會空轉到逾時
+    assert run_realtime_gate(tmp_path, "schedule", "0759") == "true"
+    assert run_realtime_gate(tmp_path, "schedule", "1335") == "true"
+    assert run_realtime_gate(tmp_path, "schedule", "1653") == "true"           # 2026-11-30：拖到下午四點多才跑
+    assert run_realtime_gate(tmp_path, "schedule", "0800") == "false"
+    assert run_realtime_gate(tmp_path, "schedule", "0835") == "false"          # 準時的排程
+    assert run_realtime_gate(tmp_path, "schedule", "1334") == "false"
+
+
+def test_realtime_gate_never_blocks_manual_runs(tmp_path):
+    for hm in ("0031", "0840", "1500"):
+        assert run_realtime_gate(tmp_path, "workflow_dispatch", hm) == "false"
+
+
+def test_realtime_steps_after_the_gate_are_all_guarded():
+    st = steps("realtime.yml")
+    names = [s.get("name") or s.get("uses") or "" for s in st]
+    gi = names.index(next(n for n in names if "排程補跑檢查" in n))
+    assert st[gi]["id"] == "gate"
+    for s in st[gi + 1:]:
+        assert "steps.gate.outputs.skip" in str(s.get("if")), s
+

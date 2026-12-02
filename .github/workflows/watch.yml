@@ -77,12 +77,13 @@ jobs:
             git reset -q --hard "origin/${GITHUB_REF_NAME}"   # 一直衝突就放棄這次記錄，避免卡住
           }
           # 盤中監控（選股組推播）的保險：平日 08:36–13:20 若今天還沒有 realtime 的執行，就補啟動
+          # 「今天」從 08:00 起算：GitHub 排程有時拖到前一天晚上、半夜 00:31 才跑（2026-12-02），那一場在 06:01 逾時取消，卻會被當成今天的執行而擋住補啟動
           ensure_realtime() {
             [ "${GITHUB_REF_NAME}" = "${{ github.event.repository.default_branch }}" ] || return 0
             local dow hm since n
             dow=$(TZ=Asia/Taipei date +%u); hm=$((10#$(TZ=Asia/Taipei date +%H%M)))
             [ "$dow" -le 5 ] && [ "$hm" -ge 836 ] && [ "$hm" -le 1320 ] || return 0
-            since=$(date -u -d "$(TZ=Asia/Taipei date +%F) 00:00 +0800" +%Y-%m-%dT%H:%M:%SZ)
+            since=$(date -u -d "$(TZ=Asia/Taipei date +%F) 08:00 +0800" +%Y-%m-%dT%H:%M:%SZ)
             n=$(gh run list --workflow realtime.yml --limit 20 --json createdAt -q "[.[] | select(.createdAt >= \"$since\")] | length" 2>/dev/null) || return 0
             if [ "$n" = "0" ]; then
               echo "今天還沒有 realtime 的執行，補啟動"
