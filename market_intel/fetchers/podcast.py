@@ -287,6 +287,69 @@ def transcript_text(ep: Episode, paras: list[tuple[float, str]]) -> str:
     return "\n".join(head + [f"[{mmss(t)}] {text}" for t, text in paras]) + "\n"
 
 
+# ---------------------------------------------------------------- 引用的報告與資料（2026-12-02 使用者：股癌引用的報告要主動去抓、把該抓的資料搜集起來）
+# 他講到「某某研究機構寫了一份報告」「NVIDIA 新聞編輯室放出…」「FCC 批准…」「X 上馬斯克回…」時，原始資料才是該蒐集的；
+# 以前的管線只把「提到公司的段落」放進待檢視清單，引用了什麼資料沒人去抓。這裡先把引用抽出來（偵測＋出處類型），研究員再去找原文。
+# 語音轉文字會有同音錯字（SemiAnalysis → 生命analysis），詞表要把常見錯字一起放進去。
+REF_ISSUERS = {
+    "研調／券商報告": r"SemiAnalysis|Semi\s?analysis|生命\s?analysis|集邦|TrendForce|IDC|Gartner|Counterpoint|Omdia|Yole|Bernstein|Morgan Stanley|Goldman|JPMorgan|UBS|"
+                   r"Citi(?:group)?|Barclays|Jefferies|摩根士丹利|大摩|小摩|摩根大通|高盛|瑞銀|花旗|美林|野村|麥格理|里昂|券商|外資|研調|分析機構|分析師",
+    "官方貼文／財報": r"新聞編輯室|Newsroom|部落格|新聞稿|白皮書|論文|Earnings Call|電話會議|財報|法說|10-K|10-Q|8-K|CFO|財務長",
+    "政策法規": r"FCC|BIS|SEC|FTC|DOJ|商務部|行政命令|新禁令|出口管制",
+    "媒體報導": r"The Information|Bloomberg|彭博|Reuters|路透|WSJ|華爾街日報|金融時報|CNBC|Axios|TechCrunch|DigiTimes|工商時報|經濟日報",
+    "社群貼文": r"X\s?上|推特|Twitter|迴文|回文|Threads|Reddit",
+}
+# 每一類要搭配的「文件」字眼：只有點名機構還不夠（外資、券商、財報幾乎每段都會提），要在附近看到他在講一份報告、一則公告或一篇貼文
+REF_DOC = {
+    "研調／券商報告": r"報告|研究報告|預估|預測|調查|下修|上修|目標價|寫了|寫到|寫說|研究指出",
+    "官方貼文／財報": r"放出|發出|公布|揭露|寫到|提到|指出|說|表示|稱|電話會議|財報",
+    "政策法規": r"調查|批准|核准|規則|禁令|限制|公告|新制|規定|決定|宣布|修改|封殺",
+    "媒體報導": r"報導|報道|指出|寫到|獨家|消息|說",
+    "社群貼文": r"說|表示|提到|回|寫|貼文|發文|轉",
+}
+REF_GENERIC = {"外資", "券商", "研調", "分析師", "分析機構", "財報", "法說", "電話會議", "CFO", "財務長", "論文"}      # 泛稱：很多段落都會提，要有具體名稱或「報告」才算
+REF_STRONG = re.compile(r"一份|這份|那份|某份|新的|最新的|最近|寫出來|寫到|發了|放出|公布|揭露|兩天前|昨天|今天")
+ENTITY = re.compile(r"[A-Z]{3,}[A-Za-z0-9]*|[A-Z][a-z]{3,}|[一-鿿]{2,4}(?:公司|集團|科技|電子)")
+
+
+FIN_WORDS = re.compile(r"價|營收|訂單|算力|股|財報|產能|需求|漲|跌|晶片|供應|伺服器|資本支出|CapEx|出貨")
+
+
+def extract_refs(paras: list[tuple[float, str]], limit: int = 12, window: int = 90) -> list[dict]:
+    """逐字稿 → 他引用的報告／資料清單：[{t（mm:ss）, kind（出處類型）, who（點名的機構）, score, context}]，具體的排前面。
+    同一個段落同一種出處只留得分最高的一筆（至少 3 分）。得分：點名機構 1＋點名的是具體名稱（不是外資、財報這種泛稱）1；
+    附近有該類的「文件」字眼 +2（寫了報告、放出、批准、禁令…）；最近／一份／新的 +1；有數字 +1。
+    泛稱要在附近看到具體的公司或機構名稱、而且在講報告或公告才算；社群貼文還要在講價格、營收、訂單這類市場字眼（他回聽眾信說的「他在 X 上發文」不算）。"""
+    out: list[dict] = []
+    for t, text in paras:
+        for kind, pat in REF_ISSUERS.items():
+            best = None
+            for m in re.finditer(pat, text):
+                ctx = text[max(0, m.start() - window):m.end() + window].replace("\n", " ")
+                generic = m.group(0) in REF_GENERIC
+                doc = bool(re.search(REF_DOC[kind], ctx))
+                if generic and not (ENTITY.search(ctx) and re.search(r"報告|公告|電話會議|Earnings|寫|報導|預估", ctx)):
+                    continue
+                if kind == "社群貼文" and not FIN_WORDS.search(ctx):
+                    continue
+                score = 1 + (0 if generic else 1) + (2 if doc else 0) + (1 if REF_STRONG.search(ctx) else 0) + (1 if re.search(r"\d", ctx) else 0)
+                if best is None or score > best[0]:
+                    best = (score, m.group(0), ctx)
+            if best and best[0] >= 3:
+                out.append({"t": mmss(t), "kind": kind, "who": best[1], "score": best[0], "context": best[2]})
+    out.sort(key=lambda r: -r["score"])
+    return out[:limit]
+
+
+def ref_entries(ep: Episode, paras: list[tuple[float, str]], skip: list[str], now_iso: str, limit: int = 12) -> list[dict]:
+    """這一集引用的報告與資料 → 待檢視清單的項目（標籤「引用資料」＋出處類型＋點名的機構）。業配段落不看。
+    研究員每小時檢視時，要去找原文（研究機構的報告、官方新聞稿、法規公告、財報電話會議）整理成資料，不是只看他怎麼說。"""
+    body = [(t, text) for t, text in paras if not any(re.search(p, text) for p in skip or [])]
+    return [{"id": f"{ep.show}/{ep.key}/ref/{r['t']}/{r['kind']}", "show": ep.show, "episode": ep.title, "url": ep.link, "at": ep.published,
+             "seen_at": now_iso, "t": r["t"], "text": r["context"][:600], "tags": ["引用資料", r["kind"], r["who"]], "score": r["score"] + 2}
+            for r in extract_refs(body, limit)]
+
+
 def build_digest(ep: Episode, paras: list[tuple[float, str]], ads: list[bool], tags: list[list[str]], model: str = "") -> dict:
     """一集的摘要（只有計數與時間點，不含原文）：市場話題與問答從哪裡開始、提到的公司與主題、方法論詞的出現次數。"""
     market_start = qa_start = None

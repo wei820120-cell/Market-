@@ -30,12 +30,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
-      - name: 排程補跑檢查（收盤後才排到的排程直接略過，不浪費時間）
+      - name: 排程補跑檢查（收盤後或清晨才排到的排程直接略過，不浪費時間）
         id: gate
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ] && [ "$((10#$(TZ=Asia/Taipei date +%H%M)))" -ge 1335 ]; then
+          hm=$((10#$(TZ=Asia/Taipei date +%H%M)))
+          # 13:35 之後（收盤了）或 08:00 之前（前一天的排程拖到半夜才跑，會空轉到逾時，還會讓補啟動以為今天已經跑過）都略過；手動執行不檢查
+          if [ "${{ github.event_name }}" = "schedule" ] && { [ "$hm" -ge 1335 ] || [ "$hm" -lt 800 ]; }; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "已過 13:35，這次排程略過"
+            echo "現在台北 $hm，不在 08:00～13:35，這次排程略過"
           fi
       - uses: actions/checkout@v4
         if: ${{ steps.gate.outputs.skip != 'true' }}

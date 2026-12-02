@@ -37,6 +37,14 @@ research:                     # 題材研究員（需要 GitHub Secret：ANTHROP
   image_model: claude-haiku-5-5
   image_price_per_mtok: {input: 0.1, output: 0.5}   # Haiku 5.5 每百萬 token 美元（提示超過 10 萬 token 的部分較貴，圖片貼文用不到）
   push_to: research           # 推到研究機器人（沒設定時用新聞機器人）
+  digest:                     # 研究日報（2026-12-02，使用者：一天幾百則怎麼讀；market_intel/research_digest.py）
+    enabled: true             # 開＝研究完成時不再各推「文字摘要＋資訊圖相簿（約 6 張）＋題材卡文字」，只記進 state/research_digest.json，到 times 合併成一則日報；關＝舊做法（每份各推）
+    times: ["08:05", "12:10", "17:10", "22:10"]   # 台北時間：每天幾點彙整推一次（盤前、午休、盤後、睡前）；那段時間沒有新研究就不推。回覆研究機器人「日報」可隨時補發
+    brief_chars: 90           # 每份研究的「一句話」最多幾字
+    max_gain: 6               # 每份最多列幾檔受惠股
+    max_hurt: 3               # 每份最多列幾檔受傷股
+    max_neutral: 4            # 每份最多列幾檔中性股（研究標成「中性」的個股，例如還沒查到漲停原因的）
+    message_chars: 3600       # 一則日報訊息的字數上限（超過就接著下一則；Telegram 一則上限 4096 字）
   prefetch:                   # 連動預研：看到 A 就把 B、C 和上下游先排進研究，推播時才不會慢半拍
     enabled: true
     per_topic: 3              # 每份研究完成後，最多往外排幾檔相關個股（同層優先，其次上下游）
@@ -47,6 +55,31 @@ research:                     # 題材研究員（需要 GitHub Secret：ANTHROP
   # 以下用來估算花費，請以 Anthropic 官網價格為準
   price_per_mtok: {input: 2, output: 10}   # 預設單價（Sonnet 5.5）；Haiku 5.5 的單價在 ai.MODEL_PRICES，換模型會自動套用
   web_search_usd_per_1k: 10                # 網路搜尋每千次美元
+
+outperform:                   # 逆勢／強於大盤個股找原因（2026-12-02 使用者：逆勢上漲都要去找背後原因；market_intel/analysis/outperform.py）
+  enabled: true
+  start: "09:20"              # 盤中幾點之後才找（開盤前段波動大、成交金額還小）
+  every_min: 5                # 盤中每幾分鐘看一次
+  min_pct: 3.0                # 個股漲幅至少 %
+  min_rel: 4.0                # 且比加權指數多漲至少幾個百分點（漲停不受這條限制）
+  counter_idx: -0.3           # 加權指數跌幅達這個 % 而個股收紅＝「逆勢」
+  limit_up: 9.4               # 漲幅達這個 % 視為漲停
+  min_value: 300000000        # 成交金額下限（元）；盤中依已過的成交量比例縮小
+  top: 8                      # 盤中每輪最多列幾檔
+  daily_top: 12               # 盤後報告最多列幾檔
+  max_per_day: 24             # 盤中一天最多推幾檔（同一檔一天一次）
+  max_search: 3               # 每輪最多主動搜尋幾次（Google 新聞，用公司名；公告、新聞、族群都沒有消息才搜）
+  queue_max_per_day: 3        # 原因不明、排入研究（帶「找原因」觸發）的檔數上限
+
+index_levels:                 # 大盤均線位置與季線提醒（2026-12-02 使用者：這波反彈上來到季線會減碼，要推播提醒；market_intel/analysis/index_levels.py）
+  enabled: true
+  ma: 60                      # 提醒用的均線（60＝季線）
+  approach_pct: [5.0, 3.0, 1.5, 0.5]   # 指數在均線下方、離均線還差幾 % 進到哪一級就提醒一次（一次跳過好幾級只報最近那一級）
+  reset_pct: 7.0              # 離均線又拉開到這個 % 以外，之前提醒過的級距作廢（反彈失敗再來會重新提醒）
+  touch_tol_pct: 0.15         # 盤中最高價到均線的這個 % 之內也算「碰到」
+  reject_pct: 1.0             # 碰到之後從最高點回落這個 % 以上 → 「碰到季線回落」
+  start: "09:05"              # 盤中幾點之後才提醒（開盤前幾分鐘指數會亂跳）
+  note: "反彈到季線附近＝你說的減碼區"   # 接近、碰到時附在提醒最後的一句話
 
 premarket:                    # 開盤前環境：台指期夜盤、美股收盤、那指期貨、亞股早盤 → 風險燈號（只做參考，不擋單）
   enabled: true
@@ -61,6 +94,12 @@ premarket:                    # 開盤前環境：台指期夜盤、美股收盤
   vix_yellow: 25              # VIX 水位
   vix_red: 30
   bull_night: 0.8             # 沒有黃紅燈、且夜盤漲幅達此值（或那指 +1.2%）時標示「隔夜偏多」
+
+daily:                        # 盤後報告（.github/workflows/daily-report.yml，16:35 起由常駐監看補啟動）
+  inst_wait:                  # 三大法人要收盤後一段時間才公布（12/1 17:09 還沒公布今天的）：今天是交易日但抓到前一天的，就等
+    max_minutes: 60           # 最多等幾分鐘；0＝不等，直接出名單（法人沒公布就不計入選股分數）
+    until: "19:00"            # 最晚等到幾點（台北時間）
+    poll_seconds: 150
 
 picks:                        # 強勢標的（選股組）的評分設定；公式見 market_intel/analysis/picks.py 檔頭
   group_boost:                # 族群加權（2026-12-01，使用者要求 A＋B）：同族群 ≥3 檔漲 ≥5% 時
