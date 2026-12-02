@@ -2148,18 +2148,21 @@ def _podcast_episode(ep, src: dict, args, names: dict, listings: dict, cfg: dict
             entries.append({"id": f"{ep.show}/{ep.key}/{int(t)}", "show": ep.show, "episode": ep.title, "url": ep.link, "at": ep.published,
                             "seen_at": now.isoformat(timespec="seconds"), "t": podcast.mmss(t), "text": text[:600], "tags": tags, "score": score})
     entries = sorted(entries, key=lambda e: -e["score"])[:25]
+    refs = podcast.ref_entries(ep, paras, skip, now.isoformat(timespec="seconds"))   # 他引用的報告／官方貼文／法規：標「引用資料」，研究員要去找原文
     # 每段用不同的網址（#t=開始秒數）：偵測的「看過了」記錄是以網址為準，同一集的段落共用網址會只看到第一段
     items = [signals.Item(f"Podcast {ep.show}", text, f"{ep.link or ep.audio_url}#t={int(t)}", "頻道") for t, text in paras]
     if args.dry:
         print("逐字稿開頭：" + "".join(t for _, t in paras)[:1600].replace("\n", " "))
         for e in entries[:8]:
             print(f"  ＋待檢視（{e['score']} 分，{e['t']}）{e['tags']}：{e['text'][:80]!r}")
+        for e in refs:
+            print(f"  ＋引用資料（{e['score']} 分，{e['t']}）{e['tags'][1:]}：{e['text'][:80]!r}")
         signals.process(items, listings, names, dry=True, skip_patterns=skip, push=False)
         return
     path = podcast.save_transcript(ep, paras)
     _archive_episode(ep, paras, names, listings, cfg, skip, args.model or src.get("podcast_model", "small"))   # 新集數也進學習用的歷史記錄
-    added = podcast.inbox.add(podcast.INBOX_DIR, [{**e, "transcript": str(path.relative_to(research.ROOT))} for e in entries], f"{now:%Y-%m-%d}")
-    log.info("Podcast %s：逐字稿 %s，%d 段放進待檢視清單", ep.show, path, added)
+    added = podcast.inbox.add(podcast.INBOX_DIR, [{**e, "transcript": str(path.relative_to(research.ROOT))} for e in entries + refs], f"{now:%Y-%m-%d}")
+    log.info("Podcast %s：逐字稿 %s，%d 段放進待檢視清單（其中引用資料 %d 筆）", ep.show, path, added, len(refs))
     signals.process(items, listings, names, skip_patterns=skip, push=False)
 
 

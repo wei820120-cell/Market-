@@ -2887,3 +2887,57 @@ def test_low_orbit_satellite_theme_is_tracked_and_its_news_is_tagged():
         assert score(title).score == 0, title                                # 氣象、電視、導航不是題材
     queries = kw["google_queries_tw"]
     assert any("低軌衛星" in q for q in queries) and any("SpaceX" in q for q in queries)
+
+
+def test_infosec_theme_group_exists_and_lights_up_when_its_members_rise_together():
+    """10/22、11/13、11/16、11/25 大盤大跌的日子資安／資服股都逆勢漲停，但原本沒有『資安』這一組，資金流入偵測看不到整組。
+    成員都有研究庫的個股研究佐證；零壹（資服代理商）、智聯服務（沒查到資安業務）刻意不放。"""
+    import yaml
+    from market_intel.utils import ROOT
+    tw = yaml.safe_load(open(ROOT / "config" / "themes.yaml", encoding="utf-8"))["tw"]   # 讀原始檔：config.themes() 還會併入研究自動產生的族群
+    sec = [str(c) for c in tw["資安"]]
+    assert len(set(sec)) == len(sec) >= 6 and all(len(c) == 4 and c.isdigit() for c in sec)
+    assert {"7765", "6690", "2471", "2468", "6112", "6148", "6697"} <= set(sec) and "3029" not in sec and "6751" not in sec
+
+    Q = tw_realtime.Quote
+    quotes = {c: Q(c, f"資{c}", "otc", 109, 100, 100, 110, 99, 3000, "10:00") for c in sec}
+    quotes["2330"] = Q("2330", "台積電", "tse", 99, 100, 100, 100, 98, 1000, "10:00")
+    listings = {c: {"prev_value": 100e6} for c in quotes}
+    flow = sector_flow.theme_flow_intraday(quotes, tw, listings, datetime(2026, 11, 25, 10, 0, tzinfo=TW_TZ))
+    top = flow.iloc[0]
+    assert top["族群"] == "資安" and top["檔數"] == len(sec) and top["判讀"].startswith("資金流入")
+
+
+def test_podcast_extract_refs_finds_cited_reports_and_ignores_chatter():
+    from market_intel.fetchers import podcast as pc
+    paras = [
+        (0.0, "今天天氣很好我們來聊聊生活。外資券商分析師這幾個字有出現，但是沒有講別的東西。"),
+        (900.0, "再來像最近SemiAnalysis也發了一份報告出來，把2027年的資本支出下修了很多，數字是6270億美元。"),
+        (1100.0, "大家應該有看到NVIDIA在他的新聞編輯室有放出NVIDIA Space Computing這個新平台。"),
+        (1300.0, "FCC批准了SpaceX的新規則，這個消息昨天出來，台股衛星股今天大漲。"),
+        (1500.0, "我在X上面看到馬斯克回文，他說算力的價格還在上漲，股價也跟著漲。"),
+        (1700.0, "我發現他在X上面的發文太喜歡發金句，一點都沒有重點，這種風格我不太喜歡。"),
+        (1900.0, "聽眾來信說他覺得財報很難看，法說會也沒什麼營養，大家參考就好。"),
+    ]
+    refs = pc.extract_refs(paras)
+    by_t = {r["t"]: r for r in refs}
+    assert by_t["15:00"]["kind"] == "研調／券商報告" and by_t["15:00"]["who"] == "SemiAnalysis"
+    assert by_t["18:20"]["kind"] == "官方貼文／財報" and by_t["18:20"]["who"] == "新聞編輯室"
+    assert by_t["21:40"]["kind"] == "政策法規" and by_t["21:40"]["who"] == "FCC"
+    assert by_t["25:00"]["kind"] == "社群貼文"
+    assert "00:00" not in by_t and "28:20" not in by_t and "31:40" not in by_t           # 泛稱、聽眾來信、沒有市場字眼的貼文不算
+    assert refs == sorted(refs, key=lambda r: -r["score"]) and len(pc.extract_refs(paras, limit=2)) == 2
+    assert pc.extract_refs([]) == []
+
+
+def test_podcast_ref_entries_are_inbox_items_and_skip_sponsor_reads():
+    from market_intel.fetchers import podcast as pc
+    ep = pc.Episode("股癌", "g1", "EP719 | x", "https://a/1.mp3", link="https://pod/ep719", published="2026-12-02T07:07:37+00:00")
+    paras = [(900.0, "再來像最近SemiAnalysis也發了一份報告出來，把2027年的資本支出下修了很多。"),
+             (60.0, "本集節目由某某贊助，官網放了一份報告，SemiAnalysis也說了。")]
+    out = pc.ref_entries(ep, paras, [r"贊助"], "2026-12-02T20:00:00+08:00")
+    assert len(out) == 1 and out[0]["t"] == "15:00" and out[0]["tags"][:2] == ["引用資料", "研調／券商報告"] and out[0]["tags"][2] == "SemiAnalysis"
+    assert out[0]["id"].startswith("股癌/") and "/ref/15:00/" in out[0]["id"] and out[0]["episode"] == "EP719 | x" and out[0]["url"] == "https://pod/ep719"
+    assert out[0]["score"] >= 5 and "SemiAnalysis" in out[0]["text"]
+    from market_intel import inbox
+    assert pc.ref_entries(ep, [], [], "t") == [] and inbox.add.__name__ == "add"
