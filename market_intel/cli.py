@@ -22,7 +22,7 @@ from datetime import datetime, time as dtime, timedelta
 import pandas as pd
 
 from . import ai, config, net, notify, overnight, prefetch, research, research_digest, signals, theme_card, xq
-from .analysis import group_surge, news_signals, picks, sector_flow, target_price
+from .analysis import group_surge, index_levels, news_signals, outperform, picks, sector_flow, target_price
 from .fetchers import macro, news, podcast, ptt, stock_futures, taifex, telegram_channel, threads, tw_daily, tw_realtime, txf, yahoo
 from .report import md_table, news_table
 from .utils import CACHE_DIR, REPORT_DIR, ensure_dirs, now_tw
@@ -238,8 +238,9 @@ def cmd_daily(args) -> None:
 
     # 8. 新聞
     log.info("掃描新聞…")
-    ranked = news_signals.rank(collect_news(), config.news_keywords(), _name_to_code(listings), _us_symbols(),
-                               all_codes=set(listings))
+    news_items = collect_news()
+    ranked = news_signals.rank(news_items, config.news_keywords(), _name_to_code(listings), _us_symbols(),
+                               all_codes=set(listings))      # rank 會替 news_items 每則標好個股；逆勢找原因要用全部（不只有分數的）
     letters = [it for it in ranked if news_signals.is_price_letter(it)]
     sections.append("\n## 8. 新聞與公告訊號（漲價、缺貨、擴產、財測…）\n")
     sections.append(f"### 🚨 漲價信／公司公告調價（{len(letters)} 則）\n")
@@ -251,24 +252,41 @@ def cmd_daily(args) -> None:
     log.info("計算強勢標的…")
     picks_df = daily_picks(day, listings, hist, inst if inst_fresh else None, closes, theme_df, themes_tw, ranked)   # 前一天的法人不算進分數
     weak_md = ""
+    idx_pct = _index_pct()
     try:  # 大盤大跌的日子：多列一節「逆勢榜」（只列名單供觀察，不影響上面的分數）
-        weak_md = weak_day_markdown(day, _index_pct(), hist, inst, closes, themes_tw)
+        weak_md = weak_day_markdown(day, idx_pct, hist, inst, closes, themes_tw)
     except Exception as e:  # noqa: BLE001
         log.warning("大跌日逆勢榜產生失敗：%s", e)
-    sections[2:2] = [
+    op_md = op_text = ""
+    try:  # 每天：強於大盤與逆勢的個股＋原因（公司重訊、新聞、族群、法人；沒有具體消息的排入研究）
+        inst_map = {}
+        if inst_fresh and inst is not None and not inst.empty:
+            inst_map = {r.code: (r.foreign + r.trust) * closes[r.code] / 1e8 for r in inst.itertuples()
+                        if closes.get(r.code) and r.foreign is not None and r.trust is not None}
+        op_md, op_text = outperform_daily(day, themes_tw, hist, inst_map, news_items, theme_df, idx_pct, today)
+    except Exception as e:  # noqa: BLE001
+        log.warning("強於大盤個股找原因失敗：%s", e)
+    idx_md = ""
+    try:  # 大盤位置：各條均線、離季線還差多少（反彈到季線＝減碼區）
+        idx_md = _index_levels_markdown()
+    except Exception as e:  # noqa: BLE001
+        log.warning("大盤位置產生失敗：%s", e)
+    sections[2:2] = ([idx_md] if idx_md else []) + [
         "## 0. 今日強勢標的（資金流入＋題材＋漲價，附股票期貨／小型股票期貨）\n",
         "_分數＝量比×2（上限 10）＋法人買超每 5 億 1 分＋新聞題材分數＋漲價 4 分＋所屬族群資金流入 2 分；當天下跌打五折。"
         "同族群 ≥3 檔漲 ≥5% 時，這組裡漲 ≥5% 的成員再加 2～4 分（拉升檔數越多加越多），族群內漲停的量比不計。"
         "股票期貨欄：CDF＝一般股票期貨代碼、小型＝小型股票期貨、夜盤＝有盤後交易時段。_\n\n",
         md_table(picks_df, 20) + "\n",
-    ] + ([weak_md] if weak_md else [])
+    ] + ([weak_md] if weak_md else []) + ([op_md] if op_md else [])
 
     path = REPORT_DIR / f"{today:%Y-%m-%d}.md"
     path.write_text("\n".join(sections), encoding="utf-8")
     (REPORT_DIR / "latest.md").write_text("\n".join(sections), encoding="utf-8")
-    notify.send(build_summary(today, theme_df, inst_theme, fx))
+    notify.send(build_summary(today, theme_df, inst_theme, fx, _index_levels_line()))
     if ranked:
         notify.send(build_news_digest(today, ranked), channel="news")
+    if op_text:
+        notify.send(op_text + f"\n\n完整報告：{_report_url(today)}", channel="picks")
     if not picks_df.empty:
         notify.send(picks.picks_message(picks_df, f"🎯 盤後強勢標的 {today:%m/%d}", n=10)
                     + f"\n\n完整報告：{_report_url(today)}", channel="picks")
@@ -459,9 +477,11 @@ def _report_url(today: datetime) -> str:
     return f"{server}/{repo}/blob/main/reports/{today:%Y-%m-%d}.md"
 
 
-def build_summary(today: datetime, theme_df: pd.DataFrame, inst_theme: pd.DataFrame, fx: dict) -> str:
-    """手機推播用的盤後重點摘要。"""
+def build_summary(today: datetime, theme_df: pd.DataFrame, inst_theme: pd.DataFrame, fx: dict, index_line: str = "") -> str:
+    """手機推播用的盤後重點摘要。index_line＝大盤位置那一行（均線、離季線），沒有就不放。"""
     lines = [f"📊 盤後情報 {today:%m/%d}"]
+    if index_line:
+        lines.append(index_line)
     if theme_df is not None and not theme_df.empty:
         inflow = theme_df[theme_df["資金增減(億)"] > 0].head(3).to_dict("records")
         outflow = theme_df[theme_df["資金增減(億)"] < 0].tail(2).iloc[::-1].to_dict("records")
@@ -647,6 +667,277 @@ VOLPRICE_NOTE = ("回測（近 2 年、343 檔）：這類股票之後 10 日內
                  "但勝率只有 42%、平均 R≈0，同題材有人放量上漲也沒有加分。所以是『比突破更早盯上』的觀察名單，不是進場訊號。")
 
 
+INDEX_LEVELS_PATH = research.ROOT / "state" / "index_levels.json"     # 季線提醒記到哪一級（跨天）
+
+
+def _index_closes(range_: str = "2y", through_yesterday: bool = True) -> list[float] | None:
+    """加權指數的收盤（舊到新）；through_yesterday＝不含今天（盤中用）。抓不到回 None。"""
+    try:
+        df, _ = yahoo.fetch_chart("^TWII", range_=range_)
+    except Exception as e:  # noqa: BLE001
+        log.warning("加權指數日 K 抓取失敗：%s", e)
+        return None
+    if df is None or df.empty:
+        return None
+    if through_yesterday:
+        df = _upto_yesterday(df)
+    return [float(x) for x in df["close"].dropna()]
+
+
+def _index_levels_setup() -> dict | None:
+    """盤中季線提醒的準備：到昨天為止的收盤＋記到哪一級的狀態。"""
+    cfg = index_levels.settings()
+    if not cfg.get("enabled", True):
+        return None
+    closes = _index_closes()
+    if not closes or len(closes) < int(cfg["ma"]):
+        log.warning("季線提醒：加權指數日 K 不夠（%s 筆），停用", len(closes or []))
+        return None
+    try:
+        state = json.loads(INDEX_LEVELS_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        state = {}
+    return {"cfg": cfg, "closes": closes, "state": state}
+
+
+def _index_levels_check(il_: dict, idx: dict, now: datetime) -> list[str]:
+    """盤中：加權指數離季線多遠；接近（5／3／1.5／0.5 %）、碰到、站上、跌破、碰到後回落各提醒一次。回傳這一輪推的訊息。"""
+    cfg = il_["cfg"]
+    q = (idx or {}).get("加權指數")
+    if not q or q.price is None or (q.date and q.date != f"{now:%Y%m%d}") or f"{now:%H:%M}" < str(cfg.get("start", "09:05")):
+        return []
+    lv = index_levels.compute(il_["closes"], q.price, q.high, ma=int(cfg["ma"]))
+    if not lv:
+        return []
+    before = json.dumps(il_["state"], sort_keys=True)
+    events = index_levels.next_events(lv, il_["state"], cfg, f"{now:%Y%m%d}")
+    after = json.dumps(il_["state"], sort_keys=True)
+    if after != before:                       # 狀態有變才寫檔（每 20 秒一輪，不要天天改檔）
+        INDEX_LEVELS_PATH.parent.mkdir(parents=True, exist_ok=True)
+        INDEX_LEVELS_PATH.write_text(after + "\n", encoding="utf-8")
+    sent = []
+    for ev in events:
+        text = index_levels.message(ev, lv, q.change_pct, cfg)
+        notify.send(text)                     # 盤勢機器人
+        sent.append(text)
+    return sent
+
+
+def _index_levels_now() -> dict | None:
+    """盤後／平時用：最新一個收盤的均線位置；抓不到回 None。"""
+    cfg = index_levels.settings()
+    closes = _index_closes(through_yesterday=False)
+    return index_levels.compute(closes, ma=int(cfg["ma"])) if closes else None
+
+
+def _index_levels_markdown() -> str:
+    """盤後報告的「大盤位置」一節。"""
+    lv = _index_levels_now()
+    if not lv:
+        return ""
+    cfg = index_levels.settings()
+    n = lv["ma_days"]
+    rows = ["| 均線 | 點位 | 離收盤 |", "|---|---|---|"]
+    for d in sorted(lv["ma"]):
+        pct = (lv["ma"][d] / lv["price"] - 1) * 100
+        rows.append(f"| {index_levels.ma_name(d)}（{d} 日） | {lv['ma'][d]:,.0f} | {pct:+.1f}% |")
+    notes = [index_levels.slope_note(lv)]
+    if lv["below"]:
+        notes.append(f"{cfg.get('note') or ''}；季線每天往下移，實際碰到的點位會比現在的 {lv['level']:,.0f} 低一點")
+    return ("\n## 大盤位置（均線）\n\n" + index_levels.context_line(lv) + "\n\n" + "\n".join(rows) + "\n\n_"
+            + "；".join(x for x in notes if x) + "。收盤價算均線，盤中用「昨天以前的收盤＋現在的指數」估。_\n")
+
+
+def _index_levels_line() -> str:
+    """推播摘要用的一行；抓不到回空字串。"""
+    try:
+        lv = _index_levels_now()
+        return "📏 " + index_levels.context_line(lv) if lv else ""
+    except Exception as e:  # noqa: BLE001
+        log.warning("大盤位置一行失敗：%s", e)
+        return ""
+
+
+def cmd_index_levels(args) -> None:
+    """加權指數的均線位置與離季線的距離（手動查；--push 推到盤勢機器人）。"""
+    lv = _index_levels_now()
+    if not lv:
+        print("抓不到加權指數日 K")
+        return
+    text = index_levels.context_line(lv) + ("\n" + index_levels.slope_note(lv) if index_levels.slope_note(lv) else "")
+    if args.push:
+        notify.send("📏 大盤位置\n" + text)
+    else:
+        print(text)
+
+
+# ---------------------------------------------------------------- 逆勢／強於大盤個股：找原因（analysis/outperform.py）
+
+def _outperform_setup() -> dict | None:
+    """盤中找原因的準備：設定、重訊與新聞（依個股累積）、今天推了幾則／排了幾個研究。"""
+    cfg = outperform.settings()
+    if not cfg.get("enabled", True):
+        return None
+    return {"cfg": cfg, "mops": {}, "news": {}, "theme_news": {}, "last": None, "pushed": 0, "queued": 0, "search_used": {},
+            "skip": config.news_keywords().get("mops_skip") or []}
+
+
+def _outperform_collect(op: dict, items: list) -> None:
+    """新聞迴圈每看到一批新的新聞／重訊（已經標好個股）：依個股存起來，找原因時用。重訊不論分數都留（例行公告之後再濾）。"""
+    for it in items:
+        d = {"title": it.title, "url": it.url, "source": it.source, "summary": (it.summary or "")[:200], "score": getattr(it, "score", 0)}
+        bucket = op["mops"] if it.source.startswith("MOPS") else op["news"]
+        for c in it.codes:
+            if c[:1].isdigit():
+                bucket.setdefault(c, []).append(d)
+        if not it.source.startswith("MOPS"):
+            for th in topic_themes_of(f"{it.title} {it.summary or ''}"):
+                op["theme_news"].setdefault(th, []).append(d)
+
+
+def _search_reason(op: dict, c: dict, now_key: str) -> list[dict]:
+    """主動搜尋：Google 新聞用公司名找今天的消息（每輪最多 max_search 次；標題要點名這家公司才算）。"""
+    used = op["search_used"].get(now_key, 0)
+    if used >= int(op["cfg"].get("max_search", 3)):
+        return []
+    op["search_used"][now_key] = used + 1
+    try:
+        found = news.fetch_google_news(f"{c['name']} {c['code']}", "zh-TW")
+    except Exception as e:  # noqa: BLE001
+        log.warning("找原因：搜尋 %s 失敗：%s", c["name"], e)
+        return []
+    return [{"title": it.title, "url": it.url, "source": it.source} for it in found if c["name"] in it.title][:3]
+
+
+def _outperform_ctx(op: dict, cands: list[dict], pct_map: dict, themes_tw: dict, flow: pd.DataFrame | None, today: str,
+                    inst: dict | None = None, extra_news: dict | None = None, search_key: str = "") -> dict:
+    """找原因要用的資料：這幾檔的重訊／新聞、所屬族群的狀況（幾檔一起漲、資金流入、今天的重大事件、族群新聞）、研究庫、法人。"""
+    from .trade import event_group
+    codes = {c["code"] for c in cands}
+    themes = {t for c in cands for t in c["themes"]}
+    pace_col = next((k for k in ("量能步調", "量比(對5日均)") if flow is not None and not flow.empty and k in flow), None)
+    flow_rows = {}
+    if flow is not None and not flow.empty:
+        for r in flow.to_dict("records"):
+            flow_rows[r["族群"]] = r
+    theme_flow = {}
+    for th in themes:
+        members = [str(m) for m in themes_tw.get(th, [])]
+        pcts = [pct_map[m] for m in members if m in pct_map]
+        fr = flow_rows.get(th) or {}
+        theme_flow[th] = {"n": len(pcts), "n_up": sum(1 for v in pcts if v >= 3.0), "pace": fr.get(pace_col) if pace_col else None,
+                          "verdict": fr.get("判讀", "")}
+    try:
+        major_state = json.loads(MAJOR_PATH.read_text(encoding="utf-8")) if MAJOR_PATH.exists() else {}
+    except (ValueError, OSError):
+        major_state = {}
+    events_cfg = config.major_events().get("events") or {}
+    studied = {}
+    for c in cands:
+        try:
+            rel = research.related_for_codes([c["code"]], limit=1)
+        except Exception:  # noqa: BLE001
+            rel = []
+        if rel:
+            topic, date = rel[0]
+            one = ""
+            try:
+                one = json.loads((research.data_dir() / f"{research.slug(topic)}.json").read_text(encoding="utf-8")).get("one_line", "")
+            except (OSError, ValueError):
+                pass
+            studied[c["code"]] = {"topic": topic, "date": date, "one_line": one}
+    pool = extra_news if extra_news is not None else op["news"]
+    return {"mops": {k: v for k, v in op["mops"].items() if k in codes}, "news": {k: v for k, v in pool.items() if k in codes},
+            "theme_flow": theme_flow, "events": {th: event_group.events_for_theme(th, major_state, events_cfg, today) for th in themes},
+            "theme_news": {th: op["theme_news"].get(th, [])[-3:] for th in themes}, "studied": studied, "inst": inst or {},
+            "skip_mops": op["skip"], "search": lambda c: _search_reason(op, c, search_key or today)}
+
+
+def _outperform_explain(op: dict, cands: list[dict], ctx: dict, idx_pct, today_iso: str, queue_cap: int) -> tuple[list, set]:
+    """每一檔找原因；原因不明（沒有具體消息）的排入研究（每天最多 queue_cap 個）。回傳（[(個股, 原因)], 已排入研究的代號）。"""
+    results, queued = [], set()
+    for c in cands:
+        r = outperform.explain(c, ctx, op["cfg"])
+        results.append((c, r))
+        if not r["explained"] and op["queued"] < queue_cap:
+            topic = f"{c['name']}（{c['code']}）題材與產業"
+            if research.queue_research(topic, outperform.trigger_text(c, r, idx_pct, today_iso), priority=2):
+                op["queued"] += 1
+                queued.add(c["code"])
+    return results, queued
+
+
+def _outperform_check(op: dict, quotes: dict, idx: dict, flow: pd.DataFrame | None, theme_map: dict, themes_tw: dict,
+                      futures: dict, now: datetime) -> str | None:
+    """盤中（每 every_min 分鐘一次）：監控名單裡逆勢／強於大盤的個股，第一時間找原因、推選股組。回傳推播文字（沒推回 None）。"""
+    cfg = op["cfg"]
+    if f"{now:%H:%M}" < str(cfg.get("start", "09:20")):
+        return None
+    if op["last"] and (now - op["last"]).total_seconds() < int(cfg.get("every_min", 5)) * 60:
+        return None
+    op["last"] = now
+    taiex = (idx or {}).get("加權指數")
+    idx_pct = getattr(taiex, "change_pct", None)
+    rows = [{"code": c, "name": q.name, "pct": q.change_pct, "value": q.turnover, "themes": theme_map.get(c, [])}
+            for c, q in quotes.items() if q.price is not None and q.change_pct is not None]
+    cands = outperform.pick(rows, idx_pct, cfg, frac=sector_flow.expected_fraction(now))
+    day = f"{now:%Y%m%d}"
+    room = max(0, int(cfg.get("max_per_day", 24)) - op["pushed"])
+    fresh = [c for c in cands if not theme_card.already_sent(f"outperf:{c['code']}:{day}")][:room]
+    if not fresh:
+        return None
+    for c in fresh:
+        theme_card.mark_sent(f"outperf:{c['code']}:{day}")        # 先記再推：寧可少一則，不要重複洗版
+    pct_map = {c: q.change_pct for c, q in quotes.items() if q.change_pct is not None}
+    ctx = _outperform_ctx(op, fresh, pct_map, themes_tw, flow, f"{now:%Y-%m-%d}", search_key=f"{now:%H:%M}")
+    results, queued = _outperform_explain(op, fresh, ctx, idx_pct, f"{now:%Y-%m-%d}", int(cfg.get("queue_max_per_day", 3)))
+    op["pushed"] += len(results)
+    fut = {c["code"]: stock_futures.label(futures.get(c["code"])) if futures else "未知" for c in fresh}
+    text = outperform.message(results, idx_pct, now, fut=fut, queued=queued)
+    notify.send(text, channel="picks")
+    return text
+
+
+def outperform_daily(day: pd.DataFrame, themes_tw: dict, hist: dict, inst_map: dict, news_items: list, theme_df: pd.DataFrame | None,
+                     idx_pct, today: datetime) -> tuple[str, str]:
+    """盤後（全市場）：強於大盤與逆勢的個股＋原因。回傳（報告用的 markdown，推播文字）；沒有候選回兩個空字串。"""
+    cfg = outperform.settings()
+    if not cfg.get("enabled", True):
+        return "", ""
+    ratio: dict[str, float] = {}
+    for c, h in (hist or {}).items():
+        if h is not None and len(h) >= 6:
+            base = float((h["close"] * h["volume"]).iloc[-6:-1].mean())
+            if base:
+                ratio[c] = float((h["close"] * h["volume"]).iloc[-1]) / base
+    theme_of = picks.themes_of(themes_tw)
+    cands = outperform.pick(outperform.to_rows(day, theme_of, ratio), idx_pct, {**cfg, "top": int(cfg.get("daily_top", 12))})
+    if not cands:
+        return "", ""
+    op = _outperform_setup() or {"cfg": cfg, "mops": {}, "news": {}, "theme_news": {}, "queued": 0, "search_used": {}, "skip": []}
+    _outperform_collect(op, news_items or [])
+    pct_map = {str(r.code): float(r.pct) for r in day.itertuples() if getattr(r, "pct", None) is not None and r.pct == r.pct}
+    ctx = _outperform_ctx(op, cands, pct_map, themes_tw, theme_df, f"{today:%Y-%m-%d}", inst=inst_map, search_key="daily")
+    results, queued = _outperform_explain(op, cands, ctx, idx_pct, f"{today:%Y-%m-%d}", int(cfg.get("queue_max_per_day", 3)))
+    rows = []
+    for c, r in results:
+        label = outperform._label(r)
+        first = (r["lines"][0] if r["lines"] else "沒有查到公告、新聞或族群消息").replace("|", "／")
+        rows.append({"代號": c["code"], "名稱": c["name"], "漲跌%": c["pct"], "相對大盤(pp)": c["rel"], "量比": c["ratio"],
+                     "成交(億)": round(c["value"] / 1e8, 1), "類型": c["kind"], "原因類型": label, "原因": first,
+                     "出處": (r["urls"][0] if r["urls"] else ""), "已排研究": "是" if c["code"] in queued else "",
+                     "族群": "、".join(t.replace("研究:", "")[:10] for t in c["themes"][:3])})
+    idx_txt = f"加權指數 {idx_pct:+.2f}%" if idx_pct is not None else "加權指數抓不到"
+    md = (f"\n## 0c. 強於大盤・逆勢個股與原因（{idx_txt}）\n\n"
+          f"_每天都做（不只大跌日）：漲幅 ≥ {cfg['min_pct']:g}% 且比大盤多漲 ≥ {cfg['min_rel']:g} 個百分點（或漲停）、成交 ≥ {cfg['min_value'] / 1e8:g} 億的一般股。"
+          "原因依序找：公司重訊 → 點名這家公司的新聞（英文標題標國外新聞）→ 族群（幾檔一起漲、資金流入、今天的重大事件）→ 研究庫、法人；都沒有才用公司名搜尋。"
+          "『有線索・原因待查』＝只有族群或法人線索、沒有具體消息；原因待查的已排入研究（每天最多 3 檔）。只列名單與證據，不影響選股分數，不是買進建議。_\n\n"
+          + md_table(pd.DataFrame(rows), 30) + "\n")
+    text = outperform.message(results[:8], idx_pct, today, title=f"🔎 盤後 {today:%m/%d} 強於大盤個股與原因（{idx_txt}）",
+                              queued=queued)
+    return md, text
+
+
 def _upto_yesterday(df: pd.DataFrame) -> pd.DataFrame:
     today = f"{now_tw():%Y-%m-%d}"
     idx = df.index.tz_convert("Asia/Taipei") if df.index.tz is not None else df.index
@@ -770,6 +1061,16 @@ def cmd_realtime(args) -> None:
         gs = _group_surge_setup()
     except Exception as e:  # noqa: BLE001
         log.warning("族群拉升快訊準備失敗：%s", e)
+    il_ = None
+    try:
+        il_ = _index_levels_setup()
+    except Exception as e:  # noqa: BLE001
+        log.warning("季線提醒準備失敗：%s", e)
+    op_ = None
+    try:
+        op_ = _outperform_setup()
+    except Exception as e:  # noqa: BLE001
+        log.warning("逆勢找原因準備失敗：%s", e)
     news_map: dict[str, dict] = {}  # 今天看過的新聞依個股彙總（題材、漲價）
     alerted: set[str] = set()
     pushed_times: set[str] = set()
@@ -814,10 +1115,20 @@ def cmd_realtime(args) -> None:
                     _group_surge_check(gs, quotes, themes_tw, listings, futures, trade_rt, now, idx)
                 except Exception as e:  # noqa: BLE001
                     log.warning("族群拉升快訊失敗：%s", e)
+            if il_ and _in_session(now):
+                try:
+                    _index_levels_check(il_, idx, now)
+                except Exception as e:  # noqa: BLE001
+                    log.warning("季線提醒失敗：%s", e)
             flow = sector_flow.theme_flow_intraday(quotes, themes_tw, listings, now)
             head = " ｜ ".join(f"{k} {q.price:,.2f} ({q.change_pct:+.2f}%)" for k, q in idx.items()
                                if q.price is not None and q.change_pct is not None)
             print(f"\n===== {now:%H:%M:%S}  {head}  （同時段正常量比例 {sector_flow.expected_fraction(now):.0%}）=====")
+            if op_ and _in_session(now):
+                try:
+                    _outperform_check(op_, quotes, idx, flow, theme_map, themes_tw, futures, now)
+                except Exception as e:  # noqa: BLE001
+                    log.warning("逆勢找原因失敗：%s", e)
             if not flow.empty:
                 print(flow.head(top_n).to_string(index=False))
                 picks_df = intraday_picks(quotes, listings, flow, theme_map, news_map, futures, now, themes_tw=themes_tw)
@@ -886,6 +1197,11 @@ def cmd_realtime(args) -> None:
             fresh = news.only_new(collect_news(full=False))
             scored = news_signals.rank(fresh, config.news_keywords(), name_to_code, _us_symbols(),
                                        min_score=1, all_codes=set(listings))
+            if op_:   # 不論分數，點名到個股的新聞與重訊都留著，逆勢找原因時用
+                try:
+                    _outperform_collect(op_, fresh)
+                except Exception as e:  # noqa: BLE001
+                    log.warning("逆勢找原因：整理新聞失敗：%s", e)
             for c, d in picks.news_by_code(scored, themes_tw).items():
                 m = news_map.setdefault(c, {"score": 0.0, "hike": False, "letter": False, "theme_hike": False,
                                             "headline": d["headline"]})
@@ -2434,10 +2750,19 @@ def _overnight_line(idx: dict | None) -> str:
         if not p:
             return ""
         taiex = (idx or {}).get("加權指數")
-        return overnight.short_line(*p, getattr(taiex, "change_pct", None))
+        line = overnight.short_line(*p, getattr(taiex, "change_pct", None))
     except Exception as e:  # noqa: BLE001
         log.warning("隔夜環境一行失敗：%s", e)
         return ""
+    try:  # 加上離季線的距離（沒有就略過）
+        closes = _index_closes()
+        price = getattr(taiex, "price", None) or (closes[-1] if closes else None)
+        lv = index_levels.compute(closes, price, ma=int(index_levels.settings()["ma"])) if closes and price else None
+        if lv:
+            line += "\n📏 " + index_levels.context_line(lv)
+    except Exception as e:  # noqa: BLE001
+        log.warning("隔夜環境的季線位置失敗：%s", e)
+    return line
 
 
 def cmd_infographic(args) -> None:
@@ -3994,6 +4319,9 @@ def main(argv: list[str] | None = None) -> None:
     ms_ = sub.add_parser("market-stress", help="市場流動性／恐慌指標（跌停家數、量縮…），更新 state/market_stress.json")
     ms_.add_argument("--day", default="", help="日期 YYYY-MM-DD（預設用加權指數最近一個交易日）")
     ms_.set_defaults(func=cmd_market_stress)
+    ix_ = sub.add_parser("index-levels", help="加權指數的均線位置與離季線的距離（--push 推到盤勢機器人）")
+    ix_.add_argument("--push", action="store_true", help="推播（預設只印出來）")
+    ix_.set_defaults(func=cmd_index_levels)
     pw_ = sub.add_parser("panic-watch", help="恐慌日研究清單：研究過、受惠、價格回落的個股＋催化與風險（寫 research/panic_watch.md）")
     pw_.add_argument("--drop", type=float, default=20.0, help="相對研究日或研究後高點回落多少 %% 才列入（預設 20）")
     pw_.add_argument("--min-yoy", type=float, default=20.0, help="最新月營收年增至少多少 %% 才列入（股價回落但營收仍成長；預設 20，填 -999 不篩）")

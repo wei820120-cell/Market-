@@ -56,6 +56,31 @@ research:                     # 題材研究員（需要 GitHub Secret：ANTHROP
   price_per_mtok: {input: 2, output: 10}   # 預設單價（Sonnet 5.5）；Haiku 5.5 的單價在 ai.MODEL_PRICES，換模型會自動套用
   web_search_usd_per_1k: 10                # 網路搜尋每千次美元
 
+outperform:                   # 逆勢／強於大盤個股找原因（2026-12-02 使用者：逆勢上漲都要去找背後原因；market_intel/analysis/outperform.py）
+  enabled: true
+  start: "09:20"              # 盤中幾點之後才找（開盤前段波動大、成交金額還小）
+  every_min: 5                # 盤中每幾分鐘看一次
+  min_pct: 3.0                # 個股漲幅至少 %
+  min_rel: 4.0                # 且比加權指數多漲至少幾個百分點（漲停不受這條限制）
+  counter_idx: -0.3           # 加權指數跌幅達這個 % 而個股收紅＝「逆勢」
+  limit_up: 9.4               # 漲幅達這個 % 視為漲停
+  min_value: 300000000        # 成交金額下限（元）；盤中依已過的成交量比例縮小
+  top: 8                      # 盤中每輪最多列幾檔
+  daily_top: 12               # 盤後報告最多列幾檔
+  max_per_day: 24             # 盤中一天最多推幾檔（同一檔一天一次）
+  max_search: 3               # 每輪最多主動搜尋幾次（Google 新聞，用公司名；公告、新聞、族群都沒有消息才搜）
+  queue_max_per_day: 3        # 原因不明、排入研究（帶「找原因」觸發）的檔數上限
+
+index_levels:                 # 大盤均線位置與季線提醒（2026-12-02 使用者：這波反彈上來到季線會減碼，要推播提醒；market_intel/analysis/index_levels.py）
+  enabled: true
+  ma: 60                      # 提醒用的均線（60＝季線）
+  approach_pct: [5.0, 3.0, 1.5, 0.5]   # 指數在均線下方、離均線還差幾 % 進到哪一級就提醒一次（一次跳過好幾級只報最近那一級）
+  reset_pct: 7.0              # 離均線又拉開到這個 % 以外，之前提醒過的級距作廢（反彈失敗再來會重新提醒）
+  touch_tol_pct: 0.15         # 盤中最高價到均線的這個 % 之內也算「碰到」
+  reject_pct: 1.0             # 碰到之後從最高點回落這個 % 以上 → 「碰到季線回落」
+  start: "09:05"              # 盤中幾點之後才提醒（開盤前幾分鐘指數會亂跳）
+  note: "反彈到季線附近＝你說的減碼區"   # 接近、碰到時附在提醒最後的一句話
+
 premarket:                    # 開盤前環境：台指期夜盤、美股收盤、那指期貨、亞股早盤 → 風險燈號（只做參考，不擋單）
   enabled: true
   night_yellow: -0.8          # 台指期夜盤跌幅 %（相對前一日結算價）：黃燈／紅燈
