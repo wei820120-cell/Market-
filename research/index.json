@@ -15283,5 +15283,34 @@
   "usd": 0.0,
   "auto": false,
   "evidence": "媒體報導"
+ },
+ "供需事件：Token價格崩跌引爆連鎖風險 新雲端業者承壓、": {
+  "file": "2026-12-02-供需事件：Token價格崩跌引爆連鎖風險-新雲端業者承壓、.md",
+  "date": "2026-12-02",
+  "keywords": [
+   "Token價格",
+   "LLM Token Expenditure Index",
+   "Silicon Data",
+   "CoreWeave",
+   "CDS",
+   "新雲端",
+   "Neocloud",
+   "Meta合約擔保貸款",
+   "GPU租金",
+   "費城半導體指數",
+   "出口許可",
+   "供需事件"
+  ],
+  "codes": [
+   "2382",
+   "3231",
+   "6669",
+   "2317",
+   "2330"
+  ],
+  "status": "混合",
+  "usd": 0.0,
+  "auto": false,
+  "evidence": "媒體報導"
  }
 }
