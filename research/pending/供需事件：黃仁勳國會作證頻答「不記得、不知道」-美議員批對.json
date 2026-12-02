@@ -1,0 +1,568 @@
+{
+  "topic": "供需事件：黃仁勳國會作證頻答「不記得、不知道」 美議員批對",
+  "one_line": "佇列摘錄（鉅亨網 12/2 11:42）的四件事——馬斯特稱黃仁勳『蓄意裝盲』且最常答『我不知道／我不記得』、穆勒納爾稱他對中共與中國法規『非常天真』並提到 8 名律師、卡納（Ro Khanna）稱黃仁勳證實范斯曾致電輝達董事會且白宮曾請他捐款、輝達強調透明配合並預告週四赴參院——都找到多家媒體佐證（CNBC、Axios、Semafor、CBS 轉述與中文報導）。但這些是議員會後對記者說的話：12/1 訪談閉門、宣誓（據共和黨助理）、近 12 小時、沒有逐字稿（馬斯特稱最快 24 小時後公布）；『范斯致電董事會』與『白宮請求宴會廳捐款』（輝達承諾 2,500 萬美元，不是競選募款）只有民主黨議員轉述、范斯與白宮沒有回應、黃仁勳說捐款與政策審查無關；『捐款後數月放行 H200』是米克斯的說法。這是政策與治理事件，不是供需缺口：沒有訂單被取消的證據，輝達 12/1 收盤約 +2.7%（議員評語應在收盤後，推論），傳導是風險溢價與立法（12/3 公開聽證、12 月 NDAA 的位置追蹤與出口法案），台廠一律標中性。全部是搜尋摘要。",
+  "status": "混合",
+  "horizon": "短期（3個月內）",
+  "layers": [
+    {
+      "layer": "國會調查與聽證：眾院三委員會閉門訪談（12/1）、參院銀行委員會公開聽證（12/3）",
+      "description": "12/1 閉門、宣誓（據共和黨助理）、近 12 小時、沒有逐字稿；議員會後評語：蓄意裝盲、非常天真、最常答不知道或不記得；12/3 公開聽證是第一次公開鏡頭。",
+      "global_players": [
+        "輝達（Nvidia）",
+        "美國眾議院外交委員會",
+        "眾議院中國特別委員會",
+        "眾議院情報委員會",
+        "參議院銀行委員會"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "白宮與行政部門：范斯、宴會廳捐款、行政特權與出口許可（BIS）",
+      "description": "卡納與米克斯轉述范斯致電董事會與白宮請求宴會廳捐款（范斯與白宮沒有回應）；白宮稱未指示主張行政特權；11/16 BIS 五國許可規則仍在。",
+      "global_players": [
+        "白宮",
+        "副總統辦公室",
+        "商務部 BIS"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "輝達治理與出貨審查（公司端）",
+      "description": "11/23 復職；董事會獨立調查、SEC 與加州檢察長調查尚無結論；12/1 收盤約 +2.7%（中文標題）；FQ3 營收 1,158 億美元、FQ4 指引 1,300 億美元（庫內）；沒有訂單因訪談而變動的證據。",
+      "global_players": [
+        "輝達（Nvidia）"
+      ],
+      "tw_stocks": [
+        {
+          "code": "2330",
+          "name": "台積電",
+          "role": "先進製程與封裝供應商；法人稱 BIS 規則影響有限（庫內）",
+          "impact": "中性"
+        }
+      ]
+    },
+    {
+      "layer": "台灣 AI 伺服器組裝與出貨",
+      "description": "東南亞出貨的許可與位置驗證是主要傳導；曝險比例沒查到；沒有台廠被點名。",
+      "global_players": [],
+      "tw_stocks": [
+        {
+          "code": "2317",
+          "name": "鴻海",
+          "role": "AI 伺服器組裝；曝險沒查到",
+          "impact": "中性"
+        },
+        {
+          "code": "2382",
+          "name": "廣達",
+          "role": "AI 伺服器組裝；泰國據點；曝險沒查到",
+          "impact": "中性"
+        },
+        {
+          "code": "3231",
+          "name": "緯創",
+          "role": "AI 伺服器組裝；曝險沒查到",
+          "impact": "中性"
+        },
+        {
+          "code": "6669",
+          "name": "緯穎",
+          "role": "馬來西亞組裝線；曝險沒查到",
+          "impact": "中性"
+        }
+      ]
+    },
+    {
+      "layer": "立法與位置驗證：12 月 NDAA（晶片安全法、AI OVERWATCH、MATCH）",
+      "description": "晶片安全法要求出口管制的先進晶片或含先進晶片的產品加裝位置追蹤（搜尋摘要）；是否併入、是否涵蓋伺服器要看 12 月協商文本；位置驗證只知道晶片在哪、不知道誰在租。",
+      "global_players": [
+        "美國國會"
+      ],
+      "tw_stocks": []
+    }
+  ],
+  "keywords": [
+    "黃仁勳",
+    "輝達",
+    "國會訪談",
+    "蓄意裝盲",
+    "我不記得",
+    "馬斯特",
+    "穆勒納爾",
+    "卡納",
+    "范斯",
+    "白宮宴會廳捐款",
+    "參議院聽證",
+    "NDAA",
+    "晶片安全法",
+    "出口管制",
+    "供需事件"
+  ],
+  "catalysts": [
+    "逐字稿是否公布（馬斯特稱最快訪談後 24 小時；黃仁勳可先審閱，可能延後）",
+    "12/3 參議院銀行委員會公開聽證（美東）",
+    "范斯與白宮對卡納、米克斯說法的回應",
+    "12 月 NDAA 協商：晶片安全法（位置追蹤）、AI OVERWATCH、MATCH 是否併入、是否涵蓋含晶片的伺服器",
+    "輝達董事會獨立調查結論、SEC 與加州檢察長調查",
+    "12/2 美股與 12/3 台股對議員評語的反應",
+    "鴻海、廣達、緯創、緯穎 11 月營收（12/10 前）與法說對出貨許可與位置驗證的說法"
+  ],
+  "risks": [
+    "內容來自搜尋摘要；逐字稿、聽證通知與委員會聲明原文沒讀到；標準搜尋找不到 12/1 之後的報導、進階搜尋才補上，覆蓋可能不完整",
+    "『不記得』『蓄意裝盲』『非常天真』是議員（共和黨）對記者的評語，不是調查結論；沒有逐字稿可核對",
+    "『范斯致電董事會』與『白宮請求宴會廳捐款』是民主黨議員轉述黃仁勳的話，黃仁勳、范斯與白宮沒有直接說法；『捐款後放行 H200』是米克斯的說法、沒有因果證據",
+    "時長、日期、是否宣誓與盧特尼克 12/10 各報導略有出入；黃樂的身分描述不一",
+    "台廠對須許可地區與位置驗證的曝險比例沒查到；沒有台廠被點名"
+  ],
+  "spec_tables": [
+    {
+      "title": "表一：佇列摘錄逐項核對",
+      "columns": [
+        "說法",
+        "搜尋查到的",
+        "來源",
+        "判斷"
+      ],
+      "rows": [
+        [
+          "馬斯特稱黃仁勳作證時，對輝達先進晶片牽涉美國國安問題『蓄意裝盲』",
+          "眾院外交委員會主席馬斯特（共和黨）會後對記者說：『根據今天所有的證詞，我認為有非常明顯的蓄意裝盲』（willful blindness）；稱這場訪談『絕對不令人滿意』；另稱黃仁勳把責任推給輝達法務長 Tim Teter",
+          "CNBC、Axios、Semafor、The Tribune、Yahoo（搜尋摘要）；中時、聯合報、今周刊（中文，搜尋摘要）",
+          "屬實（多家一致）；這是議員對記者的評語，不是調查結論，也不是逐字稿內容"
+        ],
+        [
+          "黃仁勳頻答『不記得、不知道』",
+          "馬斯特稱最常聽到的就是『我不知道』『我不記得』（the most frequent phrase we heard）；穆勒納爾說黃仁勳被問到 Megaspeed、它的商業模式與和中國的關聯時屢次答『我不記得』；訪談近 12 小時（自由時報標題寫 11 小時）、據共和黨助理對 MS NOW 稱是宣誓作證；AP 引知情人士稱他對黃樂與晶片出口只給少數答案；沒有逐字稿，也沒有查到他拒答了哪些題",
+          "CNBC、Axios、Semafor、MS NOW、political.org、聯合報、自由時報（搜尋摘要與標題）",
+          "屬實（議員說法）；『頻答不記得』沒有逐字稿可核對，問題內容與答案都不知道；逐字稿馬斯特稱最快訪談結束 24 小時後公布，但黃仁勳可先審閱，可能延後"
+        ],
+        [
+          "穆勒納爾指黃仁勳對中共、出口管制與中國法規『非常天真』，並提到其與 Megaspeed 黃樂關係及 8 名律師陪同",
+          "穆勒納爾（眾院中國特別委員會主席，共和黨）：黃仁勳對『中國帶來的挑戰』與『中共及中國國安法的角色』非常天真（very naive）；『他在會議室有 8 名律師，場外還有更多』；盼他『更透明』；『他的國安公信力受到嚴重打擊』。議員追問 Megaspeed 的商業模式與黃樂（Alice Huang）及其丈夫；黃仁勳書面聲明稱不認為曾向黃樂提供敏感或機密資訊、不認為她是間諜，並稱 Megaspeed『據我所知沒有把晶片轉運到中國』；穆勒納爾說黃仁勳承認晶片轉運是問題、出口管制有必要、『已吸取教訓』",
+          "The Tribune（轉 CBS）、NBC、NPR、Newsquawk（搜尋摘要）",
+          "屬實；黃樂是否與情報單位有關沒有公開結論（輝達與 Megaspeed 都否認不當），本檔不判斷私事"
+        ],
+        [
+          "康納稱黃仁勳證實范斯曾致電輝達董事會",
+          "『康納』應是眾議員羅·卡納（Ro Khanna，民主黨，中國特別委員會少數黨首席）：他說黃仁勳告訴議員，副總統范斯曾打電話給輝達董事會、要他們讓黃仁勳復職；卡納說《The Hill》上個月曾引匿名消息報導范斯親自參與川普促成黃仁勳回歸，這次是黃仁勳本人把電話指向范斯。Axios 稱白宮與副總統辦公室都沒有回應，CNBC 稱范斯發言人未立即回應；搜尋摘要另稱白宮傳播室主任 Steven Cheung 先前向 Semafor 證實川普『完全參與』相關努力（應指促成黃仁勳復職，推論）；輝達 11/23 的 8-K 稱董事會『收到美國政府高層的意見』（庫內）",
+          "Axios、Newsquawk、Yahoo（搜尋摘要）；庫內《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》",
+          "是議員轉述黃仁勳在閉門訪談中說的話，單一議員說法、沒有逐字稿、范斯方面沒有回應；與公司公告『收到政府高層意見』不衝突，但『范斯親自致電』沒有獨立證實"
+        ],
+        [
+          "康納稱白宮曾募款",
+          "不是競選募款，而是請黃仁勳為白宮宴會廳捐款：卡納說黃仁勳告訴議員，『白宮的某個人』（不是川普本人）曾請他捐款，黃仁勳說捐款與政策審查無關；眾院外交委員會民主黨首席米克斯（Gregory Meeks）也說黃仁勳透露川普政府曾向輝達募捐宴會廳，並稱輝達 2,500 萬美元捐款後『幾個月內』政府就允許 H200 賣到中國，還說黃仁勳得到白宮對作證的『指引』；華郵報導承諾金額 2,500 萬美元（另有 100 萬美元給就職基金，搜尋摘要）",
+          "Axios、FourWeekMBA、The Tribune、IBTimes（搜尋摘要）",
+          "宴會廳捐款有兩位民主黨議員轉述，輝達的承諾另有報導；『捐款換許可』是米克斯的說法，黃仁勳稱兩者無關，沒有人提出文件；『白宮指引作證』與白宮稱『未指示主張行政特權』是兩件事，都沒有逐字稿可核對"
+        ],
+        [
+          "輝達強調透明配合",
+          "輝達聲明：黃仁勳赴國會展現輝達『對透明與同政府公開互動的承諾』；黃仁勳開場聲明稱輝達『沒有把受限晶片賣給任何他認為會或已轉運到中國的客戶』，並稱遵守所有適用的出口管制與國安法律",
+          "The Tribune、NBC、NPR、今周刊（搜尋摘要）",
+          "屬實（公司與當事人的立場），與議員評語相反"
+        ],
+        [
+          "黃週四將赴參院作證",
+          "參議院銀行委員會 12/3（週四，美東）公開聽證，黃仁勳將首度在鏡頭前回答議員提問；輝達法務長 Teter 12/2 接受眾院訪談；盧特尼克 12/10 是否出席說法不一（NBC 稱他不再預期出席參院銀行委員會下週聽證，庫內記 12/10）",
+          "NBC、中時、聯合報（搜尋摘要）；庫內《供需事件：黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請；Podcast說法求證）》",
+          "屬實；聽證的具體時間沒查到"
+        ]
+      ],
+      "note": "全部是搜尋摘要；訪談是閉門的，沒有逐字稿，所有『他說了什麼』都是議員或當事人事後的說法；鉅亨網全文沒讀到。"
+    },
+    {
+      "title": "表二：各方說法與立場（誰在說什麼）",
+      "columns": [
+        "誰",
+        "身分與立場",
+        "說法",
+        "備註"
+      ],
+      "rows": [
+        [
+          "馬斯特",
+          "眾院外交委員會主席，共和黨",
+          "蓄意裝盲；最常聽到『不知道』『不記得』；訪談不令人滿意；黃仁勳把責任推給法務長",
+          "訪談前曾預期黃仁勳會就與總統的談話主張行政特權（Yahoo 摘要）"
+        ],
+        [
+          "穆勒納爾",
+          "眾院中國特別委員會主席，共和黨",
+          "對中共與中國國安法非常天真；8 名律師在場；盼更透明；國安公信力受到嚴重打擊；黃仁勳承認轉運是問題、已吸取教訓",
+          "另一則摘要稱他說輝達『沒有認真看待國安』，來源只有一則"
+        ],
+        [
+          "卡納",
+          "眾議員，民主黨，中國特別委員會少數黨首席",
+          "黃仁勳說范斯打電話給董事會要他復職；白宮某人請他捐宴會廳；『副總統有很多事要交代』",
+          "轉述閉門訪談；范斯方面沒有回應"
+        ],
+        [
+          "米克斯",
+          "眾院外交委員會民主黨首席",
+          "黃仁勳透露政府曾向輝達募捐宴會廳；2,500 萬美元後數月政府放行 H200 對中國銷售；黃仁勳得到白宮對作證的指引",
+          "『放行』的時間先後是他的說法，沒有因果證據"
+        ],
+        [
+          "傑弗里斯",
+          "眾院民主黨領袖",
+          "黃仁勳『沒有我們希望的那麼坦率』",
+          "搜尋摘要，單一"
+        ],
+        [
+          "黃仁勳",
+          "當事人（書面與開場聲明）",
+          "沒有把受限晶片賣給他認為會轉運的客戶；Megaspeed 據我所知沒有轉運；沒有向黃樂提供敏感資訊；捐款與政策審查無關",
+          "聲明是事前或開場的，不是逐字稿"
+        ],
+        [
+          "輝達",
+          "公司聲明",
+          "黃仁勳赴國會展現對透明與同政府公開互動的承諾",
+          "—"
+        ],
+        [
+          "白宮",
+          "行政部門",
+          "未指示黃仁勳主張行政特權（POLITICO 轉述）",
+          "米克斯另稱黃仁勳得到白宮對作證的指引；兩者的範圍不同，沒有逐字稿"
+        ]
+      ],
+      "note": "立場分成兩邊：共和黨主席批黃仁勳不透明、對國安天真；民主黨議員把焦點放在白宮的角色與宴會廳捐款。兩邊都是政治人物對記者的說法。"
+    },
+    {
+      "title": "表三：時間軸與後續觸發點（美東日期為主，台北時間另註）",
+      "columns": [
+        "日期",
+        "事件",
+        "來源",
+        "備註"
+      ],
+      "rows": [
+        [
+          "11/12",
+          "眾院外交、中國特別、情報三委員會去函要求逐字記錄訪談；輝達宣布黃仁勳辭去總裁、執行長與董事",
+          "庫內《供需事件：黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請；Podcast說法求證）》",
+          "已證實（庫內）"
+        ],
+        [
+          "11/17",
+          "三位主席聯合聲明：黃仁勳 12/1、法務長 Teter 12/2 自願出席閉門、逐字記錄訪談",
+          "庫內《供需事件：黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請；Podcast說法求證）》",
+          "不是公開聽證；聲明沒提傳票"
+        ],
+        [
+          "11/23",
+          "董事會恢復黃仁勳職務（8-K），稱收到美國政府高層意見、獨立調查進行到結論",
+          "庫內《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》",
+          "已證實（公司公告，庫內）"
+        ],
+        [
+          "12/1（週二，美東）",
+          "眾院三委員會閉門訪談近 12 小時、宣誓（據共和黨助理）；會後馬斯特、穆勒納爾、卡納、米克斯對記者發言；輝達當日收盤約 +2.7%（中文標題）",
+          "CNBC、Axios、Semafor、MS NOW、Yahoo 奇摩（搜尋摘要）",
+          "議員談話是訪談結束後說的、應在美股收盤之後（推論：訪談近 12 小時、報導是 12/1 晚間）；12/2 美股反應本輪沒資料"
+        ],
+        [
+          "12/2（週三）",
+          "輝達法務長 Teter 接受眾院訪談；逐字稿最快此時公布（馬斯特說最快訪談結束 24 小時後）",
+          "political.org、Yahoo（搜尋摘要；出處沒有逐項確認）",
+          "黃仁勳可先審閱逐字稿，可能延後；本輪沒看到已公布"
+        ],
+        [
+          "12/3（週四）",
+          "參議院銀行委員會公開聽證，黃仁勳為證人，首度在鏡頭前回答",
+          "NBC、中時、聯合報（搜尋摘要）；庫內《供需事件：「沒有國安風險？根據什麼？」》",
+          "具體時間沒查到"
+        ],
+        [
+          "12/10",
+          "盧特尼克是否出席參議院銀行委員會",
+          "庫內、NBC（搜尋摘要）",
+          "說法不一：庫內記 12/10，NBC 稱不再預期下週出席"
+        ],
+        [
+          "12 月",
+          "FY2027 國防授權法案（NDAA）協商：晶片安全法（要求出口管制的先進晶片或含先進晶片的產品加裝位置追蹤）、AI OVERWATCH、MATCH",
+          "搜尋摘要（CNBC 11/17 等，出處沒有逐項確認）；庫內《供需事件：「沒有國安風險？根據什麼？」》",
+          "搜尋摘要稱馬斯特認為晶片出口法案『很可能』併入國防法案，出處沒有逐項確認"
+        ],
+        [
+          "約 2027-02-17",
+          "BIS 11/16 規則對既有資料中心的 90 天寬限屆滿",
+          "庫內《供需事件：「沒有國安風險？根據什麼？」》",
+          "推算日期（庫內）"
+        ],
+        [
+          "未定",
+          "董事會獨立調查結論；SEC 調查（庫內《供需事件：《路透》SEC調查輝達會計處理！新加坡營收揭露、》）；加州檢察長傳票（庫內《供需事件：加州檢察長向輝達「發傳票」 追查先進晶片是否違規》）",
+          "庫內",
+          "時間表都沒查到"
+        ]
+      ],
+      "note": "全部是搜尋摘要與庫內研究；國會公告、逐字稿與聽證通知原文沒讀到。"
+    },
+    {
+      "title": "表四：擴產與稼動檢核（不適用——政策與治理事件，改列台灣供應鏈對出貨許可與位置驗證的暴露）",
+      "columns": [
+        "公司",
+        "瓶頸環節",
+        "現況稼動",
+        "擴產與資本支出",
+        "投產或放量時點",
+        "主要限制",
+        "證據等級"
+      ],
+      "rows": [
+        [
+          "鴻海 2317",
+          "AI 伺服器組裝與出貨",
+          "不適用（政策事件）",
+          "沒查到",
+          "—",
+          "出貨到須許可地區的占比沒查到；位置追蹤若涵蓋『含先進晶片的產品』，出貨驗證與合規成本會增加（推論）",
+          "沒有公司說法"
+        ],
+        [
+          "廣達 2382",
+          "AI 伺服器組裝；泰國打板與組裝",
+          "不適用",
+          "沒查到",
+          "AI 伺服器出貨高峰 2027 Q1（庫內，法說二手）",
+          "同上；泰國屬 BIS 五國之一（庫內）",
+          "法人說法（庫內舊報導）"
+        ],
+        [
+          "緯創 3231",
+          "AI 伺服器組裝與出貨",
+          "不適用",
+          "沒查到",
+          "—",
+          "同上",
+          "沒有公司說法"
+        ],
+        [
+          "緯穎 6669",
+          "馬來西亞組裝線供應亞太資料中心",
+          "不適用",
+          "沒查到",
+          "—",
+          "馬來西亞屬 BIS 五國之一（庫內）",
+          "法人與學者說法（庫內舊報導）"
+        ],
+        [
+          "台積電 2330",
+          "先進製程與封裝",
+          "不適用",
+          "—",
+          "—",
+          "法人稱 BIS 規則影響有限、有間接訂單遞延風險（庫內）",
+          "法人說法（庫內，單一）"
+        ],
+        [
+          "輝達（非台股）",
+          "晶片供給、客戶審查與位置驗證",
+          "不適用",
+          "—",
+          "12/3 公開聽證、12 月 NDAA 協商",
+          "宣布客戶可驗證產品身分與位置的工具、加強海外資料中心遠端存取管控（標題與搜尋摘要）；位置驗證只知道晶片在哪、不知道誰在租（TechTimes 標題、CSET 說法）",
+          "公司說法與媒體"
+        ]
+      ],
+      "note": "逐列檢查四項在這個事件上都不適用：這不是產能題材。真正要補的是各家對須許可地區的出貨占比與位置驗證的成本——本輪沒查到，所以台廠一律標中性。"
+    }
+  ],
+  "evolution": [
+    {
+      "name": "11/12～11/17：三委員會去函與聯合聲明",
+      "composition": "外交、中國特別、情報三委員會",
+      "spec": "自願、閉門、逐字記錄訪談；黃仁勳 12/1、法務長 12/2",
+      "application": "反間諜安全機制、Megaspeed、出口管制"
+    },
+    {
+      "name": "11/23：董事會恢復黃仁勳職務",
+      "composition": "輝達董事會（8-K）",
+      "spec": "稱收到美國政府高層意見；獨立調查進行到結論",
+      "application": "卡納稱黃仁勳說這通意見來自范斯的電話（轉述）"
+    },
+    {
+      "name": "12/1：閉門訪談近 12 小時",
+      "composition": "眾院三委員會、8 名律師在場",
+      "spec": "宣誓（據共和黨助理）；沒有逐字稿",
+      "application": "議員評語：蓄意裝盲、非常天真、最常答不知道或不記得"
+    },
+    {
+      "name": "12/3：參議院銀行委員會公開聽證",
+      "composition": "黃仁勳為證人",
+      "spec": "公開、首度鏡頭前",
+      "application": "最快的公開驗證"
+    },
+    {
+      "name": "12 月：NDAA 協商",
+      "composition": "晶片安全法、AI OVERWATCH、MATCH",
+      "spec": "位置追蹤是否涵蓋含先進晶片的產品",
+      "application": "台灣伺服器廠的出貨驗證與合規成本"
+    }
+  ],
+  "concepts": [
+    {
+      "title": "產業鏈因果（垂直）",
+      "points": [
+        "一行鏈：國會調查與公開聽證 → 立法與出口許可 → 輝達出貨審查與客戶盡職調查 → 台灣 AI 伺服器組裝與晶圓代工 → 資料中心",
+        "瓶頸在許可與合規時間，不在產能；沒有因訪談而取消或遞延的訂單證據",
+        "傳導是風險溢價與立法：位置追蹤若涵蓋含晶片的伺服器，ODM 的出貨驗證與合規成本會增加（推論）"
+      ]
+    },
+    {
+      "title": "相關推進力（水平）",
+      "points": [
+        "同一條監管線：SEC 調查、加州檢察長傳票、董事會獨立調查",
+        "出口管制與法案：11/16 BIS 新規、12 月 NDAA",
+        "政治面：川普的赦免說法、民主黨對捐款與 H200 核准的調查、卡納與米克斯對白宮角色的質疑"
+      ]
+    },
+    {
+      "title": "慣性、痛點與限制（思辯）",
+      "points": [
+        "供需缺口怎麼來的：沒有產能缺口；缺的是可驗證的資訊（閉門訪談、沒有逐字稿、議員立場對立）",
+        "慣性：議員評語當調查結論、不記得當隱瞞或無罪、捐款與放行的先後當因果、單一議員轉述當證實、12/1 收盤上漲當已消化、政治事件當供需訊號",
+        "痛點與解法：逐字稿、12/3 公開聽證、范斯與白宮回應、NDAA 文本",
+        "限制：全部是搜尋摘要；逐字稿與聽證通知原文沒讀到；標準搜尋對 12/2 覆蓋有限",
+        "擴產與稼動檢核：不適用（政策與治理事件，見表四）",
+        "敘事陷阱自查：議員評語不等於調查結論、單一議員轉述不等於證實、時間先後不等於因果、股價反應不等於已消化、聽證不等於立法"
+      ]
+    },
+    {
+      "title": "誰受惠、誰受傷",
+      "points": [
+        "輝達承壓的是風險溢價與治理不確定，沒有營運惡化的證據",
+        "鴻海、廣達、緯創、緯穎、台積電標中性：影響是風險溢價與時程，不是訂單",
+        "條件式受傷：若 NDAA 納入位置追蹤並涵蓋含晶片的產品，伺服器廠合規成本上升（推論）"
+      ]
+    },
+    {
+      "title": "怎麼驗證",
+      "points": [
+        "逐字稿：不記得出現在哪些題、有沒有拒答或主張行政特權",
+        "12/3 參院公開聽證",
+        "范斯與白宮的回應",
+        "12 月 NDAA 協商結果",
+        "輝達董事會獨立調查結論、SEC 與加州檢察長",
+        "台廠 11 月營收（12/10 前）與法說說法"
+      ]
+    }
+  ],
+  "conclusion": [
+    "佇列摘錄的四點都找到多家媒體佐證：馬斯特『蓄意裝盲』與最常答『不知道、不記得』、穆勒納爾『非常天真』與 8 名律師、卡納轉述范斯致電董事會與白宮請求捐款、輝達強調透明且週四赴參院——但全是議員會後對記者的說法，12/1 閉門訪談（宣誓、近 12 小時）沒有逐字稿，沒有查到黃仁勳拒答了哪些題。",
+    "最敏感的兩點（范斯致電董事會、白宮請求宴會廳捐款）只有民主黨議員（卡納、米克斯）轉述，黃仁勳說捐款與政策審查無關，范斯與白宮沒有回應；『白宮曾募款』實際是請他捐款給宴會廳，不是競選募款；『捐款後放行 H200』是米克斯的說法、沒有因果證據。",
+    "這是政策與治理事件，不是供需缺口：沒有訂單變動的證據，輝達 12/1 收盤約 +2.7%（議員評語應在收盤之後，推論），傳導是風險溢價與立法（12/3 公開聽證、12 月 NDAA 的位置追蹤與出口法案）；台廠曝險比例沒查到，一律標中性。要補：逐字稿、12/3 聽證、范斯與白宮回應、NDAA 文本。"
+  ],
+  "sources": [
+    {
+      "title": "黃仁勳國會作證頻答「不記得、不知道」 美議員批對國安風險蓄意裝盲（鉅亨網；佇列觸發原文摘錄；全文沒讀到：本環境連不上 news.cnyes.com）",
+      "url": "https://news.cnyes.com/news/id/6677932"
+    },
+    {
+      "title": "Nvidia CEO Jensen Huang had ‘willful blindness’ on chips and national security, Mast says（CNBC，2026-12-01；僅搜尋摘要）",
+      "url": "https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html"
+    },
+    {
+      "title": "Willful blindness: GOP chair rips Nvidia CEO Jensen Huang after 12-hour House grilling（Axios，2026-12-02；僅搜尋摘要）",
+      "url": "https://www.axios.com/2026/12/02/jensen-huang-nvidia-gop-rebuke-china-smuggling"
+    },
+    {
+      "title": "Lawmakers fault Nvidia CEO’s evasions in marathon testimony（Semafor，2026-12-01；僅搜尋摘要）",
+      "url": "https://www.semafor.com/article/12/01/2026/lawmakers-fault-nvidia-ceos-evasions-in-marathon-testimony"
+    },
+    {
+      "title": "Nvidia claims 'open engagement' with US Congress after Huang's testimony, Lawmakers accuse him of 'willful blindness'（The Tribune；轉述 CBS；僅搜尋摘要）",
+      "url": "https://www.tribuneindia.com/news/brian-mast/nvidia-claims-open-engagement-with-us-congress-after-huangs-testimony-lawmakers-accuse-him-of-willful-blindness"
+    },
+    {
+      "title": "Huang showed willful blindness over national security risks, lawmaker says（Yahoo News；僅搜尋摘要）",
+      "url": "https://www.yahoo.com/news/politics/articles/huang-showed-willful-blindness-over-024231079.html"
+    },
+    {
+      "title": "Nvidia CEO Jensen Huang faces Congress, Schumer wins leadership vote: Live updates（MS NOW；僅搜尋摘要：共和黨助理稱黃仁勳宣誓作證）",
+      "url": "https://www.ms.now/liveblog/faa-hearing-congress-huang-interview-live-updates"
+    },
+    {
+      "title": "Huang Testifies Under Oath to 2 House Panels: Live Updates（FourWeekMBA；僅搜尋摘要）",
+      "url": "https://fourweekmba.com/ai-live-huang-house-interviews-live-updates/"
+    },
+    {
+      "title": "Nvidia CEO Jensen Huang Ends Nearly 12-Hour Closed-Door House Interview, Leaving Lawmakers Frustrated（political.org，2026-12-01；僅搜尋摘要）",
+      "url": "https://political.org/2026/12/01/nvidia-ceo-jensen-huang-ends-nearly-12-hour-closed-door-house-interview-leaving-lawmakers-frustrated/"
+    },
+    {
+      "title": "What to expect from Huang's closed-door testimony（Yahoo News；僅搜尋摘要：馬斯特預期黃仁勳會主張行政特權；白宮稱未指示）",
+      "url": "https://www.yahoo.com/news/politics/articles/expect-huangs-closed-door-testimony-095659315.html"
+    },
+    {
+      "title": "Jensen Huang said Vance urged Nvidia board to reinstate him, Khanna says（Axios，2026-12-02；僅搜尋摘要）",
+      "url": "https://www.axios.com/2026/12/02/vance-huang-nvidia-congress-interview-khanna"
+    },
+    {
+      "title": "US Rep. Khanna said US VP Vance called NVIDIA's (NVDA) board and that the White House asked Huang for ballroom contribution, adds Huang said he did not know Alice Huang's husband or whether Blackwell chips had reached China（Newsquawk；僅標題與搜尋摘要）",
+      "url": "https://www.newsquawk.com/headlines/us-rep-khanna-said-us-vp-vance-called-nvidias-nvda-board-and-that-the-white-house-asked-huang-for-ballroom-contribution-adds-huang-said-he-did-not-know-alice-huangs-husband-or-whether-blackwell-chips-had-reached-china"
+    },
+    {
+      "title": "Ro Khanna Says JD Vance Lobbied for Reinstatement…（Yahoo News；標題後半省略；僅搜尋摘要）",
+      "url": "https://www.yahoo.com/news/politics/articles/ro-khanna-says-jd-vance-031140783.html"
+    },
+    {
+      "title": "Khanna: Huang Said White House Sought Ballroom Donation（FourWeekMBA；僅搜尋摘要）",
+      "url": "https://fourweekmba.com/ai-khanna-huang-said-white-house-sought-ballroom-donation/"
+    },
+    {
+      "title": "US lawmaker says Jensen Huang revealed 'Trump admin solicited donation from Nvidia, later okayed chip sale to China'（The Tribune；僅搜尋摘要）",
+      "url": "https://www.tribuneindia.com/news/business/us-lawmaker-says-jensen-huang-revealed-trump-admin-solicited-donation-from-nvidia-later-okayed-chip-sale-to-china"
+    },
+    {
+      "title": "Jensen Huang says he doesn’t believe he compromised national security（NBC News；僅搜尋摘要）",
+      "url": "https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061"
+    },
+    {
+      "title": "Nvidia CEO Huang tells Congress he didn't compromise national security（NPR，2026-12-01；僅搜尋摘要）",
+      "url": "https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings"
+    },
+    {
+      "title": "黃仁勳作證反覆稱「我不記得了」 美議員怒批：對國安視而不見 - 政治圈 - 中時新聞網（中時，2026-12-02；僅搜尋摘要）",
+      "url": "https://www.chinatimes.com/realtimenews/20261202002119-260408"
+    },
+    {
+      "title": "影／黃仁勳國會閉門聽證近12小時！美議員揭他經常回答：我不記得（聯合報；僅搜尋摘要）",
+      "url": "https://udn.com/news/story/125066/9914789"
+    },
+    {
+      "title": "影／黃仁勳聽證12hr結束沉默步出…議員批避重就輕：最常聽見我不知道不記得！否認洩密晶片轉運，聲明曝光 - 今周刊（僅搜尋摘要）",
+      "url": "https://www.businesstoday.com.tw/article/category/183025/post/202612020010/"
+    },
+    {
+      "title": "黃仁勳11小時馬拉松約談反覆跳針這2句 美議員怒了：對國安視而不見 - 國際 - 自由時報電子報（自由時報；僅標題）",
+      "url": "https://news.ltn.com.tw/news/world/breakingnews/5660373"
+    },
+    {
+      "title": "黃仁勳認錯受詢 輝達股價收漲2.7%（Yahoo 奇摩新聞；僅標題；收盤價沒查到）",
+      "url": "https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AA%8D%E9%8C%AF%E5%8F%97%E8%A9%A2-%E8%BC%9D%E9%81%94%E8%82%A1%E5%83%B9%E6%94%B6%E6%BC%B22-7-033000099.html"
+    },
+    {
+      "title": "Jensen Huang scandal fuels bipartisan push to block AI chip sales to China（CNBC，2026-11-17；僅搜尋摘要）",
+      "url": "https://www.cnbc.com/2026/11/17/congress-ai-china-jensen-huang-chips.html"
+    },
+    {
+      "title": "Nvidia Adds Chip Tracking and Security Roles Ahead of Jensen Huang’s Congressional Hearings: how 8 outlets framed it（Newscord；僅標題）",
+      "url": "https://newscord.org/article/nvidia-adds-chip-tracking-and-security-roles-ahead-of-jensen-huangs-congressiona--Story_20261201_NvidiaaddsAIchiptrac3137cd17"
+    },
+    {
+      "title": "Nvidia Chip Tracking Shows Where GPUs Sit, Not Who Rents Them, Before Jensen Huang's Senate Hearing（TechTimes，2026-11-30；僅標題與搜尋摘要）",
+      "url": "https://www.techtimes.com/articles/331793/20261130/nvidia-chip-tracking-shows-where-gpus-sit-not-who-rents-them-before-jensen-huangs-senate-hearing.htm"
+    },
+    {
+      "title": "Democrats Probe Whether Nvidia's $26M in Contributions to Trump's Projects Influenced Approval of AI Chip Sales to China（IBTimes UK；僅搜尋摘要；信件日期沒查到）",
+      "url": "https://www.ibtimes.co.uk/democrats-investigate-nvidia-china-chip-approval-trump-donations-1832039"
+    }
+  ],
+  "evidence": "媒體報導",
+  "report": "# 供需事件：黃仁勳國會作證頻答「不記得、不知道」 美議員批對國安風險蓄意裝盲——佇列摘錄的四點都找到多家媒體佐證，但全是議員會後對記者的說法（閉門訪談沒有逐字稿）；最敏感的『范斯致電董事會』『白宮請求宴會廳捐款』只有民主黨議員轉述、范斯與白宮沒有回應；這是政策與治理事件，不是供給缺口（2026-12-02）\n\n> 資料說明：寫於 **2026-12-02 中午（台北時間，11:52 輪）**。佇列摘錄（鉅亨網 12/2 11:42）**全文沒讀到**——本環境連不上 news.cnyes.com；**標準搜尋找不到 12/1 之後的報導，改用進階搜尋才找到**（07:52 輪的《供需事件：黃仁勳會援引行政特權拒答國會提問？白宮稱未下指示》寫成時只用標準搜尋，所以當時寫『找不到訪談結果』）；全部是搜尋摘要與庫內研究，數字與引句以搜尋摘要為準；本檔只整理報導，不判斷個人私事，不是投資建議。\n\n## 0. 一句話\n**一句話**：佇列摘錄的四件事——馬斯特稱黃仁勳『蓄意裝盲』且最常答『我不知道／我不記得』、穆勒納爾稱他對中共與中國法規『非常天真』並提到 8 名律師、卡納稱黃仁勳證實范斯曾致電輝達董事會且白宮曾請他捐款、輝達強調透明配合並預告週四赴參院——**都找到多家媒體佐證**。但要分清楚：**這些是議員會後對記者說的話**，12/1 的訪談是閉門的、**沒有逐字稿**（馬斯特稱最快 24 小時後公布，但黃仁勳可先審閱）、沒有查到他拒答了哪些題；『范斯致電董事會』『白宮請求宴會廳捐款』只有民主黨議員（卡納、米克斯）轉述，范斯與白宮沒有回應，黃仁勳說捐款與政策審查無關；『白宮曾募款』實際是**請他捐款給白宮宴會廳**（輝達承諾 2,500 萬美元），不是競選募款。**這是政策與治理事件，不是供需缺口**：沒有訂單被取消的證據；輝達 12/1 收盤約 +2.7%（中文標題），議員評語應在收盤之後（推論），12/2 美股反應本輪沒資料。傳導是風險溢價與立法（12/3 公開聽證、12 月 NDAA 的位置追蹤與出口法案），台廠一律標中性。**狀態：混合（說法屬實、內容沒有逐字稿可驗證）。**\n\n## 1. 觸發與資金流入原因\n- **來源**：鉅亨網（12/2 11:42，政策管制）：①馬斯特稱黃仁勳作證時對輝達先進晶片牽涉美國國安問題『蓄意裝盲』；②穆勒納爾指黃仁勳對中共、出口管制與中國法規『非常天真』，並提到其與 Megaspeed 黃樂關係及 8 名律師陪同；③康納稱黃仁勳證實范斯曾致電輝達董事會、白宮曾募款；④輝達強調透明配合，黃仁勳週四將赴參院作證。\n- **『康納』**：應是民主黨眾議員 Ro Khanna（中國特別委員會少數黨首席）的譯名——英文報導裡 Khanna 說的正是『范斯致電董事會』與『白宮請求宴會廳捐款』（由內容對應，鉅亨網原文沒讀到）。\n- **本輪沒取得**：鉅亨網全文、逐字稿、范斯與白宮的回應、12/2 美股與台股的反應。\n\n## 2. 佇列摘錄逐項核對\n**表一：佇列摘錄逐項核對**\n\n| 說法 | 搜尋查到的 | 來源 | 判斷 |\n|---|---|---|---|\n| 馬斯特稱黃仁勳作證時，對輝達先進晶片牽涉美國國安問題『蓄意裝盲』 | 眾院外交委員會主席馬斯特（共和黨）會後對記者說：『根據今天所有的證詞，我認為有非常明顯的蓄意裝盲』（willful blindness）；稱這場訪談『絕對不令人滿意』；另稱黃仁勳把責任推給輝達法務長 Tim Teter | CNBC、Axios、Semafor、The Tribune、Yahoo（搜尋摘要）；中時、聯合報、今周刊（中文，搜尋摘要） | 屬實（多家一致）；這是議員對記者的評語，不是調查結論，也不是逐字稿內容 |\n| 黃仁勳頻答『不記得、不知道』 | 馬斯特稱最常聽到的就是『我不知道』『我不記得』（the most frequent phrase we heard）；穆勒納爾說黃仁勳被問到 Megaspeed、它的商業模式與和中國的關聯時屢次答『我不記得』；訪談近 12 小時（自由時報標題寫 11 小時）、據共和黨助理對 MS NOW 稱是宣誓作證；AP 引知情人士稱他對黃樂與晶片出口只給少數答案；沒有逐字稿，也沒有查到他拒答了哪些題 | CNBC、Axios、Semafor、MS NOW、political.org、聯合報、自由時報（搜尋摘要與標題） | 屬實（議員說法）；『頻答不記得』沒有逐字稿可核對，問題內容與答案都不知道；逐字稿馬斯特稱最快訪談結束 24 小時後公布，但黃仁勳可先審閱，可能延後 |\n| 穆勒納爾指黃仁勳對中共、出口管制與中國法規『非常天真』，並提到其與 Megaspeed 黃樂關係及 8 名律師陪同 | 穆勒納爾（眾院中國特別委員會主席，共和黨）：黃仁勳對『中國帶來的挑戰』與『中共及中國國安法的角色』非常天真（very naive）；『他在會議室有 8 名律師，場外還有更多』；盼他『更透明』；『他的國安公信力受到嚴重打擊』。議員追問 Megaspeed 的商業模式與黃樂（Alice Huang）及其丈夫；黃仁勳書面聲明稱不認為曾向黃樂提供敏感或機密資訊、不認為她是間諜，並稱 Megaspeed『據我所知沒有把晶片轉運到中國』；穆勒納爾說黃仁勳承認晶片轉運是問題、出口管制有必要、『已吸取教訓』 | The Tribune（轉 CBS）、NBC、NPR、Newsquawk（搜尋摘要） | 屬實；黃樂是否與情報單位有關沒有公開結論（輝達與 Megaspeed 都否認不當），本檔不判斷私事 |\n| 康納稱黃仁勳證實范斯曾致電輝達董事會 | 『康納』應是眾議員羅·卡納（Ro Khanna，民主黨，中國特別委員會少數黨首席）：他說黃仁勳告訴議員，副總統范斯曾打電話給輝達董事會、要他們讓黃仁勳復職；卡納說《The Hill》上個月曾引匿名消息報導范斯親自參與川普促成黃仁勳回歸，這次是黃仁勳本人把電話指向范斯。Axios 稱白宮與副總統辦公室都沒有回應，CNBC 稱范斯發言人未立即回應；搜尋摘要另稱白宮傳播室主任 Steven Cheung 先前向 Semafor 證實川普『完全參與』相關努力（應指促成黃仁勳復職，推論）；輝達 11/23 的 8-K 稱董事會『收到美國政府高層的意見』（庫內） | Axios、Newsquawk、Yahoo（搜尋摘要）；庫內《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》 | 是議員轉述黃仁勳在閉門訪談中說的話，單一議員說法、沒有逐字稿、范斯方面沒有回應；與公司公告『收到政府高層意見』不衝突，但『范斯親自致電』沒有獨立證實 |\n| 康納稱白宮曾募款 | 不是競選募款，而是請黃仁勳為白宮宴會廳捐款：卡納說黃仁勳告訴議員，『白宮的某個人』（不是川普本人）曾請他捐款，黃仁勳說捐款與政策審查無關；眾院外交委員會民主黨首席米克斯（Gregory Meeks）也說黃仁勳透露川普政府曾向輝達募捐宴會廳，並稱輝達 2,500 萬美元捐款後『幾個月內』政府就允許 H200 賣到中國，還說黃仁勳得到白宮對作證的『指引』；華郵報導承諾金額 2,500 萬美元（另有 100 萬美元給就職基金，搜尋摘要） | Axios、FourWeekMBA、The Tribune、IBTimes（搜尋摘要） | 宴會廳捐款有兩位民主黨議員轉述，輝達的承諾另有報導；『捐款換許可』是米克斯的說法，黃仁勳稱兩者無關，沒有人提出文件；『白宮指引作證』與白宮稱『未指示主張行政特權』是兩件事，都沒有逐字稿可核對 |\n| 輝達強調透明配合 | 輝達聲明：黃仁勳赴國會展現輝達『對透明與同政府公開互動的承諾』；黃仁勳開場聲明稱輝達『沒有把受限晶片賣給任何他認為會或已轉運到中國的客戶』，並稱遵守所有適用的出口管制與國安法律 | The Tribune、NBC、NPR、今周刊（搜尋摘要） | 屬實（公司與當事人的立場），與議員評語相反 |\n| 黃週四將赴參院作證 | 參議院銀行委員會 12/3（週四，美東）公開聽證，黃仁勳將首度在鏡頭前回答議員提問；輝達法務長 Teter 12/2 接受眾院訪談；盧特尼克 12/10 是否出席說法不一（NBC 稱他不再預期出席參院銀行委員會下週聽證，庫內記 12/10） | NBC、中時、聯合報（搜尋摘要）；庫內《供需事件：黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請；Podcast說法求證）》 | 屬實；聽證的具體時間沒查到 |\n\n> 註：全部是搜尋摘要；訪談是閉門的，沒有逐字稿，所有『他說了什麼』都是議員或當事人事後的說法；鉅亨網全文沒讀到。\n\n## 3. 各方說法與立場\n**表二：各方說法與立場（誰在說什麼）**\n\n| 誰 | 身分與立場 | 說法 | 備註 |\n|---|---|---|---|\n| 馬斯特 | 眾院外交委員會主席，共和黨 | 蓄意裝盲；最常聽到『不知道』『不記得』；訪談不令人滿意；黃仁勳把責任推給法務長 | 訪談前曾預期黃仁勳會就與總統的談話主張行政特權（Yahoo 摘要） |\n| 穆勒納爾 | 眾院中國特別委員會主席，共和黨 | 對中共與中國國安法非常天真；8 名律師在場；盼更透明；國安公信力受到嚴重打擊；黃仁勳承認轉運是問題、已吸取教訓 | 另一則摘要稱他說輝達『沒有認真看待國安』，來源只有一則 |\n| 卡納 | 眾議員，民主黨，中國特別委員會少數黨首席 | 黃仁勳說范斯打電話給董事會要他復職；白宮某人請他捐宴會廳；『副總統有很多事要交代』 | 轉述閉門訪談；范斯方面沒有回應 |\n| 米克斯 | 眾院外交委員會民主黨首席 | 黃仁勳透露政府曾向輝達募捐宴會廳；2,500 萬美元後數月政府放行 H200 對中國銷售；黃仁勳得到白宮對作證的指引 | 『放行』的時間先後是他的說法，沒有因果證據 |\n| 傑弗里斯 | 眾院民主黨領袖 | 黃仁勳『沒有我們希望的那麼坦率』 | 搜尋摘要，單一 |\n| 黃仁勳 | 當事人（書面與開場聲明） | 沒有把受限晶片賣給他認為會轉運的客戶；Megaspeed 據我所知沒有轉運；沒有向黃樂提供敏感資訊；捐款與政策審查無關 | 聲明是事前或開場的，不是逐字稿 |\n| 輝達 | 公司聲明 | 黃仁勳赴國會展現對透明與同政府公開互動的承諾 | — |\n| 白宮 | 行政部門 | 未指示黃仁勳主張行政特權（POLITICO 轉述） | 米克斯另稱黃仁勳得到白宮對作證的指引；兩者的範圍不同，沒有逐字稿 |\n\n> 註：立場分成兩邊：共和黨主席批黃仁勳不透明、對國安天真；民主黨議員把焦點放在白宮的角色與宴會廳捐款。兩邊都是政治人物對記者的說法。\n\n## 4. 時間軸與後續觸發點\n**表三：時間軸與後續觸發點（美東日期為主，台北時間另註）**\n\n| 日期 | 事件 | 來源 | 備註 |\n|---|---|---|---|\n| 11/12 | 眾院外交、中國特別、情報三委員會去函要求逐字記錄訪談；輝達宣布黃仁勳辭去總裁、執行長與董事 | 庫內《供需事件：黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請；Podcast說法求證）》 | 已證實（庫內） |\n| 11/17 | 三位主席聯合聲明：黃仁勳 12/1、法務長 Teter 12/2 自願出席閉門、逐字記錄訪談 | 庫內《供需事件：黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請；Podcast說法求證）》 | 不是公開聽證；聲明沒提傳票 |\n| 11/23 | 董事會恢復黃仁勳職務（8-K），稱收到美國政府高層意見、獨立調查進行到結論 | 庫內《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》 | 已證實（公司公告，庫內） |\n| 12/1（週二，美東） | 眾院三委員會閉門訪談近 12 小時、宣誓（據共和黨助理）；會後馬斯特、穆勒納爾、卡納、米克斯對記者發言；輝達當日收盤約 +2.7%（中文標題） | CNBC、Axios、Semafor、MS NOW、Yahoo 奇摩（搜尋摘要） | 議員談話是訪談結束後說的、應在美股收盤之後（推論：訪談近 12 小時、報導是 12/1 晚間）；12/2 美股反應本輪沒資料 |\n| 12/2（週三） | 輝達法務長 Teter 接受眾院訪談；逐字稿最快此時公布（馬斯特說最快訪談結束 24 小時後） | political.org、Yahoo（搜尋摘要；出處沒有逐項確認） | 黃仁勳可先審閱逐字稿，可能延後；本輪沒看到已公布 |\n| 12/3（週四） | 參議院銀行委員會公開聽證，黃仁勳為證人，首度在鏡頭前回答 | NBC、中時、聯合報（搜尋摘要）；庫內《供需事件：「沒有國安風險？根據什麼？」》 | 具體時間沒查到 |\n| 12/10 | 盧特尼克是否出席參議院銀行委員會 | 庫內、NBC（搜尋摘要） | 說法不一：庫內記 12/10，NBC 稱不再預期下週出席 |\n| 12 月 | FY2027 國防授權法案（NDAA）協商：晶片安全法（要求出口管制的先進晶片或含先進晶片的產品加裝位置追蹤）、AI OVERWATCH、MATCH | 搜尋摘要（CNBC 11/17 等，出處沒有逐項確認）；庫內《供需事件：「沒有國安風險？根據什麼？」》 | 搜尋摘要稱馬斯特認為晶片出口法案『很可能』併入國防法案，出處沒有逐項確認 |\n| 約 2027-02-17 | BIS 11/16 規則對既有資料中心的 90 天寬限屆滿 | 庫內《供需事件：「沒有國安風險？根據什麼？」》 | 推算日期（庫內） |\n| 未定 | 董事會獨立調查結論；SEC 調查（庫內《供需事件：《路透》SEC調查輝達會計處理！新加坡營收揭露、》）；加州檢察長傳票（庫內《供需事件：加州檢察長向輝達「發傳票」 追查先進晶片是否違規》） | 庫內 | 時間表都沒查到 |\n\n> 註：全部是搜尋摘要與庫內研究；國會公告、逐字稿與聽證通知原文沒讀到。\n\n## 5. 產業鏈因果（垂直）\n\n**一行鏈**：國會調查與公開聽證 → 立法（NDAA：位置追蹤、出口法案）與出口許可（BIS 五國規則）→ 輝達的出貨審查與客戶盡職調查 → 台灣 AI 伺服器組裝（含東南亞據點）與晶圓代工 → 資料中心。**瓶頸在『許可與合規時間』，不在產能**：沒有查到任何因這場訪談而取消或遞延的訂單。\n\n- **需求環**：輝達 FQ3 營收 1,158 億美元、FQ4 指引 1,300 億美元（庫內《供需事件：龍頭企業高層復職對AI供應鏈的影響》），沒有新資料。\n- **供給環**：無產能題材。\n- **價格環**：傳導是風險溢價：11/23 輝達 +31.48%、11/24 −5.86%（庫內《供需事件：龍頭企業高層復職對AI供應鏈的影響》《供需事件：川普不排除赦免黃仁勳 敦促他赴國會據實作證》）；12/1 收盤約 +2.7%（中文標題）。\n- **政策環**：晶片安全法要求出口管制的先進晶片或含先進晶片的產品加裝位置追蹤（搜尋摘要），若通過並涵蓋伺服器，台灣 ODM 的出貨驗證與合規成本會增加（推論，沒有條文）；輝達已宣布客戶可驗證產品身分與位置的工具、加強海外資料中心遠端存取管控，但位置驗證只知道晶片在哪、不知道誰在租（TechTimes 標題、CSET 說法）。\n\n## 6. 相關推進力（水平）\n- **同一條監管線**：SEC 調查（庫內《供需事件：《路透》SEC調查輝達會計處理！新加坡營收揭露、》）、加州檢察長傳票（庫內《供需事件：加州檢察長向輝達「發傳票」 追查先進晶片是否違規》）、董事會獨立調查（庫內《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》）。\n- **出口管制與法案**：11/16 BIS 新規、12 月 NDAA 協商（庫內《供需事件：「沒有國安風險？根據什麼？」》）；CNBC 11/17 標題稱黃仁勳風波助長兩黨阻擋對中國銷售 AI 晶片的立法動能（訪談前，搜尋摘要）；12/1 訪談後動能是更強還是更弱，沒有資料。\n- **政治面**：川普 11/24 稱赦免是一個選項（庫內《供需事件：川普不排除赦免黃仁勳 敦促他赴國會據實作證》）；民主黨議員 Neal 與 Wyden 致函商務部長盧特尼克，調查輝達至少 2,600 萬美元捐款是否影響 H200 對中國銷售的核准（IBTimes 摘要，信件日期沒查到）；卡納與米克斯把焦點放在白宮的角色。\n- **前一輪研究**：《供需事件：黃仁勳會援引行政特權拒答國會提問？白宮稱未下指示》——07:52 輪寫成時搜尋不到訪談結果；本輪補上：白宮稱未指示主張行政特權（POLITICO 轉述），馬斯特訪談前曾預期他會主張，黃仁勳是否因此拒答哪些題沒有查到。\n\n## 7. 慣性、痛點與限制（思辯）\n\n**供需缺口怎麼來的**：沒有產能缺口；缺的是『可驗證的資訊』：訪談閉門、逐字稿尚未公布，外界只能聽議員轉述，而議員立場對立（共和黨主席批黃仁勳不透明，民主黨議員把矛頭指向白宮），所以每個說法都要標『誰說的』。\n\n**慣性**：\n1. **把議員評語當成調查結論**：『蓄意裝盲』『非常天真』是政治評語；董事會獨立調查、SEC 與加州檢察長都還沒有結論（庫內）。\n2. **把『不記得』當成隱瞞，或當成無罪**：沒有逐字稿，不知道問題與答案；宣誓下的『不記得』可不可信，要看逐字稿與後續調查，本檔不判斷。\n3. **把捐款與 H200 放行的先後當成因果**：是米克斯的說法，黃仁勳說無關，沒有文件。\n4. **把單一議員轉述的『范斯致電』當成已證實**：范斯方面沒有回應。\n5. **把 12/1 收盤 +2.7% 當成消息已消化**：議員評語在收盤之後（推論），12/2 美股才是第一次反應。\n6. **把政治事件當成供需訊號**：沒有訂單變動的證據。\n\n**痛點與最快的解法**（標時點與卡點）：\n- **逐字稿**：馬斯特稱最快 12/2 公布；卡點是黃仁勳可先審閱、可能延後。\n- **12/3 參院公開聽證**：最快的公開驗證；卡點是具體時間沒查到。\n- **范斯與白宮的回應**：卡點是目前沒有回應。\n- **NDAA 文本**：位置追蹤是否涵蓋含晶片的伺服器；卡點是 12 月協商、白宮與遊說。\n\n**限制**：全部是搜尋摘要；逐字稿與聽證通知原文沒讀到；標準搜尋對 12/2 的覆蓋有限，進階搜尋才補上，仍可能不完整；法律判斷不在本檔範圍。\n\n**擴產與稼動檢核**：不適用（政策與治理事件），見第 8 節表四。\n\n**敘事陷阱自查**：\n1. **議員評語≠調查結論**：政治人物對記者的說法，立場對立。\n2. **單一議員轉述≠證實**：『范斯致電』『宴會廳捐款』沒有黃仁勳或白宮的直接說法。\n3. **時間先後≠因果**：捐款與 H200 放行。\n4. **股價反應≠事件已消化**：12/1 收盤在議員評語之前（推論）。\n5. **聽證≠立法**：12/3 聽證沒有立法效力，要看 NDAA 文本。\n\n## 8. 擴產與稼動檢核\n**表四：擴產與稼動檢核（不適用——政策與治理事件，改列台灣供應鏈對出貨許可與位置驗證的暴露）**\n\n| 公司 | 瓶頸環節 | 現況稼動 | 擴產與資本支出 | 投產或放量時點 | 主要限制 | 證據等級 |\n|---|---|---|---|---|---|---|\n| 鴻海 2317 | AI 伺服器組裝與出貨 | 不適用（政策事件） | 沒查到 | — | 出貨到須許可地區的占比沒查到；位置追蹤若涵蓋『含先進晶片的產品』，出貨驗證與合規成本會增加（推論） | 沒有公司說法 |\n| 廣達 2382 | AI 伺服器組裝；泰國打板與組裝 | 不適用 | 沒查到 | AI 伺服器出貨高峰 2027 Q1（庫內，法說二手） | 同上；泰國屬 BIS 五國之一（庫內） | 法人說法（庫內舊報導） |\n| 緯創 3231 | AI 伺服器組裝與出貨 | 不適用 | 沒查到 | — | 同上 | 沒有公司說法 |\n| 緯穎 6669 | 馬來西亞組裝線供應亞太資料中心 | 不適用 | 沒查到 | — | 馬來西亞屬 BIS 五國之一（庫內） | 法人與學者說法（庫內舊報導） |\n| 台積電 2330 | 先進製程與封裝 | 不適用 | — | — | 法人稱 BIS 規則影響有限、有間接訂單遞延風險（庫內） | 法人說法（庫內，單一） |\n| 輝達（非台股） | 晶片供給、客戶審查與位置驗證 | 不適用 | — | 12/3 公開聽證、12 月 NDAA 協商 | 宣布客戶可驗證產品身分與位置的工具、加強海外資料中心遠端存取管控（標題與搜尋摘要）；位置驗證只知道晶片在哪、不知道誰在租（TechTimes 標題、CSET 說法） | 公司說法與媒體 |\n\n> 註：逐列檢查四項在這個事件上都不適用：這不是產能題材。真正要補的是各家對須許可地區的出貨占比與位置驗證的成本——本輪沒查到，所以台廠一律標中性。\n\n## 9. 誰受惠、誰受傷\n- **輝達**：承壓的是風險溢價與治理不確定；12/1 收盤約 +2.7%；沒有營運惡化的證據。\n- **台灣 AI 伺服器鏈（鴻海、廣達、緯創、緯穎、台積電）標中性**：影響是風險溢價與時程，不是訂單；曝險比例沒查到；沒有台廠被點名。\n- **條件式受傷**：若 NDAA 納入位置追蹤並涵蓋含先進晶片的產品，伺服器廠的出貨驗證與合規成本上升（推論，沒有條文）。\n- **條件式受惠者**：沒有證據，不列。\n\n## 10. 怎麼驗證\n1. **逐字稿**：看『不記得』出現在哪些題、有沒有拒答或主張行政特權、范斯與宴會廳的原話。\n2. **12/3 參院公開聽證**：公開追問國安、Megaspeed、出口管制與白宮角色。\n3. **范斯與白宮的回應**：對卡納與米克斯說法的正式回應。\n4. **12 月 NDAA 協商結果**：晶片安全法（位置追蹤）、AI OVERWATCH、MATCH 是否納入、是否涵蓋含晶片的伺服器。\n5. **輝達董事會獨立調查結論、SEC 與加州檢察長**：目前沒有時間表（庫內）。\n6. **台廠說法**：11 月營收（12/10 前）與下一次法說對須許可地區出貨與位置驗證的說法。\n\n## 11. 舉一反三：和研究庫相鄰題材對照\n- **《供需事件：黃仁勳會援引行政特權拒答國會提問？白宮稱未下指示》**：07:52 輪的前一份；本檔補上訪談後的報導。\n- **《供需事件：黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請；Podcast說法求證）》**：12/1、12/2、12/3 的時程與形式（閉門、逐字記錄、自願）。\n- **《供需事件：「沒有國安風險？根據什麼？」》**：12/3 聽證、NDAA 三項法案與 BIS 11/16 規則。\n- **《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》**：11/23 復職公告：『收到美國政府高層意見』。\n- **《供需事件：川普不排除赦免黃仁勳 敦促他赴國會據實作證》**：川普的表態與 11/23、11/24 的市場數字。\n- **《供需事件：黃仁勳下台同日！Megaspeed打破沉默 曝美》**：Megaspeed 與 BIS 檢查的背景。\n- **《供需事件：《路透》SEC調查輝達會計處理！新加坡營收揭露、》**與**《供需事件：加州檢察長向輝達「發傳票」 追查先進晶片是否違規》**：另兩條監管線。\n\n## 12. 傳聞與未證實\n- **『范斯親自致電董事會』**：卡納轉述黃仁勳在閉門訪談中的話；范斯方面沒有回應；沒有逐字稿。\n- **『白宮請求宴會廳捐款』**：卡納與米克斯轉述；黃仁勳說與政策審查無關。\n- **『捐款後數月放行 H200』**：米克斯的說法，因果沒有證據。\n- **『黃仁勳得到白宮對作證的指引』**：米克斯的說法，單一。\n- **『黃仁勳收回「走私到中國微乎其微」的看法』**：一則搜尋摘要稱馬斯特這樣說，專查一次沒找到，不採用。\n- **『黃樂為情報人員』**：沒有公開結論；黃仁勳稱不認為她是間諜；輝達與 Megaspeed 否認不當。\n\n## 13. 風險與矛盾\n- 全是搜尋摘要與標題；逐字稿、聽證通知與委員會聲明原文沒讀到。\n- **時長與日期**：訪談『近 12 小時』（多數）對『11 小時』（自由時報標題）；一則搜尋摘要稱某篇鉅亨網報導把眾院訪談寫成『週二（2日）』，其餘為 12/1（美東週二），以 12/1 為準。\n- **是否宣誓**：共和黨助理對 MS NOW 稱宣誓；馬斯特訪談前說『可能宣誓』；庫內記『各報導不一』。\n- **盧特尼克 12/10**：庫內記出席，NBC 稱不再預期出席。\n- **黃樂的身分**：搜尋摘要稱 Megaspeed 主管；07:52 輪《供需事件：黃仁勳會援引行政特權拒答國會提問？白宮稱未下指示》曾寫成輝達中國籍高階主管，口徑不一，本檔不下判斷。\n- **與既有研究是否衝突**：07:52 輪《供需事件：黃仁勳會援引行政特權拒答國會提問？白宮稱未下指示》寫『找不到第二個來源、找不到訪談結果』，是當時只用標準搜尋；本檔補上：白宮『未指示』有第二個來源，訪談確實發生且有多家報導；其他時程與庫內一致。\n- 台廠對須許可地區與位置驗證的曝險比例沒查到；沒有台廠被點名。\n\n## 資料來源\n- [黃仁勳國會作證頻答「不記得、不知道」 美議員批對國安風險蓄意裝盲（鉅亨網；佇列觸發原文摘錄；全文沒讀到：本環境連不上 news.cnyes.com）](https://news.cnyes.com/news/id/6677932)\n- [Nvidia CEO Jensen Huang had ‘willful blindness’ on chips and national security, Mast says（CNBC，2026-12-01；僅搜尋摘要）](https://www.cnbc.com/2026/12/01/jensen-huang-had-willful-blindness-on-chips-and-national-security-gop-rep-says-after-nvidia-ceo-testimony.html)\n- [Willful blindness: GOP chair rips Nvidia CEO Jensen Huang after 12-hour House grilling（Axios，2026-12-02；僅搜尋摘要）](https://www.axios.com/2026/12/02/jensen-huang-nvidia-gop-rebuke-china-smuggling)\n- [Lawmakers fault Nvidia CEO’s evasions in marathon testimony（Semafor，2026-12-01；僅搜尋摘要）](https://www.semafor.com/article/12/01/2026/lawmakers-fault-nvidia-ceos-evasions-in-marathon-testimony)\n- [Nvidia claims 'open engagement' with US Congress after Huang's testimony, Lawmakers accuse him of 'willful blindness'（The Tribune；轉述 CBS；僅搜尋摘要）](https://www.tribuneindia.com/news/brian-mast/nvidia-claims-open-engagement-with-us-congress-after-huangs-testimony-lawmakers-accuse-him-of-willful-blindness)\n- [Huang showed willful blindness over national security risks, lawmaker says（Yahoo News；僅搜尋摘要）](https://www.yahoo.com/news/politics/articles/huang-showed-willful-blindness-over-024231079.html)\n- [Nvidia CEO Jensen Huang faces Congress, Schumer wins leadership vote: Live updates（MS NOW；僅搜尋摘要：共和黨助理稱黃仁勳宣誓作證）](https://www.ms.now/liveblog/faa-hearing-congress-huang-interview-live-updates)\n- [Huang Testifies Under Oath to 2 House Panels: Live Updates（FourWeekMBA；僅搜尋摘要）](https://fourweekmba.com/ai-live-huang-house-interviews-live-updates/)\n- [Nvidia CEO Jensen Huang Ends Nearly 12-Hour Closed-Door House Interview, Leaving Lawmakers Frustrated（political.org，2026-12-01；僅搜尋摘要）](https://political.org/2026/12/01/nvidia-ceo-jensen-huang-ends-nearly-12-hour-closed-door-house-interview-leaving-lawmakers-frustrated/)\n- [What to expect from Huang's closed-door testimony（Yahoo News；僅搜尋摘要：馬斯特預期黃仁勳會主張行政特權；白宮稱未指示）](https://www.yahoo.com/news/politics/articles/expect-huangs-closed-door-testimony-095659315.html)\n- [Jensen Huang said Vance urged Nvidia board to reinstate him, Khanna says（Axios，2026-12-02；僅搜尋摘要）](https://www.axios.com/2026/12/02/vance-huang-nvidia-congress-interview-khanna)\n- [US Rep. Khanna said US VP Vance called NVIDIA's (NVDA) board and that the White House asked Huang for ballroom contribution, adds Huang said he did not know Alice Huang's husband or whether Blackwell chips had reached China（Newsquawk；僅標題與搜尋摘要）](https://www.newsquawk.com/headlines/us-rep-khanna-said-us-vp-vance-called-nvidias-nvda-board-and-that-the-white-house-asked-huang-for-ballroom-contribution-adds-huang-said-he-did-not-know-alice-huangs-husband-or-whether-blackwell-chips-had-reached-china)\n- [Ro Khanna Says JD Vance Lobbied for Reinstatement…（Yahoo News；標題後半省略；僅搜尋摘要）](https://www.yahoo.com/news/politics/articles/ro-khanna-says-jd-vance-031140783.html)\n- [Khanna: Huang Said White House Sought Ballroom Donation（FourWeekMBA；僅搜尋摘要）](https://fourweekmba.com/ai-khanna-huang-said-white-house-sought-ballroom-donation/)\n- [US lawmaker says Jensen Huang revealed 'Trump admin solicited donation from Nvidia, later okayed chip sale to China'（The Tribune；僅搜尋摘要）](https://www.tribuneindia.com/news/business/us-lawmaker-says-jensen-huang-revealed-trump-admin-solicited-donation-from-nvidia-later-okayed-chip-sale-to-china)\n- [Jensen Huang says he doesn’t believe he compromised national security（NBC News；僅搜尋摘要）](https://www.nbcnews.com/business/corporations/nvidia-jensen-huang-congressional-testimony-rcna612061)\n- [Nvidia CEO Huang tells Congress he didn't compromise national security（NPR，2026-12-01；僅搜尋摘要）](https://www.npr.org/2026/12/01/nx-s1-6059384/congress-nvidia-jensen-huang-hearings)\n- [黃仁勳作證反覆稱「我不記得了」 美議員怒批：對國安視而不見 - 政治圈 - 中時新聞網（中時，2026-12-02；僅搜尋摘要）](https://www.chinatimes.com/realtimenews/20261202002119-260408)\n- [影／黃仁勳國會閉門聽證近12小時！美議員揭他經常回答：我不記得（聯合報；僅搜尋摘要）](https://udn.com/news/story/125066/9914789)\n- [影／黃仁勳聽證12hr結束沉默步出…議員批避重就輕：最常聽見我不知道不記得！否認洩密晶片轉運，聲明曝光 - 今周刊（僅搜尋摘要）](https://www.businesstoday.com.tw/article/category/183025/post/202612020010/)\n- [黃仁勳11小時馬拉松約談反覆跳針這2句 美議員怒了：對國安視而不見 - 國際 - 自由時報電子報（自由時報；僅標題）](https://news.ltn.com.tw/news/world/breakingnews/5660373)\n- [黃仁勳認錯受詢 輝達股價收漲2.7%（Yahoo 奇摩新聞；僅標題；收盤價沒查到）](https://tw.news.yahoo.com/%E9%BB%83%E4%BB%81%E5%8B%B3%E8%AA%8D%E9%8C%AF%E5%8F%97%E8%A9%A2-%E8%BC%9D%E9%81%94%E8%82%A1%E5%83%B9%E6%94%B6%E6%BC%B22-7-033000099.html)\n- [Jensen Huang scandal fuels bipartisan push to block AI chip sales to China（CNBC，2026-11-17；僅搜尋摘要）](https://www.cnbc.com/2026/11/17/congress-ai-china-jensen-huang-chips.html)\n- [Nvidia Adds Chip Tracking and Security Roles Ahead of Jensen Huang’s Congressional Hearings: how 8 outlets framed it（Newscord；僅標題）](https://newscord.org/article/nvidia-adds-chip-tracking-and-security-roles-ahead-of-jensen-huangs-congressiona--Story_20261201_NvidiaaddsAIchiptrac3137cd17)\n- [Nvidia Chip Tracking Shows Where GPUs Sit, Not Who Rents Them, Before Jensen Huang's Senate Hearing（TechTimes，2026-11-30；僅標題與搜尋摘要）](https://www.techtimes.com/articles/331793/20261130/nvidia-chip-tracking-shows-where-gpus-sit-not-who-rents-them-before-jensen-huangs-senate-hearing.htm)\n- [Democrats Probe Whether Nvidia's $26M in Contributions to Trump's Projects Influenced Approval of AI Chip Sales to China（IBTimes UK；僅搜尋摘要；信件日期沒查到）](https://www.ibtimes.co.uk/democrats-investigate-nvidia-china-chip-approval-trump-donations-1832039)\n",
+  "trigger": "2026-12-02 供需失衡（政策管制）：黃仁勳國會作證頻答「不記得、不知道」 美議員批對國安風險蓄意裝盲\n馬斯特稱黃仁勳作證時，對輝達先進晶片牽涉美國國安問題「蓄意裝盲」。&#10;穆勒納爾指黃仁勳對中共、出口管制與中國法規「非常天真」，並提到其與Megaspeed黃樂關係及8名律師陪同。&#10;康納稱黃仁勳證實范斯曾致電輝達董事會、白宮曾募款；輝達強調透明配合，黃週四將赴參院作證。\nhttps://news.cnyes.com/news/id/6677932"
+}
