@@ -14,7 +14,10 @@ def score_item(item: NewsItem, keywords: dict) -> NewsItem:
     if any(str(w).lower() in item.title.lower() for w in keywords.get("exclude_words", [])):
         item.score, item.tags = 0.0, []
         return item
+    consumer = is_consumer_hike(item, keywords)   # 消費端漲價（餐飲、飲料、連鎖品牌…）：拿掉「漲價」的計分，其他類別照舊
     for cat, spec in (keywords.get("categories") or {}).items():
+        if consumer and cat == "漲價":
+            continue
         weight = float(spec.get("weight", 1))
         hit = [w for w in spec.get("words", []) if str(w).lower() in lower]
         hit += [m.group(0) for pat in spec.get("patterns", []) if (m := re.search(pat, text, flags=re.I))]  # 正規表示式（詞序不固定的說法）
@@ -22,7 +25,7 @@ def score_item(item: NewsItem, keywords: dict) -> NewsItem:
             score += weight
             tags.append(f"{cat}({hit[0]})")
     spec = keywords.get("price_letter") or {}
-    letter = detect_price_letter(item, spec)
+    letter = None if consumer else detect_price_letter(item, spec)
     if letter or any(t.startswith("漲價") for t in tags):
         item.themes = hike_themes(text, spec)
     # 漲價信要對得到個股或產業族群才算（排除手機、天然氣這類民生漲價）
@@ -33,6 +36,57 @@ def score_item(item: NewsItem, keywords: dict) -> NewsItem:
     item.score = score
     item.tags = tags
     return item
+
+
+def _hit(word, text: str, lower: str) -> bool:
+    """詞有沒有出現在文字裡。英文詞要是獨立的字（可加複數、後面可接數字，例如 DDR5、DRAMs）：
+    短代號（InP、NOR）不會再誤中 input、minor；中文詞照舊子字串比對。"""
+    w = str(word)
+    if not w:
+        return False
+    if w.isascii():
+        return re.search(rf"(?<![A-Za-z0-9]){re.escape(w)}(?:s|es)?(?![A-Za-z])", text, flags=re.I) is not None
+    return w.lower() in lower
+
+
+def has_hike_wording(item: NewsItem, keywords: dict) -> bool:
+    """標題＋摘要有沒有漲價說法：「漲價」類別的字詞、漲價信的樣式，重大訊息再加正式公告的樣式。"""
+    text = f"{item.title} {item.summary}"
+    lower = text.lower()
+    cat = (keywords.get("categories") or {}).get("漲價") or {}
+    if any(str(w).lower() in lower for w in cat.get("words", [])):
+        return True
+    spec = keywords.get("price_letter") or {}
+    pats = list(spec.get("patterns", [])) + (list(spec.get("official_patterns", [])) if item.source.startswith("MOPS") else [])
+    return any(re.search(p, text, flags=re.I) for p in pats)
+
+
+def has_supply_evidence(text: str, keywords: dict) -> bool:
+    """有沒有供應鏈證據：漲價信的產品詞（MLCC、DRAM、玻纖布…）、供需偵測的關鍵原料（鎵、稀土、載板…）、consumer_hike.keep_words。"""
+    lower = text.lower()
+    words = list((keywords.get("price_letter") or {}).get("product_themes") or {})
+    words += list((keywords.get("consumer_hike") or {}).get("keep_words") or [])
+    words += str((keywords.get("supply_shock") or {}).get("relevance_words") or "").split("|")      # 單純的詞表（用 | 隔開），逐詞比對才能做英文的整字判斷（chip 不會誤中 Chipotle）
+    return any(_hit(w, text, lower) for w in words)
+
+
+_CJK = re.compile(r"[\u3400-\u9fff]")           # 有中文字（含擴充 A 區）
+
+
+def is_consumer_hike(item: NewsItem, keywords: dict) -> bool:
+    """跟供應鏈無關的漲價新聞（設定在 config/news_keywords.yaml 的 consumer_hike），回 True 就不計漲價分、不推播、不當選股／研究依據。要先有漲價說法，再看：
+    1. 消費端：標題含 title_words（餐飲、飲料、連鎖品牌、民生規費…），而且標題＋摘要找不到供應鏈證據；
+    2. 外電：english_needs_evidence 開著時，標題沒有中文字、找不到供應鏈證據、也沒點名追蹤的個股（item.codes）——汽車、電費、串流訂閱這類外電漲價。
+    沒有設定 consumer_hike 或 enabled: false 就一律回 False（舊行為）。"""
+    cfg = keywords.get("consumer_hike") or {}
+    if not cfg.get("enabled", True) or not (cfg.get("title_words") or cfg.get("english_needs_evidence")):
+        return False
+    if not has_hike_wording(item, keywords) or has_supply_evidence(f"{item.title} {item.summary}", keywords):
+        return False
+    title = item.title.lower()
+    if any(str(w).lower() in title for w in cfg.get("title_words") or []):
+        return True
+    return bool(cfg.get("english_needs_evidence")) and not _CJK.search(item.title) and not item.codes
 
 
 def detect_price_letter(item: NewsItem, spec: dict) -> tuple[str, float] | None:
@@ -57,7 +111,7 @@ def hike_themes(text: str, spec: dict) -> list[str]:
     out = []
     lower = text.lower()
     for kw, theme in (spec.get("product_themes") or {}).items():
-        if str(kw).lower() in lower and theme not in out:
+        if _hit(kw, text, lower) and theme not in out:
             out.append(theme)
     return out
 

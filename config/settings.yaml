@@ -37,6 +37,14 @@ research:                     # 題材研究員（需要 GitHub Secret：ANTHROP
   image_model: claude-haiku-5-5
   image_price_per_mtok: {input: 0.1, output: 0.5}   # Haiku 5.5 每百萬 token 美元（提示超過 10 萬 token 的部分較貴，圖片貼文用不到）
   push_to: research           # 推到研究機器人（沒設定時用新聞機器人）
+  digest:                     # 研究日報（2026-12-02，使用者：一天幾百則怎麼讀；market_intel/research_digest.py）
+    enabled: true             # 開＝研究完成時不再各推「文字摘要＋資訊圖相簿（約 6 張）＋題材卡文字」，只記進 state/research_digest.json，到 times 合併成一則日報；關＝舊做法（每份各推）
+    times: ["08:05", "12:10", "17:10", "22:10"]   # 台北時間：每天幾點彙整推一次（盤前、午休、盤後、睡前）；那段時間沒有新研究就不推。回覆研究機器人「日報」可隨時補發
+    brief_chars: 90           # 每份研究的「一句話」最多幾字
+    max_gain: 6               # 每份最多列幾檔受惠股
+    max_hurt: 3               # 每份最多列幾檔受傷股
+    max_neutral: 4            # 每份最多列幾檔中性股（研究標成「中性」的個股，例如還沒查到漲停原因的）
+    message_chars: 3600       # 一則日報訊息的字數上限（超過就接著下一則；Telegram 一則上限 4096 字）
   prefetch:                   # 連動預研：看到 A 就把 B、C 和上下游先排進研究，推播時才不會慢半拍
     enabled: true
     per_topic: 3              # 每份研究完成後，最多往外排幾檔相關個股（同層優先，其次上下游）

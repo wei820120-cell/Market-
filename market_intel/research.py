@@ -203,6 +203,8 @@ TOPICS_SCHEMA = {
 TOPICS_INSTRUCTION = """以下是今天的新聞標題與產業社群貼文。請找出值得深入研究的「投資題材」：
 有產業或供應鏈意義的技術、產品、材料、規格、政策或報價變化（例如「玻纖布 Q布缺貨」「1.6T 光模組」「CoWoP」「HBM4」），
 不要列單一公司的一般新聞、大盤行情或人事消息。
+漲價類只留供應鏈上的：原料、零組件、代工與運價報價，以及資金流入的族群有沒有帶動漲價的線索；
+餐飲、飲料、零售、票價、民生規費這類消費端漲價（例如手搖飲、連鎖餐廳調價）跟供應鏈無關，不要列。
 已經研究過或已在追蹤的題材如下，相同或高度重疊的不要再列：
 {known}
 每個題材用簡短名稱（10 字內），附上為什麼值得研究，importance 1-5（5 = 可能影響多家台股、具波段機會）。最多列 5 個，沒有就回傳空陣列。"""
@@ -555,11 +557,14 @@ def parse_command(text: str) -> str | None:
 
 
 CARD_RE = re.compile(r"^\s*/?(題材|族群|卡片?|目標價|card)\s*[:：]?\s*(.+)$", re.I)
+DIGEST_RE = re.compile(r"^\s*/?(研究日報|日報|摘要|digest)\s*$", re.I)      # 「日報」：立刻補發研究日報（要排在「研究 XXX」之前，免得「研究日報」被當成題材）
 INTEL_RE = re.compile(r"^\s*/?(情報|消息|傳聞|爆料|intel)\s*[:：]?\s*(.+)$", re.I | re.S)
 
 
 def parse_request(text: str) -> tuple[str, str] | None:
-    """「研究 XXX」→ ("research", XXX)；「題材 XXX」「族群 XXX」「目標價 XXX」→ ("card", XXX)。"""
+    """「研究 XXX」→ ("research", XXX)；「題材 XXX」「族群 XXX」「目標價 XXX」→ ("card", XXX)；「日報」→ ("digest", "")。"""
+    if DIGEST_RE.match(text or ""):
+        return "digest", ""
     t = parse_command(text)
     if t:
         return "research", t

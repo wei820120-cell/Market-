@@ -111,7 +111,28 @@ price_letter:
     InP: 光通訊雷射InP
 
 # 標題含這些字的新聞不計分（凍漲、民生物價等跟個股無關的消息）
-exclude_words: [基本工資, 最低工資, 工資, 薪資, 時薪, 月薪, 年終, 凍漲, 不漲價, 沒漲價, 不調整, 食品, 機票, 燃油附加費, 瓦斯, 天然氣, 氣價, 電價, 電費, 水費, 油價, 票價, 房價, 房租, 學費, 列印, 日本食品, 健保, 保費, 菸, 便利商店, 超商, 外送, without price hike]
+exclude_words: [基本工資, 最低工資, 工資, 薪資, 時薪, 月薪, 年終, 凍漲, 不漲價, 沒漲價, 不調整, 食品, 機票, 燃油附加費, 瓦斯, 天然氣, 氣價, 電價, 電費, 水費, 油價, 票價, 房價, 房租, 學費, 列印, 日本食品, 健保, 保費, 菸, 便利商店, 超商, 外送, 量漲價增, without price hike]
+
+# 非供應鏈的漲價（2026-12-02 使用者：春水堂、餐飲這類漲價新聞不用抓，專注供應鏈漲價，以及族群資金流入會不會帶動漲價）：
+# 有漲價說法、但跟供應鏈無關的新聞，「漲價」不計分（漲價類別、漲價信、公司公告調價都拿掉）——不推新聞機器人、不當選股加分、不當研究題材、不排連動預研；
+# 其他類別（營收創高、法說上修…）照舊計分。兩種情況：
+#  1. 消費端：標題含 title_words（餐飲、飲料、連鎖品牌、民生規費…），而且標題＋摘要找不到供應鏈證據（price_letter.product_themes 的產品詞、
+#     supply_shock.relevance_words 的關鍵原料、下面的 keep_words）。
+#  2. 外電（標題沒有中文字）：english_needs_evidence: true 時，要有供應鏈證據或點名追蹤的個股才算；汽車、電費、串流訂閱、食品這類外電漲價不計分
+#     （2026-11 底的盤後報告裡，外電漲價新聞幾乎都是這類）。
+# 手機、家電、相機的中文漲價沒放進 title_words：它們常是記憶體、零組件成本轉嫁的結果，仍當作供應鏈線索。想多排除什麼，加進 title_words 即可；enabled: false 就整個關掉。
+consumer_hike:
+  enabled: true
+  english_needs_evidence: true
+  title_words: [餐飲, 餐廳, 餐點, 餐價, 外食, 吃到飽, Buffet, 自助餐, 火鍋, 燒肉, 牛排, 壽司, 拉麵, 鍋物, 便當, 小吃, 小籠包, 手搖, 飲料, 飲品,
+                珍珠奶茶, 奶茶, 茶飲, 咖啡, 麵包, 烘焙, 蛋糕, 甜點, 冰品, 炸雞, 漢堡, 薯條, 披薩, 泡麵, 零食, 餅乾, 巧克力, 奶粉, 啤酒, 雀巢, 美祿,
+                火雞, 感恩節, 麥當勞, 肯德基, 摩斯, 星巴克, 路易莎, 麥味登, 85度C, 鼎泰豐, 王品, 瓦城, 春水堂, 壽司郎, 漢來海港, 海底撈, 爭鮮,
+                鬍鬚張, 五十嵐, 清心福全, 可不可熟成紅茶, 迷客夏, 達美樂, 必勝客,
+                電影票, 門票, 遊樂園, 飯店住房, 住宿費, 機場, 洗車, 加油站, 能源價格上限, 技能檢定, 檢定費, 規費, 報名費, 補習班]
+  keep_words: [合約價, 現貨價, 零組件, 代工價,        # 供應鏈證據（product_themes、relevance_words 已經算；下面是外電常用的說法，用英文子字串比對，所以不放太短、太通用的字）
+               server, GPU, memory, DRAM, NAND, wafer, foundry, "optical fiber", "fiber optic", transceiver, laser, "data center", "data centre",
+               TSMC, Nvidia, Micron, Hynix, Kioxia, Broadcom, Qualcomm, ASML, Foxconn, "Super Micro",
+               component, copper, aluminum, aluminium, steel, battery, lithium, cobalt, analog, substrate, PCB]
 
 # 鉅亨網類別
 cnyes_categories: [tw_stock, headline, us_stock]

@@ -21,7 +21,7 @@ from datetime import datetime, time as dtime, timedelta
 
 import pandas as pd
 
-from . import ai, config, net, notify, overnight, prefetch, research, signals, theme_card, xq
+from . import ai, config, net, notify, overnight, prefetch, research, research_digest, signals, theme_card, xq
 from .analysis import group_surge, news_signals, picks, sector_flow, target_price
 from .fetchers import macro, news, podcast, ptt, stock_futures, taifex, telegram_channel, threads, tw_daily, tw_realtime, txf, yahoo
 from .report import md_table, news_table
@@ -1270,8 +1270,11 @@ def push_news(listings: dict, min_score: float) -> None:
         major_events(fresh, listings)
     except Exception as e:  # noqa: BLE001
         log.warning("重大事件偵測失敗：%s", e)
+    kw = config.news_keywords()
     for it in fresh:  # 新聞點名多檔個股的供應鏈名單：全部先排進研究
         if it.source.startswith("MOPS") or len(it.codes) < 2:
+            continue
+        if news_signals.is_consumer_hike(it, kw):  # 餐飲、飲料這類消費端漲價新聞點名的個股，不排連動預研（config/news_keywords.yaml consumer_hike）
             continue
         try:
             prefetch.from_news(it.title, it.codes, listings, it.url)
@@ -1349,7 +1352,7 @@ def supply_shocks(items: list, listings: dict, futures: dict) -> list[str]:
         lines.append(f"・【{cause}】{it.title[:80]}" + (f"\n  相關：{stocks}" if stocks else "")
                      + f"\n  → 研究題材：{topic}" + (f"\n  {it.url}" if it.url and "mops" not in it.url else ""))
     if lines:
-        notify.send("🧭 供需失衡訊號（已排入研究，研究完成會推研究圖表）\n\n" + "\n\n".join(lines), channel="research")
+        notify.send(f"🧭 供需失衡訊號（已排入研究，{_done_note('研究完成會推研究圖表')}）\n\n" + "\n\n".join(lines), channel="research")
     if over_lines:
         notify.send(f"🧭 供需失衡訊號（今天 {cap} 個研究額度已滿，只通知、沒有排入研究；想研究請回「研究 題材名稱」）\n\n" + "\n\n".join(over_lines), channel="research")
     if lines or over_lines:
@@ -2090,12 +2093,54 @@ def _send_card_for_topic(topic: str, listings: dict, push: str, context: str) ->
         theme_card.send(theme_card.build(theme_card.from_research(topic), listings, context=context), channel=push)
     except Exception as e:  # noqa: BLE001
         log.warning("題材卡 %s 產生失敗：%s", topic, e)
+    _push_done_candidates(topic, listings)
+
+
+def _push_done_candidates(topic: str, listings: dict) -> None:
+    """研究完成的可卡位標的 → 進出場機器人；同一個題材一天只推一次。"""
     codes = (research.load_index().get(topic) or {}).get("codes", [])
     done_key = f"trade:研究完成:{topic}"
-    if theme_card.already_sent(done_key):  # 同一個題材一天只推一次研究完成的可卡位標的
+    if theme_card.already_sent(done_key):
         return
     push_trade_candidates(f"{topic}（研究完成）", codes, listings, "🔬 研究完成，以下是研究裡有股期的標的")
     theme_card.mark_sent(done_key)
+
+
+MANUAL_TRIGGERS = ("手動指定", "Telegram 指令")      # 使用者自己要求的研究：做完馬上回報，不等日報
+
+
+def _announce_study(out: dict, listings: dict, push: str, context: str, immediate: bool = False) -> None:
+    """研究完成的推播。研究日報開著（settings research.digest.enabled）：只記進日報、到彙整時間合併成一則，
+    研究組不再每份推「文字摘要＋資訊圖相簿＋題材卡文字」（一天十幾份就是上百則）；想看圖卡回覆「題材 名稱」。
+    關掉、或 immediate（使用者用「研究 XXX」自己要的）就維持舊做法，馬上推。進出場機器人的可卡位標的兩種模式都照舊推。"""
+    topic = out["data"]["topic"]
+    if research_digest.enabled() and not immediate:
+        try:
+            research_digest.add(out)
+        except Exception as e:  # noqa: BLE001  日報記不進去就退回舊做法，研究不能因此沒人知道
+            log.warning("研究日報記錄失敗，改用個別推播：%s", e)
+        else:
+            _push_done_candidates(topic, listings)
+            return
+    notify.send(out["message"], channel=push)
+    _send_card_for_topic(topic, listings, push, context)
+
+
+def _done_note(default: str) -> str:
+    """「已排入研究」通知裡說研究完成後會怎麼通知：研究日報開著就是收進下一份日報。"""
+    return "完成後收進研究日報" if research_digest.enabled() else default
+
+
+def _digest_tick(push: str, force: bool = False) -> list[str]:
+    """到了彙整時間（或使用者回覆「日報」）就把累積的研究推成日報；失敗只記警告，不影響其他監看。"""
+    if not research_digest.enabled():
+        return []
+    try:
+        queue = [d["topic"] for d in research._queued_items()]
+        return research_digest.flush(force=force, channel=push, queue=queue)
+    except Exception as e:  # noqa: BLE001
+        log.warning("研究日報彙整失敗：%s", e)
+        return []
 
 
 def push_trade_candidates(title: str, codes: list[str], listings: dict, context: str = "",
@@ -2220,10 +2265,18 @@ def _research_trial(topic: str, trigger: str) -> None:
 
 
 def cmd_research(args) -> None:
-    """題材研究員：手動題材、Telegram 指令、頻道貼文收件匣、資金流入題材佇列、每日新聞自動偵測。"""
+    """題材研究員：手動題材、Telegram 指令、頻道貼文收件匣、資金流入題材佇列、每日新聞自動偵測。
+    每輪結束（不論有沒有新研究）檢查研究日報：到了彙整時間就把累積的研究推成一則日報。"""
     if getattr(args, "trial", None):
         _research_trial(args.trial, getattr(args, "trial_trigger", ""))
         return
+    try:
+        _cmd_research(args)
+    finally:
+        _digest_tick(ai.settings().get("push_to", "research"))
+
+
+def _cmd_research(args) -> None:
     st = ai.settings()
     push = st.get("push_to", "research")
     queue: list[tuple] = []  # (題材, 觸發來源, 是否自動, 佇列檔)；佇列檔研究成功才刪，額度不足時保留給下一次
@@ -2250,6 +2303,12 @@ def cmd_research(args) -> None:
                                              skip_patterns=config.sources().get("skip_patterns") or [])
                 if reply:
                     notify.send(reply, channel=push)
+                continue
+            if kind == "digest":  # 回覆「日報」：立刻把還沒彙整的研究推成日報
+                if not research_digest.enabled():
+                    notify.send("研究日報目前關閉，研究完成會各自推播（settings.yaml research.digest.enabled）。", channel=push)
+                elif not _digest_tick(push, force=True):
+                    notify.send("上次日報之後沒有新研究。", channel=push)
                 continue
             if kind == "card":
                 if not theme_card.send_query(text, listings(), context=f"📩 查詢：{text}", channel=push):
@@ -2337,17 +2396,15 @@ def cmd_research(args) -> None:
     futures = stock_futures.load_stock_futures()
     for out in research.publish_pending(listings(), futures) if pending else []:
         _record_entry_prices(out, listings())
-        notify.send(out["message"], channel=push)
-        _send_card_for_topic(out["data"]["topic"], listings(), push, "🔬 研究完成")
+        _announce_study(out, listings(), push, "🔬 研究完成")
     for i, (topic, trigger, is_auto, qfile) in enumerate(queue):
         try:
             out = research.research_topic(topic, trigger, listings(), futures, auto=is_auto)
             _record_entry_prices(out, listings())
             if qfile:
                 qfile.unlink(missing_ok=True)
-            notify.send(out["message"], channel=push)
             why = trigger.splitlines()[0][:80] if trigger else ""
-            _send_card_for_topic(out["data"]["topic"], listings(), push, f"🔬 研究完成｜{why}" if why else "🔬 研究完成")
+            _announce_study(out, listings(), push, f"🔬 研究完成｜{why}" if why else "🔬 研究完成", immediate=trigger in MANUAL_TRIGGERS)
         except ai.AIUnavailable as e:
             log.warning("研究「%s」失敗：%s", topic, e)
             if "預算" in str(e) or "ANTHROPIC_API_KEY" in str(e) or "餘額" in str(e):
@@ -2467,7 +2524,7 @@ def scan_new_themes(day: pd.DataFrame, listings: dict, futures: dict) -> list[st
         if near:
             lines.append("  ↳ 連動預研：" + "、".join(t.split("（")[0] for t in near))
     if lines:
-        notify.send("🚀 不在任何族群的強勢股（已排入研究，找出題材後推研究圖表）\n" + "\n".join(lines), channel="research")
+        notify.send(f"🚀 不在任何族群的強勢股（已排入研究，{_done_note('找出題材後推研究圖表')}）\n" + "\n".join(lines), channel="research")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps({k: v for k, v in seen.items() if v >= f"{now_tw().year - 1}"}, ensure_ascii=False),
                     encoding="utf-8")
@@ -2539,7 +2596,7 @@ def push_theme_cards(flow: pd.DataFrame, picks_df: pd.DataFrame | None, listings
                                               f"{r['代號']} {r['名稱']}｜{r['理由']}｜{r.get('新聞', '')}"):
                 queued.append(f"{r['代號']} {r['名稱']}（不在任何族群：{r['理由']}）")
     if queued:
-        msg = "🔬 排入研究（拆解細項產業，完成後推研究圖表）：\n" + "\n".join(f"・{q}" for q in queued)
+        msg = f"🔬 排入研究（拆解細項產業，{_done_note('完成後推研究圖表')}）：\n" + "\n".join(f"・{q}" for q in queued)
         cap = int(ai.settings().get("max_per_day", 4))
         msg += (f"\n\n常駐監看會自動研究（金鑰只放在監看那邊）；今天已自動研究 {research.researched_today()}／{cap} 個，"
                 "超過的排到明天，也可以請 Claude 先研究。")
