@@ -91,7 +91,16 @@ def test_readme_mentions_every_script_and_the_watchlist():
     t = read("README.md")
     for f in FILES:
         assert f in t, f
-    assert "題材清單_核心.csv" in t and "啟動後只觸發一次" in t and "逐筆洗價" in t
+    assert "題材清單_核心.csv" in t and "K棒內單次觸發" in t and "逐筆洗價" in t
+
+
+def test_scripts_say_single_trigger_per_bar_not_once_after_start():
+    """12/3 查到論壇對「啟動後只觸發一次」的說法矛盾（可能整個雷達只跳一次）；日頻率的「K棒內單次觸發」＝每檔每天一次。"""
+    for f in (EARLY_XS, STRONG_XS, LIMIT_XS):
+        t = read(f)
+        assert "觸發設定選「K棒內單次觸發」" in t, f
+        assert "觸發設定選「啟動後只觸發一次」" not in t, f
+    assert "不要選「啟動後只觸發一次」" in read("README.md")
 
 
 def test_core_watchlist_matches_the_curated_themes():
