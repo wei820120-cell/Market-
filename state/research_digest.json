@@ -1,5 +1,62 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "訊芯-KY（6451）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "訊芯-KY 是鴻海集團的 SiP 與光通訊封裝代工廠：2025/11 法說 CPO 51.2T 小量出貨、102.4T NPI",
+   "gain": [
+    {
+     "code": "3081",
+     "name": "聯亞",
+     "fut": true
+    },
+    {
+     "code": "4979",
+     "name": "華星光",
+     "fut": false
+    },
+    {
+     "code": "3363",
+     "name": "上詮",
+     "fut": false
+    },
+    {
+     "code": "6442",
+     "name": "光聖",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6451",
+     "name": "訊芯-KY",
+     "fut": false
+    },
+    {
+     "code": "4908",
+     "name": "前鼎",
+     "fut": false
+    },
+    {
+     "code": "6239",
+     "name": "力成",
+     "fut": true
+    },
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-03-訊芯-KY（6451）題材與產業.md",
+   "added": "2026-12-03T14:02:58+08:00"
+  }
+ ],
  "cursor": "2026-12-03T12:10+08:00",
  "last_flush": "2026-12-03T12:11:01+08:00"
 }
