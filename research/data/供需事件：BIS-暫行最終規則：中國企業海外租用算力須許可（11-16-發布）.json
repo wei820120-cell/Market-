@@ -1,0 +1,577 @@
+{
+ "topic": "供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）",
+ "one_line": "BIS 11/16 發布、11/19 在 Federal Register 刊出並生效的暫行最終規則（RIN 0694-AK50，《Addressing Remote Access to Advanced Semiconductors》）：新增 §744.24，向總部在中國、澳門或其他 D:5 國家的公司提供超過 1,200 萬聚合 TPP（約 750 顆 H100／H200）算力的資料中心須許可，既有者 90 天內（2027-02-17）；另對印尼、馬來西亞、新加坡、泰國、巴西新增先進運算品項許可、收緊晶圓代工與封測盡職調查、要求資料中心客戶 KYC，並正式廢止 AI Diffusion Rule；意見 2027-01-19 截止。二手：輝達通知戴爾、超微暫緩向東南亞四國出貨，Jefferies 估每年資料中心營收風險 440 億～620 億美元（約年化資料中心營收 10%～14%，算術）；台灣 ODM 的影響沒查到。規則全文沒讀到，細節為搜尋摘要。",
+ "status": "混合",
+ "horizon": "中期（3-12個月）",
+ "keywords": [
+  "BIS",
+  "暫行最終規則",
+  "遠端存取",
+  "§744.24",
+  "1,200 萬 TPP",
+  "D:5",
+  "AI Diffusion Rule",
+  "印尼",
+  "馬來西亞",
+  "新加坡",
+  "泰國",
+  "巴西",
+  "KYC",
+  "資料中心",
+  "算力租賃",
+  "新興雲",
+  "出口管制",
+  "輝達",
+  "股癌 EP717",
+  "股癌 EP718"
+ ],
+ "catalysts": [
+  "2027-01-19 意見徵詢截止與可能的修改",
+  "2027-02-17 超標資料中心的許可期限",
+  "輝達、戴爾、超微對暫緩出貨範圍與恢復時間的說法",
+  "台灣 ODM 11 月營收（12/10 前）與法說對東南亞出貨的說法"
+ ],
+ "risks": [
+  "規則全文沒讀到，細節來自律所與媒體的搜尋摘要；推定拒絕只有一個來源",
+  "市場數字（Jefferies、輝達跌 4.1%）是二手，日期沒標",
+  "暫行最終規則可能修改；許可審查速度與通過率沒資料",
+  "台灣廠商的影響沒有證據，標中性、條件式"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：規則重點（律所與媒體摘要；規則全文沒讀到）",
+   "columns": [
+    "項目",
+    "內容",
+    "來源",
+    "待釐清或口徑差異"
+   ],
+   "rows": [
+    [
+     "名稱與日期",
+     "《Addressing Remote Access to Advanced Semiconductors》暫行最終規則（IFR），RIN 0694-AK50；BIS 11/16（週一）發布，Federal Register 11/19（週四，第 91 卷第 222 期）刊出並同日生效；意見 2027-01-19 截止",
+     "Federal Register 頁面標題、Pillsbury、Nixon Peabody、Covington（搜尋摘要）",
+     "『發布』與『刊出生效』差三天，引用時要分開"
+    ],
+    [
+     "新增 §744.24：遠端算力許可",
+     "出口商『知道』先進運算品項（晶片或伺服器）會進入某資料中心，而該資料中心向總部在中國、澳門或其他 D:5 國家（或最終母公司在這些地方）的公司提供超過 1,200 萬聚合 TPP 的算力，就要許可；門檻可在單一園區或關聯資料中心合計達成",
+     "Pillsbury、Kirkland、threatfrontier、INSIDE（搜尋摘要）",
+     "同一資料中心賣給多家中國客戶要不要加總，規則沒明講（一則摘要）；是否涵蓋『早已合法出口到中國並部署』的舊品項，Lexology 稱規則沉默；門檻是固定的算力數字，Ashurst 指出大型營運商即使中國客戶只占整體用量一小部分，也可能需要許可"
+    ],
+    [
+     "門檻換算",
+     "1,200 萬 TPP 約等於 750 顆 H100／H200 的運算能力（算術：12,000,000÷750＝每顆 16,000 TPP，與媒體換算一致）；自由時報標題稱三座 GB300 機櫃就跨過門檻（沒驗算）",
+     "INSIDE、自由時報（搜尋摘要）",
+     "換算沿用中文媒體；TPP 的定義與逐品項數值沒查原文"
+    ],
+    [
+     "間接取得也納管",
+     "客戶在 D:5 之外、但替總部在 D:5 的公司訓練或提供 AI 模型，也算；BIS 評論提到中國公司是資料中心算力的唯一或主要（超過 50%）遠端使用者的情形",
+     "Ashurst 與其他摘要",
+     "與『輝達不賣給把超過一半 GPU 租給中國客戶的業者』的二手說法是不同層次，勿混"
+    ],
+    [
+     "審查政策",
+     "單一評論稱：若資料中心的主要或唯一客戶是中國客戶，許可申請可能適用更嚴的推定拒絕",
+     "單一來源（搜尋摘要）",
+     "只有一個來源，沒有確認"
+    ],
+    [
+     "例外",
+     "僅供『商業推薦系統』的存取，向 BIS 提交可豁免（摘要）；五國規則另有『終端使用者或最終母公司為美國總部』的豁免，須每月向 BIS 申報",
+     "摘要",
+     "例外條件與申報格式沒讀原文"
+    ],
+    [
+     "過渡期",
+     "已在向超標客戶提供服務的資料中心，自生效日起 90 天內取得許可，即 2027-02-17（算術：11/19＋90 天）",
+     "Pillsbury（搜尋摘要）",
+     "90 天的起算點以生效日為準"
+    ],
+    [
+     "五個高風險目的地",
+     "印尼、馬來西亞、新加坡、泰國、巴西：先進運算品項的出口、再出口與境內移轉都要許可；商務部長可再指定其他國家",
+     "Kirkland、MoFo、Covington（搜尋摘要）",
+     "美國總部終端使用者豁免要每月申報；巴西、印尼的實際出貨量沒查到"
+    ],
+    [
+     "晶圓代工與封測",
+     "縮小前端晶圓廠與 OSAT 推翻『非核准或授權 IC 設計者的晶片屬 ECCN 3A090.a』推定的方式，須確認每個設計者的身分",
+     "A&O Shearman、MoFo（搜尋摘要）",
+     "對台積電、日月光的實際作業影響沒查到"
+    ],
+    [
+     "KYC",
+     "出口商要能提出對外國資料中心客戶的盡職調查，包括是否受 D:5、香港、澳門直接或間接所有或控制",
+     "Kirkland、MoFo（搜尋摘要）",
+     "Kirkland 稱這是 BIS 長期不願採用的『服務式 KYC』"
+    ],
+    [
+     "AI Diffusion Rule",
+     "正式廢止；用『Super Intelligence（SI）』取代『artificial intelligence』的用詞，呼應行政命令 14434",
+     "Lexology、Covington（搜尋摘要）",
+     "廢止對舊規則下既有許可的影響沒查到"
+    ]
+   ],
+   "note": "規則全文（Federal Register 頁面文字亂碼）沒讀到，細節來自多家律所與媒體的搜尋摘要；各家對發布日、效力與細節大致一致，唯『推定拒絕』只有一個來源。"
+  },
+  {
+   "title": "表二：時間軸",
+   "columns": [
+    "日期",
+    "事件",
+    "來源",
+    "備註"
+   ],
+   "rows": [
+    [
+     "2026-11-16（週一）",
+     "BIS 發布暫行最終規則；Nixon Peabody 當日出快訊",
+     "Nixon Peabody 網址日期",
+     "同日加權 −6.03%（庫內《資通（2471）題材與產業》的記錄）；與本規則的因果沒查到"
+    ],
+    [
+     "2026-11-17",
+     "Export Compliance Daily 與台灣媒體首批報導",
+     "Export Compliance Daily、INSIDE（網址與標題日期）",
+     "輝達通知美系品牌暫緩出貨的報導日期沒標"
+    ],
+    [
+     "2026-11-19（週四）",
+     "Federal Register 刊出，暫行最終規則生效",
+     "Federal Register、Covington",
+     "90 天過渡期從這天算"
+    ],
+    [
+     "2027-01-19",
+     "意見徵詢截止",
+     "Pillsbury、Covington",
+     "規則可能再修改（暫行最終規則的性質）"
+    ],
+    [
+     "2027-02-17",
+     "已在服務超標中國客戶的資料中心須取得許可",
+     "Pillsbury（算術）",
+     "許可審查時間與通過率沒資料"
+    ]
+   ],
+   "note": "事件日期取自網址、標題與律所摘要；輝達暫緩出貨的確切日期沒查到。"
+  },
+  {
+   "title": "表三：市場與公司反應（全為二手；說法不一處並列）",
+   "columns": [
+    "項目",
+    "說法",
+    "來源",
+    "判讀"
+   ],
+   "rows": [
+    [
+     "輝達對美系品牌的通知",
+     "輝達通知戴爾、超微暫緩向泰國、馬來西亞、新加坡、印尼出貨搭載先進 AI 晶片的伺服器，恢復時間未定；有報導指業界擬轉做國際客戶、改用華為昇騰等國產晶片",
+     "INSIDE（搜尋摘要）",
+     "鉅亨網標題寫『停供』，語氣比『暫緩』強；規則本身是許可制，不是禁運"
+    ],
+    [
+     "賣方對算力租賃業者",
+     "晶片賣方警告把算力租給中國客戶的新興雲，輝達晶片會被扣住、要在中國客戶與晶片供應之間選一邊",
+     "aiweekly、AOL 標題（搜尋摘要）",
+     "二手與聚合站，沒有輝達原話"
+    ],
+    [
+     "『超過一半』說法",
+     "有摘要稱輝達不賣給把超過 50% GPU 出租給中國客戶的業者；另一摘要說這是規則本身的限制",
+     "aiweekly 等",
+     "規則文字是許可制，後一種說法可能是摘要錯誤（推論）"
+    ],
+    [
+     "Jefferies 估計",
+     "政策可能使輝達每年資料中心營收減少 440 億～620 億美元；以 Q3 資料中心營收 1,076 億美元年化（×4＝約 4,304 億）算，約占 10.2%～14.4%（算術）",
+     "aiweekly 摘要引用 Jefferies（單一二手）",
+     "節目說『間接曝險約 20% 以下』是不同口徑；Q3 財報本身的財測已假設中國資料中心運算營收為零（見庫內輝達 Q3 研究）"
+    ],
+    [
+     "輝達股價",
+     "當日 −4.1%、收盤創 2025-07-01 以來新低；IREN、Nebius、CoreWeave 盤前反彈",
+     "aiweekly、BigGo（搜尋摘要）",
+     "日期沒標（推定 11/19～11/20 前後）；與財報、黃仁勳去留等因素混在一起，不能歸因給本規則"
+    ],
+    [
+     "台灣 ODM",
+     "沒找到針對台灣伺服器代工廠的法人分析；只有東南亞布局的背景文章",
+     "本輪搜尋（『BIS 新規 台廠』未命中）",
+     "影響是推論，見表四"
+    ]
+   ],
+   "note": "全是搜尋摘要；輝達、戴爾、超微的原始說法沒讀到。"
+  },
+  {
+   "title": "表四：台灣供應鏈角色（規則是出口許可，不是對台廠的直接限制；以下是推論）",
+   "columns": [
+    "公司",
+    "與規則的關係",
+    "已知證據",
+    "證據等級",
+    "影響標記"
+   ],
+   "rows": [
+    [
+     "台積電（2330）",
+     "晶圓代工；規則縮小推翻『非核准設計者』推定的方式，代工廠要確認設計者身分",
+     "律所摘要；實際流程變化沒查到",
+     "官方公告（規則）；影響未證實",
+     "中性"
+    ],
+    [
+     "日月光投控（3711）",
+     "封測（OSAT），同上",
+     "同上",
+     "官方公告（規則）；影響未證實",
+     "中性"
+    ],
+    [
+     "鴻海（2317）",
+     "AI 伺服器與整機櫃代工；若出貨到五國且終端使用者不是美國總部，需許可（推論）",
+     "背景文章提到東南亞布局；沒有針對本規則的說法",
+     "推論",
+     "中性"
+    ],
+    [
+     "廣達（2382）",
+     "同上",
+     "同上",
+     "推論",
+     "中性"
+    ],
+    [
+     "緯創（3231）",
+     "同上",
+     "同上",
+     "推論",
+     "中性"
+    ],
+    [
+     "緯穎（6669）",
+     "同上；有馬來西亞擴充的報導（原文被截斷）",
+     "背景文章（搜尋摘要）",
+     "推論",
+     "中性"
+    ]
+   ],
+   "note": "沒有找到台廠或法人談本規則的資料；『受傷或受惠』要等 11 月營收（12/10 前）、法說對東南亞出貨的說法，才有證據。"
+  },
+  {
+   "title": "表五：擴產與稼動檢核（政策事件，不適用於產能；改列受影響的供給節點）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "輝達（美）",
+     "GPU 對五國與超標資料中心的出貨需許可",
+     "未揭露",
+     "未揭露",
+     "許可期限 2027-02-17（既有超標資料中心）",
+     "許可審查時間與推定拒絕未明；東南亞需求可能轉給美系客戶（推論）",
+     "媒體報導（二手）"
+    ],
+    [
+     "戴爾、超微（美系品牌）",
+     "搭載先進晶片伺服器的出貨目的地",
+     "未揭露",
+     "未揭露",
+     "暫緩出貨，恢復時間未定",
+     "輝達通知暫緩（INSIDE）",
+     "媒體報導（二手）"
+    ],
+    [
+     "台灣 ODM（鴻海、廣達、緯創、緯穎）",
+     "東南亞組裝與出貨",
+     "沒查到",
+     "有東南亞布局的背景報導；細節沒查到",
+     "沒查到",
+     "終端使用者身分決定是否需許可（推論）",
+     "推論"
+    ],
+    [
+     "東南亞資料中心與算力租賃業者",
+     "對中國及 D:5 客戶供應超過 1,200 萬 TPP 的站點",
+     "沒查到",
+     "沒查到",
+     "90 天內（2027-02-17）取得許可",
+     "KYC 舉證、客戶拆分、許可通過率",
+     "官方公告（規則）；影響未證實"
+    ],
+    [
+     "晶圓代工與封測（台積電、日月光）",
+     "設計者身分的盡職調查",
+     "不適用",
+     "不適用",
+     "生效日（11/19）起",
+     "作業流程調整",
+     "官方公告（規則）；影響沒查到"
+    ]
+   ],
+   "note": "這是出口許可規則，沒有產能與稼動的缺口；受影響的是『誰能買、能放在哪』，所以逐列列出可能卡住的節點與資料缺口。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "背景：晶片實體管制，租用海外算力是缺口",
+   "composition": "對中國的先進晶片出口管制與實體清單",
+   "spec": "中國企業可經第三地資料中心租用算力（律所稱規則『補上遠端存取缺口』）",
+   "application": "節目說法：一兩年前就有人聊過這個漏洞（EP717，未證實）"
+  },
+  {
+   "name": "2026-11-16～19：暫行最終規則發布與生效",
+   "composition": "§744.24、五國許可、晶圓代工與封測盡職調查、KYC、廢止 AI Diffusion Rule",
+   "spec": "超過 1,200 萬 TPP 向中國及 D:5 客戶供算力的資料中心須許可；90 天過渡",
+   "application": "輝達暫緩出貨、新興雲被要求選邊（二手）"
+  },
+  {
+   "name": "2027-01-19：意見截止",
+   "composition": "業界與利害關係人提交意見",
+   "spec": "暫行最終規則可修改",
+   "application": "門檻、豁免與聚合規則可能調整"
+  },
+  {
+   "name": "2027-02-17：既有超標資料中心的許可期限",
+   "composition": "取得許可或調整客戶結構",
+   "spec": "審查時間與通過率沒資料",
+   "application": "東南亞資料中心與新興雲的客戶結構重整"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "一行鏈：美國出口管制（實體晶片 → 遠端算力）→ 輝達與美系品牌的出貨管控（許可、KYC）→ 東南亞等第三地資料中心 → 中國 AI 企業取得算力的管道 → 國產晶片替代或需求回流",
+    "瓶頸在知情標準與 KYC 舉證、許可審查速度，不在產能",
+    "§744.24 以客戶總部所在地而不是機房所在地決定管制（一則摘要的說法）"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "輝達 Q3 財測假設沒有中國資料中心運算營收；對中國晶片出口的爭議與美國國內共識（庫內《供需事件：60萬顆輝達H200卡香港！中國科技大廠想買 北》、《供需事件：對中國晶片出口限制共識升溫》）",
+    "東南亞算力與租金（庫內《供需事件：GPU租金下滑與東南亞日本資料中心說法（M觀點 EP356／Podcast說法求證）》、《供需事件：AWS與TPU 2027～2028年下修及東南亞算力說法（Threads小道消息求證）》）；新興雲融資與延遲（庫內《供需事件：新興雲端Nebius、CoreWeave重挫-資料中心延遲與融資成本升高》）",
+    "台灣 ODM 的東南亞布局是背景，沒有針對本規則的說法"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：中國 AI 企業的算力缺口（本土先進晶片與產能不足、直接進口受限）加上舊管制不管遠端存取，需求外溢到第三地；本規則關掉這個出口，缺口轉向國產晶片或更隱蔽的管道（推論）",
+    "慣性：把許可制當禁運、把客戶總部當機房所在地、把二手美元估計當輝達揭露的曝險、把台廠標籤當訂單",
+    "痛點與解法：資料中心取得許可或拆分客戶（卡點：KYC 舉證、審查時間；2027-02-17）；輝達與品牌改賣美國總部客戶（卡點：專案的客戶身分）",
+    "限制：暫行最終規則可修改；規則全文沒讀到；推定拒絕只有一個來源"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "受傷（條件式）：服務中國客戶且超過門檻的東南亞資料中心與新興雲；輝達（出貨暫緩、Jefferies 二手估計）；依賴五國專案且終端使用者非美商的伺服器訂單",
+    "受惠（推論）：終端使用者是美國總部的雲端大廠；不服務中國客戶的新興雲；國產 AI 晶片",
+    "台灣：台積電與日月光是盡職調查的對象；ODM 沒有證據顯示受影響，條件式風險在東南亞出貨"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "Federal Register 2026-11-19 規則原文（RIN 0694-AK50）與 BIS FAQ",
+    "2027-01-19 意見徵詢結果",
+    "輝達 10-Q、戴爾與超微法說對暫緩出貨的說法",
+    "台灣 ODM 11 月營收與法說；東南亞資料中心專案進度"
+   ]
+  }
+ ],
+ "conclusion": [
+  "BIS 11/16 發布、11/19 生效的暫行最終規則把出口管制延伸到遠端算力：向中國及 D:5 客戶供應超過 1,200 萬聚合 TPP（約 750 顆 H100／H200）的資料中心須許可，既有者 2027-02-17 前；另加印尼、馬來西亞、新加坡、泰國、巴西五國許可、晶圓代工與封測盡職調查、資料中心客戶 KYC，並廢止 AI Diffusion Rule。",
+  "市場面為二手：輝達通知戴爾、超微暫緩向東南亞四國出貨；Jefferies 估每年資料中心營收風險 440 億～620 億美元（約年化 10%～14%，算術），與節目說的『間接曝險約 20%』口徑不同；輝達 Q3 財測已假設中國資料中心運算營收為零。",
+  "台灣廠商沒有證據顯示受影響，條件式風險在東南亞出貨。要補：規則全文、許可審查政策、台灣 ODM 與法人的說法。"
+ ],
+ "sources": [
+  {
+   "title": "Federal Register, Volume 91 Issue 222 (Thursday, November 19, 2026)（govinfo；搜尋摘要稱頁面文字有亂碼、全文沒讀到）",
+   "url": "https://www.govinfo.gov/content/pkg/FR-2026-11-19/html/2026-23529.htm"
+  },
+  {
+   "title": "BIS Closes the “Remote Access” Gap: New Interim Final Rule Extends Advanced Chip Controls to Overseas Data Centers, Five Higher-Risk Destinations and the Foundry Supply Chain（Kirkland；僅搜尋摘要）",
+   "url": "https://www.kirkland.com/publications/kirkland-alert/2026/11/bis-closes-the-remote-access-gap"
+  },
+  {
+   "title": "Commerce Issues Interim Final Rule Restricting Remote Access to Advanced Chips（Pillsbury；僅搜尋摘要）",
+   "url": "https://www.pillsburylaw.com/en/news-and-insights/commerce-restricts-remote-access-advanced-chips.html"
+  },
+  {
+   "title": "US Commerce Department Adopts Rule Restricting Remote Access to Advanced AI Chips（Latham；僅搜尋摘要）",
+   "url": "https://www.lw.com/en/insights/us-commerce-department-adopts-rule-restricting-remote-access-to-advanced-ai-chips"
+  },
+  {
+   "title": "BIS targets remote access to advanced chips through overseas data centers（Nixon Peabody，2026-11-16；僅搜尋摘要）",
+   "url": "https://www.nixonpeabody.com/insights/alerts/2026/11/16/bis-targets-remote-access-to-advanced-chips-through-overseas-data-centers"
+  },
+  {
+   "title": "BIS issues Interim Final Rule restricting remote access to advanced US AI chips（Ashurst；僅搜尋摘要）",
+   "url": "https://www.ashurstperkinscoie.com/en/insights/bis-issues-interim-final-rule-restricting-remote-access-to-advanced-us-ai-chips/"
+  },
+  {
+   "title": "BIS rule on remote access to advanced semiconductors（A&O Shearman；僅搜尋摘要）",
+   "url": "https://www.aoshearman.com/en/insights/bis-interim-final-rule"
+  },
+  {
+   "title": "BIS Issues Interim Final Rule Targeting GPU Remote Access and Advanced IC Design（Morrison Foerster；僅搜尋摘要）",
+   "url": "https://www.mofo.com/resources/insights/261119-bis-issues-interim-final-rule"
+  },
+  {
+   "title": "U.S. Department of Commerce Publishes Interim Final Rule Addressing Remote Access to Advanced Semiconductors and Rescinding the AI-Diffusion Rule（Covington；僅搜尋摘要）",
+   "url": "https://www.cov.com/en/news-and-insights/insights/2026/12/us-department-of-commerce-publishes-interim-final-rule-addressing-remote-access-to-advanced-semiconductors-and-rescinding-the-ai-diffusion-rule"
+  },
+  {
+   "title": "BIS Issues Rule Restricting Remote Access to Advanced AI Chips（Simpson Thacher；僅搜尋摘要）",
+   "url": "https://www.stblaw.com/bis-issues-rule-restrictingremote-access-to-advanced-ai-chips/"
+  },
+  {
+   "title": "BIS Issues Interim Final Rule Restricting Remote Access to Advanced Semiconductors, Adding Five Countries to Advanced Computing License Requirements and Formally Rescinding AI Diffusion Rule（Lexology；僅搜尋摘要）",
+   "url": "https://www.lexology.com/library/detail.aspx?g=abe1ac59-8bf9-4117-bf4c-854503c09456"
+  },
+  {
+   "title": "BIS issues rule restricting remote access to advanced AI chips（Lexology；僅搜尋摘要）",
+   "url": "https://www.lexology.com/library/detail.aspx?g=3e4ab41b-2764-479c-bb26-83fb35a786c3"
+  },
+  {
+   "title": "BIS to Require Licenses for Chip Exports to Data Centers Providing 'Significant' Compute to China（Export Compliance Daily，2026-11-17；僅搜尋摘要）",
+   "url": "https://exportcompliancedaily.com/article/2026/11/17/bis-to-require-licenses-for-chip-exports-to-data-centers-providing-significant-compute-to-china-2611160021?BC=bc_6afc454203efd"
+  },
+  {
+   "title": "BIS Remote Access Rule: EAR 744.24 and 90-Day Clock（threatfrontier；二手整理，僅搜尋摘要）",
+   "url": "https://threatfrontier.com/articles/bis-remote-access-rule-ear-744-24"
+  },
+  {
+   "title": "美國針對新加坡等5國封堵中國 AI算力，三座GB300機櫃就跨越管制門檻（自由時報；僅標題與搜尋摘要）",
+   "url": "https://news.ltn.com.tw/news/aichannel/breakingnews/5643760"
+  },
+  {
+   "title": "美國遠端存取新規防堵中國租用 AI 算力，新加坡、馬來西亞等 5 國晶片出口改採許可制（INSIDE；僅搜尋摘要）",
+   "url": "https://www.inside.com.tw/article/42931-us-bis-remote-access-ai-chips-rule-singapore-malaysia-license"
+  },
+  {
+   "title": "美出口新規掐遠端算力！輝達停供星馬印泰 東南亞資料中心建設熱潮面臨降溫（鉅亨網；標題用『停供』較強，僅標題與搜尋摘要）",
+   "url": "https://news.cnyes.com/news/id/6676216"
+  },
+  {
+   "title": "Nvidia Warns Buyers of US Legal Risk, Caps China GPU Rentals（aiweekly；二手，僅搜尋摘要）",
+   "url": "https://aiweekly.co/alerts/nvidia-warns-buyers-of-us-legal-risk-caps-china-gpu-rentals"
+  },
+  {
+   "title": "Neoclouds Told To Choose: Nvidia Chips Or Chinese Customers - AOL（二手，僅搜尋摘要）",
+   "url": "https://www.aol.com/articles/neoclouds-told-choose-nvidia-chips-061120000.html"
+  },
+  {
+   "title": "Neocloud Stocks Jump as AI Trade Rebounds, Even as Nvidia Sellers Tighten China Rules — BigGo Finance（二手，僅搜尋摘要）",
+   "url": "https://finance.biggo.com/news/97b8f37e-c8c3-4847-b0f2-c52eda6aecc6"
+  },
+  {
+   "title": "鴻海、廣達、緯創...萬億美元機櫃大洗牌：東南亞算力大爆發，台廠3大伺服器巨頭的全球布局（商周財富網；背景文章，沒有提到本規則，僅標題與搜尋摘要）",
+   "url": "https://wealth.businessweekly.com.tw/m/GArticle.aspx?id=ARTL003020284"
+  }
+ ],
+ "evidence": "官方公告",
+ "layers": [
+  {
+   "layer": "政策與執法：BIS 暫行最終規則（§744.24、五國許可、KYC、廢止 AI Diffusion Rule）——瓶頸在知情標準與 KYC 舉證",
+   "description": "11/16 發布、11/19 生效；超過 1,200 萬 TPP 向中國及 D:5 客戶供算力的資料中心須許可，既有者 90 天內（2027-02-17）；印尼、馬來西亞、新加坡、泰國、巴西新增許可；意見 2027-01-19 截止。規則全文沒讀到。",
+   "global_players": [
+    "BIS（美國商務部）",
+    "輝達",
+    "戴爾",
+    "超微"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "晶圓代工與封測：設計者身分的盡職調查",
+   "description": "規則縮小前端晶圓廠與 OSAT 推翻『非核准設計者的晶片屬 ECCN 3A090.a』推定的方式；實際作業影響沒查到。",
+   "global_players": [
+    "台積電",
+    "日月光投控"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "晶圓代工，需確認設計者身分；影響沒查到",
+     "impact": "中性"
+    },
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "role": "封測（OSAT），同上",
+     "impact": "中性"
+    }
+   ]
+  },
+  {
+   "layer": "伺服器與整機櫃：美系品牌與台灣 ODM",
+   "description": "輝達通知戴爾、超微暫緩向泰國、馬來西亞、新加坡、印尼出貨搭載先進晶片的伺服器；台灣 ODM 在東南亞有布局，沒有針對本規則的說法；出貨到五國且終端使用者非美國總部需許可（推論）。",
+   "global_players": [
+    "戴爾",
+    "超微",
+    "輝達"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器與整機櫃代工；東南亞出貨的條件式風險（推論）",
+     "impact": "中性"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "同上",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "同上",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "同上；有馬來西亞擴充的報導",
+     "impact": "中性"
+    }
+   ]
+  },
+  {
+   "layer": "資料中心與算力租賃：東南亞站點與新興雲",
+   "description": "對中國及 D:5 客戶供應超過 1,200 萬 TPP 的站點須許可；晶片賣方要新興雲在中國客戶與晶片供應之間選一邊（二手）；Jefferies 估每年資料中心營收風險 440 億～620 億美元（二手）。",
+   "global_players": [
+    "IREN",
+    "Nebius",
+    "CoreWeave",
+    "東南亞資料中心營運商"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "終端需求：中國 AI 企業的算力缺口",
+   "description": "直接進口受限、租用海外算力的管道被收緊；可能轉向國產晶片（華為昇騰等，媒體說法）或更隱蔽的管道（推論）。",
+   "global_players": [
+    "華為昇騰",
+    "中國 AI 企業"
+   ],
+   "tw_stocks": []
+  }
+ ]
+}

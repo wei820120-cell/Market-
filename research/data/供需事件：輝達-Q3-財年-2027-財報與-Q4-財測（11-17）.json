@@ -1,0 +1,637 @@
+{
+ "topic": "供需事件：輝達 Q3 財年 2027 財報與 Q4 財測（11/17）",
+ "one_line": "輝達 11/17（美東盤後）公布 FY2027 Q3（截至 10/25）：營收 1,158.4 億美元（+103%，高於預期約 6.2%）、資料中心 1,076 億（+110%）、邊緣 82 億、毛利率 GAAP 74.8%／non-GAAP 74.9%；Q4 財測 1,300 億 ±3%（共識約 1,251 億）、毛利率 71.0%～72.0%、營業費用約 110 億、不含中國資料中心運算營收、Q4 多一週；應收帳款 810.3 億（1/25 為 384.7 億）、存貨 397.2 億（214.0 億）、自由現金流 438 億、買回 221.2 億；供應承諾 2,790 億→3,900 億（單一二手）。黃仁勳 11/12 離任後、代理執行長 Kress 主持的首份財報（11/23 恢復其職務）。盤後股價反應說法不一、台股財報後走弱；新聞稿與 10-Q 原文沒讀到，數字為搜尋摘要。",
+ "status": "已證實",
+ "horizon": "短期（3個月內）",
+ "keywords": [
+  "輝達",
+  "NVIDIA",
+  "Q3 FY2027",
+  "財報",
+  "財測",
+  "Vera Rubin",
+  "毛利率",
+  "應收帳款",
+  "存貨",
+  "供應承諾",
+  "自由現金流",
+  "資料中心",
+  "黃仁勳",
+  "Kress",
+  "台積電",
+  "鴻海",
+  "景碩",
+  "欣興",
+  "股癌 EP715",
+  "股癌 EP717"
+ ],
+ "catalysts": [
+  "FY2027 Q4 財報（2027 年 2 月下旬，推論）：毛利率是否落在 71%～72%、1 月季是否為低點",
+  "10-Q 的供應承諾與應收帳款附註",
+  "台積電、鴻海等供應商法說對 Rubin 放量時點與產能的說法",
+  "黃仁勳回任後的治理改革與策略"
+ ],
+ "risks": [
+  "新聞稿、CFO 評論與 10-Q 原文沒讀到；EPS、Rubin 貢獻、供應承諾、FY2028 毛利率與收盤價口徑沒確認",
+  "毛利率下滑、應收與存貨快速膨脹（原因沒查到）、供應承諾增加",
+  "股價反應與目標價說法不一，沒有對到行情資料",
+  "領導層狀態會變：財報當時與 11/23 之後不同"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：Q3 FY2027 財報重點（截至 2026-10-25；11/17 美東盤後公布，台北 11/18 凌晨）",
+   "columns": [
+    "項目",
+    "數字",
+    "對照",
+    "來源與證據"
+   ],
+   "rows": [
+    [
+     "營收",
+     "1,158.4 億美元（+103% YoY）",
+     "市場預期約 1,091 億美元，高約 6.2%（算術）；由 +103% 反推去年同期約 570 億美元（算術）",
+     "NVIDIA 新聞稿與 8-K（搜尋摘要）；預期值出自 CNBC／LSEG 摘要"
+    ],
+    [
+     "資料中心營收",
+     "1,076 億美元（+110% YoY），占總營收約 92.9%（算術）",
+     "超大型雲端 601 億（55.9%）、AI 雲與工業 475 億（44.1%）、邊緣運算 82 億（在資料中心之外；107.6＋8.2＝115.8）",
+     "新聞稿摘要（多家一致）"
+    ],
+    [
+     "毛利率",
+     "GAAP 74.8%、non-GAAP 74.9%",
+     "上季約 75.0%、去年同期約 73.4%；CFO 評論把季減歸因於 Rubin 初期放量",
+     "新聞稿與 CFO 評論摘要"
+    ],
+    [
+     "EPS",
+     "2.70 美元（GuruFocus 標題）",
+     "GAAP 或 non-GAAP 沒確認",
+     "二手標題"
+    ],
+    [
+     "Rubin",
+     "Vera Rubin NVL72 已開始出貨，在 CoreWeave、Google Cloud、Microsoft Azure、OCI、Nebius 等運行",
+     "管理層稱 Rubin 在 Q3 增加約 200 億美元營收（中文摘要措辭，『增加』或『貢獻』口徑不明）",
+     "新聞稿摘要與中文二手整理"
+    ],
+    [
+     "邊緣運算",
+     "82 億美元",
+     "Blackwell 工作站與實體 AI 邊緣運算強；記憶體與系統漲價壓抑消費性 PC 需求",
+     "新聞稿摘要"
+    ]
+   ],
+   "note": "輝達新聞稿頁面沒讀到（網路限制），數字取自搜尋摘要與多家整理，彼此一致；EPS 口徑與 Rubin 貢獻口徑沒確認。"
+  },
+  {
+   "title": "表二：Q4 FY2027 財測與對照",
+   "columns": [
+    "項目",
+    "財測",
+    "對照或算術",
+    "備註"
+   ],
+   "rows": [
+    [
+     "營收",
+     "1,300 億美元 ±3%（區間約 1,261～1,339 億，算術）",
+     "LSEG 共識約 1,251 億美元：中點高約 3.9%，區間下緣仍高於共識（算術）",
+     "CNBC 摘要引用 LSEG"
+    ],
+    [
+     "毛利率",
+     "GAAP 與 non-GAAP 都是 71.0%～72.0%",
+     "對 Q3 non-GAAP 74.9% 低 2.9～3.9 個百分點（算術）；管理層稱 1 月季是低點（摘要說法）",
+     "FY2028 毛利率 72–73%、漲價在 FY28 Q1 生效的說法只出現在整理文章，沒對到 NVIDIA 原文"
+    ],
+    [
+     "營業費用",
+     "GAAP 約 110 億美元",
+     "—",
+     "新聞稿摘要"
+    ],
+    [
+     "中國",
+     "財測假設沒有中國資料中心運算營收",
+     "直接中國曝險已在財測之外；間接（經東南亞租用）見庫內 BIS 研究",
+     "新聞稿摘要（Stock Titan 標題）"
+    ],
+    [
+     "週數",
+     "Q4 比一般季度多一週（14 週）",
+     "每週營收：Q4 約 92.9 億（1,300÷14）對 Q3 約 89.1 億（1,158.4÷13），+4.2%（算術，假設 Q3 為 13 週）",
+     "『多一週』來自兩個摘要；每週換算是我的算術"
+    ]
+   ],
+   "note": "『季增』要扣掉多出的一週再看；財測中點高於共識不等於毛利率沒壓力——毛利率是這次最大的疑慮。"
+  },
+  {
+   "title": "表三：資產負債表與現金流（SEC 附件摘要；和營收的比較是算術）",
+   "columns": [
+    "項目",
+    "2026-10-25",
+    "對照",
+    "判讀與限制"
+   ],
+   "rows": [
+    [
+     "應收帳款",
+     "810.3 億美元",
+     "2026-01-25 為 384.7 億（+110.7%，算術）；Q2（7/26）約 631 億（聚合站數字，未對原文）",
+     "期末應收÷Q3 營收×91 天＝約 63.7 天（算術，假設 Q3 為 13 週）；增加的原因（出貨集中在季末、付款條件）沒查到"
+    ],
+    [
+     "存貨",
+     "397.2 億美元",
+     "2026-01-25 為 214.0 億（+85.6%，算術）；Q2 約 316 億（聚合站）",
+     "管理層歸因於 Rubin 放量備貨（摘要說法）"
+    ],
+    [
+     "營運資金占用",
+     "應收與存貨 Q3 共用掉約 262 億美元現金（摘要）",
+     "由 Q2 數字算：+179 億（應收）＋81 億（存貨）＝約 260 億（算術，大致對得上）",
+     "營運現金流 483 億美元仍為正"
+    ],
+    [
+     "自由現金流",
+     "438 億美元",
+     "Q2 約 213 億、去年同期約 221 億；營運現金流 483 億、資本支出等約 44 億",
+     "新聞稿摘要"
+    ],
+    [
+     "股東回報",
+     "買回 221.2 億美元、股利 60.3 億美元（合計約 281.5 億，算術）",
+     "—",
+     "新聞稿摘要"
+    ],
+    [
+     "供應承諾",
+     "由 2,790 億增至 3,900 億美元（+39.8%，算術），增幅主要來自多年期記憶體採購（單一中文二手整理）",
+     "10-Q 的承諾附註沒讀到，三個查詢都沒對到",
+     "標單一二手；與庫內《供需事件：輝達循環融資規模（股權投資、租約保底、信用擔保）》的循環融資疑慮屬同一類關注"
+    ]
+   ],
+   "note": "10-Q 與新聞稿原文沒讀到；應收與存貨數字來自 SEC 附件的搜尋摘要。DSO 與營收成長的對照只是粗算，不是公司揭露。"
+  },
+  {
+   "title": "表四：市場反應與分析師（二手；說法不一處並列）",
+   "columns": [
+    "項目",
+    "說法",
+    "來源",
+    "判讀"
+   ],
+   "rows": [
+    [
+     "盤後股價",
+     "盤後 +2%～+5%（CNBC 稱約 5%、中廣稱 4.8%、另一則稱約 2%）；隔日開盤約 +2%（Yahoo 直播整理）",
+     "CNBC、中廣、Yahoo（搜尋摘要）",
+     "各家時點與口徑不同"
+    ],
+    [
+     "收盤價",
+     "Senntric 寫 11/17 收 155.46 美元、11/18 收 150.96 美元（−2.9%，算術）",
+     "Senntric（二手）",
+     "與『盤後上漲』的說法方向相反，沒有第二個來源，不能當定論"
+    ],
+    [
+     "距高點",
+     "Vantage 稱股價仍較歷史高點低約 36%",
+     "Vantage Markets（二手）",
+     "沒對到價格資料"
+    ],
+    [
+     "分析師目標價",
+     "Lynx 由 250 降到 135 美元（領導層不確定）；HSBC 持有、170 美元；Bernstein 中立、200 美元；摩根士丹利策略師稱財報『某種程度在預期內』、財測『相當有建設性』",
+     "Senntric、CNBC 摘要",
+     "目標價差距大，反映領導層與毛利率疑慮"
+    ],
+    [
+     "台股",
+     "財報後台股反而走弱，分析師點出三項隱憂：治理（黃仁勳離任）、AI 融資、供應鏈承諾",
+     "壹蘋新聞網、鏈新聞（搜尋摘要）",
+     "歸因是分析師說法，沒有因果證據"
+    ],
+    [
+     "領導層",
+     "11/12 黃仁勳離任後的第一份財報，代理執行長 Kress 主持；當時董事會稱無意讓他回任（媒體標題）；11/23 董事會恢復其職務（庫內公司公告研究）",
+     "數位時代、庫內《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》",
+     "財報當時與現在的領導層狀態不同，引用時要標日期"
+    ]
+   ],
+   "note": "全是搜尋摘要；價格與目標價沒有對到行情資料。"
+  },
+  {
+   "title": "表五：輝達點名的台灣夥伴與庫內對照（媒體轉述）",
+   "columns": [
+    "公司",
+    "報導說法",
+    "庫內對照",
+    "證據等級",
+    "影響標記"
+   ],
+   "rows": [
+    [
+     "台積電（2330）",
+     "Kress 稱台積電代表本週到訪；列為合作夥伴",
+     "輝達先進製程的唯一關鍵供給；Q3 沒有台積電產能的數字",
+     "媒體報導（二手）",
+     "受惠"
+    ],
+    [
+     "鴻海（2317）",
+     "被點名為合作夥伴",
+     "整機櫃組裝；庫內有『拿下輝達訂單』的傳聞求證",
+     "媒體報導（二手）",
+     "受惠"
+    ],
+    [
+     "景碩（3189）",
+     "被點名為合作夥伴",
+     "庫內《供需事件：景碩拿下輝達訂單或認證（傳聞求證）》",
+     "媒體報導（二手）",
+     "受惠"
+    ],
+    [
+     "日月光投控（3711）",
+     "旗下矽品被點名",
+     "先進封裝與測試",
+     "媒體報導（二手）",
+     "受惠"
+    ],
+    [
+     "欣興（3037）",
+     "輝達重申合作",
+     "庫內《供需事件：欣興拿下輝達訂單或認證（傳聞求證）》",
+     "媒體報導（二手）",
+     "受惠"
+    ],
+    [
+     "京元電子（2449）",
+     "輝達重申合作",
+     "測試",
+     "媒體報導（二手）",
+     "受惠"
+    ]
+   ],
+   "note": "點名來自中文媒體對法說會的轉述（AI Post Hub、中華日報、經濟日報等），沒有逐字稿；『合作夥伴』不等於增加訂單。"
+  },
+  {
+   "title": "表六：擴產與稼動檢核（財報是需求面事件，不適用於產能；改列財報揭露的供給側訊號與缺口）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "輝達",
+     "Rubin 放量與毛利率",
+     "未揭露",
+     "資本支出等約 44 億美元（Q3，摘要）；供應承諾 3,900 億美元（單一二手）",
+     "Rubin 已開始出貨（Q3）；1 月季毛利率是低點（管理層說法）",
+     "記憶體等成本與初期放量良率；中國營收假設為零",
+     "官方公告（摘要）；承諾為二手"
+    ],
+    [
+     "台積電",
+     "先進製程與先進封裝",
+     "沒查到",
+     "沒查到（本輪未讀台積電說法）",
+     "沒查到",
+     "沒有台積電自己的數字",
+     "媒體報導（二手）"
+    ],
+    [
+     "鴻海、廣達、緯創、緯穎（伺服器與整機櫃）",
+     "Rubin 機櫃組裝",
+     "沒查到",
+     "沒查到",
+     "沒查到",
+     "輝達只點名鴻海；其他 ODM 沒有被點名的證據",
+     "推論"
+    ],
+    [
+     "景碩、欣興（載板）",
+     "ABF 載板",
+     "沒查到",
+     "沒查到",
+     "沒查到",
+     "庫內有載板研究，本檔沒有新數字",
+     "媒體報導（二手）"
+    ],
+    [
+     "記憶體供應商",
+     "多年期採購承諾",
+     "不適用",
+     "供應承諾增加（單一二手）",
+     "多年期",
+     "合約條款與價格沒揭露",
+     "二手"
+    ]
+   ],
+   "note": "財報本身沒有產能與稼動數字；這張表只列出『輝達說了什麼』與『還缺什麼』，擴產細節要看台積電與各供應商的說法。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "去年同期（FY2026 Q3）",
+   "composition": "營收由 +103% 反推約 570 億美元（算術）",
+   "spec": "毛利率約 73.4%（摘要）",
+   "application": "Blackwell 放量前後的比較基期"
+  },
+  {
+   "name": "FY2027 Q2（截至 7/26）",
+   "composition": "non-GAAP 毛利率約 75.0%；自由現金流約 213 億美元",
+   "spec": "應收約 631 億、存貨約 316 億（聚合站數字，未對原文）",
+   "application": "Q3 的季比較基期"
+  },
+  {
+   "name": "FY2027 Q3（截至 10/25，11/17 公布）",
+   "composition": "營收 1,158.4 億美元；資料中心 1,076 億；Rubin 開始出貨",
+   "spec": "毛利率 74.9%；應收 810.3 億、存貨 397.2 億",
+   "application": "Blackwell 為主、Rubin 初期放量"
+  },
+  {
+   "name": "FY2027 Q4（財測）",
+   "composition": "營收 1,300 億 ±3%；多一週；不含中國資料中心運算營收",
+   "spec": "毛利率 71.0%～72.0%；營業費用約 110 億",
+   "application": "管理層稱 1 月季是毛利率低點"
+  },
+  {
+   "name": "FY2028 Q1（整理文章說法）",
+   "composition": "已執行的價格調漲生效；FY2028 毛利率 72–73%",
+   "spec": "沒對到 NVIDIA 原文",
+   "application": "毛利率回升的假設，需待原文確認"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "一行鏈：雲端與 AI 客戶資本支出 → 輝達 GPU 與機櫃（Blackwell → Vera Rubin NVL72）→ 台積電先進製程與封裝、載板、測試 → 伺服器與整機櫃組裝 → 記憶體與零組件的多年期採購承諾 → 營收、毛利率與現金流",
+    "瓶頸在 Rubin 初期放量（毛利率）與記憶體、先進封裝的供給承諾；財報是需求面事件，鏈只用來標出台灣供應商的位置",
+    "資料中心占營收 92.9%（算術）：超大型雲端 55.9%、AI 雲與工業 44.1%"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "領導層與治理（庫內《供需事件：輝達財報前夕籠罩黃仁勳離任陰影 華爾街憂成長觸頂》、《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》）；融資與會計（庫內《供需事件：輝達循環融資規模（股權投資、租約保底、信用擔保）》、《供需事件：《路透》SEC調查輝達會計處理！新加坡營收揭露、》）",
+    "需求預測下修（庫內《供需事件：SemiAnalysis下修AI加速器出貨與資本支出預測》）與出口管制（庫內 BIS 研究）；財測已排除中國資料中心運算營收",
+    "Rubin 放量時點的傳聞（庫內《供需事件：傳輝達Vera Rubin延後放量（未證實）台股盤中重挫》）：Q3 已開始出貨，但出貨不等於放量時點"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：財報是需求面事件，不套供需缺口；供給側訊號是毛利率下滑、存貨與應收膨脹、多年期記憶體採購承諾增加",
+    "慣性：把超預期當成毛利率沒壓力、把多一週的季增當成需求加速、把應收與存貨增加當成單純成長、把被點名的夥伴當成訂單、把盤後上漲當成定論",
+    "痛點與解法：毛利率（卡點：記憶體與系統成本、Rubin 良率；驗證點是 FY2027 Q4 財報）；應收與供應承諾（卡點：10-Q 附註沒讀到）",
+    "限制：原文沒讀到；EPS、Rubin 貢獻、供應承諾、FY2028 毛利率與收盤價口徑沒確認；領導層狀態會變"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "受惠（財報確認需求，非訂單）：台積電、鴻海、景碩、日月光投控（矽品）、欣興、京元電子——輝達在法說會點名或重申合作（媒體轉述）",
+    "條件式風險：供應承諾增加的上游若終端需求不如預期，承諾變成包袱；毛利率壓力持續會傳到供應鏈議價（推論）",
+    "台股：財報後走弱的原因是分析師說法，沒有因果證據"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "輝達新聞稿、CFO 評論與 10-Q 原文（EPS 口徑、Rubin 貢獻、供應承諾、應收附註）",
+    "FY2027 Q4 財報（2027 年 2 月下旬，推論）：毛利率與 1 月季低點",
+    "台積電、鴻海等供應商法說的產能與放量時點",
+    "應收帳款天數與客戶集中度的後續趨勢"
+   ]
+  }
+ ],
+ "conclusion": [
+  "輝達 FY2027 Q3 營收 1,158.4 億美元（+103%）、資料中心 1,076 億（+110%）高於預期；Q4 財測 1,300 億 ±3%（區間下緣仍高於共識約 1,251 億）、毛利率降到 71%～72%（低 2.9～3.9 個百分點）、不含中國資料中心運算營收、多一週。",
+  "應收帳款 810.3 億（較 1/25 +110.7%）、存貨 397.2 億（+85.6%）、供應承諾 3,900 億（單一二手）；自由現金流 438 億、買回加股利約 281.5 億。盤後股價反應說法不一、台股財報後走弱，分析師點出治理、AI 融資、供應鏈承諾三項隱憂。",
+  "這是財報（需求面）事件，不是供給缺口；台灣夥伴的點名來自媒體轉述，不等於訂單。要補：新聞稿、CFO 評論與 10-Q 原文、台積電與鴻海的說法。"
+ ],
+ "sources": [
+  {
+   "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027（NVIDIA Newsroom；僅搜尋摘要，頁面沒讀到）",
+   "url": "https://nvidianews.nvidia.com/news/nvidia-announces-financial-results-for-third-quarter-fiscal-2027"
+  },
+  {
+   "title": "NVIDIA Announces Financial Results for Third Quarter Fiscal 2027 Revenue of（NVIDIA 新聞稿 PDF；僅搜尋摘要）",
+   "url": "https://nvidianews.nvidia.com/_gallery/download_pdf/6afcc55b3d633299c104d103/"
+  },
+  {
+   "title": "Document（SEC 8-K 新聞稿 q3fy27pr；僅搜尋摘要）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/q3fy27pr.htm"
+  },
+  {
+   "title": "Supplemental Financial Information for Third Quarter Fiscal ...（SEC 8-K 附件；應收帳款與存貨數字；僅搜尋摘要）",
+   "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000088/supplementalfinancialinfor.htm"
+  },
+  {
+   "title": "NVIDIA CORPORATION - Cloudfront.net（11/17 的 8-K PDF；僅搜尋摘要）",
+   "url": "https://d18rn0p25nwr6d.cloudfront.net/CIK-0001045810/46a9c98c-87ae-40f5-acac-7d9264b18eb4.pdf"
+  },
+  {
+   "title": "NVIDIA : Third Quarter 2027 CFO Commentary（MarketScreener；僅搜尋摘要）",
+   "url": "https://www.marketscreener.com/news/nvidia-third-quarter-2027-cfo-commentary-ce785edcdc81f420"
+  },
+  {
+   "title": "NVIDIA (NVDA) Q3 FY2027 Earnings: Revenue $115.8bn, Data Center $107.6bn, Q4 Outlook $130.0bn, SEC Filing Analysis（sec-api；二手，僅搜尋摘要）",
+   "url": "https://sec-api.io/insights/nvidia-nvda-q3-fy2027-earnings-revenue-115-8bn-data-center-107-6bn-q4-outlook-130-0bn-sec-filing-analysis"
+  },
+  {
+   "title": "NVIDIA expects $130 billion, plus or minus 3%, next quarter and assumes no data center compute revenue from China.（Stock Titan；二手，僅搜尋摘要）",
+   "url": "https://www.stocktitan.net/news/NVDA/nvidia-announces-financial-results-for-third-quarter-fiscal-fpx9dw5egxqa.html"
+  },
+  {
+   "title": "NVIDIA Third-Quarter Revenue Hits $115.8 Billion, Data Center $107.6 Billion; Fourth-Quarter Guidance $130.0 Billion（GSM Global News；二手，僅搜尋摘要）",
+   "url": "https://gsmglobalnews.com/article/d20261117-nvidiaq3earnings1.html"
+  },
+  {
+   "title": "Nvidia Earnings: Data Center Revenue and Guidance Explained（Luminix；二手，僅搜尋摘要；FY2028 毛利率 72–73% 的說法出自這類整理，沒對到 NVIDIA 原文）",
+   "url": "https://www.useluminix.com/reports/company-overviews/nvidia-q3-fy2027-what-guidance-says"
+  },
+  {
+   "title": "NVIDIA Corp Reports Q3 Fiscal 2027 Earnings: EPS of $2.70 and Revenue of $115.8 Billion Exceed Estimates（GuruFocus；EPS 口徑沒確認，僅搜尋摘要）",
+   "url": "https://www.gurufocus.com/news/9205938/nvidia-corp-reports-q3-fiscal-2027-earnings-eps-of-270-and-revenue-of-1158-billion-exceed-estimates"
+  },
+  {
+   "title": "Michael Kramer: Nvidia’s Fiscal Third Quarter 2027 Earnings Review（Capital.com；僅搜尋摘要）",
+   "url": "https://capital.com/en-int/analysis/nvidia-fiscal-q3-2027-earnings-review"
+  },
+  {
+   "title": "輝達第三季營收 1,158 億美元優於預期，下季財測 1,300 億（鏈新聞；僅搜尋摘要）",
+   "url": "https://abmedia.io/nvidia-q3-fy2027-earnings"
+  },
+  {
+   "title": "輝達Q3營收翻倍 擴大供應鏈承諾（中華日報；僅標題與搜尋摘要）",
+   "url": "https://www.cdns.com.tw/articles/1492831"
+  },
+  {
+   "title": "輝達財報、財測雙超預期 台積電到訪、攜台廠擴產迎 AI 需求（經濟日報；僅標題與搜尋摘要）",
+   "url": "https://money.udn.com/money/story/5612/9885542"
+  },
+  {
+   "title": "輝達Q3營收1,158億美元創新高！董事會稱「無意讓黃仁勳回任」，法說會7大重點一次看|數位時代 BusinessNext（僅標題與搜尋摘要）",
+   "url": "https://www.bnext.com.tw/article/93100/nvidia-q3-fy2027-earnings-jensen-huang"
+  },
+  {
+   "title": "輝達第3季營收與獲利超過預期 盤後股價上揚4.8%（中廣新聞網；僅標題與搜尋摘要）",
+   "url": "https://www.cmmedia.com.tw/home/articles/63951"
+  },
+  {
+   "title": "輝達 Q3 營收 1,158 億美元與 Vera Rubin 放量解析：後黃仁勳時代的 AI 算力與台灣供應鏈衝擊（AI Post Hub；二手整理，供應承諾 3,900 億等數字沒對到原文，僅搜尋摘要）",
+   "url": "https://www.aiposthub.com/nvidia-q3-fy27-115-8b-vera-rubin-20b-ramp/"
+  },
+  {
+   "title": "輝達財報亮眼台股卻狂崩！分析師揭3大隱憂 緊盯4大止跌訊號｜壹蘋新聞網（2026-11-20；僅標題與搜尋摘要）",
+   "url": "https://news.nextapple.com/finance/20261120/C6827FE115A1871343041D2D6C378C47"
+  },
+  {
+   "title": "Analysts are cautiously optimistic on Nvidia after earnings call（CNBC，2026-11-17；僅搜尋摘要）",
+   "url": "https://www.cnbc.com/2026/11/17/nvidia-q3-earnings-analyst-reaction.html"
+  },
+  {
+   "title": "'Who and what comes next': Analysts expect Nvidia investor uncertainty despite earnings beat（CNBC，2026-11-18；僅搜尋摘要）",
+   "url": "https://www.cnbc.com/2026/11/18/nvidia-earnings-market-analysis.html"
+  },
+  {
+   "title": "Nvidia Earnings: Updates and Commentary November 2026（Yahoo Finance 直播整理；僅搜尋摘要）",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-earnings-live-updates-commentary-213634774.html"
+  },
+  {
+   "title": "Nvidia Earnings Nov 17, 2026: Results, Guidance & Stock Reaction（Senntric；二手，收盤價說法與其他來源不同，僅搜尋摘要）",
+   "url": "https://senntric.com/markets/nvidia-earnings-preview-november-2026"
+  },
+  {
+   "title": "Nvidia Stock Analysis Nov 2026: Down 36% Despite a $115.8B Qtr（Vantage Markets；二手，僅搜尋摘要）",
+   "url": "https://www.vantagemarkets.com/market-analysis/nvda-stock-monthly-outlook-analysis-nvidia/"
+  }
+ ],
+ "evidence": "官方公告",
+ "layers": [
+  {
+   "layer": "需求端：超大型雲端與 AI 雲客戶（資本支出）",
+   "description": "資料中心營收 1,076 億美元（+110%）：超大型雲端 601 億（55.9%）、AI 雲與工業 475 億（44.1%）；Rubin 機櫃在 CoreWeave、Google Cloud、Microsoft Azure、OCI、Nebius 等運行。",
+   "global_players": [
+    "Microsoft",
+    "Google Cloud",
+    "Oracle",
+    "CoreWeave",
+    "Nebius"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "GPU 與系統：輝達（Blackwell → Vera Rubin NVL72）——瓶頸在 Rubin 初期放量與毛利率",
+   "description": "營收 1,158.4 億美元（+103%）；毛利率 74.9% → Q4 財測 71.0%～72.0%；Q4 財測 1,300 億 ±3%、不含中國資料中心運算營收、多一週；應收 810.3 億、存貨 397.2 億。",
+   "global_players": [
+    "NVIDIA"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "晶圓代工、先進封裝與測試",
+   "description": "Kress 稱台積電代表本週到訪；日月光旗下矽品被點名、京元電子重申合作（媒體轉述）；本檔沒有各家的產能與稼動數字。",
+   "global_players": [
+    "台積電",
+    "日月光（矽品）"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "輝達先進製程與先進封裝的關鍵供應商；點名來自媒體轉述",
+     "impact": "受惠"
+    },
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "role": "旗下矽品被點名（媒體轉述）",
+     "impact": "受惠"
+    },
+    {
+     "code": "2449",
+     "name": "京元電子",
+     "role": "輝達重申合作（媒體轉述）",
+     "impact": "受惠"
+    }
+   ]
+  },
+  {
+   "layer": "載板",
+   "description": "景碩被點名、欣興重申合作（媒體轉述）；庫內有兩檔的傳聞求證與載板研究，本檔沒有新的產能數字。",
+   "global_players": [
+    "Ibiden"
+   ],
+   "tw_stocks": [
+    {
+     "code": "3189",
+     "name": "景碩",
+     "role": "被點名為合作夥伴（媒體轉述）",
+     "impact": "受惠"
+    },
+    {
+     "code": "3037",
+     "name": "欣興",
+     "role": "輝達重申合作（媒體轉述）",
+     "impact": "受惠"
+    }
+   ]
+  },
+  {
+   "layer": "整機櫃與伺服器組裝",
+   "description": "鴻海被點名；其他 ODM 沒有被點名的證據（庫內既有研究另有角色說明）。",
+   "global_players": [
+    "Foxconn"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "被點名為合作夥伴（媒體轉述）",
+     "impact": "受惠"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "AI 伺服器代工；本次沒有被點名的證據",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "同上",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "同上",
+     "impact": "中性"
+    }
+   ]
+  },
+  {
+   "layer": "記憶體與供應承諾",
+   "description": "供應承諾 2,790 億 → 3,900 億美元（+39.8%，算術），主要是多年期記憶體採購（單一二手；10-Q 沒讀到）。",
+   "global_players": [
+    "SK hynix",
+    "Samsung",
+    "Micron"
+   ],
+   "tw_stocks": []
+  }
+ ]
+}
