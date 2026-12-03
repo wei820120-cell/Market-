@@ -99,8 +99,53 @@ def write_watchlist(path, codes: Iterable[str], suffix: str = DEFAULT_SUFFIX, ot
     return p
 
 
-def caption(label: str, n: int, suffix: str = DEFAULT_SUFFIX, otc_suffix: str | None = None) -> str:
+def caption(label: str, n: int, suffix: str = DEFAULT_SUFFIX, otc_suffix: str | None = None, note: str = "") -> str:
     sfx = f"上市{suffix}、上櫃{otc_suffix}" if otc_suffix and otc_suffix != suffix else suffix
     return (f"📥 XQ 自選股匯入檔｜{label}｜{n} 檔（代號後綴 {sfx}，每行一檔）\n"
-            "匯入：XQ 自選股 → 修改商品 → 匯入（綠色箭頭）→ 選這個檔。\n"
+            + (note + "\n" if note else "")
+            + "匯入：XQ 自選股 → 修改商品 → 匯入（綠色箭頭）→ 選這個檔。\n"
             "匯入是「加入」：不會清掉清單原有的股票，已在清單裡的會略過；想每天只看當天的標的，請用專用清單、匯入前先清空。上櫃股也寫 .TW（實測正常）。")
+
+
+def _section0_rows(text: str) -> tuple[list[str], list[list[str]]]:
+    """盤後報告「## 0.」表格的（欄位名稱, 各列儲存格）。"""
+    header: list[str] = []
+    rows: list[list[str]] = []
+    in_section = False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            if in_section:
+                break
+            in_section = line.startswith("## 0.")
+            continue
+        if not in_section or not line.startswith("|") or line.startswith("|---"):
+            continue
+        cells = [c.strip() for c in line.strip().strip("|").split("|")]
+        if not header:
+            header = cells
+        else:
+            rows.append(cells)
+    return header, rows
+
+
+def report_names(text: str) -> dict[str, str]:
+    """盤後報告第 0 節表格的 {代號: 名稱}。"""
+    header, rows = _section0_rows(text)
+    return {r[0].upper(): r[1] for r in rows if len(r) > 1 and _CODE.fullmatch(r[0].upper())}
+
+
+def report_warnings(text: str, codes: Iterable[str]) -> dict[str, str]:
+    """盤後報告第 0 節表格「警示」欄的 {代號: 警示文字}（只回有警示的、且在 codes 裡的）；舊報告沒有這一欄就是空的。"""
+    header, rows = _section0_rows(text)
+    if "警示" not in header:
+        return {}
+    i = header.index("警示")
+    want = {str(c).upper() for c in codes}
+    return {r[0].upper(): r[i] for r in rows if len(r) > i and r[0].upper() in want and r[i]}
+
+
+def warn_note(flagged: dict[str, str], names: dict[str, str] | None = None) -> str:
+    """匯入檔說明裡的一行警示：⚠ 其中有警示：6908 宏碁遊戲-創（注意股、近5日+34%）；沒有就回空字串。"""
+    names = names or {}
+    items = [f"{c} {names[c]}（{w}）" if names.get(c) else f"{c}（{w}）" for c, w in flagged.items() if w]
+    return ("⚠ 其中有隔天風險警示（只標示、沒有排除）：" + "、".join(items)) if items else ""

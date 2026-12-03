@@ -324,3 +324,51 @@ def test_xq_command_is_wired_into_the_watch_loop_and_parser(monkeypatch):
     monkeypatch.setattr(cli, "cmd_xq", lambda a: got.append(a))
     cli.main(["xq", "--auto"])
     assert got and got[0].auto is True and got[0].now is False
+
+
+# ---------- 隔天風險警示（2026-12-03 使用者：早上抓 6908 結果跌停）----------
+
+REPORT_WARN = """# 盤後情報 2026-12-02
+
+## 0. 今日強勢標的
+
+| 代號 | 名稱 | 漲跌% | 分數 | 近5日% | 警示 |
+|---|---|---|---|---|---|
+| 6908 | 宏碁遊戲-創 | 9.85 | 12.0 | 34.4 | 近5日+34% |
+| 2330 | 台積電 | 1.3 | 8.4 | 2.0 |  |
+
+## 1. 台股族群資金流向
+"""
+
+
+def test_warn_note_caption_and_report_helpers():
+    assert xq.warn_note({}, {}) == "" and xq.warn_note({"2330": ""}, {}) == ""
+    note = xq.warn_note({"6908": "注意股、近5日+34%", "2330": ""}, {"6908": "宏碁遊戲-創"})
+    assert note == "⚠ 其中有隔天風險警示（只標示、沒有排除）：6908 宏碁遊戲-創（注意股、近5日+34%）"
+    assert xq.warn_note({"6908": "注意股"}) == "⚠ 其中有隔天風險警示（只標示、沒有排除）：6908（注意股）"
+    assert note in xq.caption("x", 3, note=note) and "⚠" not in xq.caption("x", 3)
+    assert xq.report_names(REPORT_WARN) == {"6908": "宏碁遊戲-創", "2330": "台積電"}
+    assert xq.report_warnings(REPORT_WARN, ["6908", "2330"]) == {"6908": "近5日+34%"}
+    assert xq.report_warnings(REPORT_WARN, ["2330"]) == {} and xq.report_warnings(REPORT, ["5283", "2413"]) == {}      # 舊報告沒有警示欄
+
+
+def test_cli_xq_caption_lists_flagged_picks_without_dropping_them(monkeypatch, tmp_path):
+    sent = _setup_cli(monkeypatch, tmp_path, {"top": 5})
+    df = _picks(["6908", "2330"])
+    df["警示"] = ["注意股、近5日+34%", ""]
+    cli._send_xq_watchlist(df, "12/02 盤後", "t", "after_close")
+    body, caption, _ = sent[0]
+    assert body == b"6908.TW\r\n2330.TW\r\n" and "6908 股6908（注意股、近5日+34%）" in caption and "2330（" not in caption
+    clean = _setup_cli(monkeypatch, tmp_path, {"top": 5})
+    cli._send_xq_watchlist(_picks(["2330"]), "x", "u", "after_close")                      # 沒有警示欄（舊資料）：說明不多一行
+    assert "⚠" not in clean[0][1]
+
+
+def test_premarket_caption_adds_fresh_attention_notice_and_the_evening_flag(monkeypatch, tmp_path):
+    sent = _setup_pre(monkeypatch, tmp_path, report=REPORT_WARN)
+    monkeypatch.setattr(cli.tw_daily, "load_alerts", lambda: {"6908": ["注意股"], "2330": []})      # 注意股公告是盤後才出來的：盤前這一份才補得上
+    _at(monkeypatch, 2026, 12, 3, 7, 32)
+    cli.cmd_xq(_args(auto=True))
+    body, caption, channel = sent[0]
+    assert body == b"6908.TW\r\n2330.TW\r\n" and channel == "picks"                         # 有警示也不排除
+    assert "⚠ 其中有隔天風險警示（只標示、沒有排除）：6908 宏碁遊戲-創（注意股、近5日+34%）" in caption and "2330（" not in caption

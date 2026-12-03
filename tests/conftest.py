@@ -19,3 +19,5 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     from market_intel import research_digest, theme_card
     monkeypatch.setattr(research_digest, "STATE_PATH", d / "research_digest.json")     # 研究日報的累積／游標也不碰真的 state/
     monkeypatch.setattr(theme_card, "SENT_PATH", d / "cards_sent.json")                 # 「今天推過了」記錄（研究完成的可卡位標的、題材卡）同理
+    from market_intel.fetchers import tw_daily
+    monkeypatch.setattr(tw_daily, "load_alerts", lambda *a, **k: {})                    # 選股會標處置／注意股：測試不連網抓公告清單（要測的測試自己再覆蓋）

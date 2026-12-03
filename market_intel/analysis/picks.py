@@ -41,6 +41,41 @@ GROUP_BOOST = {"enabled": True, "group_bonus": True, "lock_keep": True, "base": 
                "reserve": 2, "lock_floor_ratio": 2.5, "lock_pct": 9.4}
 
 
+# 隔天風險警示（2026-12-03 使用者：早上抓 6908 結果跌停）：6908 前一天漲停鎖死、量比 7.7 倍、近 5 日漲逾 34%、被列注意股，
+# 12/3 開低走低收跌停（大盤 +791 點）。選股分數只看量比、法人、題材、族群，沒有「過熱」與「注意／處置」的概念。
+# 這裡只標示、不扣分、不排除（門檻沒有回測過）：選股訊息與報告在這幾檔後面加 ⚠，XQ 匯入檔的說明列出來。
+OVERHEAT = {"enabled": True, "ret5_pct": 30.0}
+ALERT_ORDER = ("處置股", "注意累計將達處置", "注意股")
+
+
+def overheat_conf(cfg: dict | None = None) -> dict:
+    """預設值加上設定檔的覆蓋（只認 OVERHEAT 裡有的鍵）。"""
+    return {**OVERHEAT, **{k: v for k, v in (cfg or {}).items() if k in OVERHEAT and v is not None}}
+
+
+def risk_notes(ret5, alerts: list[str] | None = None, cfg: dict | None = None) -> list[str]:
+    """隔天風險警示：處置股、注意累計將達處置、注意股（tw_daily.load_alerts 的說明文字），加上近 5 日漲幅過大。只標示，不影響分數。"""
+    notes: list[str] = []
+    kinds = set()
+    for a in alerts or []:
+        a = str(a)
+        if a.startswith("處置"):
+            kinds.add("處置股")
+        elif "將達處置" in a:
+            kinds.add("注意累計將達處置")
+        elif "注意" in a:
+            kinds.add("注意股")
+    notes += [k for k in ALERT_ORDER if k in kinds]
+    c = overheat_conf(cfg)
+    try:
+        r5 = None if ret5 is None else float(ret5)
+    except (TypeError, ValueError):
+        r5 = None
+    if c["enabled"] and r5 is not None and r5 == r5 and r5 >= float(c["ret5_pct"]):
+        notes.append(f"近5日+{r5:.0f}%")
+    return notes
+
+
 def boost_conf(cfg: dict | None = None) -> dict:
     """預設值加上設定檔的覆蓋（只認 GROUP_BOOST 裡有的鍵）。"""
     return {**GROUP_BOOST, **{k: v for k, v in (cfg or {}).items() if k in GROUP_BOOST}}
@@ -71,6 +106,7 @@ class Candidate:
     surge_n: int = 0                  # 所屬族群拉升的檔數（只有自己也漲 ≥5% 的成員才設；0＝不在拉升族群裡）
     surge_theme: str = ""
     limit_up: bool = False            # 漲停（盤後用漲幅 ≥9.4% 近似；盤中用漲停價）
+    ret5: float | None = None         # 近 5 個交易日漲幅（%）；盤後有日 K 才有，盤中沒有
 
 
 def news_by_code(ranked: list, themes: dict[str, list] | None = None) -> dict[str, dict]:
@@ -212,7 +248,8 @@ def reserve_strong(df: pd.DataFrame, slots: int = SLOTS, reserve: int = RESERVE,
 
 def rank_picks(cands: list[Candidate], futures: dict[str, dict], top: int = 20,
                min_ratio: float = 1.2, slots: int = SLOTS, reserve: int = RESERVE,
-               group_leaders: list[str] | None = None, conf: dict | None = None) -> pd.DataFrame:
+               group_leaders: list[str] | None = None, conf: dict | None = None,
+               alerts: dict | None = None, risk_conf: dict | None = None) -> pd.DataFrame:
     conf = boost_conf(conf)
     on = bool(conf.get("enabled", True))
     lock_keep = on and bool(conf.get("lock_keep", True))
@@ -236,6 +273,8 @@ def rank_picks(cands: list[Candidate], futures: dict[str, dict], top: int = 20,
             "分數": sc,
             "理由": "、".join(why),
             "新聞": c.headline,
+            "近5日%": None if c.ret5 is None else round(c.ret5, 1),
+            "警示": "、".join(risk_notes(c.ret5, (alerts or {}).get(c.code), risk_conf)),
         })
     df = pd.DataFrame(rows)
     if df.empty:
@@ -288,7 +327,9 @@ def picks_message(df: pd.DataFrame, title: str, n: int = 5) -> str:
     for r in df.head(n).to_dict("records"):
         fut = {"無": "無股期", "未知": "股期未知"}.get(r["股票期貨"], f"股期{r['股票期貨']}")
         pct = "" if r["漲跌%"] is None else f"{r['漲跌%']:+.1f}% "
-        lines.append(f"・{r['代號']} {r['名稱']} {pct}{fut}｜{r['理由']}")
+        warn = r.get("警示")
+        warn = warn if isinstance(warn, str) else ""
+        lines.append(f"・{r['代號']} {r['名稱']} {pct}{fut}｜{r['理由']}" + (f" ⚠{warn}" if warn else ""))
     return "\n".join(lines)
 
 

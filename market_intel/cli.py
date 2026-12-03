@@ -304,14 +304,14 @@ def cmd_daily(args) -> None:
         log.warning("盤後題材卡推播失敗：%s", e)
 
 
-def _xq_deliver(codes: list[str], label: str, tag: str, cfg: dict, listings: dict | None = None) -> bool:
-    """代號清單 → XQ 自選股匯入檔（CSV），用選股機器人傳出去；沒有有效代號就不送（回傳 False）。"""
+def _xq_deliver(codes: list[str], label: str, tag: str, cfg: dict, listings: dict | None = None, note: str = "") -> bool:
+    """代號清單 → XQ 自選股匯入檔（CSV），用選股機器人傳出去；沒有有效代號就不送（回傳 False）。note＝說明裡多放的警示一行。"""
     suffix = str(cfg.get("suffix") or xq.DEFAULT_SUFFIX)
     otc = str(cfg.get("otc_suffix") or "") or None
     path = xq.write_watchlist(CACHE_DIR / "xq" / f"xq_picks_{tag}.csv", codes, suffix, otc, listings)
     if path is None:
         return False
-    notify.send_document(path, xq.caption(label, len(codes), suffix, otc), channel="picks")
+    notify.send_document(path, xq.caption(label, len(codes), suffix, otc, note), channel="picks")
     return True
 
 
@@ -322,7 +322,13 @@ def _send_xq_watchlist(picks_df: pd.DataFrame, label: str, tag: str, when: str, 
     if not cfg.get("enabled", True) or not cfg.get(when, True):
         return
     codes = xq.codes_from_picks(picks_df, int(cfg.get("top") or xq.DEFAULT_TOP))
-    _xq_deliver(codes, label, tag, cfg, listings)
+    flagged, names = {}, {}
+    if "警示" in picks_df:
+        for r in picks_df.to_dict("records"):
+            c = str(r["代號"]).strip().upper()
+            if c in codes and isinstance(r.get("警示"), str) and r["警示"]:
+                flagged[c], names[c] = r["警示"], str(r.get("名稱") or "")
+    _xq_deliver(codes, label, tag, cfg, listings, note=xq.warn_note(flagged, names))
 
 
 XQ_PRE_DEFAULT_TIME, XQ_PRE_END, XQ_PRE_MAX_AGE_DAYS = "07:30", "09:15", 4
@@ -360,8 +366,16 @@ def cmd_xq(args) -> None:
             slots_path.write_text(json.dumps({"premarket": today}), encoding="utf-8")
         return
     otc = str(cfg.get("otc_suffix") or "")
+    alerts = _risk_alerts()                          # 注意股公告是前一天收盤後才出來的：盤後報告（16:35）看不到，盤前這一份才補得上
+    evening = xq.report_warnings(text, codes)         # 報告當晚就標的警示（近 5 日過熱…）；舊報告沒有這一欄
+    flagged = {}
+    for c in codes:
+        parts = picks.risk_notes(None, alerts.get(c))
+        parts += [x for x in evening.get(c, "").split("、") if x and x not in parts]
+        if parts:
+            flagged[c] = "、".join(parts)
     ok = _xq_deliver(codes, f"盤前版（{rdate[5:]} 盤後強勢標的；09:15 起另有依盤中資金流入更新的一份）", f"{today.replace('-', '')}_pre",
-                     cfg, _listings() if otc else None)
+                     cfg, _listings() if otc else None, note=xq.warn_note(flagged, xq.report_names(text)))
     if ok and not args.now:
         slots_path.parent.mkdir(parents=True, exist_ok=True)
         slots_path.write_text(json.dumps({"premarket": today}), encoding="utf-8")
@@ -370,6 +384,20 @@ def cmd_xq(args) -> None:
 def _picks_conf() -> dict:
     """選股族群加權的設定（settings.yaml 的 picks.group_boost；analysis/picks.py 的 GROUP_BOOST 是預設）。"""
     return picks.boost_conf((config.settings().get("picks") or {}).get("group_boost"))
+
+
+def _risk_conf() -> dict:
+    """隔天風險警示（過熱）的設定（settings.yaml 的 picks.overheat；analysis/picks.py 的 OVERHEAT 是預設）。"""
+    return picks.overheat_conf((config.settings().get("picks") or {}).get("overheat"))
+
+
+def _risk_alerts() -> dict:
+    """處置股、注意股清單（證交所／櫃買中心公告；快取 3 小時）。抓不到就不標，不影響選股。"""
+    try:
+        return tw_daily.load_alerts() or {}
+    except Exception as e:  # noqa: BLE001
+        log.warning("處置／注意股清單抓取失敗，選股訊息不標注意警示：%s", e)
+        return {}
 
 
 def daily_picks(day: pd.DataFrame, listings: dict, hist: dict, inst: pd.DataFrame, closes: dict,
@@ -399,9 +427,11 @@ def daily_picks(day: pd.DataFrame, listings: dict, hist: dict, inst: pd.DataFram
     cands = []
     for c in codes:
         ratio = None
+        ret5 = None
         h = hist.get(c)
         if h is not None and len(h) >= 6:
             v = h["close"] * h["volume"]
+            ret5 = float(h["close"].iloc[-1] / h["close"].iloc[-6] - 1) * 100         # 近 5 個交易日漲幅（過熱警示用）
             base = float(v.iloc[-6:-1].mean())
             ratio = float(v.iloc[-1]) / base if base else None
             # 證交所盤後資料少數個股（如有 * 註記者）漲跌欄位不可靠，有日K時改用日K計算
@@ -415,14 +445,14 @@ def daily_picks(day: pd.DataFrame, listings: dict, hist: dict, inst: pd.DataFram
             news_score=n.get("score", 0.0), price_hike=n.get("hike", False), headline=n.get("headline", ""),
             price_letter=n.get("letter", False), theme_hike=n.get("theme_hike", False),
             themes=ths, theme_inflow=any(t in inflow for t in ths),
-            limit_up=pct is not None and not pd.isna(pct) and float(pct) >= float(conf["lock_pct"]),
+            limit_up=pct is not None and not pd.isna(pct) and float(pct) >= float(conf["lock_pct"]), ret5=ret5,
         ))
     groups = []
     if conf["enabled"]:
         names = {c: (listings.get(c) or {}).get("name", c) for c in theme_map}
         groups = group_surge.detect_pcts(pct_map, themes_tw, names)     # pct_map 已用日 K 修正過
     leaders = picks.apply_group_surge(cands, groups, conf)
-    return picks.rank_picks(cands, futures, group_leaders=leaders, conf=conf)
+    return picks.rank_picks(cands, futures, group_leaders=leaders, conf=conf, alerts=_risk_alerts(), risk_conf=_risk_conf())
 
 
 def _index_pct() -> float | None:
@@ -597,7 +627,7 @@ def intraday_picks(quotes: dict, listings: dict, flow: pd.DataFrame, theme_map: 
         ))
     groups = group_surge.detect(quotes, themes_tw) if (themes_tw and conf["enabled"]) else []
     leaders = picks.apply_group_surge(cands, groups, conf)
-    return picks.rank_picks(cands, futures, min_ratio=1.5, group_leaders=leaders, conf=conf)
+    return picks.rank_picks(cands, futures, min_ratio=1.5, group_leaders=leaders, conf=conf, alerts=_risk_alerts(), risk_conf=_risk_conf())
 
 
 GROUP_SURGE_DEFAULTS = {"enabled": True, "start": "09:05", "pct": 5.0, "min_stocks": 3, "min_share": 0.25, "max_per_day": 8}

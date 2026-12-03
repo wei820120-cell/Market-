@@ -327,3 +327,52 @@ def test_picks_group_backtest_survives_days_without_any_candidate():
     assert quiet["picks"].empty and quiet["summary"].empty and quiet["days"].empty         # 完全沒有候選、也沒有族群拉升
     md = picks_backtest.markdown(quiet, "2y", "2026-12-01 12:00", cli._md_table)
     assert "沒有資料。" in md and "評估天數 0" in md
+
+
+# ---------------------------------------------------------------- 隔天風險警示（2026-12-03 使用者：早上抓 6908 結果跌停）
+# 6908 宏碁遊戲-創：12/2 漲停鎖死（量比 7.7 倍）、近 5 日漲逾 34%、被列注意股，12/3 開低走低收跌停（大盤 +791 點）。
+# 選股分數只看量比、法人、題材、族群，沒有「過熱」與「注意／處置」的概念；這裡只標示、不扣分、不排除。
+
+def test_risk_notes_marks_disposition_attention_and_overheated_runs():
+    assert picks.risk_notes(34.4, ["注意股"]) == ["注意股", "近5日+34%"]
+    assert picks.risk_notes(None, ["處置 12/03~12/16（每 5 分鐘撮合）", "注意股"]) == ["處置股", "注意股"]
+    assert picks.risk_notes(5, ["注意累計將達處置"]) == ["注意累計將達處置"]
+    assert picks.risk_notes(29.9, []) == [] and picks.risk_notes(30.0, None) == ["近5日+30%"]
+    assert picks.risk_notes(float("nan"), None) == [] and picks.risk_notes("x", None) == [] and picks.risk_notes(None, None) == []
+    assert picks.risk_notes(50, ["注意股"], {"enabled": False}) == ["注意股"]            # 過熱關掉：注意股照標
+    assert picks.risk_notes(26, None, {"ret5_pct": 25}) == ["近5日+26%"]                 # 門檻可以調
+
+
+def test_6908_case_is_flagged_but_its_score_and_rank_are_not_touched():
+    c6908 = picks.Candidate("6908", "宏碁遊戲-創", pct=9.85, ratio=7.71, themes=["研究:宏碁遊戲-創（6908）題材與產業"], theme_inflow=True,
+                            limit_up=True, ret5=34.4)
+    calm = picks.Candidate("2330", "台積電", pct=1.3, ratio=2.0, inst=40, ret5=2.0)
+    cands = [c6908, calm]
+    plain = picks.rank_picks(cands, {})
+    flagged = picks.rank_picks(cands, {}, alerts={"6908": ["注意股"]})
+    assert list(plain["代號"]) == list(flagged["代號"]) and list(plain["分數"]) == list(flagged["分數"])      # 不扣分、不排除、排名不變
+    row = flagged.set_index("代號").loc["6908"]
+    assert row["警示"] == "注意股、近5日+34%" and row["近5日%"] == 34.4
+    assert flagged.set_index("代號").at["2330", "警示"] == ""
+    msg = picks.picks_message(flagged, "🎯")
+    line = next(x for x in msg.splitlines() if "6908" in x)
+    assert line.endswith(" ⚠注意股、近5日+34%")
+    assert "⚠" not in next(x for x in msg.splitlines() if "2330" in x)
+
+
+def test_daily_picks_computes_five_day_run_and_marks_attention_stocks(monkeypatch):
+    from market_intel.fetchers import stock_futures
+    monkeypatch.setattr(stock_futures, "load_stock_futures", lambda: {})
+    monkeypatch.setattr(config, "settings", lambda: {})
+    monkeypatch.setattr(cli.tw_daily, "load_alerts", lambda: {"6908": ["注意股"]})
+    spec = {"6908": (100, 134, 1e6, 7.7e6), "2330": (1000, 1013, 1e6, 3e6)}        # 6908 近 5 日 +34%、量比 7.7
+    hists = {c: hist(*v) for c, v in spec.items()}
+    listings = {c: {"name": f"股{c}"} for c in spec}
+    day = pd.DataFrame({"code": list(spec), "value": [v[1] * v[3] for v in spec.values()],
+                        "pct": [(v[1] / v[0] - 1) * 100 for v in spec.values()]})
+    theme_df = pd.DataFrame({"族群": [], "判讀": []})
+    df = cli.daily_picks(day, listings, hists, None, {}, theme_df, {}, []).set_index("代號")
+    assert df.at["6908", "警示"] == "注意股、近5日+34%" and df.at["6908", "近5日%"] == 34.0 and df.at["2330", "警示"] == ""
+    monkeypatch.setattr(cli.tw_daily, "load_alerts", lambda: (_ for _ in ()).throw(RuntimeError("網路掛了")))
+    df2 = cli.daily_picks(day, listings, hists, None, {}, theme_df, {}, []).set_index("代號")      # 清單抓不到：不標注意股、但過熱照標，也不能讓選股失敗
+    assert df2.at["6908", "警示"].startswith("近5日+")

@@ -113,6 +113,9 @@ picks:                        # 強勢標的（選股組）的評分設定；公
     reserve: 2
     lock_floor_ratio: 2.5
     lock_pct: 9.4
+  overheat:                   # 隔天風險警示（2026-12-03 使用者：早上抓 6908 結果跌停）：只在選股訊息、報告、XQ 匯入檔說明標 ⚠，不扣分、不排除
+    enabled: true
+    ret5_pct: 30.0            # 近 5 個交易日漲幅達這個 % 就標「近5日+N%」；處置股、注意股、注意累計將達處置另外標（來源：證交所／櫃買中心公告）
 
 xq_watchlist:                 # XQ 全球贏家自選股匯入檔（market_intel/xq.py）：選股組的強勢標的做成 CSV 傳到選股機器人；XQ 沒有外部寫入介面，要在 XQ 自選股 → 修改商品 → 匯入選這個檔
   enabled: true
