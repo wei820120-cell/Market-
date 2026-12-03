@@ -46,6 +46,17 @@ def codes_from_picks(df, top: int = DEFAULT_TOP) -> list[str]:
     return out
 
 
+def theme_codes(themes: dict) -> list[str]:
+    """題材（族群→成分股）→ 去重、保留第一次出現的順序的 4 碼股票代號（ETF 與壞代號略過）；給 XQ 策略雷達當監控範圍用。"""
+    out: list[str] = []
+    for codes in (themes or {}).values():
+        for c in codes or []:
+            c = str(c).strip().upper()
+            if re.fullmatch(r"[0-9]{4}", c) and not c.startswith("0") and c not in out:
+                out.append(c)
+    return out
+
+
 def codes_from_report(text: str, top: int = DEFAULT_TOP) -> list[str]:
     """盤後報告（reports/latest.md）「## 0. 今日強勢標的」表格裡的代號（表格已依分數排序）；離開第 0 節就停。"""
     out: list[str] = []

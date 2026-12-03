@@ -381,6 +381,24 @@ def cmd_xq(args) -> None:
         slots_path.write_text(json.dumps({"premarket": today}), encoding="utf-8")
 
 
+def cmd_xq_themes(args) -> None:
+    """XQ 策略雷達的「題材清單」匯入檔：config/themes.yaml 手動設定的題材成分股（核心）；--research 另外產生含研究庫題材的擴充清單。
+    雷達用低門檻（+3%）才不會太吵，所以只掃這份清單，不掃全市場（tools/xq_xs/README.md）。--push 傳到選股機器人（不放新聞，只有檔案）。"""
+    cfg = config.settings().get("xq_watchlist") or {}
+    suffix = str(cfg.get("suffix") or xq.DEFAULT_SUFFIX)
+    out_dir = Path(args.out) if args.out else CACHE_DIR / "xq"
+    jobs = [("xq_themes_core.csv", "核心（config/themes.yaml）", (config.load("themes").get("tw") or {}))]
+    if args.research:
+        jobs.append(("xq_themes_with_research.csv", "含研究庫題材", (config.themes().get("tw") or {})))
+    for name, label, themes in jobs:
+        codes = xq.theme_codes(themes)
+        path = xq.write_watchlist(out_dir / name, codes, suffix)
+        print(f"{label}：{len(themes)} 個題材、{len(codes)} 檔 → {path}")
+        if path and args.push:
+            notify.send_document(path, f"📥 XQ 策略雷達題材清單｜{label}｜{len(codes)} 檔（代號後綴 {suffix}）\n"
+                                 "新增一個空的自選股清單（例如「題材雷達」）→ 修改商品 → 匯入這個檔。", channel="picks")
+
+
 def _picks_conf() -> dict:
     """選股族群加權的設定（settings.yaml 的 picks.group_boost；analysis/picks.py 的 GROUP_BOOST 是預設）。"""
     return picks.boost_conf((config.settings().get("picks") or {}).get("group_boost"))
@@ -4264,6 +4282,11 @@ def main(argv: list[str] | None = None) -> None:
     xqp.add_argument("--auto", action="store_true", help="常駐監看用：平日 07:30（xq_watchlist.premarket_time）到 09:15 之間推一次")
     xqp.add_argument("--now", action="store_true", help="立刻推（不看時間與每天一次的限制）")
     xqp.set_defaults(func=cmd_xq)
+    xqt = sub.add_parser("xq-themes", help="XQ 策略雷達的題材清單匯入檔（config/themes.yaml 的題材成分股）")
+    xqt.add_argument("--research", action="store_true", help="另外產生含研究庫題材的擴充清單（檔數多很多）")
+    xqt.add_argument("--out", default="", help="輸出資料夾（預設 data/cache/xq）")
+    xqt.add_argument("--push", action="store_true", help="傳到選股機器人")
+    xqt.set_defaults(func=cmd_xq_themes)
     tr = sub.add_parser("trade", help="進出場機器人（模擬）")
     tr.add_argument("--auto", action="store_true", help="常駐監看用：到時間才執行")
     tr.add_argument("--pre", action="store_true", help="立即推盤前計劃")

@@ -372,3 +372,25 @@ def test_premarket_caption_adds_fresh_attention_notice_and_the_evening_flag(monk
     body, caption, channel = sent[0]
     assert body == b"6908.TW\r\n2330.TW\r\n" and channel == "picks"                         # 有警示也不排除
     assert "⚠ 其中有隔天風險警示（只標示、沒有排除）：6908 宏碁遊戲-創（注意股、近5日+34%）" in caption and "2330（" not in caption
+
+
+# ---------- XQ 策略雷達的題材清單（python -m market_intel xq-themes）----------
+
+def test_theme_codes_dedupes_keeps_order_and_skips_etfs_and_bad_codes():
+    themes = {"甲": ["2330", "2317", "0050", "ABCD", " 3711 "], "乙": ["2317", 2454, None, "00981A"], "丙": []}
+    assert xq.theme_codes(themes) == ["2330", "2317", "3711", "2454"]
+    assert xq.theme_codes({}) == [] and xq.theme_codes(None) == []
+
+
+def test_xq_themes_command_writes_core_and_research_lists(monkeypatch, tmp_path):
+    import argparse
+    sent = []
+    monkeypatch.setattr(config, "settings", lambda: {"xq_watchlist": {"suffix": ".TW"}})
+    monkeypatch.setattr(config, "load", lambda name: {"tw": {"甲": ["2330", "2317"], "乙": ["2330", "2454"]}} if name == "themes" else {})
+    monkeypatch.setattr(config, "themes", lambda: {"tw": {"甲": ["2330", "2317"], "研究:丙": ["6908", "2330"]}})
+    monkeypatch.setattr(notify, "send_document", lambda path, caption="", channel="market": sent.append((open(path, "rb").read(), caption, channel)))
+    cli.cmd_xq_themes(argparse.Namespace(research=False, out=str(tmp_path), push=False))
+    assert (tmp_path / "xq_themes_core.csv").read_bytes() == b"2330.TW\r\n2317.TW\r\n2454.TW\r\n" and not (tmp_path / "xq_themes_with_research.csv").exists() and sent == []
+    cli.cmd_xq_themes(argparse.Namespace(research=True, out=str(tmp_path), push=True))
+    assert (tmp_path / "xq_themes_with_research.csv").read_bytes() == b"2330.TW\r\n2317.TW\r\n6908.TW\r\n"
+    assert [s[2] for s in sent] == ["picks", "picks"] and "核心" in sent[0][1] and "3 檔" in sent[0][1] and "含研究庫題材" in sent[1][1]
