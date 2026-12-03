@@ -273,6 +273,16 @@ def themes_of(themes: dict[str, list]) -> dict[str, list[str]]:
     return out
 
 
+HIKE_KIND = {"漲價信": "漲價信", "✅": "漲價", "族群": "族群漲價"}
+
+
+def hike_alert_message(r: dict) -> str:
+    """「漲價＋資金湧入」即時提醒：只放代號、漲幅、量能步調、股票期貨與漲價類型；不附新聞標題（選股機器人不放新聞，使用者 2026-12-03）。"""
+    fut = {"無": "無股票期貨", "未知": "股票期貨未知"}.get(r["股票期貨"], f"股票期貨 {r['股票期貨']}")
+    kind = HIKE_KIND.get(r.get("漲價"), "漲價")
+    return f"🎯 漲價＋資金湧入：{r['代號']} {r['名稱']} {r['漲跌%']:+.2f}% 步調{r['量比']}倍｜{fut}｜{kind}"
+
+
 def picks_message(df: pd.DataFrame, title: str, n: int = 5) -> str:
     lines = [title]
     for r in df.head(n).to_dict("records"):

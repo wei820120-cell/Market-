@@ -286,7 +286,7 @@ def cmd_daily(args) -> None:
     if ranked:
         notify.send(build_news_digest(today, ranked), channel="news")
     if op_text:
-        notify.send(op_text + f"\n\n完整報告：{_report_url(today)}", channel="picks")
+        notify.send(op_text + f"\n\n完整報告：{_report_url(today)}", channel=outperform.push_channel())
     if not picks_df.empty:
         notify.send(picks.picks_message(picks_df, f"🎯 盤後強勢標的 {today:%m/%d}", n=10)
                     + f"\n\n完整報告：{_report_url(today)}", channel="picks")
@@ -869,7 +869,7 @@ def _outperform_explain(op: dict, cands: list[dict], ctx: dict, idx_pct, today_i
 
 def _outperform_check(op: dict, quotes: dict, idx: dict, flow: pd.DataFrame | None, theme_map: dict, themes_tw: dict,
                       futures: dict, now: datetime) -> str | None:
-    """盤中（每 every_min 分鐘一次）：監控名單裡逆勢／強於大盤的個股，第一時間找原因、推選股組。回傳推播文字（沒推回 None）。"""
+    """盤中（每 every_min 分鐘一次）：監控名單裡逆勢／強於大盤的個股，第一時間找原因、推新聞機器人（選股機器人不放新聞）。回傳推播文字（沒推回 None）。"""
     cfg = op["cfg"]
     if f"{now:%H:%M}" < str(cfg.get("start", "09:20")):
         return None
@@ -894,7 +894,7 @@ def _outperform_check(op: dict, quotes: dict, idx: dict, flow: pd.DataFrame | No
     op["pushed"] += len(results)
     fut = {c["code"]: stock_futures.label(futures.get(c["code"])) if futures else "未知" for c in fresh}
     text = outperform.message(results, idx_pct, now, fut=fut, queued=queued)
-    notify.send(text, channel="picks")
+    notify.send(text, channel=outperform.push_channel(cfg))
     return text
 
 
@@ -1156,9 +1156,7 @@ def cmd_realtime(args) -> None:
                     key = f"hike:{r['代號']}:{now:%Y%m%d}"
                     if r["漲價"] and (r["量比"] or 0) >= 1.5 and (r["漲跌%"] or 0) > 0 and key not in alerted:
                         alerted.add(key)
-                        fut = {"無": "無股票期貨", "未知": "股票期貨未知"}.get(r["股票期貨"], f"股票期貨 {r['股票期貨']}")
-                        notify.send(f"🎯 漲價＋資金湧入：{r['代號']} {r['名稱']} {r['漲跌%']:+.2f}% 步調{r['量比']}倍｜{fut}\n{r['新聞']}",
-                                    channel="picks")
+                        notify.send(picks.hike_alert_message(r), channel="picks")      # 不附新聞標題：選股機器人不放新聞
                 surged: list[str] = []
                 for r in flow.to_dict("records"):
                     key = f"theme:{r['族群']}:{now:%Y%m%d}"
