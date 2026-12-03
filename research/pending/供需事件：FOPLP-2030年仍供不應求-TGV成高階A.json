@@ -1,0 +1,565 @@
+{
+  "topic": "供需事件：FOPLP 2030年仍供不應求 TGV成高階A",
+  "one_line": "DIGITIMES 資深分析師預估：FOPLP 量產規模逐步擴大，2030 年全球月產能約當 19 萬片，但供給仍低於需求；下一階段高階 AI 晶片能否規模化的核心關鍵是 TGV（玻璃通孔）量產——部分封測廠與面板廠已量產 FOPLP，玻璃中介層因 TGV 未成熟尚未量產，揖斐電預測約 2030 年突破，採玻璃中介層的 CoPoS 也約 2030 年才商業化。台灣：力成（面板 510×515 mm、月產能 2026→2028 約 1,000→5,000 片）、群創（620×750 mm）、日月光（310×310 mm、2027 上半年一條線）、台積電 CoPoS（2028 下半年量產）、晶呈科技（TGV 已有營收、2027 年底前 12 條產線）。預測缺口而非現在的缺貨：2026～2028 年是驗證與試產；DIGITIMES 全文沒讀到，各家單位與時程為公司說法與預測。",
+  "status": "混合",
+  "horizon": "長期（1年以上）",
+  "layers": [
+    {
+      "layer": "玻璃與 TGV（玻璃通孔）：載板與中介層的材料——瓶頸在 TGV 量產（通孔、金屬化、可靠度）",
+      "description": "DIGITIMES：TGV 是 FOPLP 之後高階 AI 晶片規模化的關鍵，尚未成熟；Ibiden 預測約 2030 年突破；晶呈科技的 TGV 已有營收、2027 年底前 12 條產線；TPK-KY 中壢試產線 9 月初啟動；欣興把玻璃核心基板列入 2026 年研發。",
+      "global_players": [
+        "Ibiden（揖斐電）",
+        "SKC／Absolics（庫內：一再延後）"
+      ],
+      "tw_stocks": [
+        {
+          "code": "4768",
+          "name": "晶呈科技",
+          "role": "TGV 已貢獻營收（公司說法）；營收主體仍是特殊氣體",
+          "impact": "受惠"
+        },
+        {
+          "code": "3673",
+          "name": "TPK-KY",
+          "role": "TGV 玻璃載板試產線（媒體）；沒有營收與客戶資料",
+          "impact": "中性"
+        },
+        {
+          "code": "3037",
+          "name": "欣興",
+          "role": "玻璃核心基板研發；沒有量產時程",
+          "impact": "中性"
+        }
+      ]
+    },
+    {
+      "layer": "面板級封裝產線（FOPLP）：力成、群創、日月光",
+      "description": "力成 510×515 mm、月產能約 1,000 → 2,000 → 5,000 片（2026～2028）；群創 620×750 mm、沿用 G3.5 代線；日月光 310×310 mm、一條線 2027 上半年量產；AMD 與博通被指鎖定力成產能（單一二手）；沒有標準尺寸、翹曲與單線超過 1 億～2 億美元是限制。",
+      "global_players": [
+        "AMD",
+        "博通",
+        "英特爾"
+      ],
+      "tw_stocks": [
+        {
+          "code": "6239",
+          "name": "力成",
+          "role": "FOPLP 面板級封裝先行者；產能被鎖定的說法只有單一二手",
+          "impact": "受惠"
+        },
+        {
+          "code": "3481",
+          "name": "群創",
+          "role": "面板線轉 FOPLP；TGV 玻璃基板最快 2028 年量產",
+          "impact": "中性"
+        },
+        {
+          "code": "3711",
+          "name": "日月光投控",
+          "role": "310×310 mm 面板線 2027 上半年（公司說法）",
+          "impact": "中性"
+        }
+      ]
+    },
+    {
+      "layer": "設備與製程：暫時貼合、剝離、翹曲控制",
+      "description": "辛耘的暫時貼合設備處理玻璃載板（製程中拆掉的載具）；沒找到 FOPLP 訂單與營收數字；志聖、均華沒有搜尋結果。",
+      "global_players": [],
+      "tw_stocks": [
+        {
+          "code": "3583",
+          "name": "辛耘",
+          "role": "暫時貼合／剝離設備；沒有 FOPLP 訂單證據",
+          "impact": "中性"
+        }
+      ]
+    },
+    {
+      "layer": "先進封裝整合：台積電 CoPoS（310×310 mm）",
+      "description": "龍潭廠試驗線；2026 年設備與材料驗證、2027 年試產、2028 下半年量產；玻璃核心基板在 2030 年後；台積電沒有正式揭露。",
+      "global_players": [
+        "TSMC"
+      ],
+      "tw_stocks": [
+        {
+          "code": "2330",
+          "name": "台積電",
+          "role": "CoPoS 試驗線與時程（二手轉述）",
+          "impact": "中性"
+        }
+      ]
+    },
+    {
+      "layer": "終端需求：AI／HPC 晶片的封裝面積與層數",
+      "description": "封裝面積變大使方形面板利用率較高（Digital Today 標題；庫內：台積電光罩倍數 5.5 倍 → 2028 年 14 倍）；DIGITIMES 預測 2030 年月產能約當 19 萬片仍供不應求（單一來源）。",
+      "global_players": [
+        "NVIDIA",
+        "AMD",
+        "博通"
+      ],
+      "tw_stocks": []
+    }
+  ],
+  "keywords": [
+    "FOPLP",
+    "面板級封裝",
+    "TGV",
+    "玻璃通孔",
+    "玻璃基板",
+    "CoPoS",
+    "DIGITIMES",
+    "力成",
+    "群創",
+    "日月光",
+    "台積電",
+    "晶呈科技",
+    "TPK-KY",
+    "揖斐電",
+    "先進封裝",
+    "2030"
+  ],
+  "catalysts": [
+    "DIGITIMES 原文與研究報告：19 萬片的定義與需求面估計",
+    "台積電、日月光、力成法說：CoPoS 與 FOPLP 的時程、資本支出與客戶導入",
+    "晶呈科技月營收：TGV 營收占比與產線進度",
+    "TGV 良率與成本的任何公開數字"
+  ],
+  "risks": [
+    "DIGITIMES 全文沒讀到；『供不應求』是 2030 年的分析師預測",
+    "各家單位不同（月產能約當晶圓、面板片數、金額），不能互相驗算",
+    "AMD、博通鎖定力成產能與晶呈 TGV 占比 3.5% 都是單一來源",
+    "時程說法不一，TGV 突破可能提前或延後"
+  ],
+  "spec_tables": [
+    {
+      "title": "表一：DIGITIMES 的 FOPLP 預測與其他機構的數字（口徑不同，不能互相驗算）",
+      "columns": [
+        "項目",
+        "數字或說法",
+        "口徑",
+        "來源與證據"
+      ],
+      "rows": [
+        [
+          "全球 FOPLP 月產能（2030）",
+          "約當 19 萬片（分析師楊仁杰預估），供給仍低於需求",
+          "『約當晶圓片』的月產能；需求面的數字沒查到，『供不應求』是分析師判斷",
+          "DIGITIMES（付費文章，只有搜尋摘要）；單一來源"
+        ],
+        [
+          "TGV 是規模化的關鍵",
+          "FOPLP 已有封測廠與面板廠量產，但玻璃中介層尚未量產，主因 TGV（玻璃通孔）技術未成熟",
+          "DIGITIMES 的結論",
+          "DIGITIMES 摘要"
+        ],
+        [
+          "TGV 突破時程",
+          "日本載板廠揖斐電（Ibiden）預測約 2030 年突破；採玻璃中介層的進階 CoPoS 約到 2030 年才能商業化",
+          "廠商預測（二手轉述）",
+          "DIGITIMES 研究報告標題與摘要（2026-07-17）"
+        ],
+        [
+          "市場規模",
+          "FO-PLP 加玻璃基板：2024 年約 6.5 億美元 → 2030 年超過 81 億美元（約 12.5 倍、年複合約 52%，算術）；台灣、日本、中國合占 2030 年面板級封裝產能約 84.8%",
+          "金額；Counterpoint 預測",
+          "Counterpoint（搜尋摘要）"
+        ],
+        [
+          "面板數量",
+          "Yole 估 2030 年約 22 萬片『面板』（不是晶圓）",
+          "單位是面板片數、非月產能",
+          "Yole（搜尋摘要）；與 DIGITIMES 的 19 萬片月產能單位不同，不能比較"
+        ],
+        [
+          "單條產線成本",
+          "一條 FOPLP 產線超過 1 億～2 億美元（一則來源）",
+          "投資額",
+          "搜尋摘要（單一來源）"
+        ]
+      ],
+      "note": "DIGITIMES 全文沒讀到（付費）；『供不應求』是分析師對 2030 年的預測，不是目前的缺口。各家的單位（月產能約當晶圓、面板片數、金額）不同，不拿來互相換算。"
+    },
+    {
+      "title": "表二：台灣廠商的 FOPLP 與玻璃基板進度（搜尋摘要；公司說法與媒體整理）",
+      "columns": [
+        "公司",
+        "技術與尺寸",
+        "進度與時程",
+        "來源與證據",
+        "備註"
+      ],
+      "rows": [
+        [
+          "力成（6239）",
+          "FOPLP，面板 510×515 mm；玻璃在製程中是做完即拆的暫時載板",
+          "面板月產能約 1,000 片（2026）→ 2,000（2027）→ 約 5,000（2028，約 5 倍，算術）；AMD 與博通是主要客戶、幾乎鎖滿到 2027 年（一則二手）；庫內：目標 2027 年中前量產 AI 應用",
+          "CloudNews（單一二手）、庫內《力成（6239）題材與產業》",
+          "AMD、博通鎖產能只有單一二手來源"
+        ],
+        [
+          "群創（3481）",
+          "FOPLP chip-first，面板 620×750 mm，沿用 G3.5 代面板線；TGV 玻璃基板與客戶驗證中",
+          "已量產 chip-first（成熟品如 PMIC、射頻）；董事長稱 TGV 玻璃基板最快 2028 年量產",
+          "搜尋摘要、庫內《群創（3481）題材與產業》",
+          "面板面積約為力成的 1.77 倍（算術）；庫內：chip-first 月出貨 400 萬顆 → 約 4,000 萬顆為單一來源"
+        ],
+        [
+          "日月光投控（3711）",
+          "310×310 mm 面板（配合台積電尺寸）",
+          "2026 年跟進；一條線預計 2027 上半年量產（公司說法）",
+          "搜尋摘要、庫內《日月光投控（3711）題材與產業》",
+          "提供台積電 CoPoS 的外包產能（媒體說法）"
+        ],
+        [
+          "台積電（2330）",
+          "CoPoS（Chip on Panel on Substrate）310×310 mm；龍潭廠試驗線",
+          "2026 年設備與材料驗證、2027 年試產、2028 下半年量產；玻璃核心基板（GSC）在 2030 年後",
+          "TrendForce、DIGITIMES 摘要（二手轉述）",
+          "台積電沒有正式揭露時程與客戶"
+        ],
+        [
+          "晶呈科技（4768）",
+          "TGV（玻璃通孔）產品，用於通訊 IC 與 CPO 光纖陣列（FAU）",
+          "2026 Q2、Q3 已貢獻營收與獲利（Q2 約占產品營收 3.5% 的說法來自個人整理）；2027 年底前累計 12 條 TGV 產線（8 條 → 12 條）；第二條線 2027 Q3～Q4 滿載",
+          "聯合新聞網、時報資訊、MoneyDJ（搜尋摘要）；公司說法",
+          "客戶：3 家大型 IC 設計公司已出貨、4 家載板廠、5 家 CPO FAU 廠在洽商或送樣；營收主體仍是特殊氣體（約九成，較舊的文章）"
+        ],
+        [
+          "TPK-KY（3673）",
+          "TGV 玻璃載板",
+          "中壢試產線 9 月初啟動（媒體）",
+          "gooptions 整理（搜尋摘要）",
+          "沒有營收與客戶資料"
+        ],
+        [
+          "欣興（3037）",
+          "玻璃核心基板",
+          "2026 年研發計畫；庫內：自稱 2030 年前商業化量產仍有難度",
+          "搜尋摘要、庫內《欣興（3037）題材與產業》",
+          "沒有量產時程"
+        ],
+        [
+          "辛耘（3583）",
+          "暫時貼合／剝離設備（處理玻璃載板）",
+          "沒找到 FOPLP 訂單或營收數字",
+          "搜尋摘要、庫內《辛耘（3583）題材與產業》",
+          "玻璃是製程中拆掉的載具，與『玻璃通孔基板』不同"
+        ]
+      ],
+      "note": "志聖、均華這次搜尋沒有找到 FOPLP 的相關結果，不列入；以上多為公司說法與媒體整理，沒有量產良率或出貨數字。"
+    },
+    {
+      "title": "表三：技術障礙與限制（為什麼 2030 年仍供不應求）",
+      "columns": [
+        "障礙",
+        "內容",
+        "來源",
+        "解法與卡點"
+      ],
+      "rows": [
+        [
+          "TGV 量產",
+          "玻璃通孔的鑽孔、金屬化與可靠度尚未成熟；玻璃中介層因此未量產",
+          "DIGITIMES、Ibiden 預測（二手轉述）",
+          "各家試產線與驗證；卡點是良率與成本，時程到約 2030 年"
+        ],
+        [
+          "翹曲",
+          "面板越大、材料熱膨脹係數（CTE）不匹配造成的翹曲越嚴重",
+          "Semiconductor Engineering（搜尋摘要）",
+          "改變載板材料與製程；沒有具體數字"
+        ],
+        [
+          "沒有標準尺寸",
+          "310×310、510×515、600×600、620×750 等並存，設備與材料難以共用",
+          "Semiconductor Engineering、搜尋摘要",
+          "台積電 310×310 可能成為事實標準（推論）"
+        ],
+        [
+          "投資額高",
+          "一條線超過 1 億～2 億美元（一則來源）",
+          "搜尋摘要",
+          "客戶預約產能（力成的 AMD、博通說法）降低風險"
+        ],
+        [
+          "客戶驗證時間",
+          "RDL-first、TGV 等仍在客戶驗證；台積電 2028 下半年量產",
+          "TrendForce、群創說法",
+          "2026～2028 年是驗證與試產期"
+        ]
+      ],
+      "note": "這些是產業共識與搜尋摘要，沒有各家良率與產能利用率的數字；『2030 年供不應求』的結論建立在這些障礙持續存在。"
+    },
+    {
+      "title": "表四：時間軸",
+      "columns": [
+        "時間",
+        "事件",
+        "來源",
+        "備註"
+      ],
+      "rows": [
+        [
+          "2024",
+          "FO-PLP 加玻璃基板市場約 6.5 億美元（Counterpoint）",
+          "Counterpoint",
+          "預測起點"
+        ],
+        [
+          "2026",
+          "台積電 CoPoS 310×310 mm 設備與材料驗證；力成面板月產能約 1,000 片；晶呈 TGV 已有營收；TPK-KY 9 月試產線",
+          "TrendForce、媒體、公司說法",
+          "驗證與小量"
+        ],
+        [
+          "2027",
+          "台積電試產；日月光一條線上半年量產；力成約 2,000 片；晶呈 12 條 TGV 產線完成（年底）",
+          "TrendForce、公司說法",
+          "多為公司說法與預測"
+        ],
+        [
+          "2028",
+          "台積電 CoPoS 量產（下半年）；群創 TGV 玻璃基板最快量產；力成約 5,000 片",
+          "TrendForce、群創董事長、CloudNews",
+          "各家時程以公司公告為準"
+        ],
+        [
+          "約 2030",
+          "TGV 突破、採玻璃中介層的 CoPoS 商業化（Ibiden 預測）；全球 FOPLP 月產能約當 19 萬片、仍供不應求（DIGITIMES 預估）；玻璃核心基板在 2030 年後",
+          "DIGITIMES、TrendForce",
+          "預測；實際時程可能因 TGV 突破提前或延後"
+        ]
+      ],
+      "note": "全是預測與公司說法；各來源對『量產』的定義（試產、小量、規模量產）不同。"
+    },
+    {
+      "title": "表五：擴產與稼動檢核（預測性題材；多數欄位為公司說法或沒查到）",
+      "columns": [
+        "公司",
+        "瓶頸環節",
+        "現況稼動",
+        "擴產與資本支出",
+        "投產或放量時點",
+        "主要限制",
+        "證據等級"
+      ],
+      "rows": [
+        [
+          "力成（6239）",
+          "FOPLP 面板產線",
+          "沒查到（庫內：封測整體稼動 80% 以上）",
+          "庫內：2026 年資本支出上看 400 億元以上（說法不一）",
+          "面板月產能 1,000 → 2,000 → 約 5,000 片（2026～2028）",
+          "標準尺寸、翹曲與客戶認證；AMD、博通鎖產能只有單一二手來源",
+          "公司說法＋二手"
+        ],
+        [
+          "群創（3481）",
+          "面板廠轉 FOPLP 與 TGV",
+          "沒查到",
+          "沿用 G3.5 代線；TGV 玻璃基板驗證中",
+          "chip-first 已量產；TGV 最快 2028",
+          "RDL-first 與 TGV 客戶認證",
+          "公司說法"
+        ],
+        [
+          "日月光投控（3711）",
+          "310×310 mm 面板線",
+          "沒查到",
+          "庫內：2026 年資本支出約 105 億美元（法人預估，主要投 LEAP）",
+          "2027 上半年（一條線，公司說法）",
+          "台積電尺寸與時程",
+          "公司說法"
+        ],
+        [
+          "台積電（2330）",
+          "CoPoS 試驗線（龍潭）",
+          "尚未量產",
+          "沒有揭露",
+          "2027 試產、2028 下半年量產",
+          "玻璃核心基板在 2030 年後；時程是研調轉述",
+          "媒體報導（二手）"
+        ],
+        [
+          "晶呈科技（4768）",
+          "TGV 產線",
+          "第二條線預計 2027 Q3～Q4 滿載（公司說法）",
+          "2027 年底前累計 12 條 TGV 產線（現 8 條）",
+          "已貢獻營收（2026 Q2、Q3）",
+          "營收主體仍是特殊氣體；TGV 占比只有個人整理的 3.5%",
+          "公司說法"
+        ],
+        [
+          "玻璃與設備上游（Ibiden、玻璃廠、雷射與蝕刻設備）",
+          "TGV 材料與設備",
+          "沒查到",
+          "沒查到",
+          "約 2030 年突破（Ibiden 預測）",
+          "本輪沒找到玻璃與設備供應商的擴產數字",
+          "二手轉述"
+        ]
+      ],
+      "note": "『稼動滿載卻沒擴廠』在這個題材看不到：現在是驗證與試產期，不是缺貨期；擴產但上游（玻璃與 TGV 設備）沒擴的風險確實存在，但沒有上游數據。"
+    }
+  ],
+  "evolution": [
+    {
+      "name": "成熟品 FOPLP（chip-first）",
+      "composition": "PMIC、射頻等成熟品；力成 510×515 mm、群創 620×750 mm",
+      "spec": "已量產；沒有標準尺寸",
+      "application": "消費與通訊 IC"
+    },
+    {
+      "name": "2026～2027：驗證與試產",
+      "composition": "台積電 CoPoS 310×310 mm（2027 試產）、日月光一條線（2027 上半年）、力成面板月產能 1,000 → 2,000 片",
+      "spec": "設備與材料驗證；客戶認證",
+      "application": "AI／HPC 晶片的 RDL-first"
+    },
+    {
+      "name": "2028：台積電 CoPoS 量產",
+      "composition": "310×310 mm 面板；群創 TGV 玻璃基板最快量產；力成約 5,000 片",
+      "spec": "TrendForce：2028 下半年量產",
+      "application": "AI 加速器的封裝面積擴大"
+    },
+    {
+      "name": "約 2030：TGV 與玻璃中介層",
+      "composition": "玻璃通孔突破；採玻璃中介層的進階 CoPoS 商業化；全球月產能約當 19 萬片、仍供不應求（DIGITIMES 預估）",
+      "spec": "Ibiden 預測；玻璃核心基板在 2030 年後",
+      "application": "高階 AI 晶片規模化"
+    }
+  ],
+  "concepts": [
+    {
+      "title": "產業鏈因果（垂直）",
+      "points": [
+        "一行鏈：AI 晶片封裝面積變大 → 方形面板級封裝（FOPLP、CoPoS）→ 玻璃載板與玻璃中介層（TGV）→ 面板線與封測線的設備與製程 → 客戶驗證與量產",
+        "瓶頸在 TGV 量產（通孔、金屬化、可靠度）與標準尺寸、翹曲控制，不在面板線本身",
+        "chip-first 成熟品已量產；AI 高階晶片需要的 RDL-first 與玻璃中介層尚未到"
+      ]
+    },
+    {
+      "title": "相關推進力（水平）",
+      "points": [
+        "庫內《載板供需》：載板結構性缺貨，FOPLP 與玻璃基板是另一條路線；《玻璃基板與TGV（Threads說法求證）》：TGV 技術路線與時程",
+        "台積電 CoPoS 310×310 mm 與日月光、力成、群創的尺寸選擇；設備端的暫時貼合與剝離（辛耘）",
+        "AI／HPC 晶片的封裝面積與層數持續增加"
+      ]
+    },
+    {
+      "title": "慣性、痛點與限制（思辯）",
+      "points": [
+        "供需缺口怎麼來的：需求側是封裝面積變大、方形面板利用率較高；供給側是產線少、沒有標準尺寸、TGV 尚未量產、翹曲難控制；DIGITIMES 預測 2030 年仍供不應求——是預測缺口，不是現在的缺貨",
+        "慣性：把預測當缺貨、把不同單位的數字互相驗算、把暫時玻璃載板當 TGV、把『量產』當同一件事、把單一二手的鎖產能說法當已簽約",
+        "痛點與解法：TGV 量產（各家試產線與驗證；卡點：良率與成本，約 2030 年）、標準尺寸與翹曲（台積電 310×310 mm 可能成為事實標準，推論）、客戶驗證（2026～2028 年）",
+        "限制：DIGITIMES 全文沒讀到；各家時程是預測與公司說法；沒有量產與良率數字"
+      ]
+    },
+    {
+      "title": "誰受惠、誰受傷",
+      "points": [
+        "受惠（條件式）：力成、晶呈科技；群創、日月光、台積電有試產線與時程但沒有營收",
+        "受傷（條件式）：沒有布局、仍靠圓形晶圓封裝與有機載板的環節面臨長期路線改變（推論）",
+        "中性：欣興、TPK-KY、辛耘——只有驗證與試產，沒有營收或訂單證據"
+      ]
+    },
+    {
+      "title": "怎麼驗證",
+      "points": [
+        "DIGITIMES 原文與研究報告的 19 萬片定義",
+        "台積電、日月光、力成法說：時程、資本支出、客戶",
+        "晶呈科技月營收與產線進度",
+        "TGV 良率與成本的公開數字；玻璃與設備供應商的擴產訊號"
+      ]
+    }
+  ],
+  "conclusion": [
+    "DIGITIMES 預估 FOPLP 2030 年全球月產能約當 19 萬片、仍供不應求；TGV（玻璃通孔）是高階 AI 晶片規模化的關鍵，Ibiden 預測約 2030 年突破，採玻璃中介層的 CoPoS 也約 2030 年才商業化。",
+    "台灣有力成（510×515 mm、月產能約 1,000 → 5,000 片）、群創（620×750 mm）、日月光（310×310 mm、2027 上半年）、台積電 CoPoS（2028 下半年量產）、晶呈科技（TGV 已有營收、12 條產線）的進度，多為公司說法與預測；2026～2028 年是驗證與試產期。",
+    "這是長期預測缺口，不是現在的缺貨；DIGITIMES 全文沒讀到，單位不同的數字不能互相驗算。要補：DIGITIMES 原文、各家法說的時程與資本支出、TGV 良率與成本。"
+  ],
+  "sources": [
+    {
+      "title": "FOPLP 2030年仍供不應求 TGV成高階AI晶片規模化關鍵（DIGITIMES；付費文章，只有搜尋摘要）",
+      "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000776568_FJR6XMV55M232H94HMSAO"
+    },
+    {
+      "title": "TGV技術仍存障礙 CoPoS技術商業化時程約需至2030年（DIGITIMES 研究報告，2026-07-17；只有標題與搜尋摘要）",
+      "url": "https://www.digitimes.com.tw/research/report/?v=20260717-216"
+    },
+    {
+      "title": "FOPLP and Glass Substrate Market Expected to Exceed $8 Billion by 2030, Driven by AI and HPC Demand（Counterpoint；僅搜尋摘要）",
+      "url": "https://counterpointresearch.com/en/insights/foplp-glass-substrate-forecast-2030-ai-hpc-demand"
+    },
+    {
+      "title": "Is Panel-Level Packaging (PLP) finally emerging?（Yole Group；僅搜尋摘要）",
+      "url": "https://www.yolegroup.com/strategy-insights/is-panel-level-packaging-plp-finally-emerging/"
+    },
+    {
+      "title": "The Rise Of Panel-Level Packaging（Semiconductor Engineering；僅搜尋摘要）",
+      "url": "https://semiengineering.com/the-rise-of-panel-level-packaging/"
+    },
+    {
+      "title": "FOPLP Gains Traction in Advanced Semiconductor Packaging（Semiconductor Engineering；僅搜尋摘要）",
+      "url": "https://semiengineering.com/foplp-gains-traction-in-advanced-semiconductor-packaging/"
+    },
+    {
+      "title": "AMD and Broadcom Lock Up Powertech's FOPLP Capacity（CloudNews；二手，單一來源，僅搜尋摘要）",
+      "url": "https://cloudnews.tech/amd-and-broadcom-lock-up-nearly-all-of-powertechs-foplp-capacity-through-2027/"
+    },
+    {
+      "title": "TSMC and Intel Race to Replace Organic Substrates With Glass & Panel-Level Packaging, as a $650M Market Expected To Balloon Past $8 Billion by 2030（Wccftech；二手，僅搜尋摘要）",
+      "url": "https://wccftech.com/tsmc-intel-race-to-replace-organic-substrates-with-glass-panel-level-packaging-8-billion-market-by-2030/"
+    },
+    {
+      "title": "Intel and TSMC Push Panel-Level Packaging as Market Sets to Expand Tenfold（The Elec；僅搜尋摘要）",
+      "url": "https://www.thelec.net/news/articleView.html?idxno=11912"
+    },
+    {
+      "title": "As AI chips grow, packaging substrates shift from round wafers to square panels（Digital Today；僅標題）",
+      "url": "https://www.digitaltoday.co.kr/en/view/101870/ai-chips-grow-packaging-substrates-shift-from-round-wafers-to-square-panels"
+    },
+    {
+      "title": "台積電加速布局 CoPoS，台灣面板廠及相關材料、設備商藉 FOPLP 卡位玻璃基板先機（TechNews，2026-06-17；僅搜尋摘要）",
+      "url": "https://technews.tw/2026/06/17/tsmc-copos-foplp-glass-core-substrate/"
+    },
+    {
+      "title": "TSMC加速佈局CoPoS 台廠卡位GSC先機（電子工程專輯，2026-08-10；僅搜尋摘要）",
+      "url": "https://www.eettaiwan.com/20260810nt21-foplp-copos-tsmc-glass-core-substrate-tgv-packaging/"
+    },
+    {
+      "title": "AI算力引爆玻璃基板封裝 台積電領軍台廠通吃「優勢穩至2030年」（工商時報，2026-09-16；僅標題與搜尋摘要）",
+      "url": "https://www.ctee.com.tw/news/20260916701442-430503"
+    },
+    {
+      "title": "台積電加速佈局面板級封裝 玻璃基板量產時程曝光（自由財經；僅標題）",
+      "url": "https://ec.ltn.com.tw/article/breakingnews/5475212"
+    },
+    {
+      "title": "玻璃基板走到試產線：晶呈已有 TGV 營收、TPK-KY 試產線 9 月啟動、群創進入客戶驗證，台股四陣營逐家看（不預測漲跌；個人整理，僅搜尋摘要）",
+      "url": "https://gooptions.substack.com/p/tgv-tpk-ky-9"
+    },
+    {
+      "title": "中國廠商強攻玻璃基板先進封裝，台廠供應鏈整合備戰（TechNews，2026-07-28；僅標題）",
+      "url": "https://technews.tw/2026/07/28/china-firms-push-glass-substrates-for-advanced-packaging/"
+    },
+    {
+      "title": "晶呈特化氣體營收年增3成 TGV產線擴增明年底完成（聯合新聞網；僅搜尋摘要）",
+      "url": "https://udn.com/news/story/7241/9891982"
+    },
+    {
+      "title": "《化工股》晶呈科技強攻先進封裝！TGV明年底前完成12條產線（時報資訊，2026-11-20；僅搜尋摘要）",
+      "url": "https://www.chinatimes.com/realtimenews/20261120003709-260410"
+    },
+    {
+      "title": "晶呈科技「玻璃黑科技」是什麼？扛起 AI 先進封裝和 CPO（TechNews，2026-09-03；僅標題）",
+      "url": "https://technews.tw/2026/09/03/kintron-technology-glass-black-tech-ai-advanced-packaging-cpo/"
+    },
+    {
+      "title": "晶呈科技TGV擴產進度不變，第2條線拚明年H2滿載 - MoneyDJ理財網（僅搜尋摘要）",
+      "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=bf806cb6-f3c4-42a8-8da7-a5165379674f"
+    }
+  ],
+  "evidence": "媒體報導",
+  "report": "# 供需事件：FOPLP 到 2030 年仍供不應求——DIGITIMES 預估全球月產能約當 19 萬片、TGV（玻璃通孔）是高階 AI 晶片規模化的關鍵（2026-12-03）\n\n> 資料說明：寫於 **2026-12-03 早上（台北時間，08:22 輪）**。佇列觸發是 DIGITIMES 12/2 前後的報導（鉅亨網與 Google 新聞轉載標題）；DIGITIMES 全文是付費文章**沒讀到**，內容來自搜尋摘要與多家整理；『供不應求』是分析師對 2030 年的預測，不是目前的缺口；本檔不是投資建議。\n\n## 0. 一句話\n**一句話**：DIGITIMES 資深分析師預估，面板級扇出型封裝（FOPLP）量產規模逐步擴大，**2030 年全球月產能約當 19 萬片**，但供給仍低於需求；決定下一階段高階 AI 晶片能否規模化的**核心關鍵是玻璃通孔（TGV）的量產突破**——目前部分封測廠與面板廠已量產 FOPLP，但玻璃中介層因 TGV 尚未成熟而沒量產，**揖斐電（Ibiden）預測約 2030 年才突破**，採玻璃中介層的進階 CoPoS 也要到那時才商業化。**台灣**：力成（面板 510×515 mm，月產能 2026→2028 約 1,000→5,000 片）、群創（620×750 mm，沿用 G3.5 代線）、日月光（310×310 mm、2027 上半年一條線）、台積電 CoPoS（310×310 mm 試驗線、2028 下半年量產）、晶呈科技（TGV 已有營收、2027 年底前 12 條產線）。**這是長期預測與驗證期事件，不是現在的缺貨**：2026～2028 年是驗證與試產；各家數字多為公司說法與預測。**狀態：混合（預測與公司說法為主，沒有量產與良率的獨立數據）。**\n\n## 1. 觸發與核對\n- **觸發**：系統偵測『供需失衡（需求爆發）：FOPLP 2030 年仍供不應求 TGV 成高階 AI 晶片規模化關鍵』（DIGITIMES，鉅亨網與 Google 新聞轉載）。\n- **本檔核對的結果**：19 萬片月產能與『供不應求』是 DIGITIMES 單一來源的預測，其他機構的數字（Counterpoint 的金額、Yole 的面板片數）單位不同，不能互相驗證（表一）；TGV 是瓶頸的說法與庫內《玻璃基板與TGV（Threads說法求證）》一致（欣興、群創、TPK-KY 只有驗證與試產）。\n\n## 2. 預測與市場數字\n**表一：DIGITIMES 的 FOPLP 預測與其他機構的數字（口徑不同，不能互相驗算）**\n\n| 項目 | 數字或說法 | 口徑 | 來源與證據 |\n|---|---|---|---|\n| 全球 FOPLP 月產能（2030） | 約當 19 萬片（分析師楊仁杰預估），供給仍低於需求 | 『約當晶圓片』的月產能；需求面的數字沒查到，『供不應求』是分析師判斷 | DIGITIMES（付費文章，只有搜尋摘要）；單一來源 |\n| TGV 是規模化的關鍵 | FOPLP 已有封測廠與面板廠量產，但玻璃中介層尚未量產，主因 TGV（玻璃通孔）技術未成熟 | DIGITIMES 的結論 | DIGITIMES 摘要 |\n| TGV 突破時程 | 日本載板廠揖斐電（Ibiden）預測約 2030 年突破；採玻璃中介層的進階 CoPoS 約到 2030 年才能商業化 | 廠商預測（二手轉述） | DIGITIMES 研究報告標題與摘要（2026-07-17） |\n| 市場規模 | FO-PLP 加玻璃基板：2024 年約 6.5 億美元 → 2030 年超過 81 億美元（約 12.5 倍、年複合約 52%，算術）；台灣、日本、中國合占 2030 年面板級封裝產能約 84.8% | 金額；Counterpoint 預測 | Counterpoint（搜尋摘要） |\n| 面板數量 | Yole 估 2030 年約 22 萬片『面板』（不是晶圓） | 單位是面板片數、非月產能 | Yole（搜尋摘要）；與 DIGITIMES 的 19 萬片月產能單位不同，不能比較 |\n| 單條產線成本 | 一條 FOPLP 產線超過 1 億～2 億美元（一則來源） | 投資額 | 搜尋摘要（單一來源） |\n\n> 註：DIGITIMES 全文沒讀到（付費）；『供不應求』是分析師對 2030 年的預測，不是目前的缺口。各家的單位（月產能約當晶圓、面板片數、金額）不同，不拿來互相換算。\n\n## 3. 台灣廠商的進度\n**表二：台灣廠商的 FOPLP 與玻璃基板進度（搜尋摘要；公司說法與媒體整理）**\n\n| 公司 | 技術與尺寸 | 進度與時程 | 來源與證據 | 備註 |\n|---|---|---|---|---|\n| 力成（6239） | FOPLP，面板 510×515 mm；玻璃在製程中是做完即拆的暫時載板 | 面板月產能約 1,000 片（2026）→ 2,000（2027）→ 約 5,000（2028，約 5 倍，算術）；AMD 與博通是主要客戶、幾乎鎖滿到 2027 年（一則二手）；庫內：目標 2027 年中前量產 AI 應用 | CloudNews（單一二手）、庫內《力成（6239）題材與產業》 | AMD、博通鎖產能只有單一二手來源 |\n| 群創（3481） | FOPLP chip-first，面板 620×750 mm，沿用 G3.5 代面板線；TGV 玻璃基板與客戶驗證中 | 已量產 chip-first（成熟品如 PMIC、射頻）；董事長稱 TGV 玻璃基板最快 2028 年量產 | 搜尋摘要、庫內《群創（3481）題材與產業》 | 面板面積約為力成的 1.77 倍（算術）；庫內：chip-first 月出貨 400 萬顆 → 約 4,000 萬顆為單一來源 |\n| 日月光投控（3711） | 310×310 mm 面板（配合台積電尺寸） | 2026 年跟進；一條線預計 2027 上半年量產（公司說法） | 搜尋摘要、庫內《日月光投控（3711）題材與產業》 | 提供台積電 CoPoS 的外包產能（媒體說法） |\n| 台積電（2330） | CoPoS（Chip on Panel on Substrate）310×310 mm；龍潭廠試驗線 | 2026 年設備與材料驗證、2027 年試產、2028 下半年量產；玻璃核心基板（GSC）在 2030 年後 | TrendForce、DIGITIMES 摘要（二手轉述） | 台積電沒有正式揭露時程與客戶 |\n| 晶呈科技（4768） | TGV（玻璃通孔）產品，用於通訊 IC 與 CPO 光纖陣列（FAU） | 2026 Q2、Q3 已貢獻營收與獲利（Q2 約占產品營收 3.5% 的說法來自個人整理）；2027 年底前累計 12 條 TGV 產線（8 條 → 12 條）；第二條線 2027 Q3～Q4 滿載 | 聯合新聞網、時報資訊、MoneyDJ（搜尋摘要）；公司說法 | 客戶：3 家大型 IC 設計公司已出貨、4 家載板廠、5 家 CPO FAU 廠在洽商或送樣；營收主體仍是特殊氣體（約九成，較舊的文章） |\n| TPK-KY（3673） | TGV 玻璃載板 | 中壢試產線 9 月初啟動（媒體） | gooptions 整理（搜尋摘要） | 沒有營收與客戶資料 |\n| 欣興（3037） | 玻璃核心基板 | 2026 年研發計畫；庫內：自稱 2030 年前商業化量產仍有難度 | 搜尋摘要、庫內《欣興（3037）題材與產業》 | 沒有量產時程 |\n| 辛耘（3583） | 暫時貼合／剝離設備（處理玻璃載板） | 沒找到 FOPLP 訂單或營收數字 | 搜尋摘要、庫內《辛耘（3583）題材與產業》 | 玻璃是製程中拆掉的載具，與『玻璃通孔基板』不同 |\n\n> 註：志聖、均華這次搜尋沒有找到 FOPLP 的相關結果，不列入；以上多為公司說法與媒體整理，沒有量產良率或出貨數字。\n\n## 4. 產業鏈因果（垂直）\n\n**一行鏈**：AI 晶片封裝面積變大（圓形晶圓封裝利用率下降）→ 方形面板級封裝（FOPLP、CoPoS）→ 玻璃載板與玻璃中介層（TGV 通孔、金屬化）→ 面板線與封測線的設備與製程（貼合、剝離、翹曲控制）→ 客戶驗證與量產。**瓶頸在 TGV 的量產（通孔、金屬化、可靠度）與標準尺寸、翹曲控制**，而不是面板線本身；FOPLP 的 chip-first 在成熟品（PMIC、射頻）已量產，AI 高階晶片需要的 RDL-first 與玻璃中介層還沒到。\n\n- **需求環**：AI／HPC 晶片封裝面積變大（庫內《玻璃基板與TGV（Threads說法求證）》：台積電光罩倍數路線圖 5.5 倍 → 2028 年 14 倍；Digital Today 標題稱封裝基板從圓形晶圓轉向方形面板）。\n- **供給環**：面板級封裝產線少（力成月產能約 1,000 片起步）、沒有標準尺寸、單條線超過 1 億～2 億美元。\n- **材料環**：玻璃載板與玻璃核心基板的 TGV 尚未量產；Ibiden 預測約 2030 年。\n- **客戶環**：AMD、博通被指鎖定力成幾乎全部產能到 2027 年（單一二手）。\n\n## 5. 相關推進力（水平）\n- **先進封裝與載板**：庫內《載板供需》：ABF 與 BT 載板結構性缺貨，瓶頸往設備移動；FOPLP 與玻璃基板是載板之外的另一條路線。\n- **台積電路線**：CoPoS（310×310 mm）2028 下半年量產，玻璃核心基板在 2030 年後；日月光配合台積電尺寸（庫內《日月光投控（3711）題材與產業》）。\n- **設備**：庫內《辛耘（3583）題材與產業》：暫時貼合與剝離設備；玻璃載板是製程中拆掉的載具，與 TGV 不同。\n- **中國廠商**：TechNews 7/28 標題稱中國廠商強攻玻璃基板先進封裝（內文沒讀到）。\n\n## 6. 慣性、痛點與限制（思辯）\n\n**供需缺口怎麼來的**：需求側是 AI／HPC 晶片的封裝面積與層數持續增加，方形面板的利用率較高；供給側是面板級封裝的產線少、尺寸沒有標準、TGV 尚未量產、翹曲控制難，因此 DIGITIMES 預測 2030 年月產能約當 19 萬片仍低於需求。**這是預測缺口，不是現在的缺貨**：2026～2028 年是驗證與試產，沒有稼動滿載的證據。\n\n**慣性**：\n1. **把預測當缺貨**：『2030 年仍供不應求』是分析師預測，需求面的數字沒查到。\n2. **把不同單位的數字互相驗算**：19 萬片（月產能約當晶圓）、22 萬片（Yole 面板片數）、81 億美元（Counterpoint 金額）口徑不同。\n3. **把玻璃載板當成 TGV**：力成與辛耘的玻璃是製程中拆掉的暫時載板，不是玻璃中介層或核心基板。\n4. **把『量產』當成同一件事**：chip-first 成熟品已量產，AI 高階晶片的 RDL-first 與 TGV 還在驗證。\n5. **把客戶鎖產能的單一二手說法當成已簽約**：AMD、博通只有 CloudNews 一個來源。\n\n**痛點與最快的解法**（標時點與卡點）：\n- **TGV 量產**：各家試產線與驗證（晶呈 12 條線、TPK-KY 試產線、群創驗證）；卡點是良率與成本，時程約 2030 年。\n- **標準尺寸與翹曲**：台積電 310×310 mm 可能成為事實標準（推論）；卡點是材料與設備。\n- **客戶驗證**：2026～2028 年；卡點是客戶導入時程。\n\n**限制**：DIGITIMES 全文沒讀到；各家時程是預測與公司說法；沒有量產與良率數字。\n\n**擴產與稼動檢核**：見第 7 節表五。\n\n**敘事陷阱自查**：\n1. **預測缺口≠現在缺貨**。\n2. **規格路線圖（2028 量產、2030 供不應求）≠產能與良率到位**。\n3. **試產線≠訂單**：TPK-KY 的試產線沒有客戶資料。\n4. **NRE 與驗證≠營收**：晶呈的 TGV 占比只有個人整理的 3.5%。\n5. **題材電壓高≠預期撐得住**：成長率預測（約 52% 年複合）建立在 TGV 突破。\n\n## 7. 障礙、時間軸與擴產與稼動檢核\n**表三：技術障礙與限制（為什麼 2030 年仍供不應求）**\n\n| 障礙 | 內容 | 來源 | 解法與卡點 |\n|---|---|---|---|\n| TGV 量產 | 玻璃通孔的鑽孔、金屬化與可靠度尚未成熟；玻璃中介層因此未量產 | DIGITIMES、Ibiden 預測（二手轉述） | 各家試產線與驗證；卡點是良率與成本，時程到約 2030 年 |\n| 翹曲 | 面板越大、材料熱膨脹係數（CTE）不匹配造成的翹曲越嚴重 | Semiconductor Engineering（搜尋摘要） | 改變載板材料與製程；沒有具體數字 |\n| 沒有標準尺寸 | 310×310、510×515、600×600、620×750 等並存，設備與材料難以共用 | Semiconductor Engineering、搜尋摘要 | 台積電 310×310 可能成為事實標準（推論） |\n| 投資額高 | 一條線超過 1 億～2 億美元（一則來源） | 搜尋摘要 | 客戶預約產能（力成的 AMD、博通說法）降低風險 |\n| 客戶驗證時間 | RDL-first、TGV 等仍在客戶驗證；台積電 2028 下半年量產 | TrendForce、群創說法 | 2026～2028 年是驗證與試產期 |\n\n> 註：這些是產業共識與搜尋摘要，沒有各家良率與產能利用率的數字；『2030 年供不應求』的結論建立在這些障礙持續存在。\n\n**表四：時間軸**\n\n| 時間 | 事件 | 來源 | 備註 |\n|---|---|---|---|\n| 2024 | FO-PLP 加玻璃基板市場約 6.5 億美元（Counterpoint） | Counterpoint | 預測起點 |\n| 2026 | 台積電 CoPoS 310×310 mm 設備與材料驗證；力成面板月產能約 1,000 片；晶呈 TGV 已有營收；TPK-KY 9 月試產線 | TrendForce、媒體、公司說法 | 驗證與小量 |\n| 2027 | 台積電試產；日月光一條線上半年量產；力成約 2,000 片；晶呈 12 條 TGV 產線完成（年底） | TrendForce、公司說法 | 多為公司說法與預測 |\n| 2028 | 台積電 CoPoS 量產（下半年）；群創 TGV 玻璃基板最快量產；力成約 5,000 片 | TrendForce、群創董事長、CloudNews | 各家時程以公司公告為準 |\n| 約 2030 | TGV 突破、採玻璃中介層的 CoPoS 商業化（Ibiden 預測）；全球 FOPLP 月產能約當 19 萬片、仍供不應求（DIGITIMES 預估）；玻璃核心基板在 2030 年後 | DIGITIMES、TrendForce | 預測；實際時程可能因 TGV 突破提前或延後 |\n\n> 註：全是預測與公司說法；各來源對『量產』的定義（試產、小量、規模量產）不同。\n\n**表五：擴產與稼動檢核（預測性題材；多數欄位為公司說法或沒查到）**\n\n| 公司 | 瓶頸環節 | 現況稼動 | 擴產與資本支出 | 投產或放量時點 | 主要限制 | 證據等級 |\n|---|---|---|---|---|---|---|\n| 力成（6239） | FOPLP 面板產線 | 沒查到（庫內：封測整體稼動 80% 以上） | 庫內：2026 年資本支出上看 400 億元以上（說法不一） | 面板月產能 1,000 → 2,000 → 約 5,000 片（2026～2028） | 標準尺寸、翹曲與客戶認證；AMD、博通鎖產能只有單一二手來源 | 公司說法＋二手 |\n| 群創（3481） | 面板廠轉 FOPLP 與 TGV | 沒查到 | 沿用 G3.5 代線；TGV 玻璃基板驗證中 | chip-first 已量產；TGV 最快 2028 | RDL-first 與 TGV 客戶認證 | 公司說法 |\n| 日月光投控（3711） | 310×310 mm 面板線 | 沒查到 | 庫內：2026 年資本支出約 105 億美元（法人預估，主要投 LEAP） | 2027 上半年（一條線，公司說法） | 台積電尺寸與時程 | 公司說法 |\n| 台積電（2330） | CoPoS 試驗線（龍潭） | 尚未量產 | 沒有揭露 | 2027 試產、2028 下半年量產 | 玻璃核心基板在 2030 年後；時程是研調轉述 | 媒體報導（二手） |\n| 晶呈科技（4768） | TGV 產線 | 第二條線預計 2027 Q3～Q4 滿載（公司說法） | 2027 年底前累計 12 條 TGV 產線（現 8 條） | 已貢獻營收（2026 Q2、Q3） | 營收主體仍是特殊氣體；TGV 占比只有個人整理的 3.5% | 公司說法 |\n| 玻璃與設備上游（Ibiden、玻璃廠、雷射與蝕刻設備） | TGV 材料與設備 | 沒查到 | 沒查到 | 約 2030 年突破（Ibiden 預測） | 本輪沒找到玻璃與設備供應商的擴產數字 | 二手轉述 |\n\n> 註：『稼動滿載卻沒擴廠』在這個題材看不到：現在是驗證與試產期，不是缺貨期；擴產但上游（玻璃與 TGV 設備）沒擴的風險確實存在，但沒有上游數據。\n\n## 8. 誰受惠、誰受傷\n- **受惠（條件式）**：力成（面板級封裝先行者、被指鎖定產能，單一二手）；晶呈科技（TGV 已有營收）；群創、日月光、台積電（有試產線與時程，沒有營收）。\n- **受傷（條件式）**：沒有 FOPLP 或玻璃基板布局、仍靠圓形晶圓封裝與有機載板的環節，長期面臨路線改變（推論）；TGV 若延後，採玻璃中介層的規模化也延後。\n- **中性**：欣興、TPK-KY、辛耘——只有驗證與試產、沒有營收或訂單證據。\n\n## 9. 怎麼驗證\n1. **DIGITIMES 原文與 DIGITIMES Research 報告**：19 萬片的定義（月產能約當晶圓）、需求面的估計。\n2. **台積電、日月光、力成法說**：CoPoS 與 FOPLP 的時程、資本支出與客戶導入。\n3. **晶呈科技月營收與法說**：TGV 營收占比與產線進度（8 條 → 12 條）。\n4. **TGV 良率與成本**：任何公開的良率或價格數字。\n5. **玻璃與設備供應商**：Ibiden、玻璃廠與雷射、蝕刻設備商的擴產訊號。\n\n## 10. 舉一反三：和研究庫相鄰題材對照\n- **《玻璃基板與TGV（Threads說法求證）》**：技術路線與時程題材，與本檔一致；本檔補上 DIGITIMES 的產能預測與各家進度。\n- **《力成（6239）題材與產業》**、**《群創（3481）題材與產業》**：力成與群創的 FOPLP 進度（chip-first 與面板尺寸）。\n- **《載板供需》**：載板結構性缺貨；FOPLP 與玻璃基板是另一條路線。\n- **《日月光投控（3711）題材與產業》**、**《欣興（3037）題材與產業》**：日月光與欣興的先進封裝與載板位置。\n\n## 11. 傳聞與未證實\n- **『AMD 與博通鎖定力成幾乎全部面板級產能到 2027 年』**：CloudNews 單一二手來源。\n- **『晶呈 TGV 占產品營收 3.5%』**：個人整理的說法，沒有對到公司財報。\n- **『2030 年全球月產能約當 19 萬片、仍供不應求』**：DIGITIMES 單一預測，全文沒讀到。\n- **『群創 chip-first 月出貨 400 萬顆 → 4,000 萬顆』**：庫內標單一來源。\n\n## 12. 風險與矛盾\n- DIGITIMES 全文沒讀到（付費）；各家單位不同，不能互相驗算。\n- 時程說法不一：台積電 2028 下半年量產（TrendForce）、玻璃核心基板 2030 年後、Ibiden 約 2030 年突破 TGV、群創最快 2028 年 TGV 量產。\n- 與既有研究是否衝突：沒有衝突；庫內《玻璃基板與TGV（Threads說法求證）》說欣興自稱 2030 年前商業化量產仍有難度，與本檔的 2030 年時程一致。\n\n## 資料來源\n- [FOPLP 2030年仍供不應求 TGV成高階AI晶片規模化關鍵（DIGITIMES；付費文章，只有搜尋摘要）](https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=0000776568_FJR6XMV55M232H94HMSAO)\n- [TGV技術仍存障礙 CoPoS技術商業化時程約需至2030年（DIGITIMES 研究報告，2026-07-17；只有標題與搜尋摘要）](https://www.digitimes.com.tw/research/report/?v=20260717-216)\n- [FOPLP and Glass Substrate Market Expected to Exceed $8 Billion by 2030, Driven by AI and HPC Demand（Counterpoint；僅搜尋摘要）](https://counterpointresearch.com/en/insights/foplp-glass-substrate-forecast-2030-ai-hpc-demand)\n- [Is Panel-Level Packaging (PLP) finally emerging?（Yole Group；僅搜尋摘要）](https://www.yolegroup.com/strategy-insights/is-panel-level-packaging-plp-finally-emerging/)\n- [The Rise Of Panel-Level Packaging（Semiconductor Engineering；僅搜尋摘要）](https://semiengineering.com/the-rise-of-panel-level-packaging/)\n- [FOPLP Gains Traction in Advanced Semiconductor Packaging（Semiconductor Engineering；僅搜尋摘要）](https://semiengineering.com/foplp-gains-traction-in-advanced-semiconductor-packaging/)\n- [AMD and Broadcom Lock Up Powertech's FOPLP Capacity（CloudNews；二手，單一來源，僅搜尋摘要）](https://cloudnews.tech/amd-and-broadcom-lock-up-nearly-all-of-powertechs-foplp-capacity-through-2027/)\n- [TSMC and Intel Race to Replace Organic Substrates With Glass & Panel-Level Packaging, as a $650M Market Expected To Balloon Past $8 Billion by 2030（Wccftech；二手，僅搜尋摘要）](https://wccftech.com/tsmc-intel-race-to-replace-organic-substrates-with-glass-panel-level-packaging-8-billion-market-by-2030/)\n- [Intel and TSMC Push Panel-Level Packaging as Market Sets to Expand Tenfold（The Elec；僅搜尋摘要）](https://www.thelec.net/news/articleView.html?idxno=11912)\n- [As AI chips grow, packaging substrates shift from round wafers to square panels（Digital Today；僅標題）](https://www.digitaltoday.co.kr/en/view/101870/ai-chips-grow-packaging-substrates-shift-from-round-wafers-to-square-panels)\n- [台積電加速布局 CoPoS，台灣面板廠及相關材料、設備商藉 FOPLP 卡位玻璃基板先機（TechNews，2026-06-17；僅搜尋摘要）](https://technews.tw/2026/06/17/tsmc-copos-foplp-glass-core-substrate/)\n- [TSMC加速佈局CoPoS 台廠卡位GSC先機（電子工程專輯，2026-08-10；僅搜尋摘要）](https://www.eettaiwan.com/20260810nt21-foplp-copos-tsmc-glass-core-substrate-tgv-packaging/)\n- [AI算力引爆玻璃基板封裝 台積電領軍台廠通吃「優勢穩至2030年」（工商時報，2026-09-16；僅標題與搜尋摘要）](https://www.ctee.com.tw/news/20260916701442-430503)\n- [台積電加速佈局面板級封裝 玻璃基板量產時程曝光（自由財經；僅標題）](https://ec.ltn.com.tw/article/breakingnews/5475212)\n- [玻璃基板走到試產線：晶呈已有 TGV 營收、TPK-KY 試產線 9 月啟動、群創進入客戶驗證，台股四陣營逐家看（不預測漲跌；個人整理，僅搜尋摘要）](https://gooptions.substack.com/p/tgv-tpk-ky-9)\n- [中國廠商強攻玻璃基板先進封裝，台廠供應鏈整合備戰（TechNews，2026-07-28；僅標題）](https://technews.tw/2026/07/28/china-firms-push-glass-substrates-for-advanced-packaging/)\n- [晶呈特化氣體營收年增3成 TGV產線擴增明年底完成（聯合新聞網；僅搜尋摘要）](https://udn.com/news/story/7241/9891982)\n- [《化工股》晶呈科技強攻先進封裝！TGV明年底前完成12條產線（時報資訊，2026-11-20；僅搜尋摘要）](https://www.chinatimes.com/realtimenews/20261120003709-260410)\n- [晶呈科技「玻璃黑科技」是什麼？扛起 AI 先進封裝和 CPO（TechNews，2026-09-03；僅標題）](https://technews.tw/2026/09/03/kintron-technology-glass-black-tech-ai-advanced-packaging-cpo/)\n- [晶呈科技TGV擴產進度不變，第2條線拚明年H2滿載 - MoneyDJ理財網（僅搜尋摘要）](https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=bf806cb6-f3c4-42a8-8da7-a5165379674f)\n",
+  "trigger": "2026-12-03 供需失衡（需求爆發）：FOPLP 2030年仍供不應求 TGV成高階AI晶片規模化關鍵 - DIGITIMES\nFOPLP 2030年仍供不應求 TGV成高階AI晶片規模化關鍵&nbsp;&nbsp;DIGITIMES\nhttps://news.google.com/rss/articles/CBMijgFBVV95cUxOcUtHdlNDRnUzNVN1VDNQQmpobDVGck9PNllyVEp0Qk1UaldJaUZ6MFo1ZlFicEFWVnhjV1U1VFUzTjQ4Z0I0OUNtOVg3RXljRE9lM0pfMm5RWkMzX0dxeWk2MG5SUWtYZlE3emxoY2ZZME44WlBibUR1X2hnYlVMeUhxV2h2WVY5UF84SFpB?oc=5"
+}
