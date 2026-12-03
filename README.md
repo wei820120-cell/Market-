@@ -263,6 +263,10 @@ GitHub 的排程常常延遲 30 分鐘以上，所以 `.github/workflows/watch.y
 
 ## XQ 自選股匯入檔（2026-12-01）
 
+> **2026-12-03 起預設關閉**：使用者說「選股組 XQ 就不用再推了」（XQ 策略雷達 `tools/xq_xs/` 上線、三支雷達都編譯並加入成功）。
+> `config/settings.yaml` 的 `xq_watchlist.enabled: false`，盤前、盤中、盤後三種匯入檔都不再傳到選股機器人；程式與各時段的開關都保留，要恢復把 `enabled` 改回 `true` 即可。
+> 手動指令不受影響：`python -m market_intel xq --now`（盤前版）、`python -m market_intel xq-themes --push`（雷達用的題材清單）。以下是關閉前的說明。
+
 使用者要「早上把選股組抓的股票帶進 XQ 的自選股」。**XQ 沒有讓外部程式寫入自選股的介面**，所以做法是每天產生一份匯入檔、由選股機器人傳過去，
 你在 XQ 匯入一次（`market_intel/xq.py`、設定在 `config/settings.yaml` 的 `xq_watchlist`）：
 - **什麼時候收到**（都傳到選股機器人）：
@@ -285,7 +289,7 @@ GitHub 的排程常常延遲 30 分鐘以上，所以 `.github/workflows/watch.y
   萬一有檔匯入後找不到商品，才把 `xq_watchlist.otc_suffix` 設成其他後綴，就會依上市櫃清單分開寫。
 - **匯入是「加入」**（2026-12-01 使用者實測，匯入到原本就有股票的「看盤重點」）：清單原有的商品都還在，檔案裡已在清單的（例如台積電）看起來沒有重複加；
   所以每天匯入會一直累積，昨天的標的不會自己消失。想每天只看當天的標的，請用專用清單、匯入前先清空。
-- **關掉或調整**：`enabled`、`premarket`、`first_intraday`、`after_close` 各自可以關；`premarket_time` 改盤前版時間；`top` 調檔數。檔案只有 ASCII（代號與後綴），沒有編碼問題。
+- **關掉或調整**：`enabled` 是總開關（現在是關的）；`premarket`、`first_intraday`、`after_close` 各自可以關；`premarket_time` 改盤前版時間；`top` 調檔數。檔案只有 ASCII（代號與後綴），沒有編碼問題。
 
 ## 選股名單的隔天風險警示（2026-12-03，使用者：早上抓 6908 結果跌停）
 
@@ -341,7 +345,7 @@ GitHub 的排程常常延遲 30 分鐘以上，所以 `.github/workflows/watch.y
 
 ## 自動盤後報告
 
-`.github/workflows/daily-report.yml` 會在週一到週五台北時間 16:35 自動執行 `daily`，並把報告存進 `reports/`；選股組的盤後強勢標的與 XQ 匯入檔也是這一步推的。
+`.github/workflows/daily-report.yml` 會在週一到週五台北時間 16:35 自動執行 `daily`，並把報告存進 `reports/`；選股組的盤後強勢標的也是這一步推的（XQ 匯入檔 2026-12-03 起不再推）。
 三大法人收盤後要一段時間才公布（10 月 15:49～16:08 開跑的報告，法人日期都是前一天；12/1 17:09 還沒公布今天的），所以 `daily` 開跑後，今天是交易日但抓到的法人是前一天的，
 就每 2.5 分鐘重抓一次，**最多等 60 分鐘、最晚 19:00**（`settings.yaml` 的 `daily.inst_wait`，`max_minutes: 0`＝不等）；等不到就用前一天的、報告會註明，**而且不計入選股分數**（不拿前一天的法人當今天的）。
 

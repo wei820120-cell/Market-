@@ -178,9 +178,15 @@ def test_cli_respects_switches_suffix_and_empty_lists(monkeypatch, tmp_path):
     assert sent == []                                                       # 沒有強勢標的就不送空檔
 
 
-def test_real_settings_enable_the_feature_with_documented_defaults():
+def test_real_settings_keep_the_push_off_since_the_radar_replaced_it(monkeypatch, tmp_path):
+    """2026-12-03 使用者：選股組 XQ 就不用再推了（XQ 策略雷達上線）。總開關關掉；各時段的開關保留，要恢復只改 enabled。"""
     cfg = config.settings()["xq_watchlist"]
-    assert cfg["enabled"] is True and cfg["after_close"] is True and cfg["first_intraday"] is True
+    assert cfg["enabled"] is False
+    assert cfg["after_close"] is True and cfg["first_intraday"] is True and cfg["premarket"] is True
+    sent = _setup_cli(monkeypatch, tmp_path, cfg)                           # 用真正的設定走一遍三個時段：什麼都不送
+    for when in ("after_close", "first_intraday"):
+        cli._send_xq_watchlist(_picks(["2330", "2317"]), "x", when, when)
+    assert sent == []
     assert cfg["top"] == xq.DEFAULT_TOP and cfg["suffix"] == xq.DEFAULT_SUFFIX and cfg["otc_suffix"] is None
 
 

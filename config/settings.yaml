@@ -118,7 +118,7 @@ picks:                        # 強勢標的（選股組）的評分設定；公
     ret5_pct: 30.0            # 近 5 個交易日漲幅達這個 % 就標「近5日+N%」；處置股、注意股、注意累計將達處置另外標（來源：證交所／櫃買中心公告）
 
 xq_watchlist:                 # XQ 全球贏家自選股匯入檔（market_intel/xq.py）：選股組的強勢標的做成 CSV 傳到選股機器人；XQ 沒有外部寫入介面，要在 XQ 自選股 → 修改商品 → 匯入選這個檔
-  enabled: true
+  enabled: false              # 2026-12-03 使用者：選股組 XQ 就不用再推了（XQ 策略雷達 tools/xq_xs/ 上線）。總開關關掉＝盤前、盤中、盤後三種都不推；要恢復只改這一個 true
   after_close: true           # 盤後選股推播後附一份（隔天盤前觀察用）
   first_intraday: true        # 每天第一則盤中選股推播（約 09:15）後附一份
   premarket: true             # 盤前版：平日 premarket_time 到 09:15 之間，用最近一份盤後報告的強勢標的附一份（常駐監看呼叫 xq --auto）
