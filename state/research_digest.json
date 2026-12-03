@@ -1,5 +1,83 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "由田（3455）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "由田是 AOI 檢測設備廠，這兩三年轉向先進封裝（RDL 黃光、FOPLP／TGV、CoWoS RDL）",
+   "gain": [
+    {
+     "code": "3131",
+     "name": "弘塑",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3711",
+     "name": "日月光投控",
+     "fut": true
+    },
+    {
+     "code": "6239",
+     "name": "力成",
+     "fut": true
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "3583",
+     "name": "辛耘",
+     "fut": false
+    }
+   ],
+   "more_flat": 7,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-03-由田（3455）題材與產業.md",
+   "added": "2026-12-03T22:26:32+08:00"
+  },
+  {
+   "topic": "眾福科（3168）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "眾福科是佳世達集團的耐候型與戶外專業顯示器模組廠",
+   "gain": [
+    {
+     "code": "3168",
+     "name": "眾福科",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2409",
+     "name": "友達",
+     "fut": true
+    },
+    {
+     "code": "3481",
+     "name": "群創",
+     "fut": true
+    },
+    {
+     "code": "2352",
+     "name": "佳世達",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-03-眾福科（3168）題材與產業.md",
+   "added": "2026-12-03T22:26:33+08:00"
+  }
+ ],
  "cursor": "2026-12-03T22:10+08:00",
  "last_flush": "2026-12-03T17:14:33+08:00"
 }
