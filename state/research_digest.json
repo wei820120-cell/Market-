@@ -1,5 +1,41 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：川普持有數千萬美元輝達股票！黃仁勳聽證會稱「我不",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "12/3 華倫在參院聽證指控川普仍持有數千萬美元輝達股票、盧特尼克家族也似乎持有，並連到川普施壓黃仁勳復職",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-04-供需事件：川普持有數千萬美元輝達股票！黃仁勳聽證會稱「我不.md",
+   "added": "2026-12-04T08:26:53+08:00"
+  }
+ ],
  "cursor": "2026-12-04T08:05+08:00",
  "last_flush": "2026-12-04T08:07:00+08:00"
 }
