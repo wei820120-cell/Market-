@@ -331,6 +331,18 @@ def test_rank_picks():
     assert picks.rank_picks(cands, {}).iloc[0]["股票期貨"] == "未知"
 
 
+def test_hike_alert_has_no_news_headline():
+    """使用者 2026-12-03：選股組機器人不要放新聞。「漲價＋資金湧入」提醒只留代號、漲幅、步調、股票期貨與漲價類型，不附新聞標題。"""
+    from market_intel.analysis import picks
+    r = {"代號": "2327", "名稱": "國巨", "漲跌%": 6.5, "量比": 2.4, "漲價": "✅", "股票期貨": "DHF／小型QHF",
+         "新聞": "國巨宣布電阻漲價 15%，7 月起生效"}
+    msg = picks.hike_alert_message(r)
+    assert msg == "🎯 漲價＋資金湧入：2327 國巨 +6.50% 步調2.4倍｜股票期貨 DHF／小型QHF｜漲價"
+    assert "國巨宣布" not in msg and "\n" not in msg and "http" not in msg
+    assert picks.hike_alert_message({**r, "漲價": "漲價信", "股票期貨": "無"}).endswith("｜無股票期貨｜漲價信")
+    assert picks.hike_alert_message({**r, "漲價": "族群", "股票期貨": "未知"}).endswith("｜股票期貨未知｜族群漲價")
+
+
 def test_notify_picks_channel(monkeypatch):
     from market_intel import notify
     sent = []

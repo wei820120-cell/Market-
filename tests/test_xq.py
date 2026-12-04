@@ -178,9 +178,15 @@ def test_cli_respects_switches_suffix_and_empty_lists(monkeypatch, tmp_path):
     assert sent == []                                                       # 沒有強勢標的就不送空檔
 
 
-def test_real_settings_enable_the_feature_with_documented_defaults():
+def test_real_settings_keep_the_push_off_since_the_radar_replaced_it(monkeypatch, tmp_path):
+    """2026-12-03 使用者：選股組 XQ 就不用再推了（XQ 策略雷達上線）。總開關關掉；各時段的開關保留，要恢復只改 enabled。"""
     cfg = config.settings()["xq_watchlist"]
-    assert cfg["enabled"] is True and cfg["after_close"] is True and cfg["first_intraday"] is True
+    assert cfg["enabled"] is False
+    assert cfg["after_close"] is True and cfg["first_intraday"] is True and cfg["premarket"] is True
+    sent = _setup_cli(monkeypatch, tmp_path, cfg)                           # 用真正的設定走一遍三個時段：什麼都不送
+    for when in ("after_close", "first_intraday"):
+        cli._send_xq_watchlist(_picks(["2330", "2317"]), "x", when, when)
+    assert sent == []
     assert cfg["top"] == xq.DEFAULT_TOP and cfg["suffix"] == xq.DEFAULT_SUFFIX and cfg["otc_suffix"] is None
 
 
@@ -324,3 +330,73 @@ def test_xq_command_is_wired_into_the_watch_loop_and_parser(monkeypatch):
     monkeypatch.setattr(cli, "cmd_xq", lambda a: got.append(a))
     cli.main(["xq", "--auto"])
     assert got and got[0].auto is True and got[0].now is False
+
+
+# ---------- 隔天風險警示（2026-12-03 使用者：早上抓 6908 結果跌停）----------
+
+REPORT_WARN = """# 盤後情報 2026-12-02
+
+## 0. 今日強勢標的
+
+| 代號 | 名稱 | 漲跌% | 分數 | 近5日% | 警示 |
+|---|---|---|---|---|---|
+| 6908 | 宏碁遊戲-創 | 9.85 | 12.0 | 34.4 | 近5日+34% |
+| 2330 | 台積電 | 1.3 | 8.4 | 2.0 |  |
+
+## 1. 台股族群資金流向
+"""
+
+
+def test_warn_note_caption_and_report_helpers():
+    assert xq.warn_note({}, {}) == "" and xq.warn_note({"2330": ""}, {}) == ""
+    note = xq.warn_note({"6908": "注意股、近5日+34%", "2330": ""}, {"6908": "宏碁遊戲-創"})
+    assert note == "⚠ 其中有隔天風險警示（只標示、沒有排除）：6908 宏碁遊戲-創（注意股、近5日+34%）"
+    assert xq.warn_note({"6908": "注意股"}) == "⚠ 其中有隔天風險警示（只標示、沒有排除）：6908（注意股）"
+    assert note in xq.caption("x", 3, note=note) and "⚠" not in xq.caption("x", 3)
+    assert xq.report_names(REPORT_WARN) == {"6908": "宏碁遊戲-創", "2330": "台積電"}
+    assert xq.report_warnings(REPORT_WARN, ["6908", "2330"]) == {"6908": "近5日+34%"}
+    assert xq.report_warnings(REPORT_WARN, ["2330"]) == {} and xq.report_warnings(REPORT, ["5283", "2413"]) == {}      # 舊報告沒有警示欄
+
+
+def test_cli_xq_caption_lists_flagged_picks_without_dropping_them(monkeypatch, tmp_path):
+    sent = _setup_cli(monkeypatch, tmp_path, {"top": 5})
+    df = _picks(["6908", "2330"])
+    df["警示"] = ["注意股、近5日+34%", ""]
+    cli._send_xq_watchlist(df, "12/02 盤後", "t", "after_close")
+    body, caption, _ = sent[0]
+    assert body == b"6908.TW\r\n2330.TW\r\n" and "6908 股6908（注意股、近5日+34%）" in caption and "2330（" not in caption
+    clean = _setup_cli(monkeypatch, tmp_path, {"top": 5})
+    cli._send_xq_watchlist(_picks(["2330"]), "x", "u", "after_close")                      # 沒有警示欄（舊資料）：說明不多一行
+    assert "⚠" not in clean[0][1]
+
+
+def test_premarket_caption_adds_fresh_attention_notice_and_the_evening_flag(monkeypatch, tmp_path):
+    sent = _setup_pre(monkeypatch, tmp_path, report=REPORT_WARN)
+    monkeypatch.setattr(cli.tw_daily, "load_alerts", lambda: {"6908": ["注意股"], "2330": []})      # 注意股公告是盤後才出來的：盤前這一份才補得上
+    _at(monkeypatch, 2026, 12, 3, 7, 32)
+    cli.cmd_xq(_args(auto=True))
+    body, caption, channel = sent[0]
+    assert body == b"6908.TW\r\n2330.TW\r\n" and channel == "picks"                         # 有警示也不排除
+    assert "⚠ 其中有隔天風險警示（只標示、沒有排除）：6908 宏碁遊戲-創（注意股、近5日+34%）" in caption and "2330（" not in caption
+
+
+# ---------- XQ 策略雷達的題材清單（python -m market_intel xq-themes）----------
+
+def test_theme_codes_dedupes_keeps_order_and_skips_etfs_and_bad_codes():
+    themes = {"甲": ["2330", "2317", "0050", "ABCD", " 3711 "], "乙": ["2317", 2454, None, "00981A"], "丙": []}
+    assert xq.theme_codes(themes) == ["2330", "2317", "3711", "2454"]
+    assert xq.theme_codes({}) == [] and xq.theme_codes(None) == []
+
+
+def test_xq_themes_command_writes_core_and_research_lists(monkeypatch, tmp_path):
+    import argparse
+    sent = []
+    monkeypatch.setattr(config, "settings", lambda: {"xq_watchlist": {"suffix": ".TW"}})
+    monkeypatch.setattr(config, "load", lambda name: {"tw": {"甲": ["2330", "2317"], "乙": ["2330", "2454"]}} if name == "themes" else {})
+    monkeypatch.setattr(config, "themes", lambda: {"tw": {"甲": ["2330", "2317"], "研究:丙": ["6908", "2330"]}})
+    monkeypatch.setattr(notify, "send_document", lambda path, caption="", channel="market": sent.append((open(path, "rb").read(), caption, channel)))
+    cli.cmd_xq_themes(argparse.Namespace(research=False, out=str(tmp_path), push=False))
+    assert (tmp_path / "xq_themes_core.csv").read_bytes() == b"2330.TW\r\n2317.TW\r\n2454.TW\r\n" and not (tmp_path / "xq_themes_with_research.csv").exists() and sent == []
+    cli.cmd_xq_themes(argparse.Namespace(research=True, out=str(tmp_path), push=True))
+    assert (tmp_path / "xq_themes_with_research.csv").read_bytes() == b"2330.TW\r\n2317.TW\r\n6908.TW\r\n"
+    assert [s[2] for s in sent] == ["picks", "picks"] and "核心" in sent[0][1] and "3 檔" in sent[0][1] and "含研究庫題材" in sent[1][1]

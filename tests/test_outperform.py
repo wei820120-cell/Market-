@@ -210,7 +210,7 @@ def test_check_pushes_with_reasons_queues_unexplained_and_does_not_repeat(env):
     idx = {"加權指數": NS(change_pct=-0.69)}
     now = datetime(2026, 12, 3, 10, 0, tzinfo=TW_TZ)
     text = cli._outperform_check(op_, quotes, idx, None, {"6282": ["電源供應器"], "4526": []}, {"電源供應器": ["6282", "8996"]}, {}, now)
-    assert sent == [("picks", text)] and text.startswith("🔎 10:00 強勢股找原因（加權 -0.69%）")
+    assert sent == [("news", text)] and text.startswith("🔎 10:00 強勢股找原因（加權 -0.69%）")     # 原因裡有新聞標題與連結：推新聞機器人，選股機器人不放新聞
     assert "・6282 康舒 +10.00%" in text and "【新聞】新聞：SpaceX砸燃料電池大單" in text and "https://n/1" in text
     assert "・4526 東台 +10.00%" in text and "【原因待查】沒有查到公告、新聞或族群消息" in text and "→ 已排入研究" in text
     assert "2330" not in text
@@ -221,6 +221,23 @@ def test_check_pushes_with_reasons_queues_unexplained_and_does_not_repeat(env):
     assert cli._outperform_check(op_, quotes, idx, None, {}, {}, {}, datetime(2026, 12, 3, 10, 6, tzinfo=TW_TZ)) is None
     assert len(sent) == 1 and op_["pushed"] == 2 and op_["queued"] == 1
     assert cli.SEARCHES == ["東台 4526"]                                   # 只有沒有任何消息的才主動搜尋；康舒已經有新聞，不搜
+
+
+def test_push_channel_defaults_to_news_and_can_be_overridden():
+    assert op.push_channel({}) == "news" and op.push_channel({"push_to": ""}) == "news" and op.push_channel({"push_to": "picks"}) == "picks"
+    assert op.settings()["push_to"] == "news"                              # config/settings.yaml 的設定也是 news
+
+
+def test_check_goes_to_the_news_bot_not_the_picks_bot_and_follows_push_to(env):
+    sent, _ = env
+    idx = {"加權指數": NS(change_pct=-0.69)}
+    op_ = cli._outperform_setup()
+    cli._outperform_check(op_, {"4526": quote("4526", "東台", 55.0, 50.0, 30000)}, idx, None, {}, {}, {}, datetime(2026, 12, 3, 10, 0, tzinfo=TW_TZ))
+    assert [c for c, _ in sent] == ["news"]                                 # 使用者 12/3：選股組不要放新聞，會很亂
+    op2 = cli._outperform_setup()
+    op2["cfg"] = {**op2["cfg"], "push_to": "picks"}                          # 想改回選股機器人：settings outperform.push_to: picks
+    cli._outperform_check(op2, {"6282": quote("6282", "康舒", 33.0, 30.0, 40000)}, idx, None, {}, {}, {}, datetime(2026, 12, 3, 10, 10, tzinfo=TW_TZ))
+    assert [c for c, _ in sent] == ["news", "picks"]
 
 
 def test_check_waits_for_start_time_and_respects_daily_limit(env):

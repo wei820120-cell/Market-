@@ -16,6 +16,7 @@
    只有「族群資金」、「法人」、「研究庫」沒有具體消息的，標「有線索、原因待查」。
 3. 原因不明或只有線索 → 排入研究佇列，觸發文字寫明要查：國外新聞（美股、客戶、產品）、公司公告與法說、族群輪動、同業上下游。
 4. 只列名單、只標原因與證據，不影響選股分數（要不要加分，先回測）。
+5. 推到新聞機器人（settings outperform.push_to）：原因裡有新聞標題與連結，選股機器人只放選股名單與提醒，不放新聞。
 """
 from __future__ import annotations
 
@@ -25,7 +26,8 @@ from typing import Callable
 from .. import config
 
 DEFAULTS = {"enabled": True, "start": "09:20", "every_min": 5, "min_pct": 3.0, "min_rel": 4.0, "counter_idx": -0.3, "limit_up": 9.4,
-            "min_value": 3e8, "top": 8, "max_per_day": 24, "max_search": 3, "queue_max_per_day": 3, "news_hours": 30, "daily_top": 12}
+            "min_value": 3e8, "top": 8, "max_per_day": 24, "max_search": 3, "queue_max_per_day": 3, "news_hours": 30, "daily_top": 12,
+            "push_to": "news"}
 CJK = re.compile(r"[㐀-鿿]")
 KIND_RANK = {"逆勢": 0, "漲停": 1, "強於大盤": 2}
 EXPLAINED = ("公司公告", "個股新聞", "國外新聞", "族群事件", "搜尋")     # 這幾種是具體消息；其餘只是線索
@@ -34,6 +36,11 @@ CLUES = ("族群資金", "法人", "研究庫")
 
 def settings() -> dict:
     return {**DEFAULTS, **{k: v for k, v in ((config.settings().get("outperform") or {}).items()) if v is not None}}
+
+
+def push_channel(cfg: dict | None = None) -> str:
+    """原因裡有新聞標題與連結，不放選股機器人（使用者 2026-12-03：選股組不要放新聞，會很亂）；預設推新聞機器人，設定 push_to 可改。"""
+    return str((cfg or settings()).get("push_to") or DEFAULTS["push_to"])
 
 
 def _common_stock(code: str) -> bool:
