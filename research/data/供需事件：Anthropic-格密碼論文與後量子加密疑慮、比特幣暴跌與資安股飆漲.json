@@ -1,0 +1,425 @@
+{
+ "topic": "供需事件：Anthropic 格密碼論文與後量子加密疑慮、比特幣暴跌與資安股飆漲（M觀點 EP359）",
+ "one_line": "本事件有可查證的一半與未證實的一半。可查證：11/30 Anthropic 在 X 發表一系列格密碼論文，其中一篇提出（以未發布的 Claude 模型建立的）理論演算法，在量子電腦上解決支撐 ML-KEM、ML-DSA 後量子標準的部分數學問題比已知方法更快，並宣布下一代模型延後六週（報導稱股價 11/30 漲 15.86%）；Anthropic 與多家報導稱無法對廣泛部署方案構成實際威脅，新成立的審查小組稱不損害 ML-KEM、ML-DSA，專家仍建議持續遷移（7 月另有針對 HAWK-256 與縮減輪 AES 的攻擊）。未證實：M觀點 EP359 主持人說的『12/3 下午 Anthropic、OpenAI、微軟、美國政府單位聯名公開信要所有機構換加密架構』沒查到（最近的是 8/27 的網路防禦公開信，不是加密遷移）；『加密被破解導致比特幣暴跌』沒有證據（比特幣用橢圓曲線簽章，不是格密碼）。市場反應是事實、原因是故事：系統新聞庫標題顯示 12/3 美股盤後比特幣暴跌、資安股狂飆、費半大漲 3.9%；12/4 台股資安 8 檔開盤漲停鎖死，同日宏碁資訊、仁大資訊、同亨、力旺也漲停（加權 −2.57%）；資安股在大盤重挫日逆勢的模式 11/16、11/20、11/25 就有，本事件是疊加的催化。事件與題材輪動，不適用供需缺口框架。",
+ "status": "混合",
+ "horizon": "短期（3個月內）",
+ "keywords": [
+  "Anthropic",
+  "格密碼",
+  "後量子密碼",
+  "ML-KEM",
+  "ML-DSA",
+  "加密",
+  "比特幣",
+  "資安股",
+  "M觀點",
+  "EP359",
+  "12/4 漲停"
+ ],
+ "catalysts": [
+  "Anthropic 論文與審查小組報告、NIST 對 ML-KEM／ML-DSA 的聲明：是否認定標準受影響",
+  "『聯名公開信』的原始連結：是否存在、署名單位與內容",
+  "12/3 美股與 12/4 台股報導的內文與觸發事件",
+  "11 月營收（12/10 前）與 Q4 法說：資安與加密遷移專案的訂單描述",
+  "大盤反彈日資安股是否同步退潮（題材輪動 vs 事件）"
+ ],
+ "risks": [
+  "英文來源只有標題與搜尋摘要，原文沒讀到；12/3 當天的鉅亨網與民視報導內文沒讀到，標題只有結果沒有觸發事件",
+  "主持人說法（聯名公開信、AI 破壞加密）沒查到來源；最近的 8/27 公開信內容不同",
+  "把理論演算法當已破解、把比特幣暴跌當證明、把資安股飆漲全算在這件事，都超出證據",
+  "資安股題材在 11/16、11/20、11/25 就逆勢，事件的邊際貢獻無法量化；若確認只是理論，情緒退潮後可能回吐",
+  "台灣個股連結（宏碁資訊、同亨、力旺）只是題材聯想，沒有訂單或公告"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：事件時間線（已查到的來源；M觀點說法分開標）",
+   "columns": [
+    "日期",
+    "事件",
+    "來源",
+    "備註"
+   ],
+   "rows": [
+    [
+     "2026 年 7 月",
+     "Anthropic 前沿紅隊稱 Claude Mythos Preview 約 60 小時找到對 NIST 後量子簽章候選 HAWK-256 的更強攻擊（有效金鑰強度約減半、非多項式時間破解）；另對縮減輪數（7 輪）的 AES-128 找到更快攻擊",
+     "TechTarget、The Hacker News（僅標題與搜尋摘要）",
+     "針對一個非標準化候選與縮減版 AES；多家報導稱生產系統不受影響；HAWK 是否撤出 NIST 徵選各報導不一"
+    ],
+    [
+     "2026/8/27",
+     "OpenAI 發起、含 Anthropic、Google、Microsoft、Amazon、Mastercard、Visa 等逾 100 家公司聯署的公開信《A Call for Collective Action on Cyber Defense》，警告 AI 驅動的網路攻擊、呼籲加強防禦",
+     "Axios、TechCrunch（僅標題與搜尋摘要）",
+     "內容是網路防禦，不是加密遷移；沒查到美國政府單位聯署"
+    ],
+    [
+     "2026/11/30（週一）",
+     "Anthropic 在 X 發表一系列格密碼（lattice cryptography）論文：其中一篇提出（以未發布的 Claude 模型建立的）理論演算法，在量子電腦上解決支撐 ML-KEM、ML-DSA 後量子標準的部分數學問題比已知方法更快；同時宣布下一代模型延後六週推出；報導稱 Anthropic 股價當天漲 15.86%",
+     "Fortune（12/1）、世界日報（僅搜尋摘要）",
+     "Anthropic 事後稱經測試無法對廣泛部署的方案構成實際威脅；專家向 FT 說部署所需運算量極大；庫內另有《供需事件：Anthropic主動踩煞車！新模型延至明年推出》"
+    ],
+    [
+     "2026/12（日期未標）",
+     "Anthropic 成立『Cryptography Incident Review Group』審查，稱發現不損害 ML-KEM、ML-DSA；專家仍建議持續遷移、不要延後升級",
+     "Nextgov、Fox Business、CSO Online（僅標題與搜尋摘要）",
+     "確切日期沒標"
+    ],
+    [
+     "2026/12/3（週四，台北下午）",
+     "M觀點 EP359 主持人說：『今天下午開始最大的新聞：Anthropic、OpenAI、微軟、美國政府單位聯名公開信，要所有機構的密碼加密可能要換架構；原因沒講；我猜是最新 AI 模型破壞了現有加密核心技術』，並說他已開始清理加密貨幣部位",
+     "M觀點 EP359（t=02:31、12:59；逐字稿）",
+     "主持人自己說『細節我們不知道』；沒查到這封信的獨立報導（見表二）"
+    ],
+    [
+     "2026/12/3（美股）",
+     "系統新聞庫標題：〈美股盤後〉比特幣暴跌 資安股狂飆 費半大漲 3.9% 重返萬點 道瓊終結七連紅（鉅亨網）；加密危機撼動市場！資安與半導體股領漲 費半飆近 4%（民視財經網）",
+     "系統新聞庫（realtime 日誌；僅標題，內文沒讀到）",
+     "標題只有結果，沒有觸發事件；英文搜尋沒找到對應報導"
+    ],
+    [
+     "2026/12/4（台股）",
+     "資安 8 檔（安碁資訊、東捷資訊、資通、驊宏資、華經、中華資安、邁達特、資拓宏宇）開盤漲停鎖死；同日宏碁資訊、仁大資訊、同亨、力旺也漲停；加權 −2.57%",
+     "系統當日資料（realtime 日誌與盤後報告）",
+     "系統當日 09:06 族群拉升快訊：資安 8 檔中 8 檔漲停鎖死"
+    ]
+   ],
+   "note": "7 月與 11/30 的事件有英文報導支持；12/3 的『聯名公開信』只有主持人說法；12/3 美股與 12/4 台股的市場反應只有系統新聞庫標題與當日資料。"
+  },
+  {
+   "title": "表二：說法與證據對照（找到什麼、沒找到什麼）",
+   "columns": [
+    "說法",
+    "已有證據",
+    "沒有證據或反證",
+    "判斷"
+   ],
+   "rows": [
+    [
+     "『現有加密被破解』",
+     "Anthropic 11/30 論文針對格密碼提出理論演算法；7 月 HAWK-256 與縮減輪 AES 的攻擊",
+     "Anthropic 與多家報導：標準化的 ML-KEM、ML-DSA 沒被破解、廣泛部署方案無實際威脅；Decrypt 標題『crypto is safe』",
+     "未證實；目前證據是『安全邊際變小、遷移壓力上升』，不是『已破解』"
+    ],
+    [
+     "『比特幣因此暴跌』",
+     "系統新聞庫標題：12/3 美股盤後比特幣暴跌",
+     "比特幣簽章用橢圓曲線（ECDSA、Schnorr），不是格密碼（Decrypt 搜尋摘要）；暴跌的原因標題沒寫，11 月已有急跌紀錄（搜尋摘要）",
+     "因果未證實；可能是恐慌與其他因素疊加（推論）"
+    ],
+    [
+     "『Anthropic、OpenAI、微軟、美國政府聯名公開信，要所有機構換加密架構』",
+     "M觀點主持人說法（t=02:31）",
+     "沒查到；最近的是 8/27 的網路防禦公開信（OpenAI 發起、逾 100 家公司，未見政府單位聯署，內容不是加密遷移）",
+     "未證實；可能是主持人把 11/30 的論文、8/27 的公開信與當天消息混在一起（推論）"
+    ],
+    [
+     "『資安股因此飆漲』",
+     "12/3 美股、12/4 台股資安股強勢（標題與系統當日資料）",
+     "資安與資訊服務股在大盤重挫日逆勢的模式更早就有（11/16、11/20、11/25）；題材與事件疊加，無法拆開",
+     "題材輪動與事件疊加；事件的邊際貢獻無法量化"
+    ]
+   ],
+   "note": "這張表的目的是分開『有來源的事實』與『市場故事』：目前可以確認的是 Anthropic 的研究與後量子遷移的討論，不能確認的是『加密被破解』『聯名公開信』與比特幣暴跌的因果。"
+  },
+  {
+   "title": "表三：台灣股票的對應（全是推論；沒有訂單或營收數字）",
+   "columns": [
+    "層",
+    "公司",
+    "與事件的關係",
+    "證據"
+   ],
+   "rows": [
+    [
+     "資安服務與顧問",
+     "中華資安（7765）、安碁資訊（6690）、資通（2471）、資拓宏宇（6614）、華經（2468）、驊宏資（6148）、東捷資訊（6697）、邁達特（6112）",
+     "加密遷移（crypto-agility）與後量子升級專案若放大，資安服務商受惠；12/4 開盤 8 檔漲停鎖死",
+     "推論；沒有新訂單或公告；庫內各檔研究"
+    ],
+    [
+     "資訊服務與代理",
+     "零壹（3029）、宏碁資訊（6811）",
+     "代理資安、雲端與備援產品；12/4 宏碁資訊漲停（+9.9%）、不在資安族群標籤內",
+     "推論；庫內《零壹（3029）題材與產業》《宏碁資訊（6811）題材與產業》"
+    ],
+    [
+     "支付與資料保護設備",
+     "同亨（5490）",
+     "『交易資料安全保護設備』占約 14.9%（庫內《同亨（5490）題材與產業》）；CMoney 12/4 11:01 標題稱『金流終端機題材成盤中焦點』；另有『量子金融資安』被討論（搜尋摘要，日期不明）",
+     "推論（弱）；CMoney 只有標題"
+    ],
+    [
+     "安全 IP 與晶片",
+     "力旺（3529）",
+     "12/4 漲停 +9.96%（系統日報逆勢榜，原因欄是大盤新聞）；庫內《力旺（3529）題材與產業》提到加密與安全 IP",
+     "推論（弱）"
+    ]
+   ],
+   "note": "台灣的資安題材早在 11/16、11/20、11/25 的大盤重挫日就逆勢（庫內《資通（2471）題材與產業》《中華資安（7765）題材與產業》與永豐金證券報導）；本事件是疊加的催化，不是起點。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（事件題材：資安服務是人力與專案制，沒有產能稼動；改看遷移時程與預算）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "資安服務商（中華資安、安碁資訊、資通等，庫內）",
+     "資安顧問與滲透測試人力、專案驗收與認列時點",
+     "不適用（人力與專案制）",
+     "沒查到",
+     "後量子遷移時程：美國聯邦機關到 2035 完成（行政命令與 OMB 指引）、微軟自訂目標 2029（搜尋摘要）",
+     "需求是否轉成預算與合約沒有數字；Anthropic 與多家報導稱標準未被破解，遷移是長期工程",
+     "媒體報導＋推論"
+    ],
+    [
+     "後量子標準與廠商（NIST、各雲端與資安廠商）",
+     "標準化與產品支援（ML-KEM、ML-DSA 等）",
+     "不適用",
+     "不適用",
+     "標準與產品支援逐步到位；日期沒查到",
+     "Anthropic 的審查小組稱不損害 ML-KEM、ML-DSA",
+     "媒體報導（搜尋摘要）"
+    ],
+    [
+     "同亨（5490，支付設備）",
+     "支付終端與資料保護設備的認證與換機（庫內《同亨（5490）題材與產業》：PCI PTS 版本）",
+     "沒查到",
+     "墨西哥據點 2025/11 量產（庫內）",
+     "換機潮公司說 2026 下半年醞釀、2027 年明顯（庫內）",
+     "PCI 官方到期日一再延後（庫內）",
+     "公司說法（庫內）"
+    ]
+   ],
+   "note": "『稼動滿載卻沒擴廠』不適用；該檢查的是『遷移題材是否轉成預算』：目前只有時程（2029、2035），沒有各公司的訂單數字。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2026 年 7 月：HAWK-256 與縮減輪 AES",
+   "composition": "Claude Mythos Preview 約 60 小時找到對 NIST 候選 HAWK-256 的更強攻擊、對 7 輪 AES-128 的更快攻擊",
+   "spec": "非標準化候選與縮減版",
+   "application": "多家報導稱生產系統不受影響"
+  },
+  {
+   "name": "2026/8/27：網路防禦公開信",
+   "composition": "OpenAI 發起、逾 100 家公司聯署（含 Anthropic、Google、Microsoft、Amazon）",
+   "spec": "AI 驅動的網路攻擊與防禦",
+   "application": "內容不是加密遷移"
+  },
+  {
+   "name": "2026/11/30：Anthropic 格密碼論文",
+   "composition": "理論演算法、針對支撐 ML-KEM／ML-DSA 的數學問題；同時延後下一代模型六週；報導稱股價漲 15.86%",
+   "spec": "Anthropic 稱無法對廣泛部署方案構成實際威脅",
+   "application": "專家建議持續遷移"
+  },
+  {
+   "name": "2026/12：審查小組",
+   "composition": "Cryptography Incident Review Group 稱不損害 ML-KEM、ML-DSA",
+   "spec": "日期未標",
+   "application": "遷移時程：美國聯邦 2035、微軟 2029"
+  },
+  {
+   "name": "2026/12/3～12/4：市場反應",
+   "composition": "美股盤後比特幣暴跌、資安股狂飆、費半大漲 3.9%（標題）；12/4 台股資安 8 檔漲停鎖死、加權 −2.57%",
+   "spec": "原因只有標題層級",
+   "application": "宏碁資訊、仁大資訊、同亨、力旺同日漲停"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "一行鏈：前沿 AI 的密碼分析能力 → 對後量子標準安全邊際的疑慮 → 企業與政府的加密遷移與審查需求 → 資安顧問與服務專案 → 營收認列",
+    "瓶頸在疑慮能否轉成預算與合約，不在產能；Anthropic 與審查小組稱標準未被破解，遷移是年計的長期工程（美國聯邦 2035、微軟 2029）（推論）",
+    "加密資產與資安股對同一則消息反應相反（標題層級）；比特幣簽章用橢圓曲線，不是格密碼"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "AI 安全與模型節奏：同一則公告宣布下一代模型延後六週，庫內《供需事件：Anthropic主動踩煞車！新模型延至明年推出》",
+    "大盤重挫日的避風港輪動：11/16、11/20、11/25、12/4 資安與資訊服務股逆勢（永豐金證券與庫內）",
+    "政策與事件背景：庫內《供需事件：台海局勢升溫》《資通（2471）題材與產業》；支付與安全設備：庫內《同亨（5490）題材與產業》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：本事件沒有供需缺口；是研究成果到標準信心到遷移預算的需求面與情緒面事件（推論）",
+    "慣性：把理論演算法當已破解、把比特幣暴跌當證明、把節目說法當事實、把標題當內文、把題材輪動當新催化、把標的連結當訂單",
+    "痛點與解法：確認事件本身（官方論文與審查報告、NIST 聲明）、確認聯名公開信（原始連結）、遷移預算（11 月營收與 Q4 法說）",
+    "限制：只有搜尋摘要與系統新聞庫標題；原文多數讀不到；沒有各公司的訂單或公告"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "台灣資安服務與資訊服務商：遷移與升級討論升溫是順風，但沒有訂單、時程以年計（題材層級受惠）",
+    "加密資產：標題顯示暴跌；風險來自量子電腦與信心，不是這次格密碼論文（推論）",
+    "條件式風險：NIST 或審查小組若認定標準受影響，遷移急迫化；若確認只是理論，情緒退潮、資安股回吐（推論）"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "Anthropic 的論文與審查報告、NIST 對 ML-KEM／ML-DSA 的聲明；『聯名公開信』的原始連結（不要用 8/27 的信替代）",
+    "12/3 美股與 12/4 台股報導的內文與觸發事件；比特幣暴跌的原因說明",
+    "台灣資安股的 11 月營收（12/10 前）與 Q4 法說；大盤反彈日是否同步退潮"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：11/30 Anthropic 發表格密碼論文（理論演算法、針對支撐 ML-KEM／ML-DSA 的數學問題）並延後下一代模型六週；Anthropic 與多家報導稱無法對廣泛部署方案構成實際威脅，審查小組稱不損害 ML-KEM、ML-DSA，專家建議持續遷移。",
+  "未證實：M觀點主持人說的『四方聯名公開信要所有機構換加密架構』沒查到（8/27 的公開信是網路防禦、不是加密遷移）；『加密被破解』與『比特幣因此暴跌』沒有證據，比特幣用橢圓曲線簽章，不是格密碼。",
+  "12/3 美股比特幣暴跌、資安股狂飆（標題層級），12/4 台股資安 8 檔漲停鎖死並帶動宏碁資訊、仁大資訊、同亨、力旺等同日漲停；但資安股在大盤重挫日逆勢的模式 11/16 起就有，事件的邊際貢獻無法量化。建議先驗證原始論文與審查報告、聯名公開信的來源，再看 11 月營收（12/10 前）與 Q4 法說是否出現資安專案訂單。"
+ ],
+ "sources": [
+  {
+   "title": "M觀點 EP359. 少年 AI 股神投資信、亞馬遜加大 AI 戰力、股神巴菲特 RIP（Podcast，2026-12-03 發布；逐字稿 t=02:31、12:59 的主持人說法，語音轉文字、名稱可能有同音錯字，Androppy／Entropy 應為 Anthropic）",
+   "url": "https://player.soundon.fm/p/b8f5a471-f4f7-4763-9678-65887beda63a/episodes/5db76f7b-b9d4-4068-b9e2-1f0f5e338cf6"
+  },
+  {
+   "title": "Anthropic warns it has found a way to undo extremely complex encryption（Fortune，2026-12-01；僅搜尋摘要：Anthropic 股價 11/30 漲 15.86%、下一代模型延後六週、Anthropic 稱無法對廣泛部署方案構成實際威脅、專家向 FT 說所需運算量極大）",
+   "url": "https://fortune.com/2026/12/01/anthropic-warns-it-has-found-a-way-to-undo-extremely-complex-encryption/"
+  },
+  {
+   "title": "Anthropic 在 X 發表格密碼論文、股價 11/30 大漲近 16%（世界日報；僅搜尋摘要）",
+   "url": "https://www.worldjournal.com/wj/story/121208/9913687"
+  },
+  {
+   "title": "Anthropic research raises questions about security of post-quantum encryption（Nextgov，2026/12；僅標題與搜尋摘要：四篇格密碼論文、Cryptography Incident Review Group 稱不損害 ML-KEM、ML-DSA、專家仍建議持續遷移）",
+   "url": "https://www.nextgov.com/cybersecurity/2026/12/anthropic-research-raises-questions-about-security-post-quantum-encryption/417476/"
+  },
+  {
+   "title": "Anthropic's AI-driven cryptography breakthrough puts enterprise crypto-agility to the test（CSO Online；僅標題）",
+   "url": "https://www.csoonline.com/article/4255093/anthropics-ai-driven-cryptography-breakthrough-puts-enterprise-crypto-agility-to-the-test.html"
+  },
+  {
+   "title": "Anthropic AI tests future encryption limits as experts urge companies not to delay cybersecurity upgrades（Fox Business；僅標題）",
+   "url": "https://www.foxbusiness.com/fox-news-tech/anthropic-ai-tests-future-encryption-limits-experts-urge-companies-delay-cybersecurity-upgrades.amp"
+  },
+  {
+   "title": "Post-quantum cryptography deadline 2029（The New Stack；僅搜尋摘要：美國 6 月行政命令與 OMB 指引給聯邦機關到 2035 完成遷移、微軟把自己的目標提前到 2029）",
+   "url": "https://thenewstack.io/post-quantum-cryptography-deadline-2029/"
+  },
+  {
+   "title": "Morning Minute: Anthropic publishes its incident review and crypto is safe（Decrypt；僅標題與搜尋摘要：比特幣與以太坊用橢圓曲線簽章 ECDSA、Schnorr）",
+   "url": "https://decrypt.co/384302/morning-minute-anthropic-publishes-its-incident-review-and-crypto-is-safe"
+  },
+  {
+   "title": "Could Bitcoin Go to Zero? Something Happened Yesterday Says: Maybe（Rolling Stone MENA；僅標題，日期不明）",
+   "url": "https://mena.rollingstone.com/tech/bitcoin-q-day/"
+  },
+  {
+   "title": "It looks like the rumors about encryption were true（investinglive；僅搜尋結果列出標題，內容沒讀到、日期不明）",
+   "url": "https://investinglive.com/stocks/it-looks-like-the-rumors-about-encryption-were-true/"
+  },
+  {
+   "title": "What Claude Mythos revealed about post-quantum security（TechTarget，2026 年 7 月事件；僅標題）",
+   "url": "https://www.techtarget.com/ai/news/366648573/What-Claude-Mythos-revealed-about-post-quantum-security"
+  },
+  {
+   "title": "Claude AI Just Cracked a Post-Quantum Test Scheme and Found a Faster 7-Round AES Attack（The Hacker News，2026 年 7 月；僅標題與搜尋摘要）",
+   "url": "https://thehackernews.com/2026/07/claude-ai-just-cracked-post-quantum.html"
+  },
+  {
+   "title": "OpenAI, Anthropic issue dire cyber threat warning（Axios，2026-08-27；僅搜尋摘要：OpenAI 發起、逾 100 家公司聯署的網路防禦公開信）",
+   "url": "https://axios.com/2026/08/27/openai-anthropic-issue-dire-cyber-threat-warning"
+  },
+  {
+   "title": "OpenAI, Anthropic, Google and 100 other companies call for action to defend against rogue AI（TechCrunch，2026-08-27；僅標題）",
+   "url": "https://techcrunch.com/2026/08/27/openai-anthropic-google-and-100-other-companies-call-for-action-to-defend-against-rogue-ai/"
+  },
+  {
+   "title": "今日漲停股｜台股暴跌 2,393 點創史上第三大跌點，資安與資訊服務族群成資金避風港，華經、中華資安、仁大資訊逆勢亮燈 1120（永豐金證券；僅標題與搜尋摘要）",
+   "url": "https://www.sinotrade.com.tw/richclub/MarketTrends/%E4%BB%8A%E6%97%A5%E6%BC%B2%E5%81%9C%E8%82%A1-%E5%8F%B0%E8%82%A1%E6%9A%B4%E8%B7%8C2-393%E9%BB%9E%E5%89%B5%E5%8F%B2%E4%B8%8A%E7%AC%AC%E4%B8%89%E5%A4%A7%E8%B7%8C%E9%BB%9E-%E8%B3%87%E5%AE%89%E8%88%87%E8%B3%87%E8%A8%8A%E6%9C%8D%E5%8B%99%E6%97%8F%E7%BE%A4%E6%88%90%E8%B3%87%E9%87%91%E9%81%BF%E9%A2%A8%E6%B8%AF-%E8%8F%AF%E7%B6%93-%E4%B8%AD%E8%8F%AF%E8%B3%87%E5%AE%89-%E4%BB%81%E5%A4%A7%E8%B3%87%E8%A8%8A%E9%80%86%E5%8B%A2%E4%BA%AE%E7%87%88-1120-6affef07a9c5913af14e9302"
+  },
+  {
+   "title": "今日漲停股｜台股暴跌 1926 點，資安概念股逆勢扛大旗，資通、中華資安、資拓宏宇強勢攻頂 1125（永豐金證券；僅標題與搜尋摘要）",
+   "url": "https://www.sinotrade.com.tw/richclub/MarketTrends/%E4%BB%8A%E6%97%A5%E6%BC%B2%E5%81%9C%E8%82%A1-%E5%8F%B0%E8%82%A1%E6%9A%B4%E8%B7%8C1926%E9%BB%9E-%E8%B3%87%E5%AE%89%E6%A6%82%E5%BF%B5%E8%82%A1%E9%80%86%E5%8B%A2%E6%89%9B%E5%A4%A7%E6%97%97-%E8%B3%87%E9%80%9A-%E4%B8%AD%E8%8F%AF%E8%B3%87%E5%AE%89-%E8%B3%87%E6%8B%93%E5%AE%8F%E5%AE%87%E5%BC%B7%E5%8B%A2%E6%94%BB%E9%A0%82-1125-6b0682c473fa3e00efdf7925"
+  },
+  {
+   "title": "【11:01 即時新聞】同亨（5490）股價走強，量能與金流終端機題材成盤中焦點（CMoney 投資網誌，經 Google 新聞；僅標題，系統日報 12/4 逆勢榜引用）",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQU1VhTjYtVFJYdEEwOXBjTVFYd1g1NjlRTkJwcmZ5Yzh5c3BjdFJ4a2NpWGlvbnhPWVE2RFhrSC1oZzUwN2x3V1o0RkJ6bEpVNFl1UHFSd2pYU3QyMHVuNHZPLVQ4enBjQ09VMDBsdXp0YndDa0Eya1VoXzh2dGRiNkhDbHFOMWVyTEhxR1Jn?oc=5"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "研究與事件層：前沿 AI 的密碼分析成果與官方回應",
+   "description": "11/30 Anthropic 發表格密碼論文（理論演算法、針對支撐 ML-KEM／ML-DSA 的數學問題）、下一代模型延後六週；7 月 HAWK-256 與縮減輪 AES 的攻擊；Anthropic 與審查小組稱標準未被破解。",
+   "global_players": [
+    "Anthropic",
+    "OpenAI",
+    "Microsoft",
+    "NIST"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "標準與遷移時程：後量子密碼（ML-KEM、ML-DSA、HAWK）",
+   "description": "美國聯邦機關到 2035 完成遷移（行政命令與 OMB 指引）、微軟自訂目標 2029（搜尋摘要）；專家建議持續遷移、不要延後升級。",
+   "global_players": [
+    "NIST",
+    "Microsoft"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "台灣資安服務與資訊服務（題材受惠層）",
+   "description": "12/4 資安 8 檔開盤漲停鎖死（安碁資訊、東捷資訊、資通、驊宏資、華經、中華資安、邁達特、資拓宏宇）；零壹與宏碁資訊是資訊服務與代理；資安股在 11/16、11/20、11/25 大盤重挫日就逆勢。沒有新訂單或公告。",
+   "global_players": [],
+   "tw_stocks": [
+    {
+     "code": "7765",
+     "name": "中華資安",
+     "role": "資安服務（庫內）；12/4 漲停",
+     "impact": "受惠"
+    },
+    {
+     "code": "2471",
+     "name": "資通",
+     "role": "銀行核心與資安服務（庫內）；12/4 漲停",
+     "impact": "受惠"
+    },
+    {
+     "code": "6614",
+     "name": "資拓宏宇",
+     "role": "資訊服務與資安；12/4 漲停",
+     "impact": "受惠"
+    },
+    {
+     "code": "2468",
+     "name": "華經",
+     "role": "資訊系統整合（庫內）；12/4 漲停",
+     "impact": "受惠"
+    },
+    {
+     "code": "6112",
+     "name": "邁達特",
+     "role": "資訊服務；12/4 漲停",
+     "impact": "受惠"
+    },
+    {
+     "code": "3029",
+     "name": "零壹",
+     "role": "資訊服務代理商（庫內）",
+     "impact": "中性"
+    }
+   ]
+  },
+  {
+   "layer": "支付資料保護與安全 IP（題材聯想，弱）",
+   "description": "同亨『交易資料安全保護設備』約占 14.9%、CMoney 12/4 標題稱金流終端機題材成盤中焦點；力旺 12/4 漲停、庫內提到加密與安全 IP。連結是題材聯想，沒有訂單。",
+   "global_players": [],
+   "tw_stocks": []
+  }
+ ]
+}
