@@ -697,8 +697,7 @@ def _group_surge_check(gs: dict, quotes: dict, themes_tw: dict, listings: dict, 
             research_line = "📚 這組還沒有研究，已排入研究"
         else:
             research_line = "📚 這組還沒有研究"
-        if events:
-            research_line += "\n🌐 今天的重大事件：" + "、".join(events)
+        # 選股機器人不放新聞（使用者 2026-12-03、12-04）：今天的重大事件名稱只給進出場機器人的事件族群訊息（下面的 event_group.backing），這裡不附
         fut_labels = {m["code"]: stock_futures.label(futures.get(m["code"])) if futures else "未知" for m in g["members"]}
         cands, sizing = [], {}
         if trade_rt:

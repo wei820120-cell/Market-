@@ -285,7 +285,8 @@ def test_group_surge_check_pushes_once_and_marks_covered(isolated, tmp_path, mon
     channels = [c for c, _ in isolated]
     assert channels == ["picks", "trade"]
     picks_text, trade_text = isolated[0][1], isolated[1][1]
-    assert "族群拉升｜低軌衛星" in picks_text and "研究：《SpaceX FCC》2026-11-26" in picks_text and "低軌衛星與SpaceX" in picks_text
+    assert "族群拉升｜低軌衛星" in picks_text and "研究：《SpaceX FCC》2026-11-26" in picks_text
+    assert "低軌衛星與SpaceX" not in picks_text and "🌐" not in picks_text      # 使用者 12/3、12/4：選股機器人不放新聞，重大事件名稱不附
     assert "大盤：加權 28,000（+1.20%）" in picks_text and "🔒鎖死漲停" in picks_text
     assert "事件族群進場候選｜低軌衛星" in trade_text and "空頭／盤整" in trade_text
     assert gs["covered"] == {"2313", "3491", "6285"} and "低軌衛星" in gs["themes"]
