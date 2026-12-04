@@ -1,0 +1,379 @@
+{
+ "topic": "供需事件：川普持有數千萬美元輝達股票！黃仁勳聽證會稱「我不",
+ "one_line": "12/3 參議院銀行委員會聽證上，民主黨議員華倫指控川普仍持有數千萬美元的輝達股票、盧特尼克家族也似乎持有，並連到川普施壓輝達讓黃仁勳復職，稱之為『貪腐醜聞』（她的主張，各方未證實）。黃仁勳答不知道川普、其家人或盧特尼克家族有輝達投資、川普『從來沒有』提過個人投資，但透露川普曾兩度來電表達支持他復職；白宮說川普的投資組合由第三方獨立管理、依 Schwab 1000 Index 等指數配置，商務部說盧特尼克已處分持股並符合倫理規範。能對上的證據是申報資料：川普 2025 年申報（反映 2024 年底）持有輝達 61.5 萬～130 萬美元、2026 Q1 申報 2/10 買進 100 萬～500 萬美元、9 月交易含輝達，申報只涵蓋到 9 月底；『數千萬美元』與『介入復職、貪腐』都無法由申報證實，華盛頓郵報稱持股風波前增值約 6,200 萬美元、路透無法核實。政治與治理事件，不是供給缺口：台廠沒有被點名、沒有訂單變動證據，標中性；後續看盧特尼克作證（12/17，另有報導稱 12/10）與 2027 年 1 月民主黨調查；全是搜尋摘要與標題。",
+ "status": "混合",
+ "horizon": "短期（3個月內）",
+ "keywords": [
+  "輝達",
+  "黃仁勳",
+  "川普",
+  "盧特尼克",
+  "華倫",
+  "輝達持股",
+  "利益衝突",
+  "復職",
+  "參議院聽證",
+  "財產申報",
+  "供需事件"
+ ],
+ "catalysts": [
+  "盧特尼克作證（12/17，另有報導稱 12/10；以委員會公告為準）：持股處分、Megaspeed 調查與商務部紀錄",
+  "聽證逐字稿、川普與盧特尼克財務申報原文（OGE）與華盛頓郵報報導原文",
+  "2027 年 1 月民主黨調查與 FY2027 NDAA 出口管制條文",
+  "輝達盤後與台灣 AI 伺服器股的市場反應"
+ ],
+ "risks": [
+  "全是搜尋摘要與標題；聽證逐字稿、申報原文與華盛頓郵報報導原文沒讀到",
+  "核心主張是議員指控，各方未證實；申報只有金額區間，不能反推實際金額或損益",
+  "盧特尼克作證日期各報不一；金額單位只有標題（870 萬美元）",
+  "復職時間線（11/12、11/23）為庫內單一來源",
+  "台廠沒有被點名、沒有訂單證據；傳導純屬推論"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：四項主張與證據對照（全是議員指控、申報區間與各方說法；沒有任何一項被查證為違法）",
+   "columns": [
+    "主張",
+    "誰說的",
+    "已知證據",
+    "對方說法",
+    "狀態"
+   ],
+   "rows": [
+    [
+     "川普仍持有數千萬美元的輝達股票",
+     "華倫（12/3 聽證）",
+     "川普申報：2025 年申報（反映 2024 年底）持有 61.5 萬～130 萬美元；2026 Q1 申報 2/10 買進輝達 100 萬～500 萬美元；9 月交易含輝達（科技新報標題）；華盛頓郵報稱輝達持股在風波前增值約 6,200 萬美元（路透稱無法核實）",
+     "白宮發言人：川普的投資組合由第三方金融機構獨立管理、依 Schwab 1000 Index 等指數配置",
+     "申報有輝達持股與買進；『數千萬美元』無法由區間申報證實（申報只給金額區間）"
+    ],
+    [
+     "盧特尼克家族也持有輝達股票",
+     "華倫（12/3 聽證）",
+     "盧特尼克任商務部長前主持的 Cantor Fitzgerald 曾持有約 12 億美元輝達股票（2024，Benzinga）；較新的申報顯示約 300 萬股，2025/9 至 2026/3 減少近一半（搜尋摘要）",
+     "商務部：盧特尼克已處分持股、符合所有倫理規範；公司稱他不再持有所有權、不參與經營",
+     "公司與『家族』的關係、現況持股都沒有查證"
+    ],
+    [
+     "川普介入黃仁勳復職、涉及國安與貪腐醜聞",
+     "華倫（12/3 聽證）",
+     "川普公開發文稱國家需要黃仁勳領導輝達；黃仁勳說川普曾兩度來電表達支持他復職（富途牛牛標題）",
+     "黃仁勳：不知道川普、其家人或盧特尼克家族有輝達投資；川普『從來沒有』提過個人投資、也沒說要用個人資金支持輝達",
+     "『公開表態支持復職』有證據；『貪腐』是華倫的定性，沒有證據"
+    ],
+    [
+     "川普的申報不完整",
+     "報導與民主黨議員（Gallego）",
+     "申報只涵蓋到 9 月底，也就是黃仁勳 11/12 辭職前；沒有 10、11 月的交易",
+     "—",
+     "事實（申報期間限制）；10、11 月有沒有交易沒有資料"
+    ]
+   ],
+   "note": "這是政治指控與申報資料的對照：申報都是金額區間、時間點不連續，不能反推實際金額或損益；本檔不對任何人的動機或合法性下結論。"
+  },
+  {
+   "title": "表二：時間線（申報、復職與聽證；日期以報導標示為準）",
+   "columns": [
+    "日期",
+    "事件",
+    "來源",
+    "備註"
+   ],
+   "rows": [
+    [
+     "2025 申報",
+     "川普持有輝達 61.5 萬～130 萬美元（反映 2024 年底）",
+     "聯合新聞網（搜尋摘要）",
+     "區間申報"
+    ],
+    [
+     "2026/2/10",
+     "川普買進輝達 100 萬～500 萬美元（Q1 申報）",
+     "聯合新聞網（標題與搜尋摘要）",
+     "白宮：由第三方獨立管理"
+    ],
+    [
+     "2026/9",
+     "川普 9 月交易含輝達（金額依標題 870 萬美元）",
+     "科技新報（標題）",
+     "金額單位只有標題"
+    ],
+    [
+     "11/12～11/23",
+     "黃仁勳辭職、董事會 11/23 一致通過恢復職務；川普公開表態支持",
+     "庫內《供需事件：輝達傳改組董事會 擬增席或換人回應治理質疑》；搜尋摘要",
+     "庫內為單一來源"
+    ],
+    [
+     "11/17、11/24",
+     "華盛頓郵報稱川普的輝達持股在風波前增值約 6,200 萬美元（路透無法核實）；11/24 輝達股價隨復職大漲",
+     "科技新報（標題）",
+     "標題層級，內文沒讀到"
+    ],
+    [
+     "12/3",
+     "參議院銀行委員會聽證：華倫指控；黃仁勳答不知情、川普曾兩度來電支持復職",
+     "CBS、富途牛牛、PIQ、InsideAI、IUX24",
+     "逐字稿沒讀到"
+    ],
+    [
+     "12/17（另有報導稱 12/10）",
+     "盧特尼克預定在參議院銀行委員會公開作證",
+     "Yahoo News、BigGo（搜尋摘要）",
+     "日期各報不一；委員會主席 Tim Scott 要求商務部保存輝達與 Megaspeed 相關紀錄"
+    ]
+   ],
+   "note": "盧特尼克的作證日期是後續最重要的時間點；日期各報不一，要以委員會公告為準。"
+  },
+  {
+   "title": "表三：台灣供應鏈（政治與治理事件；沒有取消訂單的證據，一律標中性）",
+   "columns": [
+    "公司",
+    "傳導路徑（推論）",
+    "證據",
+    "標示"
+   ],
+   "rows": [
+    [
+     "台積電、鴻海、廣達、緯創、緯穎",
+     "政治與利益衝突爭議提高輝達的治理與政策風險溢價；盧特尼克作證與民主黨 2027 年 1 月調查可能延續對出口管制執行的關注",
+     "沒有被點名；沒有訂單變動證據（庫內《供需事件：誰在說謊？輝達法務長與黃仁勳證詞相互矛盾》《供需事件：6個問題看懂3個半小時攻防》）",
+     "中性"
+    ]
+   ],
+   "note": "這個題材對台灣是間接風險，不是供需變化；指控本身沒有指向任何台廠。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（政治與治理事件，不適用於產能）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "輝達",
+     "治理、利益衝突與出口管制執行的外界信任",
+     "不適用",
+     "不適用",
+     "不適用",
+     "華倫的指控與黃仁勳、白宮、商務部的說法互相對立；申報只有區間",
+     "議員指控；公司與官員說法；申報資料"
+    ],
+    [
+     "商務部（盧特尼克）",
+     "出口管制執行與利益迴避",
+     "不適用",
+     "不適用",
+     "預定 12/17 作證（日期不一）",
+     "持股處分與倫理審查細節沒有公開文件可核",
+     "官員說法（媒體轉述）"
+    ]
+   ],
+   "note": "這不是供給缺口事件；表中只列『信任與利益迴避』兩個可能影響後續政策執行的環節。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2025～2026 Q1：申報",
+   "composition": "2025 年申報持有輝達 61.5 萬～130 萬美元；2026/2/10 買進 100 萬～500 萬美元",
+   "spec": "區間申報、第三方管理（白宮說法）",
+   "application": "5 月起媒體報導川普大買龍頭股"
+  },
+  {
+   "name": "2026/9～11：復職風波",
+   "composition": "9 月交易含輝達；11/12 黃仁勳辭職、11/23 恢復職務；川普公開支持",
+   "spec": "申報只到 9 月底；華盛頓郵報稱增值約 6,200 萬美元（路透無法核實）",
+   "application": "民主黨議員要求調查"
+  },
+  {
+   "name": "2026/12/3：聽證",
+   "composition": "華倫指控川普與盧特尼克家族持股並連到復職；黃仁勳答不知情、川普兩度來電支持",
+   "spec": "白宮稱第三方管理、商務部稱已處分",
+   "application": "逐字稿沒讀到"
+  },
+  {
+   "name": "2026/12/10 或 12/17：盧特尼克作證",
+   "composition": "預定在參議院銀行委員會公開作證",
+   "spec": "委員會要求商務部保存輝達與 Megaspeed 紀錄",
+   "application": "日期各報不一"
+  },
+  {
+   "name": "2027 年 1 月：民主黨調查",
+   "composition": "預計展開（庫內）",
+   "spec": "出口管制執行與利益迴避",
+   "application": "台灣 AI 伺服器與先進封裝的間接風險（推論）"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "不適用：政治與治理事件，沒有實體產業鏈因果",
+    "政策傳導（推論）：指控與聽證 → 議員對出口管制執行的關注（盧特尼克作證、保存商務部紀錄、2027 年 1 月調查）→ 輝達與台灣 AI 伺服器供應鏈的政策風險溢價",
+    "每一步都還在『可能』階段，沒有訂單變化的證據"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "同一場聽證的其他議題：庫內《供需事件：6個問題看懂3個半小時攻防》《供需事件：輝達客戶Megaspeed為何未列黑名單？貝森特》",
+    "復職與治理：庫內《供需事件：輝達傳改組董事會 擬增席或換人回應治理質疑》《供需事件：「謝謝給我第二次機會」黃仁勳重返輝達總部 員工歡》",
+    "政治時程：盧特尼克作證、2027 年 1 月調查、FY2027 NDAA"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：不適用——政治與治理事件，沒有缺貨、漲價或產能訊號",
+    "慣性：把議員指控當事實、把申報區間當金額、把公開支持復職當利益輸送、把第三方管理當沒有持股、把『我不知情』當完整答案、把標題層級的數字當事實",
+    "痛點與解法：利益迴避與透明度（公布處分與倫理審查文件；卡點：政治對立、文件是否公開）、後續聽證（盧特尼克作證；卡點：日程）",
+    "限制：只有搜尋摘要與標題；沒有聽證逐字稿、申報原文、華盛頓郵報原文"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "輝達：治理與利益衝突爭議提高風險溢價（受傷或中性，視後續而定）",
+    "台灣 AI 伺服器與先進封裝供應鏈：沒有訂單變動證據（中性）",
+    "條件式：盧特尼克作證若揭露新的持股或決策關聯，風險升高；沒有新證據則降溫（推論）"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "聽證逐字稿與影片；華盛頓郵報報導原文",
+    "川普與盧特尼克財務申報原文（OGE）與處分文件",
+    "盧特尼克作證日期與內容；市場反應"
+   ]
+  }
+ ],
+ "conclusion": [
+  "12/3 華倫在參院聽證指控川普仍持有數千萬美元輝達股票、盧特尼克家族也似乎持有，並連到川普施壓黃仁勳復職；黃仁勳答不知情、川普兩度來電支持復職；白宮說由第三方管理、商務部說盧特尼克已處分。這些是政治指控與各方說法，沒有任何一項被查證。",
+  "能對上的是申報資料：川普申報有輝達持股與買進，但只有金額區間且只涵蓋到 9 月底；『數千萬美元』與『介入復職、貪腐』無法由申報證實，華盛頓郵報的『增值 6,200 萬美元』路透無法核實。",
+  "政治與治理事件，不是供給缺口，台廠標中性；要補：聽證逐字稿、申報與處分文件原文、盧特尼克作證（12/17 或 12/10）。"
+ ],
+ "sources": [
+  {
+   "title": "Warren calls Trump and officials' Nvidia stock a corruption scandal（PIQ Markets；僅標題與搜尋摘要）",
+   "url": "https://piqmarkets.com/story/warren-calls-trump-and-officials-nvidia-stock-a-corruption-scandal"
+  },
+  {
+   "title": "Warren Calls Trump's Nvidia Stock Ownership a 'Huge Corruption Scandal'（InsideAI；僅標題與搜尋摘要）",
+   "url": "https://insideai.news/news/ai-policy-and-regulation/warren-trump-nvidia-stock-corruption-scandal/16521/"
+  },
+  {
+   "title": "Warren Blasts Trump Nvidia Stock Ownership（IUX24，2026-12-03；僅標題與搜尋摘要）",
+   "url": "https://www.iux24.com/news/senator-warren-slams-trump-and-lutnick-nvidia-stock-ownership-as-corruption-scandal-20261203/"
+  },
+  {
+   "title": "Elizabeth Warren Denounces Trump's Nvidia Stock Holdings as 'Corruption Scandal'（MIS RYOUM；僅標題與搜尋摘要）",
+   "url": "https://misryoum.com/elizabeth-warren-trump-nvidia-stock-corruption-scandal"
+  },
+  {
+   "title": "During his congressional testimony, Jensen Huang stated that he was unaware of investments in NVIDIA by Trump and other senior officials, and revealed that Trump had called him twice to express support for his reinstatement（富途牛牛；僅標題與搜尋摘要）",
+   "url": "https://news.futunn.com/en/post/1006417685/during-his-congressional-testimony-jensen-huang-stated-that-he-was"
+  },
+  {
+   "title": "Nvidia CEO Jensen Huang faces blistering questions on chip scandal from skeptical senators（CBS News 直播更新；僅標題與搜尋摘要）",
+   "url": "http://www.cbsnews.com/live-updates/jensen-huang-nvidia-testimony-senate-banking-china-ai-chips/"
+  },
+  {
+   "title": "Lutnick to testify about Nvidia before Senate panel, official says（Yahoo News；僅標題與搜尋摘要，日期各報不一）",
+   "url": "https://www.yahoo.com/news/politics/articles/lutnick-testify-nvidia-senate-panel-151521143.html"
+  },
+  {
+   "title": "Lutnick, Nvidia's Huang Face Congressional Gauntlet as $7.2 Billion Family Empire Draws Scrutiny（BigGo Finance；僅標題與搜尋摘要）",
+   "url": "https://finance.biggo.com/news/2dd276b1-063e-49d4-ba2e-e22952f0e7f7"
+  },
+  {
+   "title": "Trump's Commerce Secretary pick Howard Lutnick's fund owns $1.19B in Nvidia（Benzinga，2024-11；僅標題，較早的資料）",
+   "url": "https://benzinga.com/markets/24/11/42158373/trumps-commerce-secretary-pick-howard-lutnicks-fund-owns-1-19b-in-nvidia-804m-in-tesla-here-is-a-look-at-his-portfolio"
+  },
+  {
+   "title": "川普大買美龍頭企業股債 第1季敲進輝達、波音等股票（聯合新聞網，2026-05；僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/6811/9505916"
+  },
+  {
+   "title": "川普財產大公開！加密幣狂賺逾14億美元 還大買蘋果、輝達股票（聯合新聞網；僅標題，日期沒讀到）",
+   "url": "https://udn.com/news/story/6811/9599172"
+  },
+  {
+   "title": "Trump's stake in Nvidia grew by as much as $62 million before scandal broke out（科技新報，2026-11-17；僅標題，路透稱無法核實華盛頓郵報報導）",
+   "url": "https://finance.technews.tw/2026/11/17/trumps-stake-nvidia-grew-much-62-million-before-scandal-broke-out/"
+  },
+  {
+   "title": "Trump bought $8.7 million Nvidia shares in September, financial filings show（科技新報，2026-11-20；僅標題，金額單位依標題）",
+   "url": "https://finance.technews.tw/2026/11/20/trump-bought-8-7-million-nvidia-shares-september-financial-filings/"
+  },
+  {
+   "title": "Jensen Huang comeback, Nvidia stock surge, Trump profit（科技新報，2026-11-24；僅標題）",
+   "url": "https://finance.technews.tw/2026/11/24/jensen-huang-comeback-nvidia-stock-surge-trump-profit-490-million/"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "政治與監管：參議院銀行委員會、白宮與商務部",
+   "description": "華倫 12/3 指控川普與盧特尼克家族持有輝達股票並連到復職；白宮稱投資組合由第三方管理、商務部稱盧特尼克已處分持股；Tim Scott 要求商務部保存輝達與 Megaspeed 紀錄；盧特尼克預定 12/17（另有報導稱 12/10）作證。",
+   "global_players": [
+    "U.S. Senate Banking Committee",
+    "U.S. Commerce Department",
+    "White House"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "輝達治理與股價：復職、聽證與申報資料",
+   "description": "黃仁勳 11/12 辭職、11/23 恢復職務；川普公開支持並曾兩度來電；12/3 聽證答不知情；川普申報有輝達持股與買進（區間）；華盛頓郵報稱風波前增值約 6,200 萬美元（路透無法核實）。",
+   "global_players": [
+    "Nvidia"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "台灣供應鏈（間接）",
+   "description": "沒有被點名、沒有訂單變動證據；傳導是治理與政策風險溢價、出口管制執行與審查（推論）。",
+   "global_players": [
+    "Dell",
+    "Supermicro"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "晶圓代工與先進封裝；間接",
+     "impact": "中性"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器代工；沒有被點名",
+     "impact": "中性"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "AI 伺服器代工；沒有被點名",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "AI 伺服器代工；沒有被點名",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "AI 伺服器代工；沒有被點名",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}
