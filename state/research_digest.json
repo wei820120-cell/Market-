@@ -1,5 +1,102 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：太陽誘電上修財測、MLCC稼動率95%與ODM斷線疑慮（股癌 EP719 44:51）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認（二手報導）：太陽誘電 11/5 公布 Q2 電容器接單出貨比 1.83、稼動率約 95%、財測第二次上修（營收 4,360 億日圓、營業利益 540 億日圓）…",
+   "gain": [
+    {
+     "code": "2327",
+     "name": "國巨*",
+     "fut": true
+    },
+    {
+     "code": "2492",
+     "name": "華新科",
+     "fut": true
+    },
+    {
+     "code": "3026",
+     "name": "禾伸堂",
+     "fut": false
+    },
+    {
+     "code": "6173",
+     "name": "信昌電",
+     "fut": true
+    },
+    {
+     "code": "8043",
+     "name": "蜜望實",
+     "fut": false
+    },
+    {
+     "code": "3090",
+     "name": "日電貿",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-05-供需事件：太陽誘電上修財測、MLCC稼動率95%與ODM斷線疑慮（股癌-EP71.md",
+   "added": "2026-12-05T08:16:02+08:00"
+  },
+  {
+   "topic": "供需事件：黃仁勳應立即辭職 不然董事會就該開除他",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "能確認：克里希納穆爾蒂在 12/3 參院聽證後要求黃仁勳立即辭職、否則董事會應解職（官方新聞稿標題與 IANS 多家轉載對得上），並質疑黃仁勳與法務長 Teter 證詞矛盾…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-05-供需事件：黃仁勳應立即辭職-不然董事會就該開除他.md",
+   "added": "2026-12-05T08:16:04+08:00"
+  }
+ ],
  "cursor": "2026-12-05T08:05+08:00",
  "last_flush": "2026-12-05T08:08:48+08:00"
 }

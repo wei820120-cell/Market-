@@ -1,0 +1,470 @@
+{
+ "topic": "供需事件：黃仁勳應立即辭職 不然董事會就該開除他",
+ "one_line": "12/3（美東）黃仁勳在參議院銀行委員會公開聽證後，伊利諾州民主黨眾議員克里希納穆爾蒂（Raja Krishnamoorthi）發新聞稿要求他『立即辭職』，否則輝達董事會應解職（官方新聞稿標題與 IANS 轉載能對上，標 12/3～12/4）；理由是宣誓證詞矛盾、聲稱不知情與反覆否認晶片轉運使公信力破產。另一份新聞稿《要不是蠢蛋就是沒老實交代》質疑黃仁勳可能涉及偽證（措辭是 possibly），並指法務長 Teter 12/2 的證詞與黃仁勳有出入，Moolenaar、Mast、Meeks 也說兩人證詞矛盾（議員轉述，閉門訪談無逐字稿）；他要求把 AI OVERWATCH、Chip Security、MATCH 三項出口管制法案納入 NDAA。沒有找到董事會、司法部或輝達的回應，也沒有偽證轉介；川普表態支持（標題層級）、輝達董事會 11/22 才一致恢復職務。三項法案都還不是法律，據報已併入參院 FY2027 NDAA 管理者修正案但尚未被採納，12 月兩院談判決定去留。市場：一則報導稱輝達 12/4 盤前 144.14 美元、比 12/3 收盤低 4.3%，12/4 收盤沒查到、無法拆分各消息的貢獻。政治與治理事件，不是供需缺口：沒有訂單被取消的證據，台廠沒有被點名，一律標中性。全是搜尋摘要與標題。",
+ "status": "混合",
+ "horizon": "短期（3個月內）",
+ "keywords": [
+  "黃仁勳",
+  "輝達",
+  "克里希納穆爾蒂",
+  "Krishnamoorthi",
+  "立即辭職",
+  "偽證",
+  "Teter",
+  "國防授權法案",
+  "NDAA",
+  "AI OVERWATCH Act",
+  "Chip Security Act",
+  "MATCH Act",
+  "出口管制"
+ ],
+ "catalysts": [
+  "輝達董事會與公司對辭職呼籲的回應：8-K、聲明或發言人說法",
+  "12 月 NDAA 兩院談判文本：AI OVERWATCH（禁售期 18 個月或兩年）、Chip Security、MATCH 是否保留與條文強度；白宮立場",
+  "兩場閉門訪談與 12/3 聽證逐字稿；DOJ、SEC、加州檢察長的動作；有沒有偽證轉介",
+  "盧特尼克赴參院銀行委員會作證（CBS 摘要稱 12/10，庫內另有 12/17 的說法，日期待確認）",
+  "12/4 收盤與美東 12/7 輝達股價：拆分各消息的貢獻"
+ ],
+ "risks": [
+  "眾議員官網的兩份新聞稿本文與聽證逐字稿沒讀到；只有標題、IANS 轉載與搜尋摘要，摘要之間有互相矛盾處",
+  "『偽證』是質疑、不是指控成立；沒有轉介或 DOJ 動作；『Warnock 也呼籲辭職』只在單一摘要出現",
+  "三項法案的版本、日期與狀態來源不一致，多為倡議團體或聚合網站摘要，沒對照 congress.gov",
+  "輝達 12/4 只有盤前數字且各報導不同（−4.3%、約 −4%、約 −1%），12/4 收盤沒查到，歸因無法拆分",
+  "克里希納穆爾蒂的職稱說法不一（ranking member 或 1 月宣布卸任），現任職務沒確認；台廠影響全是推論，沒有點名或訂單證據"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：呼籲辭職的說法逐項核對（官方新聞稿標題與 IANS 轉載；內文多數沒讀到）",
+   "columns": [
+    "說法",
+    "找到的證據",
+    "沒找到的或要注意的",
+    "判斷"
+   ],
+   "rows": [
+    [
+     "克里希納穆爾蒂（Raja Krishnamoorthi，伊利諾州民主黨眾議員）要求黃仁勳『立即辭職』，否則輝達董事會應將他解職",
+     "他的官網有新聞稿《Krishnamoorthi Demands Immediate Resignation of Nvidia CEO Jensen Huang》（只有標題與搜尋摘要）；IANS 轉載稿多家刊出（Social News XYZ 標 12/3、Shillong Times 標 12/4、Hans India）：參院聽證後他要求黃仁勳下台，若不肯，董事會應解職",
+     "新聞稿全文沒讀到（網站在本環境連不上）；沒有輝達董事會或公司對這項呼籲的回應報導",
+     "有出處（議員自己的新聞稿）；是政治表態，沒有法律效力"
+    ],
+    [
+     "理由：宣誓證詞矛盾、聲稱不知情、反覆否認晶片轉運，讓他作為國安關鍵公司領導人的公信力破產",
+     "IANS 轉載稿的說法；事實層面部分對得上：會前書面聲明仍說不認為 Megaspeed 轉運晶片，聽證中卻說『確實相信有搭載我們晶片的電腦正在被走私』（庫內《供需事件：6個問題看懂3個半小時攻防》）",
+     "『前後矛盾』是議員的解讀；黃仁勳的聽證逐字稿沒讀到；輝達的說法是沒有賣給任何他相信會轉運的客戶（搜尋摘要）",
+     "議員解讀；事實層面部分對得上"
+    ],
+    [
+     "『要不是蠢蛋就是沒老實交代』：質疑黃仁勳可能涉及偽證，並指他與輝達法務長 Teter 的證詞有出入",
+     "新聞稿標題《Either Jensen Huang Is a Blithering Idiot or He Was Not Being Candid》；搜尋摘要稱他質疑閉門訪談的證詞可能涉偽證，並指 Teter 12/2（週三）的證詞與黃仁勳在安全政策、晶片轉運、輝達晶片用於中國軍事、法遵由誰負責的說法有出入",
+     "沒有找到偽證的刑事轉介、DOJ 公開動作或輝達的正式回應；11 月報導稱黃仁勳不是執法調查的目標（Bloomberg 轉述）；全文沒讀到；Teter 的證詞本身只有議員轉述（庫內《供需事件：誰在說謊？輝達法務長與黃仁勳證詞相互矛盾》）",
+     "質疑，不是指控成立；證據是議員轉述"
+    ],
+    [
+     "Teter 與黃仁勳的證詞矛盾（共和黨議員也這麼說）",
+     "搜尋摘要：眾院中國特別委員會主席 Moolenaar 被問 Teter 是否與黃仁勳矛盾時答『Yes』、外交委員會主席 Mast 稱在『許多地方』矛盾、Meeks 稱輝達法遵『沒有真正的負責人』（Al Jazeera 12/3，與庫內《供需事件：誰在說謊？輝達法務長與黃仁勳證詞相互矛盾》一致）",
+     "兩場閉門訪談沒有逐字稿；輝達稱 Teter 補充了黃仁勳的證詞",
+     "多方轉述一致；內容仍是轉述"
+    ],
+    [
+     "副總統范斯與政府背書：黃仁勳作證說范斯來電表示政府願意保證他回任沒有國安風險；克里希納穆爾蒂反駁政府沒有為他背書",
+     "IANS 轉載稿的摘要；另有搜尋摘要稱范斯說司法部長 Blanche 向他保證黃仁勳不在調查之下、川普稱政府沒有他違法的證據",
+     "范斯與 Blanche 的原話沒讀到；『沒有被調查』與『沒有被背書』是兩件事，各自只有轉述",
+     "政治上各說各話；沒有可驗證的文件"
+    ],
+    [
+     "川普表態：支持黃仁勳，但支持共和黨的調查",
+     "搜尋摘要提到一則聽證直播標題；川普 11 月稱自己曾向董事會施壓讓黃仁勳回來（庫內《供需事件：川普持有數千萬美元輝達股票！黃仁勳聽證會稱「我不》《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》）",
+     "標題內文沒讀到；12/4 是否有新表態沒查到；共和黨的 McCaul 與三位眾院委員會主席也表示疑慮未消（搜尋摘要）",
+     "標題層級"
+    ],
+    [
+     "『參議員 Warnock 也呼籲辭職』",
+     "只在一則 IANS 轉載稿的搜尋摘要出現",
+     "另行搜尋沒有找到第二個來源或 Warnock 的聲明",
+     "未證實，不採用"
+    ]
+   ],
+   "note": "呼籲本身有官方新聞稿標題與多家轉載；『偽證』『背書』『Warnock』只有轉述或單一摘要。沒有任何來源顯示董事會、司法部或輝達對這項呼籲有動作。"
+  },
+  {
+   "title": "表二：三項法案與狀態（搜尋摘要；版本與日期在來源之間不一致）",
+   "columns": [
+    "法案",
+    "內容",
+    "狀態（截至 12/4 能查到的）",
+    "與輝達、台灣供應鏈的關聯（多為推論）",
+    "來源與備註"
+   ],
+   "rows": [
+    [
+     "AI OVERWATCH Act（H.R. 6875，眾院外交委員會主席 Mast 提）",
+     "先進 AI 晶片出口到中國、古巴、伊朗、北韓、俄羅斯與委內瑞拉等對手國前，須先通知國會，國會可擋下（有報導稱比照軍售、30 天前通知）；參院版對最先進晶片的禁售期據報由兩年縮短為 18 個月",
+     "眾院外交委員會已通過；據多家報導併入參議院 FY2027 NDAA 的管理者修正案（一則摘要稱 S.Amdt 6691），但修正案尚未被採納，兩院最終條文未定",
+     "對輝達 H200、Blackwell 對中銷售增加國會否決權與時間成本（推論）；台廠沒有被點名",
+     "Mast 新聞稿、ARI、FAI（搜尋摘要）；18 個月只在一則摘要，未核對"
+    ],
+    [
+     "Chip Security Act（H.R. 3447）",
+     "先進 AI 晶片出口須裝位置驗證機制；轉運、濫用或竄改須向 BIS 通報；眾院版：商務部一年內評估反篡改、用途驗證等機制，兩年內實施認定必要者；適用所有受管制出口，不只中國",
+     "同上；據報白宮對此案提供過多輪建設性意見（內容不明）",
+     "執行層落在出口晶片與搭載晶片的伺服器，可能牽涉組裝與出貨流程（推論）；台廠影響沒查到",
+     "Inside、鉅亨號、FAI（搜尋摘要）"
+    ],
+    [
+     "MATCH Act（H.R. 8170，Multilateral Alignment of Technology Controls on Hardware）",
+     "針對晶片製造設備：找出關鍵設備與中國廠、要求荷蘭與日本等盟友比照美國管制；殺傷力最大的是對 DUV 浸潤式曝光機與低溫蝕刻設備的禁令；有報導稱參院版比眾院版強、荷蘭外長說重點是確保它不通過",
+     "眾院外交委員會 2026/4/22 通過；併入參院 NDAA 管理者修正案（據報），尚未被採納",
+     "主要打 ASML、東京威力科創與中國晶圓廠；台灣是設備買方，影響沒查到（推論）",
+     "Korea Times、鉅亨號、Neoteo（搜尋摘要）；荷蘭外長的說法只在一則摘要"
+    ]
+   ],
+   "note": "三項法案的版本、日期與狀態在來源之間不一致，多數來源是倡議團體或聚合網站、只有搜尋摘要，沒有對照 congress.gov；共同結論是都還不是法律，12 月兩院軍事委員會的談判決定去留，白宮與科技業有反對聲音（The Hill、搜尋摘要）；Wicker 與 Thune 是否同意納入最終條文也尚未達成正式協議（據報）。"
+  },
+  {
+   "title": "表三：市場反應與台灣供應鏈（政策與治理事件；沒有訂單變動的證據，一律標中性）",
+   "columns": [
+    "項目",
+    "數字或說法",
+    "對照與算術",
+    "來源與備註"
+   ],
+   "rows": [
+    [
+     "輝達 12/4 盤前",
+     "144.14 美元，比 12/3 收盤低 4.3%",
+     "12/3 收盤約 150.62 美元（144.14÷(1−0.043)，反推）；其他報導寫約 −4%、也有『早盤約 −1%』",
+     "搜尋摘要（Yahoo Finance 等）；12/4 收盤沒查到"
+    ],
+    [
+     "12/3 聽證日",
+     "輝達聽證期間下跌、其餘晶片股上漲，費半收復 10,000 點",
+     "—",
+     "搜尋摘要（Yahoo Finance、Kalkine 標題與摘要）"
+    ],
+    [
+     "可能的原因（無法拆分）",
+     "Warren 12/3 說黃仁勳『明顯對國會說謊』（The Information 稱她沒說明是哪一點）；克里希納穆爾蒂呼籲辭職；川普表態支持；NDAA 三法案消息",
+     "沒有任何來源把 −4.3% 歸因於單一消息",
+     "Benzinga、搜尋摘要；歸因是推論"
+    ],
+    [
+     "台股 12/4",
+     "加權 −2.57%（約 −1,079 點，系統資料）",
+     "沒有報導把當天台股下跌連到這則呼籲",
+     "系統盤後資料"
+    ],
+    [
+     "台灣供應鏈（台積電、鴻海、廣達、緯創、緯穎）",
+     "沒有任何一家被點名；沒有訂單變動的證據",
+     "一律中性；若 Chip Security Act 通過，位置驗證的執行成本可能落在伺服器代工與出貨流程（推論）",
+     "庫內《供需事件：誰在說謊？輝達法務長與黃仁勳證詞相互矛盾》同樣標中性"
+    ]
+   ],
+   "note": "輝達 12/4 只有盤前數字、12/4 收盤沒查到；歸因無法拆分，不能說這則呼籲造成下跌。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（政策與治理事件，不適用於產能）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "輝達（NVIDIA）",
+     "出口許可、客戶盡職調查與治理信任",
+     "不適用",
+     "不適用",
+     "不適用",
+     "董事會 11/22 一致恢復黃仁勳職務；議員呼籲沒有法律效力；三法案尚未通過",
+     "媒體報導；官方新聞稿標題"
+    ],
+    [
+     "台灣 AI 伺服器代工鏈（鴻海、廣達、緯創、緯穎）與台積電",
+     "晶片位置驗證與出口審查的執行層（若 Chip Security Act 通過）",
+     "沒查到",
+     "沒查到",
+     "眾院版：商務部一年內評估、兩年內實施認定必要的機制（搜尋摘要）",
+     "法案是否通過與最終條文；執行成本沒查到",
+     "推論（法案摘要）"
+    ],
+    [
+     "半導體設備（ASML、東京威力科創；台灣為設備買方）",
+     "MATCH Act 對 DUV 浸潤式與低溫蝕刻設備的管制與盟國對齊",
+     "不適用",
+     "不適用",
+     "沒查到",
+     "荷蘭與日本的立場；參院版比眾院版強（據報）",
+     "媒體報導（搜尋摘要）"
+    ]
+   ],
+   "note": "這不是供給缺口事件；表中列的是『可能被拖慢的環節』：對中銷售的審查、伺服器出貨的位置驗證、設備的盟國對齊。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2026/11/10～11/23：辭職與回任",
+   "composition": "黃仁勳 11/12 辭職；共和黨 Cramer 11/10 已呼籲辭職；11/17 董事長稱無意復任；11/22 董事會一致恢復職務（庫內）",
+   "spec": "5 天內反轉",
+   "application": "輝達與國會調查"
+  },
+  {
+   "name": "2026/12/1～12/2：兩場閉門訪談",
+   "composition": "黃仁勳近 12 小時、法務長 Teter 近 9 小時（庫內）",
+   "spec": "議員轉述、無逐字稿",
+   "application": "Moolenaar、Mast、Meeks 稱 Teter 與黃仁勳矛盾"
+  },
+  {
+   "name": "2026/12/3：參院聽證與辭職呼籲",
+   "composition": "黃仁勳為參院銀行委員會唯一證人；聽證後克里希納穆爾蒂要求立即辭職、否則董事會解職；另一份新聞稿質疑偽證與 Teter 矛盾",
+   "spec": "要求把 AI OVERWATCH、Chip Security、MATCH 納入 NDAA",
+   "application": "IANS 轉載標 12/3～12/4"
+  },
+  {
+   "name": "2026/12/4：市場",
+   "composition": "輝達盤前 144.14 美元（比 12/3 收盤低 4.3%，一則報導）；川普表態支持（標題層級）",
+   "spec": "12/4 收盤沒查到",
+   "application": "無法拆分各消息"
+  },
+  {
+   "name": "2026/12：NDAA 談判",
+   "composition": "三法案據報在參院管理者修正案（未採納）；兩院軍事委員會談判決定去留；盧特尼克 12/10 作證（CBS 摘要）",
+   "spec": "AI OVERWATCH 禁售期 18 個月或兩年待定",
+   "application": "輝達對中銷售、伺服器出貨流程、設備管制"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "一行鏈：議員的辭職呼籲與偽證質疑 → 董事會與白宮的態度 → 國會立法（NDAA 三法案）→ 出口許可、位置驗證與設備管制 → 輝達對中銷售、伺服器出貨流程與設備供應 → 台灣 AI 伺服器鏈與設備買方",
+    "瓶頸在 12 月 NDAA 兩院談判：呼籲沒有法律效力，法案是否留在最終條文才決定實質影響（推論）",
+    "政治端：民主黨議員呼籲、共和黨 Cramer 與 McCaul 也有疑慮、川普表態支持；立法端：三法案各管國會審查、位置驗證、設備管制；市場端：輝達盤前跌 4.3%（單一報導）"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "證詞與調查：庫內《供需事件：黃仁勳國會作證頻答「不記得、不知道」 美議員批對》《供需事件：誰在說謊？輝達法務長與黃仁勳證詞相互矛盾》《供需事件：6個問題看懂3個半小時攻防》《供需事件：輝達客戶Megaspeed為何未列黑名單？貝森特》",
+    "政治與治理：庫內《供需事件：川普持有數千萬美元輝達股票！黃仁勳聽證會稱「我不》《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》《供需事件：輝達傳改組董事會 擬增席或換人回應治理質疑》《供需事件：輝達國安與出口管制委員會與法遵長（Threads說法求證）》",
+    "出口管制背景：庫內《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》《供需事件：對中國晶片出口限制共識升溫》《供需事件：《國際產業》美半導體禁令2.0版加速中美脫鉤》；替代供應：庫內《供需事件：輝達傳減緩晶片訂單，AMD與ASIC陣營可望接產能》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：本事件沒有供需缺口；是議員表態、董事會與白宮態度、立法、出口審查的政治與治理事件，傳導是風險溢價、審查時間與合規成本（推論）",
+    "慣性：把議員呼籲當董事會或司法動作、把偽證質疑當成立、把法案提案當法律、把股價下跌當這則呼籲的結果、把共和黨印證當證據、把政治表態當供需訊號",
+    "痛點與解法：證詞真假（逐字稿、DOJ 與 SEC 動作）、法案去留（12 月 NDAA 文本）、董事會態度（8-K 與聲明）",
+    "限制：只有標題與搜尋摘要；新聞稿全文、聽證逐字稿、法案文本都沒讀到；12/4 收盤沒查到"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "輝達：治理與合規風險溢價仍在；若三法案保留，對中銷售要經國會審查與位置驗證，時間與合規成本上升（受傷，推論）",
+    "中國國產 AI 晶片與 AMD、ASIC 陣營：條件式受惠，若輝達對中銷售被進一步限制，替代需求可能外溢（推論，沒有轉單證據）",
+    "台灣 AI 伺服器鏈：中性；條件式風險是位置驗證與出口審查拉長出貨流程，設備端受 MATCH Act 影響沒查到（推論）"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "輝達董事會與公司的回應（8-K、聲明、發言人）；兩場閉門訪談與 12/3 聽證的逐字稿；DOJ、SEC、加州檢察長的動作",
+    "12 月 NDAA 兩院談判文本：三法案是否保留、AI OVERWATCH 禁售期（18 個月或兩年）、MATCH 與 Chip Security 的條文強度；白宮立場",
+    "盧特尼克作證（CBS 摘要稱 12/10，庫內另有 12/17）；12/4 收盤與美東 12/7 輝達股價"
+   ]
+  }
+ ],
+ "conclusion": [
+  "能確認：克里希納穆爾蒂在 12/3 參院聽證後要求黃仁勳立即辭職、否則董事會應解職（官方新聞稿標題與 IANS 多家轉載對得上），並質疑黃仁勳與法務長 Teter 證詞矛盾、可能涉及偽證，要求把 AI OVERWATCH、Chip Security、MATCH 三項出口管制法案納入 NDAA；Moolenaar、Mast、Meeks 也說兩人證詞矛盾（議員轉述，無逐字稿）。",
+  "沒有找到：董事會、司法部或輝達對這項呼籲的回應，也沒有偽證的轉介或調查；『偽證』是質疑、不是指控成立；『Warnock 也呼籲辭職』只在單一摘要出現。三項法案都還不是法律，據報併入參院 NDAA 管理者修正案但尚未被採納，12 月兩院談判決定去留。",
+  "這是政治與治理事件，不是供需缺口：沒有訂單被取消的證據，台廠沒有被點名，一律標中性；輝達 12/4 盤前 −4.3% 只有單一報導、收盤沒查到、無法拆分。要補：新聞稿全文、逐字稿、法案文本、NDAA 12 月談判結果、董事會回應。"
+ ],
+ "sources": [
+  {
+   "title": "〈佇列摘錄〉「要不是蠢蛋就是沒老實交代」美眾議員：黃仁勳應立即辭職 不然董事會就該開除他（鉅亨網，2026-12-05 02:35；僅佇列摘錄，全文沒讀到）",
+   "url": "https://news.cnyes.com/news/id/6680963"
+  },
+  {
+   "title": "Krishnamoorthi Demands Immediate Resignation of Nvidia CEO Jensen Huang（眾議員官網新聞稿；僅標題與搜尋摘要，頁面在本環境連不上）",
+   "url": "https://krishnamoorthi.house.gov/media/press-releases/krishnamoorthi-demands-immediate-resignation-nvidia-ceo-jensen-huang"
+  },
+  {
+   "title": "Krishnamoorthi on NVIDIA CEO Jensen Huang’s Congressional Testimony: “Either Jensen Huang Is a Blithering Idiot or He Was Not Being Candid”（眾議員官網新聞稿；僅標題與搜尋摘要）",
+   "url": "https://krishnamoorthi.house.gov/media/press-releases/krishnamoorthi-nvidia-ceo-jensen-huangs-congressional-testimony-either-jensen"
+  },
+  {
+   "title": "Krishnamoorthi demands Nvidia chief Huang 'resign immediately' after Senate testimony（Hans India，IANS 轉載；僅搜尋摘要）",
+   "url": "https://www.thehansindia.com/business/krishnamoorthi-demands-nvidia-chief-huang-resign-immediately-after-senate-testimony-1148303"
+  },
+  {
+   "title": "US Congressman demands Nvidia chief Huang ‘resign immediately’ after Senate testimony（The Shillong Times，2026-12-04，IANS 轉載；僅搜尋摘要）",
+   "url": "https://theshillongtimes.com/2026/12/04/us-congressman-demands-nvidia-chief-huang-resign-immediately-after-senate-testimony/"
+  },
+  {
+   "title": "Krishnamoorthi demands Nvidia chief Huang 'resign immediately' after Senate testimony（Social News XYZ，2026-12-03，IANS 轉載；僅搜尋摘要）",
+   "url": "https://www.socialnews.xyz/2026/12/03/krishnamoorthi-demands-nvidia-chief-huang-resign-immediately-after-senate-testimony"
+  },
+  {
+   "title": "Raja Krishnamoorthi Calls for Jensen Huang’s Resignation（India West；僅標題與網址，網址稱他先前主導過晶片轉運調查）",
+   "url": "https://indiawest.com/after-having-previously-led-chip-diversion-probe-raja-calls-for-huangs-resignation/"
+  },
+  {
+   "title": "US Congressman Krishnamoorthi to step down from China panel role（IANS，2026-01-05；僅標題與搜尋摘要）",
+   "url": "https://ianslive.in/krishnamoorthi-to-step-down-from-china-panel-role--20260105204804"
+  },
+  {
+   "title": "Congress wants to know if Nvidia superchips slipped through Singapore to DeepSeek（The Register，2025-04-17；僅搜尋摘要：Moolenaar 與 Krishnamoorthi 共同署名的信）",
+   "url": "https://www.theregister.com/2025/04/17/congress_demands_nvidia_explain_deepseek/"
+  },
+  {
+   "title": "Nvidia’s top lawyer contradicted CEO Huang in testimony, US lawmakers say（Al Jazeera，2026-12-03；僅標題與搜尋摘要）",
+   "url": "https://www.aljazeera.com/economy/2026/12/3/nvidias-top-lawyer-contradicted-ceo-huang-in-testimony-us-lawmakers-say"
+  },
+  {
+   "title": "Jensen Huang hearing live updates: Nvidia CEO gives public testimony on Capitol Hill before Senate Banking Committee（ABC7；僅標題與搜尋摘要）",
+   "url": "https://abc7.com/live-updates/nvidia-ceo-jensen-huang-public-testimony-senate-banking-committee/20111461/"
+  },
+  {
+   "title": "Elizabeth Warren Says Nvidia CEO Jensen Huang Not ‘Off the Hook’（Benzinga，2026-12；僅標題與搜尋摘要）",
+   "url": "https://www.benzinga.com/markets/tech/26/12/63861646/elizabeth-warren-jensen-huang-bambi-off-the-hook-senate-testimony"
+  },
+  {
+   "title": "Nvidia Stock Falls After Jensen Huang Gets Grilled by Senate Committee Members（Yahoo Finance；僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nvidia-stock-falls-jensen-huang-120706225.html"
+  },
+  {
+   "title": "What a Threatened DOJ Probe of Jensen Huang Could Mean for Nvidia Stock（24/7 Wall St，2026-12-04；僅標題，內文沒讀到）",
+   "url": "https://247wallst.com/investing/2026/12/04/what-a-threatened-doj-probe-of-jensen-huang-could-mean-for-nvidia-stock/"
+  },
+  {
+   "title": "The Justice Department Is Investigating the Company at the Center of Nvidia’s Jensen Huang Scandal（Webull 轉載；僅標題與搜尋摘要：11 月報導稱黃仁勳不是執法調查的目標、檢察官未表示會起訴）",
+   "url": "https://www.webull.com/news/15940995329934336"
+  },
+  {
+   "title": "Republican senator calls on Nvidia CEO Jensen Huang to resign（Gizmodo，11 月；僅標題）",
+   "url": "https://gizmodo.com/republican-senator-calls-on-nvidia-ceo-jensen-huang-to-resign-2000838502"
+  },
+  {
+   "title": "GOP, Trump on course to clash over chip export controls（The Hill；僅標題與搜尋摘要：眾院 NDAA 7 月通過但沒有晶片出口管制、參院版尚未通過）",
+   "url": "https://thehill.com/homenews/house/6243925-trump-nvidia-ai-policy-clash/"
+  },
+  {
+   "title": "Jensen Huang scandal fuels bipartisan push to block AI chip sales to China（CNBC，2026-11-17；僅標題與搜尋摘要：國會預計 12 月處理 NDAA）",
+   "url": "https://www.cnbc.com/2026/11/17/congress-ai-china-jensen-huang-chips.html"
+  },
+  {
+   "title": "US lawmakers push for tougher China export controls in defense bill amid Nvidia scrutiny（Korea Times，2026-11-11；僅標題與搜尋摘要）",
+   "url": "https://www.koreatimes.co.kr/world/20261111/us-lawmakers-push-for-tougher-china-export-controls-in-defense-bill-amid-nvidia-scrutiny"
+  },
+  {
+   "title": "Congress Is About to Tighten Chip Exports. Here’s How.（FAI Policy Gradients；僅標題與搜尋摘要）",
+   "url": "https://policygradients.thefai.org/p/congress-is-about-to-tighten-chip"
+  },
+  {
+   "title": "Senate NDAA Takes Major Step to Strengthen AI Chip Export Controls（Americans for Responsible Innovation；倡議團體，僅標題與搜尋摘要）",
+   "url": "https://ari.us/senate-ndaa-takes-major-step-to-strengthen-ai-chip-export-controls/"
+  },
+  {
+   "title": "Chairman Mast Introduces AI OVERWATCH Act to Secure America’s Technological Dominance（眾院外交委員會新聞稿；僅標題與搜尋摘要）",
+   "url": "https://foreignaffairs.house.gov/news/press-releases/chairman-mast-introduces-ai-overwatch-act-to-secure-america-s-technological-dominance"
+  },
+  {
+   "title": "Tech: Chips bills poised for NDAA ride（Senator Jim Banks 網站轉載；僅標題與搜尋摘要）",
+   "url": "https://www.banks.senate.gov/news/in-the-news/tech-chips-bills-poised-for-ndaa-ride/"
+  },
+  {
+   "title": "U.S. chip export bills: three Senate NDAA proposals（Neoteo；聚合網站，僅標題與搜尋摘要）",
+   "url": "https://www.neoteo.com/en/three-chip-export-proposals-reported-in-the-senates-fy2027-ndaa"
+  },
+  {
+   "title": "遏止尖端科技外流！美擬立法要求 AI 晶片安裝位置驗證機制（Inside；僅標題與搜尋摘要）",
+   "url": "https://www.inside.com.tw/article/38400-us-senator-introduces-bill-calling-location-tracking-ai-chips"
+  },
+  {
+   "title": "美國國會打擊轉運的《晶片安全法案》：強制企業在晶片植入位置追蹤模組（鉅亨號；僅標題與搜尋摘要）",
+   "url": "https://hao.cnyes.com/post/170210"
+  },
+  {
+   "title": "Howard Lutnick, Scott Bessent, Nvidia, Megaspeed testimony（CBS News；僅標題與搜尋摘要：盧特尼克同意 12/10 赴參院銀行委員會作證）",
+   "url": "https://cbsnews.com/news/howard-lutnick-scott-bessent-nvidia-megaspeed-testimony"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "政治與治理層：辭職呼籲、董事會與白宮的態度——瓶頸在董事會與白宮是否改變立場",
+   "description": "克里希納穆爾蒂（民主黨）12/3 聽證後要求黃仁勳立即辭職、否則董事會應解職；共和黨 Cramer 11 月也曾呼籲辭職；輝達董事會 11/22 一致恢復黃仁勳職務、川普表態支持（標題層級）；沒有找到董事會或輝達對這項呼籲的回應。",
+   "global_players": [
+    "NVIDIA 董事會",
+    "眾議院",
+    "白宮"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "證詞與調查層：兩場閉門訪談、參院聽證與偽證質疑——瓶頸在逐字稿與 DOJ 動作",
+   "description": "12/1 黃仁勳閉門訪談、12/2 法務長 Teter 閉門訪談、12/3 參院聽證；議員稱兩人證詞矛盾；克里希納穆爾蒂質疑可能涉偽證；沒有轉介或調查的報導，逐字稿未公開。",
+   "global_players": [
+    "眾議院外交委員會",
+    "中國事務特別委員會",
+    "參議院銀行委員會"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "立法與出口管制層：NDAA 三法案（AI OVERWATCH、Chip Security、MATCH）——瓶頸在 12 月兩院談判",
+   "description": "三項都還不是法律；據報併入參院 FY2027 NDAA 管理者修正案但尚未採納；AI OVERWATCH（國會審查對手國出口）、Chip Security（位置驗證）、MATCH（設備管制與盟國對齊）；白宮與科技業有反對聲音；最終看 12 月兩院軍事委員會談判。",
+   "global_players": [
+    "NVIDIA",
+    "ASML",
+    "東京威力科創",
+    "BIS"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "台灣供應鏈（間接）：AI 伺服器代工與先進製程",
+   "description": "沒有台廠被點名、沒有訂單變動的證據；若 Chip Security Act 通過，位置驗證的執行成本可能落在伺服器代工與出貨流程（推論）；設備端受 MATCH Act 影響沒查到。",
+   "global_players": [],
+   "tw_stocks": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "輝達先進製程供應商；間接風險",
+     "impact": "中性"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器與整機櫃代工；位置驗證若通過會影響出貨流程（推論）",
+     "impact": "中性"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "同上",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "同上",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "同上",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}
