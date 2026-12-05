@@ -95,6 +95,82 @@
    "more_flat": 1,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-05-供需事件：黃仁勳應立即辭職-不然董事會就該開除他.md",
    "added": "2026-12-05T08:16:04+08:00"
+  },
+  {
+   "topic": "供需事件：Banks聽證追問輝達500萬美元遊說反對GAIN AI法案",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：12/3 聽證上 Banks 問黃仁勳為什麼花 500 萬美元遊說反對他的法案…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-05-供需事件：Banks聽證追問輝達500萬美元遊說反對GAIN-AI法案.md",
+   "added": "2026-12-05T10:02:55+08:00"
+  },
+  {
+   "topic": "供需事件：亞馬遜向藍色起源追加120次新格倫發射、Leo發射運能與2029年起部署",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：12/3 Amazon 與 Blue Origin 宣布追加 120 次新格倫發射（50 發 7x2、70 發 9x4，2029 年起，Amazon 是 9x4 首位客戶）…",
+   "gain": [
+    {
+     "code": "3491",
+     "name": "昇達科",
+     "fut": false
+    },
+    {
+     "code": "2313",
+     "name": "華通",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "fut": true
+    },
+    {
+     "code": "2383",
+     "name": "台光電",
+     "fut": true
+    },
+    {
+     "code": "3105",
+     "name": "穩懋",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-05-供需事件：亞馬遜向藍色起源追加120次新格倫發射、Leo發射運能與2029年起部.md",
+   "added": "2026-12-05T10:02:57+08:00"
   }
  ],
  "cursor": "2026-12-05T08:05+08:00",

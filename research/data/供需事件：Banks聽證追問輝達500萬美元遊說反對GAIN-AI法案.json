@@ -1,0 +1,422 @@
+{
+ "topic": "供需事件：Banks聽證追問輝達500萬美元遊說反對GAIN AI法案",
+ "one_line": "12/3 聽證上，共和黨參議員 Jim Banks 問黃仁勳：為什麼花 500 萬美元遊說反對我那個正是要做你現在所說事情的法案（GAIN AI Act）？黃仁勳答不知道細節（搜尋摘要稱他還說不記得說過 2025 年底在國會山莊對記者的那句話、不知道 GAIN AI 的細節）；有 Banks 官網新聞稿標題、Yahoo、Business Standard（12/4）等多家報導，屬實。要分開的是：500 萬美元是 Banks 的數字，對得上輝達一整年的聯邦遊說揭露額（2025 年至少 497 萬美元、2026 前三季 469 萬美元，兩期合計 966 萬美元，遊說人數 7→31→34 位，OpenSecrets 資料經媒體摘要），但不是按法案拆分的專款；『輝達遊說讓 GAIN AI 被拿掉』是 Banks 與媒體說法，白宮也反對，因果有爭議；『選擇性知道與不知道』是發文者的推論；『川普批評華倫』本輪沒查到。意義：Banks 與 Warren 2025 年推 GAIN AI、2026 年改推 AI OVERWATCH，輝達 2026 年遊說揭露列有 Chip Security Act、AI OVERWATCH Act、Remote Access Security Act 與 FY2027 NDAA，正在對抗庫內那三項 NDAA 法案，12 月兩院談判決定去留。政治與治理事件，不是供需缺口：沒有訂單被取消的證據，台廠沒有被點名，一律標中性；全是標題與搜尋摘要。",
+ "status": "混合",
+ "horizon": "短期（3個月內）",
+ "keywords": [
+  "輝達",
+  "黃仁勳",
+  "Jim Banks",
+  "GAIN AI Act",
+  "AI OVERWATCH Act",
+  "遊說",
+  "500 萬美元",
+  "國防授權法案",
+  "NDAA",
+  "出口管制",
+  "Threads"
+ ],
+ "catalysts": [
+  "聽證逐字稿與影片：Banks 的原話與黃仁勳的完整答覆",
+  "輝達 Q4 遊說申報（LD-2，2027 年 1 月）的議題欄：GAIN AI（2025）與三法案（2026）的分別揭露",
+  "12 月 NDAA 兩院談判文本：AI OVERWATCH（至少 18 個月）、Chip Security、MATCH 是否保留與條文強度；白宮立場",
+  "輝達發言人對 Banks 追問與遊說的回應",
+  "『川普批評華倫』的原始報導或聲明"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；Banks 官網新聞稿與聽證逐字稿沒讀到；標準搜尋第一次找不到，延伸搜尋才找到，摘要之間有互相矛盾處",
+  "500 萬美元是 Banks 的數字，只對得上輝達全年遊說揭露額（來源間可能不完全一致）；沒有按法案拆分",
+  "GAIN AI 的提出與通過日期在來源之間不一致；『遊說讓法案被拿掉』的因果有爭議（白宮也反對）",
+  "貼文是個人帳號的法律解讀，『川普批評華倫』沒查到；『不知道細節』是否可信是推論",
+  "台廠影響全是推論，沒有點名或訂單證據"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：Threads 說法逐項核對（貼文是個人看法；以下全部出自標題與搜尋摘要）",
+   "columns": [
+    "說法",
+    "找到的證據",
+    "沒找到的",
+    "判斷"
+   ],
+   "rows": [
+    [
+     "Banks 在 12/3 聽證追問：輝達為什麼花 500 萬美元遊說反對他的晶片法案",
+     "Banks 官網新聞稿標題《Sen. Banks Presses NVIDIA CEO Jensen Huang at Senate Banking Committee Hearing on AI Export Controls》；Yahoo、Business Standard（12/4）、Washington Examiner 的報導標題；搜尋摘要引述影片片段：『Why did you spend $5 million to lobby against my bill to do exactly what you’re saying right now』，Banks 並說輝達『hired dozens of lobbyists』",
+     "聽證逐字稿沒讀到；標準搜尋第一次回報找不到，延伸搜尋才找到上列標題",
+     "屬實（議員官網與多家報導）；措辭以逐字稿為準"
+    ],
+    [
+     "黃仁勳答：I don’t know the details",
+     "搜尋摘要：他說不知道細節、不記得說過那句話（2025 年底在國會山莊對記者）、不知道 GAIN AI 法案的細節；另在聽證中說美國應該擁有最先進的晶片（摘要稱『壟斷』）",
+     "逐字稿沒讀到；Banks 引的『那句話』原文沒查到",
+     "有出處（轉述）"
+    ],
+    [
+     "『500 萬美元』是輝達花在反對他的法案上的錢",
+     "Banks 自己的數字；OpenSecrets 資料經 Dow Jones、Bloomberg Law 摘要：輝達 2025 年揭露至少 497 萬美元、2026 前三季 469 萬美元（Q3 創單季紀錄 215 萬美元）、遊說人數 7 位（2024）→31 位（2025）→34 位（2026）；兩期合計 966 萬美元（4.97＋4.69）與 FourWeekMBA 標題對上",
+     "沒有按法案拆分的金額；500 萬美元接近輝達一整年的聯邦遊說揭露額，不是單一法案的支出（推論）",
+     "量級對得上全年總額；『專款反對這一項法案』未證實"
+    ],
+    [
+     "輝達遊說讓 GAIN AI Act 被拿掉",
+     "Banks 官網說法與 Bloomberg Law 標題《Nvidia Scores Lobbying Win as Congress Rejects Chip Export Bill》：法案曾被納入國防授權法案、之後未進最終條文",
+     "因果沒有拆分：搜尋摘要稱白宮也反對；輝達發言人稱法案會限制全球競爭",
+     "Banks 與媒體說法；因果有爭議"
+    ],
+    [
+     "『遊說合法；不知道細節也可能是真的，只是疑點不是證據』",
+     "發文者自己的限定語（三則貼文）",
+     "—",
+     "發文者的限定語，本檔同意"
+    ],
+    [
+     "共和黨籍委員會主席 Tim Scott 發函並警告可發傳票；『兩黨都在問』",
+     "庫內《供需事件：6個問題看懂3個半小時攻防》《供需事件：誰在說謊？輝達法務長與黃仁勳證詞相互矛盾》；Banks（共和黨）與 Warren（民主黨）共同提出 AI OVERWATCH Act",
+     "—",
+     "屬實（庫內與標題）"
+    ],
+    [
+     "『連川普都批評華倫「修理」黃仁勳』",
+     "本輪搜尋沒有查到",
+     "沒有來源",
+     "未查，不採用"
+    ]
+   ],
+   "note": "核心事實（Banks 追問 500 萬美元、黃仁勳答不知道細節）屬實；『500 萬美元＝反對這一項法案的專款』是 Banks 的修辭，數字對得上輝達一整年的全部遊說揭露額。"
+  },
+  {
+   "title": "表二：Banks 與輝達在晶片出口法案上的來回（從 GAIN AI Act 到 AI OVERWATCH Act；標題層級的時間線）",
+   "columns": [
+    "日期",
+    "事件",
+    "說明",
+    "來源與備註"
+   ],
+   "rows": [
+    [
+     "2025 年秋",
+     "Banks 提出 GAIN AI Act（官網新聞稿標 2025/11/6，兩黨共同提案頁面標 2025/11/7），並被納入參院 FY2026 NDAA",
+     "核心是出口許可前須先證明美國客戶有『優先承購權』（right of first refusal）；共同提案人含 Warren、Cotton、Schumer、McCormick、Coons",
+     "Banks 官網、參議院銀行委員會頁面、Daily Caller（搜尋摘要）；日期在來源之間不完全一致"
+    ],
+    [
+     "2025 年底",
+     "FY2026 NDAA 最終通過，GAIN AI 未進（Bloomberg Law 標題）；12/3 Warren 批評黃仁勳在國會山莊的閉門會議、要求政府不要放行 H200 對中銷售",
+     "Banks 稱法案被拿掉是輝達遊說的結果",
+     "Bloomberg Law、參議院銀行委員會少數黨頁面（僅標題）"
+    ],
+    [
+     "2026/3/24",
+     "Banks 與 Warren 致函商務部長，要求暫停或重新考慮輝達出口許可（Supermicro 晶片轉運起訴案之後）",
+     "兩黨在輝達出口問題上合作",
+     "參議院銀行委員會頁面（搜尋結果標題）"
+    ],
+    [
+     "2026/5/4",
+     "Banks 與 Warren 在參院提出 AI OVERWATCH Act",
+     "據搜尋摘要，目標是禁止輝達等晶片商向中國等對手國銷售 Blackwell 等級晶片至少 18 個月",
+     "參議院銀行委員會少數黨頁面標題；18 個月是搜尋摘要"
+    ],
+    [
+     "2026/6",
+     "黃仁勳婉拒 Warren 的 6/11 聽證邀請，改邀委員會參觀總部",
+     "—",
+     "Warren 聲明（標題）"
+    ],
+    [
+     "2026/11～12",
+     "三項出口管制法案（AI OVERWATCH、Chip Security、MATCH）併入參院 NDAA 管理者修正案（據報、尚未採納）",
+     "輝達的遊說揭露列有 Chip Security Act、AI OVERWATCH Act、Remote Access Security Act 與 FY2027 NDAA",
+     "庫內《供需事件：黃仁勳應立即辭職 不然董事會就該開除他》；遊說揭露議題來自搜尋摘要"
+    ],
+    [
+     "2026/12/3",
+     "黃仁勳在參院銀行委員會公開聽證；Banks 追問 500 萬美元遊說",
+     "黃仁勳答不知道細節",
+     "Banks 官網、Yahoo、Business Standard（標題）"
+    ]
+   ],
+   "note": "輝達在 2025 年擋下 GAIN AI（據 Banks 與媒體說法），2026 年同一批議員改推 AI OVERWATCH 與其他兩項；12/3 的追問把『遊說』與『聽證證詞可信度』連在一起。"
+  },
+  {
+   "title": "表三：輝達聯邦遊說揭露（OpenSecrets 資料經 Dow Jones、Bloomberg Law 摘要；來源之間數字可能不完全一致）",
+   "columns": [
+    "項目",
+    "數字",
+    "對照與算術",
+    "來源與備註"
+   ],
+   "rows": [
+    [
+     "2025 年",
+     "揭露至少 497 萬美元；遊說人數 31 位（2024 年 7 位）",
+     "Banks 說的『500 萬美元』與它只差 0.03 百萬美元（算術）",
+     "搜尋摘要（Dow Jones、Bloomberg Law）；FourWeekMBA 標題"
+    ],
+    [
+     "2026 年前三季",
+     "469 萬美元；遊說人數 34 位；Q3 揭露 215 萬美元，創單季紀錄",
+     "與 500 萬美元差 0.31 百萬美元；2025 全年＋2026 前三季＝966 萬美元（4.97＋4.69），與 FourWeekMBA 標題『7 季 966 萬美元』對上",
+     "Bloomberg Government、Crypto Briefing（標題與搜尋摘要）"
+    ],
+    [
+     "2026 年揭露的議題",
+     "Chip Security Act、AI OVERWATCH Act、Remote Access Security Act、FY2027 NDAA",
+     "和 12/3 聽證的主題（出口管制）與 NDAA 三法案重疊",
+     "搜尋摘要"
+    ]
+   ],
+   "note": "數字量級支持 Banks 的『約 500 萬美元』，但這是輝達一整年對所有議題的聯邦遊說揭露額；沒有按法案拆分，不能說『500 萬美元專門反對他的法案』。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（政策與治理事件，不適用於產能）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "輝達（NVIDIA）",
+     "出口許可、客戶盡職調查與立法風險（NDAA 三法案）",
+     "不適用",
+     "不適用",
+     "不適用",
+     "遊說與立法的來回；聽證證詞可信度；逐字稿沒讀到",
+     "媒體報導；議員官網"
+    ],
+    [
+     "台灣 AI 伺服器代工鏈（鴻海、廣達、緯創、緯穎）與台積電",
+     "出口審查與晶片位置驗證的執行層（若法案通過）",
+     "沒查到",
+     "沒查到",
+     "沒查到",
+     "沒有台廠被點名；沒有訂單變動證據",
+     "推論"
+    ]
+   ],
+   "note": "這不是供給缺口事件；遊說金額與聽證措辭都不改變產能，影響只在『法案是否通過』的機率與時間。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2025 年秋：GAIN AI Act",
+   "composition": "Banks 提出（官網標 2025/11/6），兩黨共同提案（標 2025/11/7）；核心是美國客戶優先承購權；被納入參院 FY2026 NDAA",
+   "spec": "共同提案人含 Warren、Cotton、Schumer、McCormick、Coons",
+   "application": "輝達反對、白宮也反對"
+  },
+  {
+   "name": "2025 年底：FY2026 NDAA 最終通過",
+   "composition": "GAIN AI 未進最終條文（Bloomberg Law 標題：輝達遊說勝利）；12/3 Warren 批評黃仁勳在國會山莊的閉門會議",
+   "spec": "因果有爭議",
+   "application": "Banks 稱是輝達遊說的結果"
+  },
+  {
+   "name": "2026/3～5：Banks 與 Warren 轉向",
+   "composition": "3/24 致函商務部長要求重新考慮輝達出口許可；5/4 提出 AI OVERWATCH Act",
+   "spec": "至少 18 個月禁售 Blackwell 等級晶片（搜尋摘要）",
+   "application": "兩黨合作"
+  },
+  {
+   "name": "2026/6：婉拒聽證",
+   "composition": "黃仁勳婉拒 Warren 邀請的 6/11 聽證，改邀參觀總部",
+   "spec": "—",
+   "application": "—"
+  },
+  {
+   "name": "2026/12/3：Banks 追問",
+   "composition": "公開聽證上問『為什麼花 500 萬美元遊說反對我的法案』，黃仁勳答不知道細節",
+   "spec": "輝達遊說揭露：2025 至少 497 萬、2026 前三季 469 萬美元",
+   "application": "遊說揭露列有三項 NDAA 法案"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "一行鏈：輝達的遊說與聽證證詞 → 議員的法案（GAIN AI → AI OVERWATCH、Chip Security、MATCH）→ NDAA 12 月兩院談判 → 出口許可、位置驗證與設備管制 → 輝達對中銷售與伺服器出貨流程 → 台灣 AI 伺服器鏈",
+    "瓶頸在 12 月 NDAA 談判：遊說與聽證本身不改變產能，影響只在法案是否保留與條文強度（推論）",
+    "政治端：Banks（共和黨）與 Warren（民主黨）合作；立法端：2025 年 GAIN AI 未進最終 NDAA、2026 年三法案併入管理者修正案（據報、尚未採納）；市場端：沒有訂單變動"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "法案與辭職呼籲：庫內《供需事件：黃仁勳應立即辭職 不然董事會就該開除他》；證詞與聽證：庫內《供需事件：6個問題看懂3個半小時攻防》《供需事件：誰在說謊？輝達法務長與黃仁勳證詞相互矛盾》；政治線：庫內《供需事件：川普持有數千萬美元輝達股票！黃仁勳聽證會稱「我不》",
+    "出口管制背景：庫內《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》《供需事件：對中國晶片出口限制共識升溫》《供需事件：《國際產業》美半導體禁令2.0版加速中美脫鉤》",
+    "輝達遊說揭露：2026 年議題含 Chip Security Act、AI OVERWATCH Act、Remote Access Security Act、FY2027 NDAA（搜尋摘要）"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：本事件沒有供需缺口；是遊說、立法與出口審查的政治與治理事件，傳導是風險溢價、審查時間與合規成本（推論）",
+    "慣性：把 500 萬美元當專款、把遊說當 GAIN AI 被拿掉的唯一原因、把不知道細節當說謊、把個人解讀當事實、把官網新聞稿當逐字稿、把聽證交鋒當供需訊號",
+    "痛點與解法：聽證措辭（逐字稿）、法案去留（12 月 NDAA 文本）、遊說按法案金額（LD-2 申報不拆金額，看 2027 年 1 月 Q4 申報）",
+    "限制：只有標題與搜尋摘要；逐字稿與官網新聞稿全文沒讀到"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "輝達：遊說與證詞可信度被放大檢視，風險溢價仍在；若三法案保留，對中銷售要經國會審查與位置驗證（受傷，推論）",
+    "Banks、Warren 等法案推動者：政治聲量上升；法案是否通過看 12 月談判",
+    "台灣 AI 伺服器鏈：中性；條件式風險是位置驗證與出口審查拉長出貨流程（推論）"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "聽證逐字稿與影片：Banks 的原話與黃仁勳的完整答覆；輝達發言人的回應",
+    "輝達 Q4 遊說申報（2027 年 1 月）與 GAIN AI、三法案的分別揭露",
+    "12 月 NDAA 兩院談判文本與白宮立場；『川普批評華倫』的原始報導"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：12/3 聽證上 Banks 問黃仁勳為什麼花 500 萬美元遊說反對他的法案、黃仁勳答不知道細節（Banks 官網新聞稿標題、Yahoo、Business Standard 等多家報導）；Banks 與 Warren 2025 年推 GAIN AI、2026 年改推 AI OVERWATCH 等三項 NDAA 法案。",
+  "要分開：500 萬美元是 Banks 的數字，對得上輝達一整年的聯邦遊說揭露額（2025 年至少 497 萬美元、2026 前三季 469 萬美元，兩期合計 966 萬美元），但沒有按法案拆分；『輝達遊說讓 GAIN AI 被拿掉』因果有爭議（白宮也反對）；『選擇性知道與不知道』是發文者推論；『川普批評華倫』沒查到。",
+  "這是政治與治理事件，不是供需缺口：沒有訂單被取消的證據，台廠沒有被點名，一律標中性。要補：聽證逐字稿、輝達 Q4 遊說申報、12 月 NDAA 談判結果、輝達發言人的回應。"
+ ],
+ "sources": [
+  {
+   "title": "Threads @ljpppipe719：黃仁勳 12/3 參院聽證的法律人解讀（2026-12-04，原文被截斷）",
+   "url": "https://www.threads.com/@ljpppipe719/post/DghLTqflpVk"
+  },
+  {
+   "title": "Threads @ljpppipe719 回覆：『問題不在金額大小，而在是什麼法案』（2026-12-05）",
+   "url": "https://www.threads.com/@ljpppipe719/post/DgiPrjuI0Us"
+  },
+  {
+   "title": "Threads @ljpppipe719 回覆：『Banks 問的不是遊說的細節，而是為什麼』（2026-12-05）",
+   "url": "https://www.threads.com/@ljpppipe719/post/DgjAx5lI4Ka"
+  },
+  {
+   "title": "Sen. Banks Presses NVIDIA CEO Jensen Huang at Senate Banking Committee Hearing on AI Export Controls（Banks 參議員官網新聞稿；僅標題與搜尋摘要，立場鮮明）",
+   "url": "https://www.banks.senate.gov/news/press-releases/sen-banks-presses-nvidia-ceo-jensen-huang-at-senate-banking-committee-hearing-on-ai-export-controls/"
+  },
+  {
+   "title": "U.S. Sen. Jim Banks grills Nvidia CEO as Congress turns on chipmaker（Yahoo 新聞；僅標題與搜尋摘要）",
+   "url": "https://www.yahoo.com/news/politics/articles/u-sen-jim-banks-grills-200019577.html"
+  },
+  {
+   "title": "US Congress moves closer to tougher curbs on Nvidia, chip sales to China（Business Standard，2026-12-04；僅標題與搜尋摘要）",
+   "url": "https://www.business-standard.com/world-news/us-congress-moves-closer-to-tougher-curbs-on-nvidia-chip-sales-to-china-126120400074_1.html"
+  },
+  {
+   "title": "Jim Banks blames Jensen Huang’s ‘recklessness’ for China acquiring chips（Washington Examiner；僅標題與搜尋摘要）",
+   "url": "https://www.washingtonexaminer.com/news/senate/4821975/jim-banks-blames-jensen-huang-recklessness-chips-china/"
+  },
+  {
+   "title": "Protecting America’s AI Advantage: Oversight of U.S. Export Controls（參議院銀行委員會聽證頁；僅標題與搜尋摘要：黃仁勳為唯一證人）",
+   "url": "https://www.banking.senate.gov/hearings/protecting-americas-ai-advantage-oversight-of-us-export-controls"
+  },
+  {
+   "title": "Senator Banks Introduces GAIN AI Act（Banks 官網新聞稿，2025-11-06；僅標題與搜尋摘要）",
+   "url": "https://www.banks.senate.gov/news/press-releases/senator-banks-introduces-gain-ai-act/"
+  },
+  {
+   "title": "Banks, Warren, Cotton, Schumer, McCormick, Coons Introduce Landmark Bipartisan GAIN AI Act（參議院銀行委員會少數黨頁面，2025-11-07；僅標題）",
+   "url": "https://www.banking.senate.gov/newsroom/minority/banks-warren-cotton-schumer-mccormick-coons-introduce-landmark-bipartisan-gain-ai-act-to-maintain-us-position-as-worlds-leader-in-critical-artificial-intelligence-chips"
+  },
+  {
+   "title": "Statement by Senator Elizabeth Warren on Senate Passage of Landmark Bipartisan GAIN AI Act（參議院銀行委員會少數黨頁面；僅標題）",
+   "url": "https://www.banking.senate.gov/newsroom/minority/statement-by-senator-elizabeth-warren-on-senate-passage-of-landmark-bipartisan-gain-ai-act"
+  },
+  {
+   "title": "EXCLUSIVE: Sen. Banks ‘Very Suspicious’ Of Nvidia Opposition To Bill Restricting Chip Sales To China（Daily Caller，AOL 轉載；僅標題與搜尋摘要：該法案 10 月被參院納入 FY2026 NDAA、輝達發言人稱會限制全球競爭）",
+   "url": "https://www.aol.com/articles/exclusive-sen-banks-very-suspicious-153608232.html"
+  },
+  {
+   "title": "Nvidia Scores Lobbying Win as Congress Rejects Chip Export Bill（Bloomberg Law；僅標題）",
+   "url": "https://news.bloomberglaw.com/ip-law/nvidia-scores-lobbying-win-as-congress-rejects-chip-export-bill"
+  },
+  {
+   "title": "Banks, Warren Introduce AI OVERWATCH Act（參議院銀行委員會少數黨頁面，2026-05-04；僅標題）",
+   "url": "https://www.banking.senate.gov/newsroom/minority/banks-warren-introduce-ai-overwatch-act"
+  },
+  {
+   "title": "Nvidia Boosts Federal Lobbying Cash in Q3 While AI Debates Surge（Bloomberg Government；僅標題與搜尋摘要）",
+   "url": "https://news.bgov.com/bloomberg-government-news/nvidia-boosts-federal-lobbying-cash-in-q3-while-ai-debates-surge"
+  },
+  {
+   "title": "Nvidia spends a record nearly $2.2 million on federal lobbying in Q3（Crypto Briefing；僅標題與搜尋摘要：Q3 揭露 215 萬美元）",
+   "url": "https://cryptobriefing.com/nvidia-record-federal-lobbying-q3/"
+  },
+  {
+   "title": "Nvidia’s Own Lobbying Hit $9.66M in 7 Quarters, Filings Show（FourWeekMBA；聚合網站，僅標題，用來交叉核對總額）",
+   "url": "https://fourweekmba.com/ai-nvidias-own-lobbying-hit-9-66m-in-7-quarters-filings-show/"
+  },
+  {
+   "title": "Warren Criticizes Nvidia CEO’s Closed-Door Meeting on Capitol Hill, Presses Administration Not to Greenlight Sale of H200 AI Chips to China（參議院銀行委員會少數黨頁面，2025-12-03；僅標題）",
+   "url": "https://www.banking.senate.gov/newsroom/minority/warren-criticizes-nvidia-ceos-closed-door-meeting-on-capitol-hill-presses-administration-not-to-greenlight-sale-of-h200-ai-chips-to-china"
+  },
+  {
+   "title": "Warren Statement on Nvidia President and CEO Jensen Huang’s Declination to Testify at Upcoming Committee Hearing（參議院銀行委員會少數黨頁面，2026-06-08；僅標題）",
+   "url": "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-nvidia-president-and-ceo-jensen-huangs-declination-to-testify-at-upcoming-committee-hearing-on-ai-and-the-american-dream"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "遊說與立法層：輝達 vs. GAIN AI Act、AI OVERWATCH Act、Chip Security Act、MATCH Act——瓶頸在 12 月 NDAA 兩院談判",
+   "description": "Banks 與 Warren 等兩黨議員 2025 年推 GAIN AI（優先承購權）、2026 年推 AI OVERWATCH 等三項法案；輝達 2025 年至少揭露 497 萬美元遊說、2026 前三季 469 萬美元，遊說人數 7→31→34 位；2026 年揭露議題含三項法案與 FY2027 NDAA。",
+   "global_players": [
+    "NVIDIA",
+    "參議院銀行委員會",
+    "白宮"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "聽證與證詞層：12/3 參議院銀行委員會（Banks 追問、黃仁勳答不知道細節）",
+   "description": "Banks 問『為什麼花 500 萬美元遊說反對我那個正是要做你現在所說的事的法案』，黃仁勳說不知道細節、不記得那句話、不知道 GAIN AI 的細節；逐字稿未讀到；證詞可信度是兩黨共同的問題（庫內）。",
+   "global_players": [
+    "參議院銀行委員會"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "台灣供應鏈（間接）：AI 伺服器代工與先進製程",
+   "description": "沒有台廠被點名、沒有訂單變動的證據；若出口管制法案通過，位置驗證與出口審查可能拉長出貨流程（推論）。",
+   "global_players": [],
+   "tw_stocks": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "輝達先進製程供應商；間接風險",
+     "impact": "中性"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器與整機櫃代工；出口審查執行層（推論）",
+     "impact": "中性"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "同上",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "同上",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "同上",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}
