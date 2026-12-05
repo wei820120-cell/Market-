@@ -1,52 +1,6 @@
 {
  "pending": [
   {
-   "topic": "仁寶（2324）題材與產業",
-   "status": "混合",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：仁寶 AI 伺服器占營收 2026 Q3 突破 10%、Q3 毛利率 4.36%、前 10 月營收 7,695 億元（年增 22.4%，與 2025 年數字三篇互相對得上）",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [
-    {
-     "code": "2324",
-     "name": "仁寶",
-     "fut": true
-    },
-    {
-     "code": "2357",
-     "name": "華碩",
-     "fut": true
-    }
-   ],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "3231",
-     "name": "緯創",
-     "fut": true
-    },
-    {
-     "code": "2317",
-     "name": "鴻海",
-     "fut": true
-    },
-    {
-     "code": "2382",
-     "name": "廣達",
-     "fut": true
-    },
-    {
-     "code": "6669",
-     "name": "緯穎",
-     "fut": true
-    }
-   ],
-   "more_flat": 2,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-05-仁寶（2324）題材與產業.md",
-   "added": "2026-12-05T13:15:32+08:00"
-  },
-  {
    "topic": "供需事件：台積電亞利桑那第五期動土：魏哲家稱沒有多餘產能可分配、設備商交機跟不上",
    "status": "混合",
    "horizon": "中期（3-12個月）",
@@ -136,6 +90,98 @@
    "more_flat": 1,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-05-供需事件：黃仁勳應立即辭職-不然董事會就該開除他.md",
    "added": "2026-12-05T13:15:35+08:00"
+  },
+  {
+   "topic": "仁寶（2324）題材與產業",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：仁寶 AI 伺服器占營收 2026 Q3 突破 10%、Q3 毛利率 4.36%、前 10 月營收 7,695 億元（年增 22.4%，與 2025 年數字三篇互相對得上）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "fut": true
+    },
+    {
+     "code": "2357",
+     "name": "華碩",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    }
+   ],
+   "more_flat": 2,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-05-仁寶（2324）題材與產業.md",
+   "added": "2026-12-05T14:01:37+08:00"
+  },
+  {
+   "topic": "供需事件：NVIDIA財務長Kress瑞銀大會：客戶出貨前要認證資料中心、成長75%不變；12/4未如期提交10-Q",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：12/1 Kress 在瑞銀大會說業界從 KYC 轉向 Know Your Data Center、客戶出貨前要認證、輝達在等",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "fut": true
+    },
+    {
+     "code": "2357",
+     "name": "華碩",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-05-供需事件：NVIDIA財務長Kress瑞銀大會：客戶出貨前要認證資料中心、成長7.md",
+   "added": "2026-12-05T14:01:37+08:00"
   }
  ],
  "cursor": "2026-12-05T12:10+08:00",
