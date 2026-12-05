@@ -1,0 +1,426 @@
+{
+  "topic": "供需事件：亞馬遜向藍色起源追加120次新格倫發射、Leo發射運能與2029年起部署",
+  "one_line": "貼文的核心事實屬實：12/3 Amazon 與 Blue Origin 宣布追加 120 次新格倫發射，2029 年起，50 發用 7x2、70 發用尚未首飛的 9x4，Amazon 是 9x4 首位客戶（Blue Origin 官網標題與 WESH、Quartz、Space.com 等多家報導；協議據報含 9x4 新發射台、擴產與運輸回收船；新單使 Amazon 已簽發射運能增加一倍以上，新格倫已簽 24＋120＝144 次）。貼文加的幾項沒查到：『合約超過 100 億美元』沒有任何金額、9x4 規格、『2029 年起部署 5000 顆以上寬頻與手機直連衛星』（搜尋摘要沒看到 D2D；5,105 顆是 Amazon 另向 FCC 追加申請的 D2D 衛星數，可能被連在一起，推論）。背景：Amazon Leo 在軌約 400 顆、第一代需 3,236 顆、計畫 7,700 多顆，發射運能是瓶頸；新格倫 5/28 爆炸、Vulcan 11/15 失敗毀損 40 顆衛星、Blue Origin 目標 1 月復飛、9x4 未首飛。台股：昇達科、華通是庫內低軌衛星受惠名單（法人推論），但這是 2029 年起的長期運能、不是新訂單，沒有台廠被確認為次世代星座供應商。事件與題材，不是供需缺口；全是標題與搜尋摘要。",
+  "status": "混合",
+  "horizon": "長期（1年以上）",
+  "layers": [
+    {
+      "layer": "發射端：Blue Origin、ULA、Arianespace、SpaceX——瓶頸在發射運能與 9x4 能不能飛",
+      "description": "Amazon 追加 120 次新格倫（50 發 7x2、70 發 9x4，2029 年起），新格倫已簽 24＋120＝144 次；新格倫 5/28 爆炸、1 月復飛目標，9x4 未首飛；Vulcan 11/15 失敗毀損 40 顆衛星；Ariane 6、Falcon 9 補位。",
+      "global_players": [
+        "Blue Origin",
+        "Amazon Leo",
+        "ULA",
+        "Arianespace",
+        "SpaceX"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "星座與服務層：Amazon Leo 寬頻與 D2D",
+      "description": "在軌約 400 顆（發射前）、第一代需 3,236 顆、計畫 7,700 多顆；D2D 另向 FCC 申請 5,105 顆（2028 年起）、4/14 宣布收購 Globalstar（116 億美元，D2D 系統預計 2028 年推出）；商業服務今年稍晚開始。",
+      "global_players": [
+        "Amazon",
+        "Globalstar"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "衛星零組件與用戶端設備（台灣題材層，證據等級不一）",
+      "description": "昇達科（微波與毫米波高頻元件，已打入 SpaceX 與 Amazon Kuiper 供應鏈、在手訂單約 18 億元）、華通（低軌衛星板、泰國新廠）有庫內與法說數字；啟碁、台光電、穩懋只有法人名單與產業說法。沒有任何台廠被確認為次世代星座供應商。",
+      "global_players": [],
+      "tw_stocks": [
+        {
+          "code": "3491",
+          "name": "昇達科",
+          "role": "微波與毫米波高頻元件；SpaceX 與 Amazon 供應鏈（庫內與搜尋摘要）",
+          "impact": "受惠"
+        },
+        {
+          "code": "2313",
+          "name": "華通",
+          "role": "低軌衛星板龍頭；泰國新廠（庫內與搜尋摘要）",
+          "impact": "受惠"
+        },
+        {
+          "code": "6285",
+          "name": "啟碁",
+          "role": "SpaceX 用戶端設備；Amazon 供應未確認（庫內）",
+          "impact": "中性"
+        },
+        {
+          "code": "2383",
+          "name": "台光電",
+          "role": "高頻板材；12/4 漲停原因是 11 月營收（系統日報）",
+          "impact": "中性"
+        },
+        {
+          "code": "3105",
+          "name": "穩懋",
+          "role": "GaAs 射頻；只在法人名單",
+          "impact": "中性"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "亞馬遜",
+    "Amazon Leo",
+    "藍色起源",
+    "Blue Origin",
+    "新格倫",
+    "New Glenn",
+    "9x4",
+    "120 次發射",
+    "低軌衛星",
+    "昇達科",
+    "華通",
+    "Threads"
+  ],
+  "catalysts": [
+    "Blue Origin 與 Amazon 新聞稿全文：金額、9x4 規格、新發射台、是否含 D2D 衛星",
+    "新格倫 1 月復飛與 9x4 首飛時程；ULA 對 Vulcan 失敗的調查結論與 Amazon 後續任務",
+    "台廠 11 月營收（12/10 前）與 Q4 法說：昇達科、華通的低軌衛星占比與客戶說明",
+    "FCC 對 Amazon 追加 5,105 顆 D2D 衛星申請的進度與 Globalstar 交易完成時程（2027）",
+    "Starlink 的 Starship V3 部署頻率（競爭對照，庫內《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》）"
+  ],
+  "risks": [
+    "全是標題與搜尋摘要；Blue Origin 與 Amazon 新聞稿全文沒讀到；標準搜尋第一次找不到，延伸搜尋才找到",
+    "金額、9x4 規格、5000 顆與 D2D 是貼文自己加的，沒有來源；『史上最大』未核對",
+    "新格倫近況的摘要互相矛盾（5/28 爆炸、AST SpaceMobile 異常、1 月復飛）；24 次確定發射來自 Amazon 說法與次級整理（另有摘要寫 27 次）",
+    "70 次押在尚未首飛的 9x4；Vulcan 與新格倫雙雙受挫，時程可能後延",
+    "台廠受惠是法人推論，沒有新訂單；120 次是 2029 年起的長期運能"
+  ],
+  "spec_tables": [
+    {
+      "title": "表一：貼文說法逐項對照（貼文是轉發的整理文；以下全部出自標題與搜尋摘要）",
+      "columns": [
+        "貼文說法",
+        "找到的證據",
+        "沒找到的",
+        "判斷"
+      ],
+      "rows": [
+        [
+          "12/3 晚間亞馬遜與藍色起源宣布追加 120 次新格倫發射、從 2029 年起",
+          "Blue Origin 官網新聞標題《Amazon Leo Secures 120 Incremental New Glenn Launches Beginning in 2029》；WESH、Quartz、Space.com 等多家報導，日期 12/3",
+          "新聞稿全文沒讀到",
+          "屬實（官方標題與多家報導）"
+        ],
+        [
+          "『人類商業航太史上規模最大的火箭發射訂單』",
+          "媒體稱 megadeal；Quartz 稱新單使 Amazon 已簽發射運能增加一倍以上（已知 72 次→192 次，約 2.67 倍，算術未含 Ariane 6 等）",
+          "『史上最大』沒有獨立比較",
+          "規模大屬實；『史上最大』未核對"
+        ],
+        [
+          "『業界估算合約總價值超過 100 億美元』",
+          "搜尋摘要沒有任何金額",
+          "貼文自己說是業界估算，沒有來源",
+          "未證實"
+        ],
+        [
+          "50 發用 7x2、70 發用 9x4；Amazon 是 9x4 的首位客戶",
+          "Quartz、Hardware Busters 摘要：50＋70＝120；Amazon 是 9x4 首位客戶",
+          "—",
+          "屬實（多家報導）"
+        ],
+        [
+          "9x4『推力 640 萬磅、8.7 公尺整流罩、酬載比 7x2 增加 70%、單次運送相當 70 多顆第一代衛星』",
+          "本輪搜尋摘要沒有這些規格",
+          "沒有官方規格頁；9x4 尚未首飛",
+          "未證實（規格要看 Blue Origin 官網）"
+        ],
+        [
+          "『2029 年起部署超過 5000 顆新一代 Amazon Leo 寬頻衛星與手機直連衛星』",
+          "『2029 年起』對得上標題；背景：Amazon 另向 FCC 追加申請 5,105 顆 D2D 衛星（預計 2028 年起發射）、4/14 宣布以 116 億美元收購 Globalstar",
+          "沒有任何來源把這 120 次發射和『5000 顆』或『D2D』連起來（搜尋摘要明說沒看到 D2D）",
+          "未證實；『5000』可能是把 5,105 顆的申請數字連在一起（推論）"
+        ],
+        [
+          "新單含新發射台、擴產與更多運輸與回收船",
+          "搜尋摘要稱 Amazon 說明協議涵蓋 Cape Canaveral 的 9x4 新發射台、擴大產能與運輸、回收船",
+          "Blue Origin 全文沒讀到",
+          "有出處（搜尋摘要）"
+        ]
+      ],
+      "note": "核心事實（Amazon 追加 120 次、2029 年起、50＋70、首位 9x4 客戶）屬實；金額、9x4 規格、『5000 顆』與『D2D』是貼文自己加的，沒有查到。"
+    },
+    {
+      "title": "表二：發射運能與 Amazon Leo 進度（搜尋摘要；日期以來源標示為準）",
+      "columns": [
+        "日期",
+        "事件",
+        "數字或對照",
+        "來源與備註"
+      ],
+      "rows": [
+        [
+          "2026/5/28",
+          "新格倫在 Cape Canaveral 靜態點火測試時爆炸，原定載 48 顆 Leo 衛星的任務延期",
+          "Amazon 稱衛星未與火箭結合",
+          "Euronews 等（搜尋摘要）；另有摘要提到 AST SpaceMobile 衛星入軌異常與 FAA 接受調查，時間線互相矛盾"
+        ],
+        [
+          "2026/7/3",
+          "Amazon Leo 在軌 390 多顆，今年稍晚開始商業服務；計畫 7,700 多顆，發射節奏受火箭運能限制",
+          "第一代系統需 3,236 顆",
+          "Euronews（搜尋摘要）"
+        ],
+        [
+          "2026/11/15",
+          "ULA Vulcan 在 Amazon 第一次 Vulcan 任務（LV-01）起飛約 10 分鐘後失敗，40 顆 Leo 衛星損失",
+          "發射前在軌約 400 顆；Amazon 共買 38 次 Vulcan 發射",
+          "DatacenterDynamics、The Next Web（搜尋摘要）"
+        ],
+        [
+          "2026/12/3",
+          "Amazon 與 Blue Origin 宣布追加 120 次新格倫發射（50 發 7x2、70 發 9x4），2029 年起",
+          "新格倫已簽 24＋120＝144 次；已知合約（新格倫 24、Vulcan 38、Falcon 9 追加 10）72→192 次，約 2.67 倍",
+          "Blue Origin 標題、Quartz（搜尋摘要）；24 次是 Amazon 說法"
+        ],
+        [
+          "2026 年 12 月～2027",
+          "Blue Origin 目標 1 月回歸飛行；9x4 仍未首飛",
+          "Amazon 把 70 次押在尚未飛過的型號",
+          "Space.com、Hardware Busters（搜尋摘要）"
+        ]
+      ],
+      "note": "這筆大單解的是『發射端』的瓶頸：庫內《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》引 Amazon 的說法是衛星生產速度遠超過發射速度；但兌現要等 2029 年後，近期 12 個月仍受 Vulcan 事故與新格倫復飛影響。"
+    },
+    {
+      "title": "表三：台灣供應鏈的對應（庫內與搜尋摘要；沒有任何台廠被確認為次世代星座供應商）",
+      "columns": [
+        "公司",
+        "與 Amazon Leo 的關係",
+        "證據",
+        "影響標記"
+      ],
+      "rows": [
+        [
+          "昇達科（3491）",
+          "微波與毫米波高頻元件；有報導稱已打入 SpaceX 與 Amazon Kuiper 供應鏈；法說稱 2026 年低軌衛星營收預期成長約 150%、在手訂單約 18 億元",
+          "搜尋摘要（聯合新聞網）與庫內《昇達科（3491）題材與產業》；沒有 Amazon 新單的金額",
+          "受惠（長期，推論）"
+        ],
+        [
+          "華通（2313）",
+          "低軌衛星板龍頭，泰國新廠已進入全製程生產（搜尋摘要）",
+          "庫內《華通（2313）題材與產業》；客戶占比沒有 Amazon 專項數字",
+          "受惠（長期，推論）"
+        ],
+        [
+          "啟碁（6285）",
+          "SpaceX 用戶端設備供應商（庫內）；Amazon 用戶端天線的台廠供應沒有確認",
+          "庫內《啟碁（6285）題材與產業》",
+          "中性"
+        ],
+        [
+          "台光電（2383）",
+          "高頻板材；12/4 漲停的原因是 11 月營收 265 億元創新高、年增 226%（系統日報），不是本事件",
+          "系統日報、庫內《台光電（2383）題材與產業》",
+          "中性"
+        ],
+        [
+          "穩懋（3105）",
+          "GaAs 射頻；只在法人受惠名單，沒有 Amazon 訂單細節",
+          "搜尋摘要",
+          "中性"
+        ]
+      ],
+      "note": "法人的『受惠名單』是市場推論，不是個別訂單；120 次發射是 2029 年起的長期運能，不是 2026～2027 年的訂單。"
+    },
+    {
+      "title": "表四：擴產與稼動檢核（發射與衛星：卡的是發射能力與復飛，不是零件）",
+      "columns": [
+        "公司",
+        "瓶頸環節",
+        "現況稼動",
+        "擴產與資本支出",
+        "投產或放量時點",
+        "主要限制",
+        "證據等級"
+      ],
+      "rows": [
+        [
+          "Blue Origin（新格倫）",
+          "發射能力：9x4 尚未首飛、發射台 5 月爆炸受損",
+          "目標 1 月回歸飛行；今年原計畫飛 8～12 次（CEO 先前說法）",
+          "協議涵蓋 Cape Canaveral 的 9x4 新發射台、擴產、更多運輸與回收船（Amazon 說法）",
+          "追加的 120 次從 2029 年起",
+          "9x4 未飛、70 次集中在單一未驗證型號",
+          "公司說法（搜尋摘要）"
+        ],
+        [
+          "ULA（Vulcan）",
+          "11/15 失敗，調查結果與復飛日期沒查到",
+          "停飛",
+          "Amazon 共買 38 次",
+          "沒查到",
+          "調查可能使 Vulcan 數月無法使用（搜尋摘要）",
+          "媒體報導"
+        ],
+        [
+          "Arianespace、SpaceX",
+          "替代發射",
+          "Ariane 6 下一次 36 顆（11/23 最早）；Amazon 另追加 10 次 Falcon 9",
+          "沒查到",
+          "近期",
+          "發射次數有限",
+          "媒體報導與 Amazon 說法（搜尋摘要）"
+        ],
+        [
+          "台灣衛星零組件（昇達科、華通等）",
+          "衛星量產與零組件",
+          "沒查到",
+          "沒查到",
+          "2029 年後的新一代星座",
+          "沒有新單證據；發射端才是 Amazon 自己說的瓶頸",
+          "法人與媒體推論"
+        ]
+      ],
+      "note": "『稼動滿載卻沒擴廠』不適用；該檢查的是『把 70 次押在尚未飛過的 9x4』與『Vulcan、新格倫雙雙受挫』：兌現的時間點在 2029 年之後。"
+    }
+  ],
+  "evolution": [
+    {
+      "name": "2026/5/28：新格倫靜態點火爆炸",
+      "composition": "原定載 48 顆 Leo 衛星的任務延期；發射台受損",
+      "spec": "衛星未與火箭結合",
+      "application": "Blue Origin 目標 1 月復飛"
+    },
+    {
+      "name": "2026/7/3：Leo 進度",
+      "composition": "在軌 390 多顆；今年稍晚開始商業服務；計畫 7,700 多顆",
+      "spec": "第一代需 3,236 顆",
+      "application": "發射運能受限"
+    },
+    {
+      "name": "2026/11/15：Vulcan 失敗",
+      "composition": "LV-01 起飛約 10 分鐘後失敗，40 顆 Leo 衛星損失；Amazon 共買 38 次 Vulcan",
+      "spec": "發射前在軌約 400 顆",
+      "application": "調查可能使 Vulcan 數月無法使用"
+    },
+    {
+      "name": "2026/12/3：追加 120 次新格倫",
+      "composition": "50 發 7x2、70 發 9x4，2029 年起；Amazon 是 9x4 首位客戶；含新發射台、擴產與運輸回收船（Amazon 說法）",
+      "spec": "新格倫已簽 24＋120＝144 次",
+      "application": "已知合約約 2.67 倍（算術，未含 Ariane 6）"
+    },
+    {
+      "name": "2026/12/5：貼文轉發",
+      "composition": "貼文加入『100 億美元』『5000 顆寬頻與手機直連衛星』等說法",
+      "spec": "沒查到來源",
+      "application": "待驗證"
+    }
+  ],
+  "concepts": [
+    {
+      "title": "產業鏈因果（垂直）",
+      "points": [
+        "一行鏈：Amazon Leo 星座規模 → 發射運能不足（Vulcan 失敗、新格倫爆炸、9x4 未首飛）→ 向 Blue Origin 預訂 2029 年起 120 次新格倫 → 衛星量產與零組件 → 台灣零組件廠",
+        "瓶頸在發射端與 9x4 能不能飛，不在零件（Amazon 說法，庫內《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》）；兌現要等 2029 年後（推論）",
+        "需求端 Leo 寬頻與 D2D（FCC 申請 5,105 顆、Globalstar 收購）；供給端 Blue Origin、ULA、Arianespace、SpaceX；台廠端昇達科、華通法人推論受惠、無新單證據"
+      ]
+    },
+    {
+      "title": "相關推進力（水平）",
+      "points": [
+        "低軌衛星題材：庫內《供需事件：低軌衛星與SpaceX事件對台股供應鏈的影響》《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》《供需事件：FCC有條件批准SpaceX部署最多100萬顆太空資料中心衛星（Threads說法求證）》；台廠個股：《昇達科（3491）題材與產業》《華通（2313）題材與產業》《啟碁（6285）題材與產業》《台光電（2383）題材與產業》",
+        "競爭：Starlink 的 Starship 與 V3；Amazon 押 9x4 是對 Starship 的回應（推論）",
+        "發射商競合：ULA、Arianespace、SpaceX 補位；Amazon 同時追加 10 次 Falcon 9"
+      ]
+    },
+    {
+      "title": "慣性、痛點與限制（思辯）",
+      "points": [
+        "供需缺口怎麼來的：Amazon 的衛星能量產，但可用發射運能少（Vulcan、新格倫雙雙受挫），所以把 2029 年後的運能一次鎖定；缺口在發射端（推論）",
+        "慣性：把貼文的 100 億美元當事實、把 5000 顆與手機直連當這筆訂單、把 120 次當近期需求、把新格倫當已驗證運能、把法人受惠名單當訂單、把大單當 Amazon 贏了 Starlink",
+        "痛點與解法：新格倫復飛與 9x4 首飛（2027 Q1 起）、Vulcan 調查結論、台廠 11 月營收與 Q4 法說",
+        "限制：只有標題與搜尋摘要；新聞稿全文、金額與規格沒讀到"
+      ]
+    },
+    {
+      "title": "誰受惠、誰受傷",
+      "points": [
+        "Blue Origin：鎖定最大客戶與 2029 年後的運能，但 70 次押在未驗證的 9x4（推論）",
+        "Amazon Leo：長期運能較確定，近期仍受 Vulcan 事故與新格倫復飛影響；SpaceX：競爭壓力上升",
+        "台灣低軌衛星零組件（昇達科、華通）：長期敘事受惠（推論），無新訂單；啟碁、台光電、穩懋中性"
+      ]
+    },
+    {
+      "title": "怎麼驗證",
+      "points": [
+        "Blue Origin 與 Amazon 新聞稿全文：金額、9x4 規格、新發射台、是否含 D2D",
+        "新格倫 1 月復飛與 9x4 首飛；ULA 對 Vulcan 失敗的調查結論",
+        "台廠 11 月營收（12/10 前）與 Q4 法說；FCC 對 5,105 顆 D2D 申請的進度與 Globalstar 交易完成時程"
+      ]
+    }
+  ],
+  "conclusion": [
+    "可確認：12/3 Amazon 與 Blue Origin 宣布追加 120 次新格倫發射（50 發 7x2、70 發 9x4，2029 年起，Amazon 是 9x4 首位客戶），有 Blue Origin 官網標題與多家報導；新格倫已簽 24＋120＝144 次，新單使已知合約約 2.67 倍。",
+    "沒查到：貼文的『合約超過 100 億美元』、9x4 規格、『2029 年起部署 5000 顆以上寬頻與手機直連衛星』；5,105 顆是 Amazon 另向 FCC 申請的 D2D 衛星數，可能被連在一起（推論）。近期發射端仍受新格倫 5/28 爆炸、Vulcan 11/15 失敗影響，9x4 尚未首飛。",
+    "對台股：昇達科、華通是庫內低軌衛星受惠名單（法人推論），但這是 2029 年起的長期運能，沒有新訂單；啟碁、台光電、穩懋標中性。建議先看 Blue Origin 與 Amazon 新聞稿全文、新格倫復飛與 9x4 首飛、台廠 11 月營收與 Q4 法說。"
+  ],
+  "sources": [
+    {
+      "title": "Threads @n__nchang 轉發貼文：亞馬遜與藍色起源簽署新格倫發射大單（2026-12-05；僅貼文前段，後文被截斷）",
+      "url": "https://www.threads.com/@n__nchang/post/DgjD2sOEhxd"
+    },
+    {
+      "title": "Amazon Leo Secures 120 Incremental New Glenn Launches Beginning in 2029（Blue Origin 官網新聞；僅標題與搜尋摘要，全文沒讀到）",
+      "url": "https://www.blueorigin.com/news/amazon-leo-secures-120-incremental-new-glenn-launches"
+    },
+    {
+      "title": "Amazon Leo orders 120 more Blue Origin launches starting in 2029（WESH；僅標題與搜尋摘要）",
+      "url": "https://www.wesh.com/article/amazon-leo-blue-origin-launches-space-coast-2029/74603363"
+    },
+    {
+      "title": "Amazon is ordering 120 Blue Origin rocket launches for Leo satellites（Quartz；僅標題與搜尋摘要：50 發 7x2、70 發 9x4、Amazon 是 9x4 首位客戶、新單使已簽發射運能增加一倍以上）",
+      "url": "https://qz.com/amazon-blue-origin-120-launches-leo-satellites-120326"
+    },
+    {
+      "title": "Rocket megadeal: Amazon buys 120 launches on Blue Origin’s powerful New Glenn（Space.com；僅標題與搜尋摘要：Blue Origin 目標 1 月回歸飛行）",
+      "url": "https://www.space.com/space-exploration/launches-spacecraft/rocket-megadeal-amazon-buys-120-launches-on-blue-origins-powerful-new-glenn"
+    },
+    {
+      "title": "Amazon Orders 120 More New Glenn Launches for Leo, and Becomes the First Customer for the Giant 9x4（Hardware Busters；僅標題與搜尋摘要：9x4 仍列為『下一個型號』、尚未飛過）",
+      "url": "https://hwbusters.com/news/amazon-orders-120-more-new-glenn-launches-for-leo-and-becomes-the-first-customer-for-the-giant-9x4/"
+    },
+    {
+      "title": "Amazon Blue Origin launch deal: 120 New Glenn launches（Neoteo；聚合網站，僅標題與搜尋摘要）",
+      "url": "https://www.neoteo.com/en/amazon-orders-120-new-glenn-launches-from-blue-origin-for-leo"
+    },
+    {
+      "title": "Amazon Leo plans to double launch rate to 20+ missions（Amazon 官網；僅標題與搜尋摘要：已將選擇權轉為 New Glenn 共 24 次確定發射、另追加 10 次 Falcon 9）",
+      "url": "https://aboutamazon.com/news/amazon-leo/amazon-leo-plans-double-launch-rate-20-missions"
+    },
+    {
+      "title": "Amazon loses 40 satellites after ULA rocket launch anomaly（DatacenterDynamics，2026-11；僅標題與搜尋摘要：Vulcan 11/15 失敗、LV-01 是 Amazon 買的 38 次 Vulcan 發射的第一次）",
+      "url": "https://www.datacenterdynamics.com/en/news/amazon-loses-40-satellites-after-ula-rocket-launch-anomaly/"
+    },
+    {
+      "title": "Vulcan rocket failure destroys Amazon Leo satellites（The Next Web，2026-11；僅標題與搜尋摘要）",
+      "url": "https://thenextweb.com/news/vulcan-rocket-failure-amazon-leo-satellites-ula"
+    },
+    {
+      "title": "Amazon set to launch Leo, its rival to SpaceX’s Starlink internet, later this year（Euronews，2026-07-03；僅標題與搜尋摘要：在軌 390 多顆、計畫 7,700 多顆、發射節奏受火箭運能限制）",
+      "url": "https://www.euronews.com/next/2026/07/03/amazon-set-to-launch-leo-its-rival-to-spacexs-starlink-internet-later-this-year"
+    },
+    {
+      "title": "Amazon to buy Globalstar for $11.6bn to expand LEO and D2D services（Yahoo Finance，2026-04-14；僅標題與搜尋摘要：D2D 系統預計 2028 年推出）",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/amazon-buy-globalstar-11-6bn-093014534.html"
+    },
+    {
+      "title": "亞馬遜擴大發射衛星 昇達科、華通、台光電等將迎來新一波訂單（聯合新聞網；僅標題與搜尋摘要：Amazon 向 FCC 追加申請 5,105 顆 D2D 衛星、預計 2028 年起發射；日期未標，法人看法）",
+      "url": "https://udn.com/news/story/7240/9656863"
+    },
+    {
+      "title": "亞馬遜部署4,500顆獲美核准 低軌衛星鏈訂單噴發（經濟日報；僅標題與搜尋摘要，日期未標）",
+      "url": "https://money.udn.com/money/story/5607/9324752"
+    }
+  ],
+  "evidence": "媒體報導",
+  "report": "# 供需事件：亞馬遜向藍色起源追加120次新格倫發射、Leo發射運能與2029年起部署——12/3 Amazon 與 Blue Origin 宣布追加 120 次新格倫發射（50 發 7x2、70 發 9x4，2029 年起，Amazon 是 9x4 首位客戶）屬實；『100 億美元』『5000 顆』『手機直連』是貼文自己加的，沒查到（2026-12-05）\n\n> 資料說明：寫於 **2026-12-05 上午（台北時間，09:52 輪）**。待檢視清單的 Threads @n__nchang 轉發貼文（12/5 09:13）是**未證實**的個人帳號轉發文，不當成事實；本檔用中文與英文搜尋摘要核對（Blue Origin 官網標題、WESH、Quartz、Space.com 等，僅標題與搜尋摘要，原文多數讀不到）。台灣個股只有庫內與搜尋摘要，沒有新訂單證據；本檔不是投資建議。\n\n## 0. 一句話\n**一句話**：貼文的**核心事實屬實**——**12/3 Amazon 與 Blue Origin 宣布追加 120 次新格倫發射，2029 年起，其中 50 發用 7x2、70 發用尚未首飛的 9x4，Amazon 是 9x4 首位客戶**（Blue Origin 官網標題《Amazon Leo Secures 120 Incremental New Glenn Launches Beginning in 2029》與多家報導；協議據報涵蓋 9x4 的新發射台、擴產與更多運輸與回收船；新單使 Amazon 已簽發射運能增加一倍以上）。**但貼文加的幾項沒查到**：『合約超過 100 億美元』（沒有任何金額）、9x4 的規格（640 萬磅推力、酬載 +70% 等）、『2029 年起部署 5000 顆以上寬頻與手機直連衛星』（搜尋摘要明說沒看到 D2D；5,105 顆是 Amazon 另向 FCC 追加申請的 D2D 衛星數，預計 2028 年起發射，貼文可能把兩件事連在一起，推論）。**為什麼買**：Amazon 在軌約 400 顆、第一代需 3,236 顆、計畫 7,700 多顆，發射運能是瓶頸（庫內《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》引 Amazon：衛星生產速度遠超過發射速度）；而 5/28 新格倫靜態點火爆炸、11/15 ULA Vulcan 失敗毀損 40 顆 Leo 衛星，Blue Origin 目標 1 月復飛，9x4 尚未飛過。**對台股**：昇達科、華通是庫內已有的低軌衛星受惠名單（法人推論），但這是 2029 年起的長期運能，不是 2026～2027 的新訂單，沒有任何台廠被確認為次世代星座供應商。**狀態：混合（核心事實有官方標題與多家報導；金額、規格、5000 顆與 D2D 未證實）。這是事件與題材，不是供需缺口：缺的是發射運能，兌現在 2029 年後。**\n\n## 1. 觸發與核對\n- **觸發**：待檢視清單 Threads @n__nchang 轉發貼文（12/5 09:13，標籤 AWS）：『2026 年 12 月 3 日晚間，亞馬遜與藍色起源宣布簽署歷史性發射大單：追加 120 次新格倫發射…業界估算超過 100 億美元…50 發 7x2、70 發 9x4…2029 年起部署超過 5000 顆新一代 Amazon Leo 寬頻與手機直連衛星』（貼文後段被截斷）。\n- **本檔核對的結果**：①『追加 120 次、2029 年起、50＋70、首位 9x4 客戶』有官方標題與多家報導（表一）；②金額、9x4 規格、5000 顆與 D2D 沒查到（表一）；③發射端的近況是 Vulcan 失敗與新格倫復飛（表二）；④台廠沒有新訂單證據（表三）。\n\n## 2. 貼文說法逐項對照\n**表一：貼文說法逐項對照（貼文是轉發的整理文；以下全部出自標題與搜尋摘要）**\n\n| 貼文說法 | 找到的證據 | 沒找到的 | 判斷 |\n|---|---|---|---|\n| 12/3 晚間亞馬遜與藍色起源宣布追加 120 次新格倫發射、從 2029 年起 | Blue Origin 官網新聞標題《Amazon Leo Secures 120 Incremental New Glenn Launches Beginning in 2029》；WESH、Quartz、Space.com 等多家報導，日期 12/3 | 新聞稿全文沒讀到 | 屬實（官方標題與多家報導） |\n| 『人類商業航太史上規模最大的火箭發射訂單』 | 媒體稱 megadeal；Quartz 稱新單使 Amazon 已簽發射運能增加一倍以上（已知 72 次→192 次，約 2.67 倍，算術未含 Ariane 6 等） | 『史上最大』沒有獨立比較 | 規模大屬實；『史上最大』未核對 |\n| 『業界估算合約總價值超過 100 億美元』 | 搜尋摘要沒有任何金額 | 貼文自己說是業界估算，沒有來源 | 未證實 |\n| 50 發用 7x2、70 發用 9x4；Amazon 是 9x4 的首位客戶 | Quartz、Hardware Busters 摘要：50＋70＝120；Amazon 是 9x4 首位客戶 | — | 屬實（多家報導） |\n| 9x4『推力 640 萬磅、8.7 公尺整流罩、酬載比 7x2 增加 70%、單次運送相當 70 多顆第一代衛星』 | 本輪搜尋摘要沒有這些規格 | 沒有官方規格頁；9x4 尚未首飛 | 未證實（規格要看 Blue Origin 官網） |\n| 『2029 年起部署超過 5000 顆新一代 Amazon Leo 寬頻衛星與手機直連衛星』 | 『2029 年起』對得上標題；背景：Amazon 另向 FCC 追加申請 5,105 顆 D2D 衛星（預計 2028 年起發射）、4/14 宣布以 116 億美元收購 Globalstar | 沒有任何來源把這 120 次發射和『5000 顆』或『D2D』連起來（搜尋摘要明說沒看到 D2D） | 未證實；『5000』可能是把 5,105 顆的申請數字連在一起（推論） |\n| 新單含新發射台、擴產與更多運輸與回收船 | 搜尋摘要稱 Amazon 說明協議涵蓋 Cape Canaveral 的 9x4 新發射台、擴大產能與運輸、回收船 | Blue Origin 全文沒讀到 | 有出處（搜尋摘要） |\n\n> 註：核心事實（Amazon 追加 120 次、2029 年起、50＋70、首位 9x4 客戶）屬實；金額、9x4 規格、『5000 顆』與『D2D』是貼文自己加的，沒有查到。\n\n## 3. 發射運能與 Amazon Leo 進度\n**表二：發射運能與 Amazon Leo 進度（搜尋摘要；日期以來源標示為準）**\n\n| 日期 | 事件 | 數字或對照 | 來源與備註 |\n|---|---|---|---|\n| 2026/5/28 | 新格倫在 Cape Canaveral 靜態點火測試時爆炸，原定載 48 顆 Leo 衛星的任務延期 | Amazon 稱衛星未與火箭結合 | Euronews 等（搜尋摘要）；另有摘要提到 AST SpaceMobile 衛星入軌異常與 FAA 接受調查，時間線互相矛盾 |\n| 2026/7/3 | Amazon Leo 在軌 390 多顆，今年稍晚開始商業服務；計畫 7,700 多顆，發射節奏受火箭運能限制 | 第一代系統需 3,236 顆 | Euronews（搜尋摘要） |\n| 2026/11/15 | ULA Vulcan 在 Amazon 第一次 Vulcan 任務（LV-01）起飛約 10 分鐘後失敗，40 顆 Leo 衛星損失 | 發射前在軌約 400 顆；Amazon 共買 38 次 Vulcan 發射 | DatacenterDynamics、The Next Web（搜尋摘要） |\n| 2026/12/3 | Amazon 與 Blue Origin 宣布追加 120 次新格倫發射（50 發 7x2、70 發 9x4），2029 年起 | 新格倫已簽 24＋120＝144 次；已知合約（新格倫 24、Vulcan 38、Falcon 9 追加 10）72→192 次，約 2.67 倍 | Blue Origin 標題、Quartz（搜尋摘要）；24 次是 Amazon 說法 |\n| 2026 年 12 月～2027 | Blue Origin 目標 1 月回歸飛行；9x4 仍未首飛 | Amazon 把 70 次押在尚未飛過的型號 | Space.com、Hardware Busters（搜尋摘要） |\n\n> 註：這筆大單解的是『發射端』的瓶頸：庫內《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》引 Amazon 的說法是衛星生產速度遠超過發射速度；但兌現要等 2029 年後，近期 12 個月仍受 Vulcan 事故與新格倫復飛影響。\n\n## 4. 台灣供應鏈的對應\n**表三：台灣供應鏈的對應（庫內與搜尋摘要；沒有任何台廠被確認為次世代星座供應商）**\n\n| 公司 | 與 Amazon Leo 的關係 | 證據 | 影響標記 |\n|---|---|---|---|\n| 昇達科（3491） | 微波與毫米波高頻元件；有報導稱已打入 SpaceX 與 Amazon Kuiper 供應鏈；法說稱 2026 年低軌衛星營收預期成長約 150%、在手訂單約 18 億元 | 搜尋摘要（聯合新聞網）與庫內《昇達科（3491）題材與產業》；沒有 Amazon 新單的金額 | 受惠（長期，推論） |\n| 華通（2313） | 低軌衛星板龍頭，泰國新廠已進入全製程生產（搜尋摘要） | 庫內《華通（2313）題材與產業》；客戶占比沒有 Amazon 專項數字 | 受惠（長期，推論） |\n| 啟碁（6285） | SpaceX 用戶端設備供應商（庫內）；Amazon 用戶端天線的台廠供應沒有確認 | 庫內《啟碁（6285）題材與產業》 | 中性 |\n| 台光電（2383） | 高頻板材；12/4 漲停的原因是 11 月營收 265 億元創新高、年增 226%（系統日報），不是本事件 | 系統日報、庫內《台光電（2383）題材與產業》 | 中性 |\n| 穩懋（3105） | GaAs 射頻；只在法人受惠名單，沒有 Amazon 訂單細節 | 搜尋摘要 | 中性 |\n\n> 註：法人的『受惠名單』是市場推論，不是個別訂單；120 次發射是 2029 年起的長期運能，不是 2026～2027 年的訂單。\n\n## 5. 產業鏈因果（垂直）\n\n**一行鏈**：Amazon Leo 的星座規模（第一代 3,236 顆、計畫 7,700 多顆、另有 D2D 申請）→ 發射運能不足（Vulcan 11/15 失敗、新格倫 5/28 爆炸、9x4 未首飛）→ 向 Blue Origin 預訂 2029 年起 120 次新格倫（70 次是 9x4）→ 衛星量產與零組件（射頻、板材、電路板、用戶端設備）→ 台灣零組件廠。**瓶頸在『發射端』與『9x4 能不能飛』**，不在零件（Amazon 自己的說法，庫內《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》）；兌現要等 2029 年後（推論）。\n\n- **需求端**：Amazon Leo 星座與商業服務（今年稍晚開始，搜尋摘要）；D2D 另有 FCC 申請與 Globalstar 收購（4/14，116 億美元，D2D 系統預計 2028 年推出）。\n- **供給端**：Blue Origin（新格倫 7x2、9x4）、ULA（Vulcan）、Arianespace（Ariane 6）、SpaceX（Falcon 9 追加 10 次）；新單含新發射台與運輸回收船。\n- **台廠端**：昇達科、華通等法人推論受惠，無新單證據。\n\n## 6. 相關推進力（水平）\n- **低軌衛星題材**：庫內《供需事件：低軌衛星與SpaceX事件對台股供應鏈的影響》《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》《供需事件：FCC有條件批准SpaceX部署最多100萬顆太空資料中心衛星（Threads說法求證）》是 SpaceX 與 Amazon 兩條線的背景與台廠位置；本檔補上 Amazon 的發射端大單。\n- **台廠個股**：《昇達科（3491）題材與產業》《華通（2313）題材與產業》《啟碁（6285）題材與產業》《台光電（2383）題材與產業》。\n- **競爭**：Starlink 的 Starship 與 V3（庫內《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》）；Amazon 押 9x4 是對 Starship 的回應（推論）。\n\n## 7. 慣性、痛點與限制（思辯）\n\n**供需缺口怎麼來的**：Amazon 的衛星已能量產，但可用的發射運能少（Vulcan、新格倫雙雙受挫），所以把 2029 年後的運能一次鎖定；缺口在發射端，不在零件（Amazon 說法，推論）。\n\n**慣性**：\n1. **把貼文的『100 億美元』當事實**：沒有任何來源。\n2. **把『5000 顆』『手機直連』當這筆訂單的內容**：搜尋摘要沒有；可能是 5,105 顆 D2D 申請的數字被連在一起。\n3. **把 120 次當近期需求**：從 2029 年起。\n4. **把新格倫當已驗證的運能**：5/28 爆炸、1 月才復飛、9x4 沒飛過。\n5. **把台廠受惠名單當訂單**：法人推論，沒有公司公告。\n6. **把大單當『Amazon 贏了 Starlink』**：Starlink 已在軌數千顆，Amazon 仍約 400 顆（搜尋摘要）。\n\n**痛點與最快的解法**（標時點與卡點）：\n- **新格倫復飛**：卡點是 5 月爆炸後的調查與發射台修復；解法是看 1 月復飛與 NG-4 任務（時點 2027 Q1）。\n- **Vulcan 復飛**：卡點是 11/15 失敗的調查；解法是看 ULA 的調查結論與下一次 Amazon 任務。\n- **台廠訂單**：卡點是沒有公告；解法是看 11 月營收（12/10 前）與 Q4 法說的低軌衛星占比。\n\n**限制**：只有標題與搜尋摘要；Blue Origin 與 Amazon 新聞稿全文沒讀到；金額與規格沒有來源；台廠沒有新訂單證據。\n\n**擴產與稼動檢核**：見第 8 節表四。\n\n**敘事陷阱自查**：\n1. **大單≠近期訂單**：2029 年起。\n2. **運能≠已驗證**：9x4 未首飛、新格倫剛爆炸。\n3. **貼文數字≠來源數字**：金額、規格、5000 顆沒查到。\n4. **法人受惠名單≠訂單**。\n5. **事件≠供需缺口**：缺的是發射運能。\n\n## 8. 擴產與稼動檢核\n**表四：擴產與稼動檢核（發射與衛星：卡的是發射能力與復飛，不是零件）**\n\n| 公司 | 瓶頸環節 | 現況稼動 | 擴產與資本支出 | 投產或放量時點 | 主要限制 | 證據等級 |\n|---|---|---|---|---|---|---|\n| Blue Origin（新格倫） | 發射能力：9x4 尚未首飛、發射台 5 月爆炸受損 | 目標 1 月回歸飛行；今年原計畫飛 8～12 次（CEO 先前說法） | 協議涵蓋 Cape Canaveral 的 9x4 新發射台、擴產、更多運輸與回收船（Amazon 說法） | 追加的 120 次從 2029 年起 | 9x4 未飛、70 次集中在單一未驗證型號 | 公司說法（搜尋摘要） |\n| ULA（Vulcan） | 11/15 失敗，調查結果與復飛日期沒查到 | 停飛 | Amazon 共買 38 次 | 沒查到 | 調查可能使 Vulcan 數月無法使用（搜尋摘要） | 媒體報導 |\n| Arianespace、SpaceX | 替代發射 | Ariane 6 下一次 36 顆（11/23 最早）；Amazon 另追加 10 次 Falcon 9 | 沒查到 | 近期 | 發射次數有限 | 媒體報導與 Amazon 說法（搜尋摘要） |\n| 台灣衛星零組件（昇達科、華通等） | 衛星量產與零組件 | 沒查到 | 沒查到 | 2029 年後的新一代星座 | 沒有新單證據；發射端才是 Amazon 自己說的瓶頸 | 法人與媒體推論 |\n\n> 註：『稼動滿載卻沒擴廠』不適用；該檢查的是『把 70 次押在尚未飛過的 9x4』與『Vulcan、新格倫雙雙受挫』：兌現的時間點在 2029 年之後。\n\n## 9. 誰受惠、誰受傷\n- **Blue Origin**：鎖定最大單一客戶與 2029 年後的運能，但 70 次押在未驗證的 9x4，復飛與首飛延誤是風險（推論）。\n- **Amazon Leo**：解決長期發射運能的不確定，但近期仍受 Vulcan 事故與新格倫復飛影響。\n- **SpaceX（Starlink）**：Amazon 向另一家鎖定運能，競爭壓力上升；Starlink 的 Starship 進度見庫內《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》（推論）。\n- **台灣低軌衛星零組件（昇達科、華通等）**：長期敘事受惠（推論），沒有新訂單；啟碁、台光電、穩懋標中性。\n- **條件式風險**：若 9x4 首飛延後或新格倫再出事故，Amazon 的部署時程後延；若 Amazon 轉向其他發射商，Blue Origin 的訂單價值縮水（推論）。\n\n## 10. 怎麼驗證\n1. **Blue Origin 與 Amazon 新聞稿全文**：金額、9x4 規格、新發射台位置、是否含 D2D 衛星。\n2. **新格倫復飛與 9x4 首飛時程**：1 月復飛是否如期；9x4 首飛日期。\n3. **ULA 對 Vulcan 失敗的調查結論**與 Amazon 後續任務安排。\n4. **台廠 11 月營收（12/10 前）與 Q4 法說**：昇達科、華通的低軌衛星占比與客戶說明。\n5. **FCC 對 Amazon 追加 5,105 顆 D2D 衛星申請的進度**與 Globalstar 交易完成時程（2027）。\n\n## 11. 舉一反三：和研究庫相鄰題材對照\n- **《供需事件：低軌衛星與SpaceX事件對台股供應鏈的影響》**：FCC 對 SpaceX 的百萬顆授權是長期敘事；本題是 Amazon 的 2029 年起發射運能，同樣是長期事件。\n- **《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》**：Starship 入軌 26 顆 V3 與 Amazon Leo 進度；本題補上 Amazon 把發射運能鎖到 2029 年後。\n- **《供需事件：FCC有條件批准SpaceX部署最多100萬顆太空資料中心衛星（Threads說法求證）》**：授權不等於訂單的同一個邏輯。\n\n## 12. 傳聞與未證實\n- **『合約超過 100 億美元』**：貼文稱業界估算；沒有來源。\n- **『9x4 推力 640 萬磅、8.7 公尺整流罩、酬載 +70%、單次運送 70 多顆第一代衛星』**：沒查到。\n- **『2029 年起部署超過 5000 顆新一代寬頻與手機直連衛星』**：沒查到把這 120 次發射連到 5000 顆或 D2D 的來源。\n- **『人類商業航太史上規模最大』**：媒體稱 megadeal，『史上最大』未核對。\n\n## 13. 風險與矛盾\n- 全是標題與搜尋摘要；Blue Origin、Amazon 新聞稿全文沒讀到；標準搜尋第一次說『找不到 120 次』，延伸搜尋才找到官方標題與多家報導。\n- 新格倫近況的摘要之間互相矛盾：5/28 靜態點火爆炸；另有摘要提到 AST SpaceMobile 衛星入軌異常、FAA 接受調查與助推器重複使用；Space.com 摘要稱 Blue Origin 目標 1 月復飛，時間線沒有對齊。\n- Amazon 新格倫確定發射次數『24 次』來自 Amazon 說法與次級整理（另有摘要寫 27 次）；本檔的 144 次與 2.67 倍是用 24 次算的。\n- 昇達科的『在手訂單 18 億元、低軌衛星營收預期 +150%』是法說會說法的搜尋摘要，與庫內數字一致，不是本事件的新訂單。\n- 與既有研究是否衝突：庫內《供需事件：Starship入軌部署26顆Starlink V3與Amazon Leo進度說法（Threads求證）》稱 Amazon 的瓶頸在發射端，本檔的大單與它一致；沒有衝突。\n\n## 資料來源\n- [Threads @n__nchang 轉發貼文：亞馬遜與藍色起源簽署新格倫發射大單（2026-12-05；僅貼文前段，後文被截斷）](https://www.threads.com/@n__nchang/post/DgjD2sOEhxd)\n- [Amazon Leo Secures 120 Incremental New Glenn Launches Beginning in 2029（Blue Origin 官網新聞；僅標題與搜尋摘要，全文沒讀到）](https://www.blueorigin.com/news/amazon-leo-secures-120-incremental-new-glenn-launches)\n- [Amazon Leo orders 120 more Blue Origin launches starting in 2029（WESH；僅標題與搜尋摘要）](https://www.wesh.com/article/amazon-leo-blue-origin-launches-space-coast-2029/74603363)\n- [Amazon is ordering 120 Blue Origin rocket launches for Leo satellites（Quartz；僅標題與搜尋摘要：50 發 7x2、70 發 9x4、Amazon 是 9x4 首位客戶、新單使已簽發射運能增加一倍以上）](https://qz.com/amazon-blue-origin-120-launches-leo-satellites-120326)\n- [Rocket megadeal: Amazon buys 120 launches on Blue Origin’s powerful New Glenn（Space.com；僅標題與搜尋摘要：Blue Origin 目標 1 月回歸飛行）](https://www.space.com/space-exploration/launches-spacecraft/rocket-megadeal-amazon-buys-120-launches-on-blue-origins-powerful-new-glenn)\n- [Amazon Orders 120 More New Glenn Launches for Leo, and Becomes the First Customer for the Giant 9x4（Hardware Busters；僅標題與搜尋摘要：9x4 仍列為『下一個型號』、尚未飛過）](https://hwbusters.com/news/amazon-orders-120-more-new-glenn-launches-for-leo-and-becomes-the-first-customer-for-the-giant-9x4/)\n- [Amazon Blue Origin launch deal: 120 New Glenn launches（Neoteo；聚合網站，僅標題與搜尋摘要）](https://www.neoteo.com/en/amazon-orders-120-new-glenn-launches-from-blue-origin-for-leo)\n- [Amazon Leo plans to double launch rate to 20+ missions（Amazon 官網；僅標題與搜尋摘要：已將選擇權轉為 New Glenn 共 24 次確定發射、另追加 10 次 Falcon 9）](https://aboutamazon.com/news/amazon-leo/amazon-leo-plans-double-launch-rate-20-missions)\n- [Amazon loses 40 satellites after ULA rocket launch anomaly（DatacenterDynamics，2026-11；僅標題與搜尋摘要：Vulcan 11/15 失敗、LV-01 是 Amazon 買的 38 次 Vulcan 發射的第一次）](https://www.datacenterdynamics.com/en/news/amazon-loses-40-satellites-after-ula-rocket-launch-anomaly/)\n- [Vulcan rocket failure destroys Amazon Leo satellites（The Next Web，2026-11；僅標題與搜尋摘要）](https://thenextweb.com/news/vulcan-rocket-failure-amazon-leo-satellites-ula)\n- [Amazon set to launch Leo, its rival to SpaceX’s Starlink internet, later this year（Euronews，2026-07-03；僅標題與搜尋摘要：在軌 390 多顆、計畫 7,700 多顆、發射節奏受火箭運能限制）](https://www.euronews.com/next/2026/07/03/amazon-set-to-launch-leo-its-rival-to-spacexs-starlink-internet-later-this-year)\n- [Amazon to buy Globalstar for $11.6bn to expand LEO and D2D services（Yahoo Finance，2026-04-14；僅標題與搜尋摘要：D2D 系統預計 2028 年推出）](https://finance.yahoo.com/markets/stocks/articles/amazon-buy-globalstar-11-6bn-093014534.html)\n- [亞馬遜擴大發射衛星 昇達科、華通、台光電等將迎來新一波訂單（聯合新聞網；僅標題與搜尋摘要：Amazon 向 FCC 追加申請 5,105 顆 D2D 衛星、預計 2028 年起發射；日期未標，法人看法）](https://udn.com/news/story/7240/9656863)\n- [亞馬遜部署4,500顆獲美核准 低軌衛星鏈訂單噴發（經濟日報；僅標題與搜尋摘要，日期未標）](https://money.udn.com/money/story/5607/9324752)\n",
+  "trigger": "2026-12-05 09:52 輪｜待檢視清單：Threads @n__nchang 貼文（2026-12-05 09:13 台北，標籤 AWS）｜https://www.threads.com/@n__nchang/post/DgjD2sOEhxd｜未證實（個人帳號轉發文）：『2026 年 12 月 3 日晚間，亞馬遜與藍色起源宣布簽署歷史性發射大單：亞馬遜一次追加採購 120 次新格倫重型火箭發射，業界估算合約總價值超過 100 億美元；120 次發射中 50 發用標準版新格倫 7x2、70 發用首次公開亮相的超重型版 9x4；從 2029 年起部署超過 5000 顆新一代 Amazon Leo 寬頻衛星與手機直連（D2D）衛星』"
+}
