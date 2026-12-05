@@ -1514,6 +1514,10 @@ tw:
   研究:供需事件：亞馬遜向藍色起源追加12:
   - '3491'
   - '2313'
+  研究:供需事件：AWS re:Inven:
+  - '2330'
+  - '3661'
+  - '6669'
 topic_themes:
   玻纖布:
   - 研究:玻纖布與石英布（Q布）
@@ -4292,6 +4296,7 @@ topic_themes:
   - 研究:京元電子（2449）題材與產業
   - 研究:供需事件：台燿若掉AWS訂單 流向
   - 研究:世芯-KY（3661）題材與產業
+  - 研究:供需事件：AWS re:Inven
   TPU:
   - 研究:京元電子（2449）題材與產業
   - 研究:禾伸堂（3026）題材與產業
@@ -5265,6 +5270,7 @@ topic_themes:
   - 研究:緯穎（6669）題材與產業
   - 研究:供需事件：高盛上修2027～202
   - 研究:供需事件：龍頭企業高層復職對AI供
+  - 研究:供需事件：AWS re:Inven
   Wiwynn:
   - 研究:緯穎（6669）題材與產業
   機櫃:
@@ -5744,6 +5750,7 @@ topic_themes:
   世芯-KY:
   - 研究:供需事件：AI自研晶片夯2／缺貨漲
   - 研究:世芯-KY（3661）題材與產業
+  - 研究:供需事件：AWS re:Inven
   聯發科:
   - 研究:供需事件：AI自研晶片夯2／缺貨漲
   - 研究:聯發科（2454）題材與產業
@@ -7996,8 +8003,10 @@ topic_themes:
   - 研究:供需事件：Anthropic 格密
   M觀點:
   - 研究:供需事件：Anthropic 格密
+  - 研究:供需事件：AWS re:Inven
   EP359:
   - 研究:供需事件：Anthropic 格密
+  - 研究:供需事件：AWS re:Inven
   12/4 漲停:
   - 研究:供需事件：Anthropic 格密
   斷線:
@@ -8018,3 +8027,19 @@ topic_themes:
   - 研究:供需事件：亞馬遜向藍色起源追加12
   120 次發射:
   - 研究:供需事件：亞馬遜向藍色起源追加12
+  re:Invent:
+  - 研究:供需事件：AWS re:Inven
+  Trainium3SR:
+  - 研究:供需事件：AWS re:Inven
+  Trainium4:
+  - 研究:供需事件：AWS re:Inven
+  Ergo:
+  - 研究:供需事件：AWS re:Inven
+  開放權重模型:
+  - 研究:供需事件：AWS re:Inven
+  SRAM:
+  - 研究:供需事件：AWS re:Inven
+  AI Factory:
+  - 研究:供需事件：AWS re:Inven
+  Claude:
+  - 研究:供需事件：AWS re:Inven

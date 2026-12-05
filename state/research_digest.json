@@ -171,6 +171,57 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-05-供需事件：亞馬遜向藍色起源追加120次新格倫發射、Leo發射運能與2029年起部.md",
    "added": "2026-12-05T10:02:57+08:00"
+  },
+  {
+   "topic": "供需事件：AWS re:Invent 2026：Trainium3SR、Trainium4上修10倍、Ergo開放權重模型與Claude進企業機房（M觀點 EP359 56:13）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認（二手報導）：12/1 前後 AWS 發表 Amazon Ergo（1.1 兆參數 MoE 開放權重模型，AA 指數 38、美國開放權重第一）…",
+   "gain": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "3661",
+     "name": "世芯-KY",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2368",
+     "name": "金像電",
+     "fut": true
+    },
+    {
+     "code": "2345",
+     "name": "智邦",
+     "fut": true
+    },
+    {
+     "code": "2059",
+     "name": "川湖",
+     "fut": true
+    },
+    {
+     "code": "3017",
+     "name": "奇鋐",
+     "fut": true
+    }
+   ],
+   "more_flat": 2,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-05-供需事件：AWS-re-Invent-2026：Trainium3SR、Trai.md",
+   "added": "2026-12-05T11:59:42+08:00"
   }
  ],
  "cursor": "2026-12-05T08:05+08:00",
