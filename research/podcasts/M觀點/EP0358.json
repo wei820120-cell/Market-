@@ -7,13 +7,13 @@
  "duration_min": 70,
  "paras": 29,
  "ad_paras": 2,
- "chars": 21773,
+ "chars": 21753,
  "market_start": "",
  "qa_start": "",
  "tags": {
   "谷歌": 12,
+  "OpenAI": 6,
   "AWS": 6,
-  "OpenAI": 5,
   "Meta": 3,
   "合一（4743）": 2,
   "三星": 1,
@@ -29,6 +29,6 @@
   "報價": 5
  },
  "model": "medium",
- "transcribed_at": "2026-12-05T16:52:29+00:00",
+ "transcribed_at": "2026-12-06T21:21:37+00:00",
  "archive_key": "a245ba719986"
 }
