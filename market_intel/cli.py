@@ -21,7 +21,7 @@ from datetime import datetime, time as dtime, timedelta
 
 import pandas as pd
 
-from . import ai, config, net, notify, overnight, prefetch, research, research_digest, signals, theme_card, xq
+from . import ai, config, net, notify, overnight, prefetch, research, research_digest, signals, theme_card, verify, xq
 from .analysis import group_surge, index_levels, news_signals, outperform, picks, sector_flow, target_price
 from .fetchers import macro, news, podcast, ptt, stock_futures, taifex, telegram_channel, threads, tw_daily, tw_realtime, txf, yahoo
 from .report import md_table, news_table
@@ -74,6 +74,8 @@ def collect_news(full: bool = True) -> list[news.NewsItem]:
         items += news.fetch_cnyes(cat)
     for q in kw.get("google_queries_tw", []):
         items += news.fetch_google_news(q, "zh-TW")
+    for q in kw.get("google_queries_fast_en", []):   # 即時事件（龍頭公司司法、監管）：英文原始標題，盤中盤後、full 與否都查
+        items += news.fetch_google_news(q, "en")
     if full:
         for q in kw.get("google_queries_us", []):
             items += news.fetch_google_news(q, "en")
@@ -1759,6 +1761,14 @@ def major_events(items: list, listings: dict, macro_rows: list | None = None) ->
         lines = [f"🌐 重大事件｜{name}"]
         for it in hits[:3]:
             lines.append(f"・{it.title[:90]}" + (f"\n  {it.url}" if it.url and "mops" not in it.url else ""))
+        vline = ""
+        if spec.get("verify_queries"):      # 先判斷真偽（Google 新聞中英文，數獨立媒體與第一手）；查不到網路時不放、不擋推播
+            try:
+                vline = verify.format_line(verify.check(list(spec["verify_queries"])))
+            except Exception as e:  # noqa: BLE001
+                log.warning("事件真偽查證失敗：%s", e)
+        if vline:
+            lines += ["", vline]
         tag = {"+": "受惠", "-": "受傷", "?": "看細節"}
         rows = []
         names_max = int(spec.get("names_max", 4))      # 族群名單列幾檔（預設 4；低軌衛星這類整組都要看的設 8）
@@ -1770,6 +1780,15 @@ def major_events(items: list, listings: dict, macro_rows: list | None = None) ->
             rows.append(f"・{th}｜{tag.get(d, d)}：{why}" + (f"\n  {names}" if names else ""))
         if rows:
             lines += ["", "初步推論（未驗證，研究完成才算數）："] + rows
+        if spec.get("avoid_words"):      # 研究庫近期標『受傷』的公司：利多事件旁邊提醒別當成受惠（例如輝達要求暫停出貨的仁寶、華碩）
+            try:
+                avoid = research.impact_labels(list(spec["avoid_words"]), days=int(spec.get("avoid_days", 21)))
+            except Exception as e:  # noqa: BLE001
+                log.warning("研究庫受傷名單讀取失敗：%s", e)
+                avoid = []
+            if avoid:
+                lines += ["", "⚠ 研究庫近期標『受傷』（別當成這則的利多）：" + "、".join(
+                    f"{c} {(listings.get(c) or {}).get('name') or n}" for c, n, _t in avoid)]
         if spec.get("with_research") and theme_codes:      # 附既有研究：開盤前就能看到「這組之前研究過什麼」
             related = research.related_for_codes(list(dict.fromkeys(theme_codes)), limit=5)
             if related:
@@ -1779,8 +1798,8 @@ def major_events(items: list, listings: dict, macro_rows: list | None = None) ->
             lines += ["", f"📊 國際行情：{market}"]
         topic = f"供需事件：{spec.get('topic') or name}"
         context = f"\n國際行情快照（Yahoo，延遲報價）：\n{macro.table_text(macro_rows)}" if macro_rows else ""
-        queued = research.queue_research(topic, f"{today} 重大事件：{hits[0].title}\n{hits[0].summary[:300]}\n{hits[0].url}{context}",
-                                         dedupe=False)
+        queued = research.queue_research(topic, f"{today} 重大事件：{hits[0].title}\n{hits[0].summary[:300]}\n{hits[0].url}"
+                                         + (f"\n{vline}" if vline else "") + context, dedupe=False)
         lines.append(f"\n→ {'已排入研究' if queued else '近期研究過或已在佇列'}：{topic}")
         notify.send("\n".join(lines), channel="news")
     if sent:

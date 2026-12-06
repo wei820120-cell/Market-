@@ -87,3 +87,42 @@ events:
     themes:
       低軌衛星: ['+', '事件直接受惠：地面站、衛星天線、PCB 與射頻元件；有沒有訂單看各家公告與研究，不要只看題材']
       PCB銅箔基板: ['?', '衛星與地面站用高階板材／PCB 需求；看台光電、台燿等有沒有衛星訂單']
+  龍頭法律風險解除:         # 2026-12-07 加：12/6 22:19 金十快訊「美國司法部長：沒有證據表明英偉達或黃仁勳犯罪」（轉述 ABC）；新聞流程 23:23 才讀到中文標題，沒有規則處理，
+                            # 沒推播、沒查真偽、沒列受惠股。命中就推新聞機器人：先自動查真偽（verify_queries：Google 新聞中英文數獨立媒體），再列情緒面受惠族群，
+                            # 並把研究庫近期標『受傷』的公司（avoid_words）列在旁邊、不要當成利多。只看標題、排除問句與預測。
+    title_only: true
+    max_per_day: 2
+    names_max: 8
+    with_research: true
+    patterns: ['(輝達|黃仁勳|英偉達|英伟达|黄仁勋|nvidia|huang).{0,30}(無證據|沒有證據|查無證據|无证据|没有证据|無罪|无罪|不起訴|不會起訴|撤銷調查|終止調查|撤案|洗清|清白|證明無罪|未涉及?犯罪)',
+               '(無證據|沒有證據|查無證據|未發現|並無證據|無任何證據|无证据|没有证据).{0,20}(輝達|黃仁勳|英偉達|英伟达|黄仁勋|nvidia|huang).{0,12}(犯罪|犯有罪行|違法|违法|涉案|違反|不法)',
+               '(司法部|檢察|doj|justice department|attorney general|blanche|布蘭奇|布兰奇).{0,40}(輝達|黃仁勳|英偉達|英伟达|黄仁勋|nvidia|huang).{0,40}(無證據|沒有證據|没有证据|背書|無罪|无罪|撤案|no evidence|not accused|exonerat|cleared)',
+               '(no evidence|not accused|exonerat|cleared of|no charges|dropped|dismiss).{0,60}(nvidia|huang)',
+               '(nvidia|huang).{0,60}(no evidence|not accused|exonerat|cleared of|no charges|probe (dropped|closed)|investigation (dropped|closed))']
+    exclude: ['呼籲', '傳聞', '機率', '是否', '能否', '會不會', '如果', '假如', 'Polymarket', '\bodds\b', '\bchances?\b', '？', '\?']
+    topic: 龍頭企業法律風險解除對AI供應鏈的影響
+    watch: ['^SOX', 'NQ=F', '^VIX']
+    verify_queries: ['Nvidia Huang Justice Department no evidence', '輝達 黃仁勳 司法部 無證據']
+    avoid_words: ['暫停出貨', '合規審查', '出口審查']       # 研究庫近 21 天題材、一句話或關鍵字含這些詞、而且個股標『受傷』的公司（輝達要求暫停出貨的仁寶、華碩）
+    themes:
+      AI伺服器: ['+', '輝達最主要的客戶群；法律風險溢價下降是情緒面利多（短線看美股夜盤與期貨），訂單與營收面沒有新證據']
+      散熱: ['+', 'AI 伺服器供應鏈的情緒面連動；有沒有新訂單看各家公告與研究']
+      PCB銅箔基板: ['+', '同上，情緒面連動']
+      晶圓代工: ['?', '台積電權值大、對單一司法消息不敏感；看費半與夜盤']
+  龍頭法律風險升高:         # 同上日加：司法、監管對輝達的負面消息（起訴、傳票、刑事轉介…）。排除『無證據、無罪』這類解除方向的標題（交給上一條）。
+    title_only: true
+    max_per_day: 2
+    names_max: 8
+    with_research: true
+    patterns: ['(輝達|黃仁勳|英偉達|英伟达|黄仁勋|nvidia|huang).{0,30}(起訴|遭訴|被訴|傳票|刑事|轉介|移送司法部|刑責|罰款|涉嫌|違法|實體清單|indict|subpoena|criminal|charged|charges|fined|penalt)',
+               '(司法部|檢察官|檢察長|doj|justice department|prosecutors?|sec|聯邦調查局|fbi).{0,40}(輝達|黃仁勳|英偉達|英伟达|黄仁勋|nvidia|huang).{0,30}(傳票|起訴|調查|subpoena|indict|probe|investigat|charge)']
+    exclude: ['無證據', '沒有證據', '无证据', '没有证据', '無罪', '无罪', '不起訴', '撤案', 'no evidence', 'not accused', 'exonerat', 'cleared', '背書',
+              '呼籲', '傳聞', '機率', '是否', '能否', '會不會', '如果', '假如', 'Polymarket', '\bodds\b', '\bchances?\b', '？', '\?']
+    topic: 龍頭企業法律風險升高對AI供應鏈的影響
+    watch: ['^SOX', 'NQ=F', '^VIX']
+    verify_queries: ['Nvidia Huang Justice Department investigation subpoena', '輝達 黃仁勳 司法部 傳票 OR 起訴 OR 刑事']
+    themes:
+      AI伺服器: ['-', '輝達最主要的客戶群；法律風險升高是情緒面利空，訂單與營收面沒有新證據']
+      散熱: ['-', 'AI 伺服器供應鏈的情緒面連動']
+      PCB銅箔基板: ['-', '同上，情緒面連動']
+      晶圓代工: ['?', '台積電權值大、對單一司法消息不敏感；看費半與夜盤']

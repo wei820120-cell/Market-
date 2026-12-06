@@ -621,6 +621,41 @@ def related_for_codes(codes: list[str], limit: int = 5) -> list[tuple[str, str]]
     return [(t, d) for _, d, t in rows[:limit]]
 
 
+def impact_labels(words: list[str], days: int = 21, label: str = "受傷", limit: int = 6, only_codes: set[str] | None = None) -> list[tuple[str, str, str]]:
+    """近 days 天、題材名稱／一句話／關鍵字含 words 任一詞的研究裡，被標成 label（預設『受傷』）的個股：[(代號, 名稱, 研究題材)]。
+
+    即時事件推播用：利多事件的受惠名單旁邊，列出「研究庫近期標受傷、別當成利多」的公司。例如輝達法律風險解除的利多旁邊，
+    words 填 暫停出貨、合規審查，就會列出輝達要求暫停出貨的仁寶、華碩。同一檔只列最近一份研究；only_codes 有給就只看這些代號。
+    """
+    wanted = [str(s).lower() for s in words if s]
+    if not wanted:
+        return []
+    cutoff = (now_tw() - timedelta(days=days)).strftime("%Y-%m-%d")
+    index = load_index()
+    found: dict[str, tuple[str, str, str, str]] = {}
+    for f in sorted(data_dir().glob("*.json")) if data_dir().exists() else []:
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+        except (ValueError, OSError):
+            continue
+        topic = str(d.get("topic") or "")
+        date = str((index.get(topic) or {}).get("date", ""))
+        if not date or date < cutoff:
+            continue
+        hay = f"{topic} {d.get('one_line') or ''} {' '.join(str(k) for k in d.get('keywords') or [])}".lower()
+        if not any(w in hay for w in wanted):
+            continue
+        for layer in d.get("layers") or []:
+            for s in layer.get("tw_stocks") or []:
+                code = str(s.get("code", ""))
+                if s.get("impact") != label or not code or (only_codes is not None and code not in only_codes):
+                    continue
+                if code not in found or date > found[code][0]:
+                    found[code] = (date, code, str(s.get("name", "")), topic)
+    rows = sorted(found.values(), reverse=True)
+    return [(c, n, t) for _, c, n, t in rows[:limit]]
+
+
 def pending_commands(updates: list[dict], owner_chat: str | None, offset: int | None) -> tuple[list[str], int | None]:
     """從 getUpdates 結果取出主人傳的「研究 XXX」指令，回傳（題材清單, 下一次的 offset）。"""
     topics = []

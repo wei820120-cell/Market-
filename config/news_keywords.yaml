@@ -183,6 +183,18 @@ google_queries_tw:
   - 經濟部 輸出管制 OR 出口管制 公告
   - 經濟部 反傾銷 OR 平衡稅 課徵
   - 貨品輸入規定變更 公告
+  # 龍頭公司的司法、監管事件（對應 major_events 的『龍頭法律風險解除／升高』；2026-12-06 司法部長談輝達，標題 23:23 才讀到、沒規則處理）
+  - 輝達 OR 黃仁勳 司法部 OR 傳票 OR 起訴 OR 無證據
+
+# 即時事件來源（每輪都查、不分盤中盤後，同一查詢最快 3 分鐘一次）：英文查詢抓美國電視網、通訊社的原始標題，比中文轉述與快訊轉載更早、更接近第一手
+google_queries_fast_en:
+  - Nvidia Huang Justice Department
+  - Nvidia subpoena OR indictment OR probe
+  - Nvidia Huang "no evidence" OR exonerated OR "not accused"
+
+# 即時事件真偽查證（market_intel/verify.py）：視窗小時數；一線媒體、第一手網域、聚合站名單不寫就用程式內建預設，要調整時在這裡加 tier1、primary_domains、aggregators
+verify:
+  window_hours: 36
 
 google_queries_us:
   - SpaceX FCC approval satellites      # 2026-11-27 加：美東白天的消息，台灣開盤前就該看到
