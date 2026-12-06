@@ -1,7 +1,7 @@
 {
  "topic": "供需事件：SpaceX算力降價與Anthropic不續租說法（M觀點 EP358 23:49求證）",
- "one_line": "M觀點 EP358（11/30）說 SemiAnalysis 付費筆記稱 SpaceX 小型 Blackwell cluster 現貨報價由每 GPU 小時 15～15.5 美元降到 10～12 美元，且據說 Anthropic 在 Colossus I 租的約 5 萬顆 H100／H200 將在 90 天後不續租。核對：降價與不續租都沒找到公開報導或原文（未證實）；但 90 天書面通知終止條款對得上（Anthropic 5/6 契約與 10/26 S-1 轉述），Colossus 1 是 H100／H200 混合架構、報導稱不再增加 GPU，『不續租部分舊 GPU』在機制上說得通（推論）。不支持『AI 需求變弱』：Anthropic S-1 預計 12 月全部契約容量交付、月付約 31 億美元（較最初每月 12.5 億美元 2.48 倍，契約範圍已擴大）；Ornn B200 指數 11 月中約 9.84 美元（10 月中到 11 月中 +32%、10 月底到 11 月中只 +0.8%）；降到 10～12 美元只是指數的 1.02～1.22 倍（舊報價 1.52～1.58 倍）。5 萬顆約占 Colossus 1 的 22.7%、以 7.78 美元估約 2.84 億美元每月，占 12 月預期月付的 9.2%（算術）。算力價格與租約事件，不是供給缺口；台股標的一律標中性。全部是搜尋摘要，沒有讀到筆記與契約原文。",
- "status": "傳聞",
+ "one_line": "M觀點 EP358（11/30）轉述的 SpaceX 小型 Blackwell 現貨降價（15～15.5 → 10～12 美元，−20%～−35%）與 Anthropic 不續租約 5 萬顆 Hopper，11/25～26 就有 Benzinga、Dataconomy 等多家媒體引述 SemiAnalysis 筆記報導（細節：不續租的是約 5 萬顆 H200，SpaceX 以約 5 美元對 2027 年初交付再租出；SpaceX 與 Anthropic 未證實）——本檔 11/30 版寫『沒找到報導』是錯的，12/6 更正。馬斯克：11/18 稱 Anthropic『極可能』續租、還想再租約 10 GW、Google 也要更多；11/28 在 X 稱大叢集租金漲、小叢集降（另有摘要寫 12/5）；SemiAnalysis 12/4：B300／GB300 合約價 11 月 −10%（首次月降），稱不是需求變弱。各說法口徑不同、可並存，沒有獨立價格資料能拆開；Anthropic 契約容量仍在擴大（12 月月付約 31 億美元），5 萬顆約占 Colossus 1 的 22.7%、12 月預期月付的 9.2%（算術）。算力價格與租約事件，不是供給缺口，台股一律中性；全是標題與搜尋摘要。",
+ "status": "混合",
  "horizon": "短期（3個月內）",
  "keywords": [
   "SpaceX",
@@ -14,23 +14,134 @@
   "Blackwell",
   "GPU租金",
   "SemiAnalysis",
-  "SPCX"
+  "SPCX",
+  "馬斯克",
+  "DealBook",
+  "10 GW",
+  "Silicon Data",
+  "合約價"
  ],
  "catalysts": [
   "12 月：Ornn、SemiAnalysis、AIMultiple 的 B200／H100 租金指數讀數（連續數週下跌才算趨勢）",
   "2026 年 12 月：Anthropic 契約容量是否如期全部交付、月付是否達約 31 億美元（S-1 預期）",
   "SpaceX 後續 8-K、季報與 Anthropic S-1 修正：客戶集中度、契約修訂、終止通知（90 天）",
   "SemiAnalysis 筆記原文與公開 GPU 指數；紐約時報專題原文",
-  "2027 年 3 月：亞利桑那 Cochise 園區預計動工（待核准）；2027 年底 13 GW 目標進度"
+  "2027 年 3 月：亞利桑那 Cochise 園區預計動工（待核准）；2027 年底 13 GW 目標進度",
+  "SemiAnalysis 12 月合約價與指數（是否連續月降）；Silicon Data B200 指數與 24 個月合約折價（11/24 為 18.1%）",
+  "Anthropic 與 SpaceX 對不續租 H200 與 10 GW 的正式說法或 8-K；SpaceX 季報的租賃營收（Q3 約 75.6 億美元，紐約時報轉述）"
  ],
  "risks": [
-  "降價與不續租都沒找到公開報導或原文；內容來自 Podcast 轉述與搜尋摘要；逐字稿為語音轉文字，可能有同音錯字",
+  "全是二手報導與搜尋摘要：SemiAnalysis 筆記、The Information 與契約原文沒讀到，SpaceX 與 Anthropic 都沒證實；本檔 11/30 版『沒找到報導』是錯的（標準搜尋漏掉、延伸搜尋才找到）",
   "契約金額與每 GPU 小時單價多版本並存（5.27、7.78、7.92、10.81 美元；12.5 億、31 億、1,205 億美元），範圍與日期不同，不可相加",
   "Anthropic 占 SpaceX 營收比重有 16% 與 34.5% 兩說，無法調和；Anthropic 契約有 90 天終止權，集中度與終止風險並存",
+  "馬斯克的說法（大叢集租金上漲、Anthropic 極可能續租並想再租約 10 GW）是他轉述，沒有價格、客戶或獨立數據；X 回文日期有 11/28 與 12/5 兩說；Anthropic 沒證實 10 GW",
+  "SemiAnalysis 12/4（B300／GB300 合約價 −10%）、Silicon Data（B200 現貨 +23.5%、24 個月折價擴大）與馬斯克『平均價上漲』口徑不同，沒有獨立資料可拆開；The Information 稱某些多年期報價降 30～40% 是單一主管說法",
   "若降價與不續租屬實並擴大：SpaceX 的現貨定價與營收、新興雲端（租金生死線約 4～5 美元，庫內研究）先承壓",
   "SpaceX 算力規模目標（2027 年底 13 GW）對 Q3 底額定約 1.7 GW 差 7.65 倍；『今年底 3 GW』的說法與 1.7 GW 不同"
  ],
  "spec_tables": [
+  {
+   "title": "表 0a：更新後的時間線（報導、馬斯克的回應與 SemiAnalysis 數據；日期有衝突處已標明）",
+   "columns": [
+    "日期",
+    "事件",
+    "內容",
+    "來源與備註"
+   ],
+   "rows": [
+    [
+     "2026-11-18",
+     "馬斯克在紐約時報 DealBook 峰會",
+     "稱 Anthropic 告訴他『極可能』繼續租 SpaceX 的算力、還想再租約 10 GW；Google 也要更多算力；契約可在 3～6 個月通知下終止。X 上的貼文稱這是對『Anthropic 可能在 2027 年中後退出』報導的反駁",
+     "Venture Atlas（網址日期）、dealroom、The AI Investor、Yahoo Finance（搜尋摘要）；Anthropic 沒證實 10 GW"
+    ],
+    [
+     "2026-11-25～26",
+     "SemiAnalysis 筆記被多家媒體引述",
+     "SpaceX 把小型 Blackwell（B200／B300）叢集的現貨報價由約 15～15.5 降到 10～12 美元每 GPU 小時（−20%～−35%）；Anthropic 不續租約 5 萬顆 H200（Ornn H200 成交價約 6.53 美元；SpaceX 以約 5 美元對 2027 年初交付再租出）",
+     "Benzinga、Dataconomy（網址日期 11/26）、Crypto Briefing、Longbridge、explainx、Michael Parekh（搜尋摘要）；筆記付費沒讀到；SpaceX 與 Anthropic 未證實"
+    ],
+    [
+     "2026-11-28（一說 12/5）",
+     "馬斯克在 X 的回應",
+     "大型連續叢集（高頻寬、可訓練）的租金在上漲、有時漲很多；小叢集（約 5,000 顆 GPU 以下）下降；沒給價格與客戶。Longbridge 標題另稱他說 SpaceX 的平均每 GPU 租金仍在漲（日期不明）",
+     "Crypto Briefing、FourWeekMBA、Longbridge（搜尋摘要）；日期兩說，股癌 EP719（12/2）已引用，所以不晚於 12/2"
+    ],
+    [
+     "2026-11-30",
+     "The Information（付費）；M觀點 EP358",
+     "The Information 稱一位推論服務業者主管說某些多年期租賃報價降 30～40%（單一來源）；EP358 轉述 SemiAnalysis 筆記",
+     "explainx（搜尋摘要）；The Information 原文沒讀到"
+    ],
+    [
+     "2026-12-02",
+     "股癌 EP719 t=22:26",
+     "主持人引用馬斯克 X 回文（價格仍在上漲），說他傾向相信公司負責人（公開說謊要承擔責任），但對『漲得很兇的零組件』仍打問號",
+     "節目逐字稿（個人說法）"
+    ],
+    [
+     "2026-12-04",
+     "SemiAnalysis 公開貼文",
+     "B300 與 GB300 的 GPU 租賃合約價 11 月 −10% MoM（許多合約是首次月降）；稱不是需求變弱：2026 年多數時間 3 年以下的租賃市場幾乎不運作，新供給幾乎都進了 5 年期的實驗室與超大規模雲端合約",
+     "X 貼文轉引、AGI Hunt、Yahoo Finance（搜尋摘要）"
+    ],
+    [
+     "2026-12-04～05",
+     "SpaceX 蓋 3 GW 賣進短期市場；馬斯克再回覆",
+     "Yahoo 摘要：SpaceX 蓋 3 GW『If you build it, they will come』，新增容量租金可能低於現有合約；馬斯克稱 SpaceX『極想』租外部算力給 Grok 推論，好讓 Colossus 2 專心訓練",
+     "Yahoo Finance、FourWeekMBA、Digg、Teslanorth（搜尋摘要）；3 GW 與『Q3 底額定約 1.7 GW』口徑不同"
+    ]
+   ],
+   "note": "全是二手報導與搜尋摘要；筆記、The Information 與契約原文沒讀到；各口徑（SpaceX 自己的平均與大叢集、B300／GB300 合約價、B200 現貨）不同，不能直接互相驗證。"
+  },
+  {
+   "title": "表 0b：更新後的逐項核對（11/30 版的結論 vs 12/6 新找到的資料）",
+   "columns": [
+    "說法",
+    "11/30 版的結論",
+    "12/6 新找到的資料",
+    "更新後的判斷"
+   ],
+   "rows": [
+    [
+     "SpaceX 小型 Blackwell 現貨降到 10～12 美元",
+     "沒找到公開報導（未證實）",
+     "多家媒體 11/25～26 引述 SemiAnalysis 筆記（−20%～−35%）；馬斯克也承認小叢集租金在降，但稱大叢集在漲",
+     "有出處（二手、筆記付費、SpaceX 未證實）；降價本身不再有爭議，爭議在整體價格方向"
+    ],
+    [
+     "Anthropic 不續租約 5 萬顆 H100／H200",
+     "沒找到報導",
+     "多家媒體引述 SemiAnalysis：不續租約 5 萬顆 H200；SpaceX 以約 5 美元對 2027 年初交付再租出（較 Ornn 成交價 6.53 美元低約 23%，算術）；一則搜尋摘要稱 Anthropic 高層對賣方分析師說交易不會延長到 2027 年中之後（指哪筆交易不明）",
+     "有出處（二手），SpaceX 與 Anthropic 未證實；與馬斯克 11/18 說的『極可能續租、還要再租約 10 GW』並存——不續租的是舊 H200，續租的是新容量（推論）"
+    ],
+    [
+     "『前六個月不能毀約、之後 90 天通知』",
+     "90 天條款對得上；前六個月沒找到",
+     "馬斯克 DealBook：契約可在 3～6 個月通知下終止",
+     "與 S-1 的 90 天書面通知大致相容；『前六個月鎖定』仍沒找到"
+    ],
+    [
+     "馬斯克說 Google 最近又要租",
+     "沒找到",
+     "Yahoo Finance 標題：Musk says Google wants more compute…（DealBook，11/18）；Google 目前每月約 9.2 億美元（馬斯克）vs 約 8 億美元（紐約時報，搜尋摘要）",
+     "有出處（標題層級）；金額口徑不同"
+    ],
+    [
+     "紐約時報『Sell compute because we can't compete』群組",
+     "沒找到",
+     "TechRadar 標題（網址）與 EdgeX、MLQ 摘要引述紐約時報：群組改名；SpaceX 租賃業務 Q3 營收約 75.6 億美元、約占總營收 52%（反推總營收約 145 億美元，算術）",
+     "有出處（紐約時報轉述，二手）"
+    ],
+    [
+     "整體租金方向",
+     "Ornn B200 近三週持平在高檔；沒有需求變弱的證據",
+     "SemiAnalysis 12/4：B300／GB300 合約價 11 月 −10%、首次月降，稱不是需求變弱；Silicon Data B200 指數 11/19 約 6.94 美元（自 9 月初 5.62 美元 +23.5%，算術），24 個月合約對現貨折價由 5 月底 7.9% 擴大到 11/24 的 18.1%（+10.2 個百分點）；馬斯克：大叢集漲、小叢集降",
+     "各說法互相矛盾又可並存：現貨與短約偏緊、長約合約價首次下降、小叢集降價；沒有單一指數能驗證 SpaceX 的『平均價上漲』"
+    ]
+   ],
+   "note": "11/30 版把『沒找到』當成『可能不存在』是錯的：標準搜尋漏掉，延伸搜尋才找到；上表的新資料仍全是二手摘要。"
+  },
   {
    "title": "表一：說法逐項核對（M觀點 EP358 對查到的資料）",
    "columns": [
@@ -43,19 +154,19 @@
     [
      "SpaceX 現貨降價",
      "SemiAnalysis 付費筆記稱 SpaceX 小型 Blackwell cluster（約百台、兩百台）的現貨報價由每 GPU 小時 15～15.5 美元降到 10～12 美元",
-     "沒找到公開報導或 SemiAnalysis 原文（付費內容）；SemiAnalysis 有公開的 GPU 指數方法頁，讀數沒取得；11 月中其他指數：Ornn B200 約 9.84 美元、Nebius 8.50、CoreWeave 8.60",
-     "未證實；若屬實，降到 10～12 美元只是接近市場指數（見表二）"
+     "11/25～26 多家媒體（Benzinga、Dataconomy、Crypto Briefing、Longbridge 等）引述 SemiAnalysis 筆記：SpaceX 把小型 Blackwell（B200／B300）叢集現貨由約 15～15.5 降到 10～12 美元（−20%～−35%）；馬斯克也說小叢集（約 5,000 顆以下）租金在降；11 月中其他指數：Ornn B200 約 9.84、Nebius 8.50、CoreWeave 8.60",
+     "有出處（二手，筆記付費，SpaceX 未證實）；若屬實，降到 10～12 美元只是接近市場指數（見表二）"
     ],
     [
      "Anthropic 不續租 5 萬顆",
      "據說 Anthropic 在 Colossus I 租的約 5 萬顆 H100／H200 將在 90 天後不續租，SpaceX 把這批 GPU 放到市場上降價出租",
-     "沒找到報導；S-1 與多家轉述：契約是每月 12.5 億美元到 2029 年 5 月，任一方可在容量交付後以 90 天書面通知終止；Colossus 1 為 H100／H200 等混合架構、報導稱不再增加 GPU",
-     "條款對得上、事實沒證實；與 Anthropic 契約容量仍在擴大（見下列）的資料不一致"
+     "多家媒體引述 SemiAnalysis：Anthropic 不續租約 5 萬顆 H200，SpaceX 以約 5 美元（Ornn H200 成交價約 6.53）對 2027 年初交付再租出；S-1 與多家轉述：契約每月 12.5 億美元到 2029 年 5 月、任一方可在容量交付後以 90 天書面通知終止；馬斯克 11/18：Anthropic 極可能續租並想再租約 10 GW；Colossus 1 為 H100／H200 等混合架構、報導稱不再增加 GPU",
+     "有出處（二手），SpaceX 與 Anthropic 未證實；『不續租舊 H200』與『要更多新容量』可並存（推論）；與 Anthropic 契約容量仍在擴大的資料不衝突"
     ],
     [
      "『前六個月不能毀約』",
      "前六個月不能毀約，之後 90 天通知即可",
-     "只找到 90 天書面通知條款；『前六個月鎖定』沒找到",
+     "只找到 90 天書面通知條款（S-1 轉述）；馬斯克 DealBook 稱契約可在 3～6 個月通知下終止；『前六個月鎖定』沒找到",
      "部分對上"
     ],
     [
@@ -79,8 +190,8 @@
     [
      "Google 又要租",
      "馬斯克稱 Google 最近又要跟他們租各種算力",
-     "Google 6/5 簽約：2026 年 10 月到 2029 年 6 月每月 9.2 億美元、約 11 萬顆 GPU（約 11.46 美元每 GPU 小時，算術）；『最近又要租』沒找到",
-     "舊約對得上；新增需求沒找到"
+     "Yahoo Finance 標題：Musk says Google wants more compute…（DealBook，11/18）；Google 6/5 簽約：2026 年 10 月到 2029 年 6 月每月 9.2 億美元、約 11 萬顆 GPU（約 11.46 美元每 GPU 小時，算術）；紐約時報的金額約 8 億美元（搜尋摘要，口徑不同）",
+     "有出處（標題層級）；金額口徑不同"
     ],
     [
      "算力規模",
@@ -91,11 +202,11 @@
     [
      "紐時專題",
      "紐約時報稱 SpaceX 內部把討論群組改名為『Sell Compute because we can't compete』",
-     "沒找到",
-     "未證實"
+     "TechRadar 標題（網址）與 EdgeX、MLQ 摘要引述紐約時報：群組改名；SpaceX 租賃業務 Q3 營收約 75.6 億美元、約占總營收 52%（反推總營收約 145 億美元，算術）",
+     "有出處（紐約時報轉述，二手）；紐約時報原文沒讀到"
     ]
    ],
-   "note": "全部是搜尋摘要與節目逐字稿；SemiAnalysis 付費筆記、SpaceX 與 Anthropic 契約原文、紐約時報原文本輪都沒讀到；節目逐字稿是語音轉文字，可能有同音錯字。"
+   "note": "全部是搜尋摘要與節目逐字稿；SemiAnalysis 付費筆記、The Information、SpaceX 與 Anthropic 契約原文、紐約時報原文都沒讀到；節目逐字稿是語音轉文字，可能有同音錯字。2026-12-06 更新：第 1、2、3、7、9 列已依新找到的報導更正。"
   },
   {
    "title": "表二：每 GPU 小時價格與契約換算（美元；算術）",
@@ -109,7 +220,7 @@
     [
      "SpaceX 現貨報價（說法）",
      "15～15.5 → 10～12",
-     "節目轉述 SemiAnalysis（未證實）",
+     "SemiAnalysis 筆記經多家媒體引述（11/25～26）；SpaceX 未證實",
      "降幅 −20%～−35%（12 ÷ 15 − 1、10 ÷ 15.5 − 1）；舊報價是 Ornn B200 指數 9.84 的 1.52～1.58 倍，新報價是 1.02～1.22 倍"
     ],
     [
@@ -140,13 +251,13 @@
      "5 萬顆不續租的金額",
      "50,000 ÷ 220,000 = 22.7%；× 7.78 × 730 ≈ 2.84 億美元每月（約 34 億美元每年）",
      "本檔算術（用 7.78 美元估）",
-     "約占 12.5 億美元月付的 22.7%、占 12 月預期月付 31 億美元的 9.2%（算術）；若 5 萬顆是舊 H100／H200，實際單價應低於平均（推論）"
+     "約占 12.5 億美元月付的 22.7%、占 12 月預期月付 31 億美元的 9.2%（算術）；報導稱 H200 再租價約 5 美元、Ornn H200 成交價約 6.53 美元，低於 7.78 美元的平均估算，與『舊 GPU 單價低於平均』的推論一致（推論）"
     ]
    ],
    "note": "契約數字與每 GPU 小時單價都是第三方估算，不是 SpaceX 或 Anthropic 公布的價格；Colossus 1 的 GPU 組合與契約修訂後的容量沒有公開細節。"
   },
   {
-   "title": "表三：SpaceX 與 Anthropic、Google 的契約時間軸（搜尋摘要）",
+   "title": "表三：SpaceX 與 Anthropic、Google 的契約與報導時間軸（搜尋摘要；2026-12-06 更新）",
    "columns": [
     "日期",
     "事件",
@@ -191,13 +302,43 @@
      "2027 年 3 月預計動工（待核准）"
     ],
     [
-     "2026-11-28～29",
-     "SemiAnalysis 付費筆記傳出 SpaceX 降價與 Anthropic 不續租（節目轉述）",
-     "M觀點 EP358（個人說法）",
-     "沒找到原文"
+     "2026-11-18",
+     "馬斯克在紐約時報 DealBook：Anthropic 極可能續租並想再租約 10 GW；Google 也要更多算力；契約可在 3～6 個月通知下終止",
+     "Venture Atlas、dealroom、The AI Investor（搜尋摘要）",
+     "Anthropic 沒證實 10 GW；早於 11/25 的筆記"
+    ],
+    [
+     "2026-11-25～26",
+     "SemiAnalysis 付費筆記被多家媒體引述：SpaceX 小型 Blackwell 現貨 15～15.5 → 10～12 美元；Anthropic 不續租約 5 萬顆 H200",
+     "Benzinga、Dataconomy、Crypto Briefing、Longbridge 等（搜尋摘要）",
+     "筆記付費沒讀到；SpaceX 與 Anthropic 未證實（11/30 版寫『沒找到』是錯的）"
+    ],
+    [
+     "2026-11-28（一說 12/5）",
+     "馬斯克在 X：大叢集租金上漲、小叢集下降；平均每 GPU 租金仍在漲",
+     "Crypto Briefing、FourWeekMBA、Longbridge（搜尋摘要）",
+     "日期兩說；沒給價格與客戶"
+    ],
+    [
+     "2026-11-30",
+     "M觀點 EP358 轉述降價與不續租；The Information（付費）稱某些多年期報價降 30～40%（單一主管說法）",
+     "M觀點（個人說法）、explainx（搜尋摘要）",
+     "The Information 原文沒讀到"
+    ],
+    [
+     "2026-12-04",
+     "SemiAnalysis 公開貼文：B300／GB300 合約價 11 月 −10%（首次月降），稱不是需求變弱",
+     "X 貼文轉引、AGI Hunt、Yahoo Finance（搜尋摘要）",
+     "口徑是合約價，不是 SpaceX 現貨"
+    ],
+    [
+     "2026-12-05",
+     "馬斯克再回覆：SpaceX 極想租外部算力給 Grok 推論，讓 Colossus 2 專心訓練",
+     "FourWeekMBA、Digg、Teslanorth（搜尋摘要）",
+     "日期與前一則可能混淆"
     ]
    ],
-   "note": "日期以搜尋摘要為準；契約金額是上限、估算與不同範圍的數字並存，不可直接相加。"
+   "note": "日期以搜尋摘要為準；契約金額是上限、估算與不同範圍的數字並存，不可直接相加。2026-12-06 更新：補上 11/18～12/5 的列，並更正原 11/28～29 列。"
   },
   {
    "title": "表四：擴產與稼動檢核（AI 算力租賃；稼動與價格取代產能數字）",
@@ -214,7 +355,7 @@
     [
      "SpaceX（Colossus 1，孟菲斯）",
      "H100／H200 等混合架構，報導稱無法有效用於前沿訓練",
-     "報導稱全部租給 Anthropic（約 22 萬顆 GPU、300 MW）；不續租的說法未證實",
+     "報導稱全部租給 Anthropic（約 22 萬顆 GPU、300 MW）；SemiAnalysis 筆記（二手）稱 Anthropic 不續租約 5 萬顆 H200、SpaceX 以約 5 美元再租出（2027 年初交付）；馬斯克稱 Anthropic 極可能續租並要更多（11/18）",
      "報導稱不再增加 GPU",
      "—",
      "架構效率低；90 天通知條款",
@@ -269,6 +410,30 @@
    "composition": "小型 Blackwell cluster 現貨報價與 Colossus 1 的 Hopper GPU",
    "spec": "現貨 15～15.5 → 10～12 美元（說法）；5 萬顆 H100／H200 不續租（說法）",
    "application": "測試『算力是否仍供不應求』的敘事"
+  },
+  {
+   "name": "2026-11-18：DealBook",
+   "composition": "馬斯克稱 Anthropic『極可能』續租並想再租約 10 GW；Google 也要更多算力",
+   "spec": "契約可在 3～6 個月通知下終止（馬斯克說法）",
+   "application": "早於 11/25 筆記；Anthropic 未證實 10 GW"
+  },
+  {
+   "name": "2026-11-25～26：SemiAnalysis 筆記被引述",
+   "composition": "SpaceX 小型 Blackwell 現貨 15～15.5 → 10～12 美元；Anthropic 不續租約 5 萬顆 H200",
+   "spec": "−20%～−35%；H200 約 5 美元（Ornn 成交價約 6.53）",
+   "application": "多家媒體；SpaceX 與 Anthropic 未證實"
+  },
+  {
+   "name": "2026-11-28～12-05：馬斯克回應",
+   "composition": "X：大叢集租金漲、小叢集降；12/5 回覆 SemiAnalysis：SpaceX 極想租外部算力給 Grok 推論",
+   "spec": "沒給價格與客戶",
+   "application": "日期兩說（11/28 與 12/5）"
+  },
+  {
+   "name": "2026-12-04：SemiAnalysis 公開貼文",
+   "composition": "B300／GB300 合約價 11 月 −10%（許多合約首次月降）",
+   "spec": "稱不是需求變弱；3 年以下租賃市場幾乎不運作、新供給進 5 年期合約",
+   "application": "SpaceX 蓋 3 GW 賣進短期市場（Yahoo 摘要）"
   }
  ],
  "concepts": [
@@ -286,18 +451,19 @@
     "租金指數（Ornn、SemiAnalysis、AIMultiple）10 月前大漲、11 月高檔，12 月讀數是驗證點",
     "新興雲端融資與租金生死線約 4～5 美元（庫內研究）",
     "Anthropic 與 SpaceX 的契約修訂與 Musk 的條件式說法（算力充裕又便宜則營收下降）",
-    "NVIDIA 財報與指引（庫內研究）"
+    "NVIDIA 財報與指引（庫內研究）",
+    "Silicon Data B200 指數（11/19 約 6.94 美元，自 9 月初 +23.5%）與 24 個月合約折價（5 月底 7.9% → 11/24 18.1%）；SemiAnalysis 12/4 的合約價（B300／GB300 −10%）"
    ]
   },
   {
    "title": "慣性、痛點與限制（思辯）",
    "points": [
-    "供需缺口：不是供給缺口，而是價格與租約的傳聞——現貨降價可能是回歸市價、不續租可能是舊 GPU 汰換（推論，無證據）",
-    "慣性：SpaceX 降價當全市場降價；不續租當需求崩（5 萬顆只占 22.7%、12 月月付 9.2%）；價格高於市價當供不應求；付費筆記轉述當事實；目標規模當現況",
-    "痛點與解法：筆記原文與公開指數、12 月租金指數、Anthropic 12 月容量交付與月付、SpaceX 8-K 與季報",
-    "限制：搜尋摘要層級；沒有契約與筆記原文；單價是第三方估算",
+    "供需缺口怎麼來的：不是供給缺口，而是價格與租約的報導與反駁——現貨降價（多家媒體引述筆記；馬斯克承認小叢集降、稱大叢集漲）與不續租（舊 H200；馬斯克稱想再租約 10 GW）可以並存（推論）",
+    "慣性：把 SpaceX 降價當全市場降價、把不續租當需求崩（5 萬顆只占 22.7%、12 月月付 9.2%）、把價格高於市價當供不應求、把付費筆記的二手轉述當事實、把目標規模當現況、把馬斯克的價格上漲當全市場事實、把 11/18 的極可能續租當對筆記的反駁、把更正前的沒找到報導當結論",
+    "痛點與解法：筆記原文與公開指數、SemiAnalysis 12 月合約價與 Silicon Data 指數、Anthropic 12 月容量交付與月付、SpaceX 8-K 與季報",
+    "限制：搜尋摘要層級；多家媒體引述同一份付費筆記；沒有契約與筆記原文；SpaceX 與 Anthropic 未證實；單價是第三方估算",
     "擴產與稼動檢核：見表四（Colossus 1 單一客戶、混合架構；Colossus 2 與亞利桑那在擴；全公司 13 GW 目標）",
-    "敘事陷阱自查：算力降價不等於 AI 泡沫、不續租不等於需求變弱、付費筆記不等於事實、90 天條款不等於一定會走、SpaceX 賣算力不等於看衰 AI"
+    "敘事陷阱自查：算力降價不等於 AI 泡沫、不續租不等於需求變弱、付費筆記不等於事實、90 天條款不等於一定會走、SpaceX 賣算力不等於看衰 AI、馬斯克說法不等於獨立數據"
    ]
   },
   {
@@ -314,14 +480,15 @@
     "Ornn B200／H100 指數與 Nebius、CoreWeave 公告價（12 月是否連續下跌）",
     "Anthropic S-1 修正與 SpaceX 的 8-K、季報（契約修訂、客戶集中度、終止通知）",
     "Anthropic 12 月容量交付與月付",
-    "紐約時報專題原文"
+    "紐約時報專題原文",
+    "SemiAnalysis 後續月報與 Silicon Data 指數；馬斯克原貼文日期（11/28 或 12/5）；Anthropic 與 SpaceX 對不續租與 10 GW 的正式說法或 8-K"
    ]
   }
  ],
  "conclusion": [
-  "SpaceX 現貨降價（15～15.5 → 10～12 美元）與 Anthropic 不續租約 5 萬顆 H100／H200 都沒找到公開報導或原文（M觀點 轉述 SemiAnalysis 付費筆記，未證實）；90 天書面通知終止條款在 Anthropic 契約與 S-1 轉述中對得上。",
-  "沒有需求變弱的證據：Anthropic 預計 12 月全部契約容量交付、月付約 31 億美元（最初每月 12.5 億的 2.48 倍）；Ornn B200 指數 11 月中約 9.84 美元、近三週持平在高檔；降到 10～12 美元只是指數的 1.02～1.22 倍。5 萬顆約占 Colossus 1 的 22.7%、占 12 月預期月付的 9.2%（算術）。",
-  "算力價格與租約事件，不是供給缺口；台股標的標中性。要補：筆記與契約原文、12 月租金指數、Anthropic 12 月月付、SpaceX 8-K 與季報。"
+  "更正：SpaceX 小型 Blackwell 現貨降價（15～15.5 → 10～12 美元）與 Anthropic 不續租約 5 萬顆 H200，11/25～26 就有多家媒體引述 SemiAnalysis 筆記報導（11/30 版寫沒找到報導是錯的）；SpaceX 與 Anthropic 未證實、筆記原文付費沒讀到；90 天書面通知終止條款在 S-1 轉述中對得上，馬斯克稱可在 3～6 個月通知下終止。",
+  "馬斯克說大叢集租金漲、小叢集降、Anthropic 極可能續租並想再租約 10 GW（11/18，早於筆記）；SemiAnalysis 12/4 稱 B300／GB300 合約價 11 月 −10%、不是需求變弱；Silicon Data B200 現貨 11/19 約 6.94 美元（自 9 月初 +23.5%）。各口徑不同、可並存，沒有獨立資料能拆開。沒有需求變弱的證據：Anthropic 預計 12 月全部契約容量交付、月付約 31 億美元；5 萬顆約占 Colossus 1 的 22.7%、12 月預期月付的 9.2%（算術）。",
+  "算力價格與租約事件，不是供給缺口；台股標的標中性。要補：SemiAnalysis 筆記與 The Information 原文、SpaceX 與 Anthropic 的正式說法或 8-K、12 月合約價與租金指數、Anthropic 12 月月付、SpaceX 季報的租賃營收。"
  ],
  "sources": [
   {
@@ -423,13 +590,109 @@
   {
    "title": "SpaceX 砸 500 億美元布局亞利桑那州超級運算園區,6 GW 電力需求引發地方爭議（Inside；僅搜尋摘要）",
    "url": "https://www.inside.com.tw/article/42903-spacex-arizona-supercomputer-tombstone"
+  },
+  {
+   "title": "Elon Musk's SpaceX Slashes Nvidia Blackwell GPU Rental Rates by Up to 35%, While Anthropic May Not Renew - Benzinga（Benzinga，2026-11；僅標題與搜尋摘要）",
+   "url": "https://www.benzinga.com/markets/tech/26/11/63668386/elon-musks-spacex-slashes-nvidia-blackwell-gpu-rental-rates-by-up-to-35-while-anthropic-may-not-renew-h200-deal-report"
+  },
+  {
+   "title": "SpaceX Cuts Blackwell GPU Spot Prices As Anthropic Exits H200 Deal - Dataconomy（Dataconomy，網址日期 2026-11-26；僅標題與搜尋摘要）",
+   "url": "https://dataconomy.com/2026/11/26/spacex-cuts-blackwell-gpu-spot-prices-as-anthropic-exits/"
+  },
+  {
+   "title": "SpaceX Cuts Blackwell GPU Spot Prices to $10-$12 as Anthropic Exits H200 Cluster（KuCoin 快訊；僅標題）",
+   "url": "https://www.kucoin.com/news/flash/spacex-cuts-blackwell-gpu-spot-prices-to-10-12-as-anthropic-exits-h200-cluster"
+  },
+  {
+   "title": "SpaceX reportedly slashes Blackwell GPU rents as Anthropic hands back 50,000 H200s（Crypto Briefing；僅標題與搜尋摘要）",
+   "url": "https://cryptobriefing.com/spacex-reportedly-slashes-blackwell-gpu-rents-as-anthropic-hands-back-50000/"
+  },
+  {
+   "title": "SpaceX Reportedly Cuts Blackwell GPU Rental Rates by Up to 35% and Sublets Returned H200 Chips from Anthropic at Discoun…（Longbridge；僅標題：降價最多 35%、轉租 Anthropic 退回的 H200）",
+   "url": "https://longbridge.com/en/news/306836236"
+  },
+  {
+   "title": "SpaceX Cuts Blackwell Spot to $10–12: What's Verified（explainx 的查證文章；僅標題）",
+   "url": "https://explainx.ai/blog/spacex-blackwell-spot-price-cut-anthropic-h200-exit-claimed-vs-verified-november-2026"
+  },
+  {
+   "title": "AI: SpaceX, the First Canary in the AI Chip Rental Mine. AI-RTZ #1286（電子報；僅標題與搜尋摘要）",
+   "url": "https://michaelparekh.substack.com/p/ai-spacex-the-first-canary-in-the"
+  },
+  {
+   "title": "SpaceX sees sharp rise in GPU rental prices for large clusters, says Musk（Crypto Briefing；僅標題與搜尋摘要：馬斯克稱大叢集租金上漲）",
+   "url": "https://cryptobriefing.com/spacex-gpu-rental-prices-rise-musk/"
+  },
+  {
+   "title": "Musk: SpaceX Big-Cluster GPU Rents Rise as Small Ones Fall - FourWeekMBA（FourWeekMBA；聚合網站，僅標題與搜尋摘要）",
+   "url": "https://fourweekmba.com/ai-musk-spacex-big-cluster-gpu-rents-rise-as-small-ones-fall/"
+  },
+  {
+   "title": "Elon Musk Says SpaceX's Average GPU Rental Price Is Rising Despite Reported Cuts of Up to 35%（Longbridge；僅標題：平均租金仍在漲、儘管報導降價最多 35%）",
+   "url": "https://longbridge.com/news/307256107"
+  },
+  {
+   "title": "Musk Says SpaceX 'Desperately' Wants to Rent GPUs for Grok - FourWeekMBA（FourWeekMBA；聚合網站，僅標題與搜尋摘要）",
+   "url": "https://fourweekmba.com/ai-musk-says-spacex-desperately-wants-to-rent-gpus-for-grok/"
+  },
+  {
+   "title": "SpaceX Seeks More GPU Capacity to Run Grok（Teslanorth，網址日期 2026-12-05；僅標題）",
+   "url": "https://teslanorth.com/2026/12/05/spacex-rent-gpu-compute-grok-colossus-2/"
+  },
+  {
+   "title": "SpaceX Is Building 3GW on “If You Build It, They Will Come.” GPU Rents Just Eased 10%, per SemiAnalysis（Yahoo Finance；僅標題與搜尋摘要：SemiAnalysis 12/4、SpaceX 蓋 3 GW）",
+   "url": "https://finance.yahoo.com/technology/ai/articles/spacex-building-3gw-build-come-143536935.html"
+  },
+  {
+   "title": "P Equity Research 📰 on X: \"SemiAnalysis on Blackwell pricing: \"GPU rental contract prices for B300s and GB300s eased 10% MoM in November. For many contracts, it’s the first time we’re seeing prices ease off MoM.\" \"This isn’t weak demand. Demand remains strong. For most of 2026 the sub-3-year ren… / X（X 貼文轉引 SemiAnalysis；僅標題與搜尋摘要）",
+   "url": "https://x.com/pequityresearch/status/2128884378486878267"
+  },
+  {
+   "title": "GPU Rental Prices: Large Clusters Up, Contracts Down?（explainx 的查證文章；僅標題與搜尋摘要：The Information 30～40%、Silicon Data、GPU Rental Prices 資料）",
+   "url": "https://explainx.ai/blog/gpu-rental-prices-large-clusters-musk-the-information-claimed-vs-verified-december-2026"
+  },
+  {
+   "title": "The AI Investor on X: \"Elon Musk said at the NYT DealBook Summit that Anthropic told him their most likely plan is to rent an extra 10 GW of compute from SpaceX. This pushes back against recent reports that Anthropic might walk away from the deal after mid-2027.\" / X（X 貼文；僅標題：DealBook 的 10 GW）",
+   "url": "https://x.com/The_AI_Investor/status/2123225910052823544"
+  },
+  {
+   "title": "Musk at DealBook: SpaceX and Tesla 'probably' better together, Anthropic wants 10GW more SpaceX compute, and he regrets his midterm spending（dealroom；僅標題）",
+   "url": "https://dealroom.co/news/x-2123214099199004964-musk-at-dealbook-spacex-and-tesla-probably-better-together-anthropic-wan/"
+  },
+  {
+   "title": "Elon Musk Says Anthropic 'Extremely Likely' to Expand SpaceX Compute Deal, Could Seek 10 Gigawatts More: 'That’s a Big Number'（Yahoo Finance；僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/technology/ai/articles/elon-musk-says-anthropic-extremely-023013755.html"
+  },
+  {
+   "title": "Musk says Anthropic may want 10 more gigawatts from SpaceX - Venture Atlas（Venture Atlas，網址日期 2026-11-18；僅標題）",
+   "url": "https://www.ventureatlas.org/news/2026-11-18-musk-dealbook-anthropic-compute"
+  },
+  {
+   "title": "Musk says Google wants more compute as SpaceX grows more reliant on its rivals（Yahoo Finance；僅標題）",
+   "url": "https://finance.yahoo.com/technology/article/musk-says-google-wants-more-compute-as-spacex-grows-more-reliant-on-its-rivals-174256813.html"
+  },
+  {
+   "title": "Elon Musk warned SpaceX engineers that 'wasting GPUs' is a firing offense — because Anthropic and Google are paying billions to rent that exact capacity（TechRadar；僅標題與搜尋摘要：轉述紐約時報）",
+   "url": "https://www.techradar.com/pro/sell-compute-because-we-cant-compete-elon-musk-warns-renting-out-spacexs-compute-might-be-more-profitable-than-developing-new-ai-capabilities"
+  },
+  {
+   "title": "SpaceX makes more money renting AI compute to Anthropic and Google than building Grok, Musk says（EdgeX；僅標題與搜尋摘要：轉述紐約時報的租賃營收）",
+   "url": "https://pro.edgex.exchange/news/article/spacex-compute-rentals-anthropic-google-grok"
+  },
+  {
+   "title": "Nvidia B200 Rental Prices Jump 23.5% as GPU Credit Tightens（FourWeekMBA；聚合網站，僅標題與搜尋摘要：Silicon Data B200 指數）",
+   "url": "https://fourweekmba.com/ai-b200-rents-rose-23-5-since-august-as-gpu-credit-tightened/"
+  },
+  {
+   "title": "Silicon Data：GPU 租金曲線與信用緊縮（頁面標題為『Bank of America and Citi Invest in Silicon DataRead the announcement』；僅搜尋摘要：24 個月合約對現貨折價）",
+   "url": "https://www.silicondata.com/blog/gpu-rental-curves-credit-squeeze-b200-h100"
   }
  ],
- "evidence": "社群傳聞",
+ "evidence": "媒體報導",
  "layers": [
   {
    "layer": "AI 算力租賃市場（SpaceX、新興雲端、超大規模雲端）——瓶頸在電力與大型連續叢集",
-   "description": "SpaceX 現貨報價（說法）15～15.5 → 10～12 美元每 GPU 小時；Ornn B200 指數 11 月中約 9.84 美元；Anthropic 契約月付 12.5 億 → 預計 12 月約 31 億美元；Google 契約每月 9.2 億美元（約 11.46 美元每 GPU 小時，算術）；租約有 90 天終止權。",
+   "description": "SpaceX 現貨報價（多家媒體引述 SemiAnalysis 筆記，SpaceX 未證實）15～15.5 → 10～12 美元每 GPU 小時；馬斯克稱大叢集租金漲、小叢集降；SemiAnalysis 12/4 B300／GB300 合約價 11 月 −10%；Ornn B200 指數 11 月中約 9.84 美元；Anthropic 契約月付 12.5 億 → 預計 12 月約 31 億美元；Google 契約每月 9.2 億美元（約 11.46 美元每 GPU 小時，算術）；租約有 90 天終止權。",
    "global_players": [
     "SpaceX",
     "Anthropic",
