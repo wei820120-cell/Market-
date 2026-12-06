@@ -1,0 +1,478 @@
+{
+ "topic": "供需事件：司法部長布蘭奇稱無證據顯示輝達或黃仁勳犯罪（ABC This Week 12月6日）",
+ "one_line": "表態屬實但不是結案：ABC『This Week』12/6，司法部長 Todd Blanche 稱司法部『絕對』沒有證據顯示黃仁勳或輝達犯罪，司法部對可能違反出口法律的各類公司有多項調查、輝達一直在協助；他說調查輝達是因為它是誰與往來的其他公司，不是輝達涉嫌犯罪（U.S. News 轉載稿標題）；與川普 11/23 的說法同調；彭博、ABC 與多家轉載一致。要分開：這是政治官員的『目前沒有證據』表態，沒有說明依據、輝達沒回應，沒有任何起訴也沒有結案文件；輝達是證人而非目標（匿名消息）與之一致；『Megaspeed 沒有轉運』是單一轉述，與 BIS 列名理由方向不同；這句話只涵蓋司法部的刑事證據立場，SEC、加州檢察長、眾院情報委員會 12/10 閉門聽證、民主黨 2027 年 1 月調查、董事會調查與台灣出貨審查都沒被涵蓋；週末灰盤約 +5.5% 非收盤。台灣：不改變仁寶、華碩暫停出貨的審查，華碩、仁寶沿用條件式受傷，其餘中性；政策與治理事件，不是供需缺口；全是標題與搜尋摘要，ABC 原文沒讀到。",
+ "status": "已證實",
+ "horizon": "短期（3個月內）",
+ "keywords": [
+  "布蘭奇",
+  "司法部",
+  "輝達",
+  "黃仁勳",
+  "ABC This Week",
+  "出口管制",
+  "Megaspeed",
+  "SEC",
+  "眾院情報委員會",
+  "灰盤"
+ ],
+ "catalysts": [
+  "12/7 美股盤前與常規交易、台股開盤：灰盤 +5.5% 是否延續",
+  "ABC 訪談原文與路透、彭博全文：確認『絕對沒有』、『因為它是誰』與 Megaspeed 一句",
+  "12/10 眾院情報委員會閉門聽證與事後聲明",
+  "輝達 10-Q（預計約 12/9，單一來源）：董事會調查與台灣出貨審查的描述",
+  "SEC 與加州檢察長的新發展；華碩、仁寶月營收與重大訊息"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；ABC 原文、輝達回應與司法部書面文件沒讀到",
+  "『目前沒有證據』是官員表態，沒有說明依據；沒有結案文件；其他調查各自進行",
+  "『Megaspeed 沒有轉運』是單一轉述，與 11/23 BIS 列名理由方向不同",
+  "灰盤 +5.5% 非收盤；12/7 市場數字不存在",
+  "台灣出貨審查是輝達的商業合規流程，不受司法部表態直接影響"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：說法逐項核對（ABC 原文沒讀到；以下出自標題與搜尋摘要）",
+   "columns": [
+    "說法",
+    "出處",
+    "找到的證據",
+    "判斷"
+   ],
+   "rows": [
+    [
+     "司法部長稱沒有證據顯示輝達或黃仁勳犯罪",
+     "金十數據快訊（轉述 ABC）",
+     "ABC News 標題『Blanche: Justice Department has absolutely no evidence Huang, Nvidia committed crime』；彭博同日標題『Nvidia, CEO Huang Not Accused of Crimes』；U.S. News 轉載稿；多家摘要一致",
+     "屬實（表態；ABC『This Week』12/6 週日）"
+    ],
+    [
+     "司法部對各類公司有多項出口法律調查，輝達一直在協助",
+     "快訊",
+     "摘要一致；範圍沒有說明",
+     "屬實；範圍未明"
+    ],
+    [
+     "調查輝達是『因為它是誰、以及往來的其他公司』，不是它涉嫌犯罪",
+     "U.S. News 轉載稿的標題與摘要",
+     "標題『Blanche Says US Is Investigating Nvidia Because of Who They Are』",
+     "引述；ABC 原文沒讀到"
+    ],
+    [
+     "川普 11/23：司法部做了相當充分的調查、黃仁勳被證明無罪；布蘭奇稱完全認同",
+     "快訊與摘要",
+     "與庫內《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》同日；川普的說法，司法部沒有發出正式文件",
+     "屬實（表態）；不是司法部結案文件"
+    ],
+    [
+     "輝達是證人而非目標",
+     "ABC 先前報導（傳票）；摘要稱 not the subject",
+     "ABC 標題『Nvidia subpoenaed by Justice Department in alleged AI chip smuggling probe: Sources』；庫內《供需事件：輝達盤中跌逾2%！黃仁勳證詞難消疑慮 國會調查恐》有彭博 12/2 同說",
+     "匿名消息來源；與本次表態方向一致"
+    ],
+    [
+     "據他所知 Megaspeed 沒有把晶片轉運到中國",
+     "單一摘要",
+     "與庫內《供需事件：黃仁勳回鍋同一天！美打破逾1年慣例 輝達風波關鍵》（11/23 BIS 列名、官員稱被用來轉運）方向不同；ABC 原文沒讀到",
+     "單一轉述；未證實"
+    ],
+    [
+     "路透 11/25：三位消息人士稱布蘭奇沒發現黃仁勳違法證據",
+     "聚合站引述",
+     "路透原文沒讀到",
+     "未核對"
+    ],
+    [
+     "輝達週末灰盤約 +5.5%",
+     "Crypto Briefing、TokenPost、Phemex 標題",
+     "非常規交易；以 12/4 收盤 138.81 美元算約 146.4 美元（算術）",
+     "未證實是收盤；12/7 盤前與開盤才能核對"
+    ]
+   ],
+   "note": "『目前沒有證據』是政治官員在電視訪談的表態，沒有說明依據；沒有任何針對輝達或黃仁勳的起訴；輝達在 ABC 報導中沒有回應。"
+  },
+  {
+   "title": "表二：調查與聽證時間線（日期以報導為準；多數來自搜尋摘要）",
+   "columns": [
+    "日期",
+    "事件",
+    "內容",
+    "來源與限制"
+   ],
+   "rows": [
+    [
+     "11/8（摘要）",
+     "輝達董事會開始調查黃仁勳",
+     "範圍含可能違反出口管制規定；導致 12/4 的 10-Q 延後（單一摘要）",
+     "搜尋摘要；庫內《供需事件：NVIDIA財務長Kress瑞銀大會：客戶出貨前要認證資料中心、成長75%不變；12/4未如期提交10-Q》"
+    ],
+    [
+     "11/17",
+     "WSJ：SEC 民事調查",
+     "審查輝達的揭露是否誤導投資人；焦點不明",
+     "庫內《供需事件：《路透》SEC調查輝達會計處理！新加坡營收揭露、》"
+    ],
+    [
+     "11/19",
+     "加州檢察長傳票",
+     "初步調查；範圍是晶片是否流入中國與是否誤導投資人",
+     "庫內《供需事件：加州檢察長向輝達「發傳票」 追查先進晶片是否違規》"
+    ],
+    [
+     "11/22～23",
+     "董事會恢復黃仁勳；川普稱司法部調查充分",
+     "8-K 與新聞稿；同日 BIS 把 Megaspeed 列入實體清單",
+     "庫內《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》《供需事件：黃仁勳回鍋同一天！美打破逾1年慣例 輝達風波關鍵》"
+    ],
+    [
+     "12/1～12/3",
+     "國會訪談與聽證",
+     "眾院閉門（12/1）、法務長（12/2）、參院銀行委員會公開聽證（12/3；黃仁勳稱相信有搭載輝達晶片的電腦被走私）",
+     "庫內《供需事件：6個問題看懂3個半小時攻防》；NPR 標題"
+    ],
+    [
+     "12/2",
+     "聯邦檢察官傳票",
+     "輝達被傳票為證人（匿名消息）",
+     "ABC 標題；彭博 12/2 的報導見庫內《供需事件：輝達盤中跌逾2%！黃仁勳證詞難消疑慮 國會調查恐》"
+    ],
+    [
+     "12/4",
+     "輝達提交 12b-25；股價 −7.81%（138.81 美元）",
+     "首度錯過 10-Q 期限；二手稱載明審查台灣部分受管制產品出貨",
+     "庫內《供需事件：NVIDIA財務長Kress瑞銀大會：客戶出貨前要認證資料中心、成長75%不變；12/4未如期提交10-Q》"
+    ],
+    [
+     "12/6",
+     "布蘭奇在 ABC『This Week』表態",
+     "沒有證據顯示輝達或黃仁勳犯罪；多項出口法調查；輝達協助",
+     "ABC、彭博與多家轉載"
+    ],
+    [
+     "12/10",
+     "眾院情報委員會閉門聽證",
+     "黃仁勳出席；聚焦國安與外國間諜與影響力；原要求 12/9，日期改過一次；不公開",
+     "委員會公告（12/4）、CBS、The Hill（搜尋摘要）"
+    ],
+    [
+     "約 12/9",
+     "輝達 10-Q 預計提交",
+     "只有一個來源寫出日期",
+     "庫內《供需事件：NVIDIA財務長Kress瑞銀大會：客戶出貨前要認證資料中心、成長75%不變；12/4未如期提交10-Q》"
+    ],
+    [
+     "2027 年 1 月初",
+     "民主黨調查",
+     "預計展開",
+     "庫內《供需事件：輝達盤中跌逾2%！黃仁勳證詞難消疑慮 國會調查恐》"
+    ]
+   ],
+   "note": "司法部長的表態只涵蓋司法部對輝達與黃仁勳的刑事證據立場；其他程序各自進行。"
+  },
+  {
+   "title": "表三：這句話涵蓋什麼、沒涵蓋什麼",
+   "columns": [
+    "調查或程序",
+    "主管",
+    "狀態",
+    "這句話是否涵蓋"
+   ],
+   "rows": [
+    [
+     "晶片轉運刑事調查（輝達與黃仁勳）",
+     "司法部",
+     "輝達被傳票為證人（匿名消息）；沒有起訴；部長稱沒有證據",
+     "涵蓋（現在的證據立場，不是結案）"
+    ],
+    [
+     "對其他公司與中介的出口法調查",
+     "司法部",
+     "多項進行中；Megaspeed 等",
+     "不涵蓋（還在）"
+    ],
+    [
+     "SEC 民事調查（揭露是否誤導投資人）",
+     "SEC",
+     "進行中，焦點不明",
+     "不涵蓋"
+    ],
+    [
+     "加州檢察長調查",
+     "加州司法部",
+     "初步調查",
+     "不涵蓋"
+    ],
+    [
+     "國會程序（眾院情報委員會 12/10 閉門聽證；民主黨 2027 年 1 月調查）",
+     "國會",
+     "進行中",
+     "不涵蓋"
+    ],
+    [
+     "輝達董事會獨立調查",
+     "董事會",
+     "進行中，導致 10-Q 延後",
+     "不涵蓋"
+    ],
+    [
+     "輝達全球貿易合規審查（台灣 AI 伺服器出貨）",
+     "輝達",
+     "仁寶、華碩暫停出貨，審查 8 週以上（報導）",
+     "不涵蓋（商業合規審查）"
+    ],
+    [
+     "BIS 規則與實體清單（Megaspeed 11/23）",
+     "商務部",
+     "已生效",
+     "不涵蓋"
+    ]
+   ],
+   "note": "市場最容易把『沒有證據顯示犯罪』讀成『風險解除』；表三顯示只有第一列被這句話處理。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（本事件是司法表態，不適用產能判斷；列出受影響的出貨環節）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "仁寶（2324）、華碩（2357）",
+     "輝達全球貿易合規審查後的出貨放行",
+     "沒查到",
+     "沒查到",
+     "審查 8 週以上（報導）；華碩 Q4 伺服器營收季增 150% 的目標季（庫內）",
+     "司法部表態不處理商業合規審查；沒有公司回應",
+     "庫內《仁寶（2324）題材與產業》《供需事件：華碩拿下輝達訂單或認證（傳聞求證）》"
+    ],
+    [
+     "輝達",
+     "治理與申報（董事會調查、10-Q 延後）",
+     "不適用",
+     "不適用",
+     "10-Q 預計約 12/9（單一來源）",
+     "調查未結；12/10 閉門聽證",
+     "庫內《供需事件：NVIDIA財務長Kress瑞銀大會：客戶出貨前要認證資料中心、成長75%不變；12/4未如期提交10-Q》"
+    ],
+    [
+     "台積電（2330）",
+     "先進製程與封裝",
+     "沒有多餘產能（庫內）",
+     "設備交機限制（庫內《供需事件：台積電亞利桑那第五期動土：魏哲家稱沒有多餘產能可分配、設備商交機跟不上》）",
+     "—",
+     "與本事件沒有直接關係",
+     "庫內研究"
+    ]
+   ],
+   "note": "逐列檢查：稼動滿載卻沒擴廠——台積電產能緊但受設備交期限制；擴產但上游材料沒擴——不適用；產能被單一客戶專供——沒有查到；設計產能不等於可出貨——本事件的瓶頸是放行與合規，不是產能。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "個人法律風險（11/8～11/23）",
+   "composition": "董事會調查、離任（11/12）、復職（11/23）；川普稱司法部調查充分",
+   "spec": "沒有任何起訴",
+   "application": "風險溢價隨復職大幅回落"
+  },
+  {
+   "name": "司法與國會升溫（12/1～12/4）",
+   "composition": "國會訪談與參院聽證；輝達被傳票為證人；10-Q 延後",
+   "spec": "黃仁勳稱相信有搭載輝達晶片的電腦被走私",
+   "application": "股價 12/4 −7.81%"
+  },
+  {
+   "name": "司法部表態（12/6）",
+   "composition": "布蘭奇在 ABC『This Week』稱沒有證據顯示輝達或黃仁勳犯罪",
+   "spec": "多項出口法調查進行中；輝達協助",
+   "application": "週末灰盤約 +5.5%（未核對）"
+  },
+  {
+   "name": "後續程序（12/9～2027/1）",
+   "composition": "10-Q（約 12/9）、眾院情報委員會閉門聽證（12/10）、民主黨調查（2027 年 1 月）",
+   "spec": "SEC、加州檢察長各自進行",
+   "application": "風險溢價是否回頭"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "一行鏈：司法與監管（司法部、SEC、加州檢察長、國會）→ 輝達治理與申報 → 輝達對客戶與資料中心的出貨審查 → 台灣組裝廠出貨放行與營收認列；瓶頸在出貨放行，不是司法部的刑事證據立場",
+    "部長表態降低個人法律風險溢價，但沒有縮短 8 週以上的審查（庫內華碩與仁寶檔）",
+    "需求端與供給端沒有變動證據；風險溢價是週末灰盤約 +5.5%（未核對）"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "其他調查：庫內《供需事件：《路透》SEC調查輝達會計處理！新加坡營收揭露、》《供需事件：加州檢察長向輝達「發傳票」 追查先進晶片是否違規》《供需事件：輝達客戶Megaspeed為何未列黑名單？貝森特》；聽證與國會：庫內《供需事件：6個問題看懂3個半小時攻防》《供需事件：輝達盤中跌逾2%！黃仁勳證詞難消疑慮 國會調查恐》",
+    "台灣出貨審查與新規：庫內《仁寶（2324）題材與產業》《供需事件：華碩拿下輝達訂單或認證（傳聞求證）》《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》",
+    "治理：庫內《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》《供需事件：NVIDIA財務長Kress瑞銀大會：客戶出貨前要認證資料中心、成長75%不變；12/4未如期提交10-Q》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：本題不是供需缺口，是風險溢價事件——司法面尾部風險下降，審查時間與合規成本沒變",
+    "慣性：把目前沒有證據當結案、把證人身分當完全無事、把司法部的表態當全部調查的結論、把灰盤漲幅當收盤、把風險溢價下降當台灣出貨恢復、把單一轉述當事實",
+    "痛點與解法：確認表態原文（ABC 逐字稿）、12/10 閉門聽證與 10-Q、台灣出貨看華碩與仁寶月營收與重大訊息",
+    "限制：只有標題與搜尋摘要；ABC 原文、輝達回應、司法部書面文件沒讀到；12/7 市場數字不存在"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "受惠（短期，推論）：輝達股價的法律風險溢價下降；AI 供應鏈情緒（台股 12/7 開盤才能驗證）",
+    "受傷（條件式）：華碩、仁寶仍受暫停出貨與合規審查影響（沿用庫內標籤）；中性：台積電、廣達、緯創、緯穎、鴻海",
+    "條件式反轉：12/10 聽證、10-Q 或 SEC、加州檢察長出現新發展 → 風險溢價回頭；10-Q 說明台灣審查範圍有限 → 華碩、仁寶降為中性（推論）"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "ABC 原文與逐字稿、路透與彭博全文；12/7 美股盤前與常規交易、台股開盤",
+    "12/10 眾院情報委員會閉門聽證與事後聲明；輝達 10-Q（約 12/9）",
+    "SEC 與加州檢察長的新發展；華碩、仁寶月營收與重大訊息"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：ABC『This Week』12/6，司法部長布蘭奇稱司法部沒有證據顯示輝達或黃仁勳犯罪、多項出口法調查進行中、輝達協助調查；彭博與多家轉載一致；與川普 11/23 說法同調；沒有任何起訴。",
+  "要分開：這是官員的『目前沒有證據』表態，沒有說明依據、不是結案；輝達是證人而非目標（匿名消息）；『Megaspeed 沒有轉運』是單一轉述；SEC、加州檢察長、國會（12/10）、董事會調查與台灣出貨審查都沒被涵蓋；灰盤 +5.5% 非收盤。",
+  "台股：華碩、仁寶沿用條件式受傷，台積電、廣達、緯創、緯穎、鴻海中性；政策與治理事件，不是供需缺口。要補：ABC 原文、12/7 市場反應、12/10 聽證後聲明、輝達 10-Q。"
+ ],
+ "sources": [
+  {
+   "title": "Blanche: Justice Department has 'absolutely' no evidence Huang, Nvidia committed crime - ABC News（ABC News，2026-12-06；僅標題與搜尋摘要）",
+   "url": "https://abcnews.com/Politics/blanche-justice-department-absolutely-evidence-huang-nvidia-committed/story?id=138701442"
+  },
+  {
+   "title": "Nvidia, CEO Huang Not Accused of Crimes, DOJ’s Blanche Says - Bloomberg（彭博，2026-12-06；僅標題）",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-06/doj-s-blanche-says-no-evidence-huang-nvidia-committed-crimes"
+  },
+  {
+   "title": "Blanche Says US Is Investigating Nvidia 'Because of Who They Are'（U.S. News 轉載，2026-12-06；僅標題與搜尋摘要）",
+   "url": "https://www.usnews.com/news/top-news/articles/2026-12-06/blanche-says-us-is-investigating-nvidia-because-of-who-they-are"
+  },
+  {
+   "title": "Blanche Says DOJ Has No Evidence of a Huang or Nvidia Crime - FourWeekMBA（FourWeekMBA；僅標題與搜尋摘要）",
+   "url": "https://fourweekmba.com/ai-blanche-says-doj-has-no-evidence-of-a-huang-or-nvidia-crime/"
+  },
+  {
+   "title": "Attorney General Blanche says DOJ has no evidence Nvidia or Jensen Huang committed crimes（StockAnalysis；僅標題與搜尋摘要）",
+   "url": "https://stockanalysis.com/news/blanche-no-evidence-huang-nvidia-crimes/"
+  },
+  {
+   "title": "US Attorney General: No evidence of criminal conduct by Jensen Huang or Nvidia（PANews；僅標題）",
+   "url": "https://panews.io/articles/01a24bb2-7842-744d-9bbc-69400bac71a8"
+  },
+  {
+   "title": "Nvidia jumps more than 5.5% after DOJ says it found no evidence of a crime（Crypto Briefing；僅標題）",
+   "url": "https://cryptobriefing.com/nvidia-jumps-doj-no-evidence-jensen-huang/"
+  },
+  {
+   "title": "Nvidia Shares Jump More Than 5.5% After DOJ Finds No Criminal Evidence（TokenPost；僅標題）",
+   "url": "https://www.tokenpost.com/news/regulation/69869"
+  },
+  {
+   "title": "Nvidia Surges 5.5% as DOJ Clears Jensen Huang of Wrongdoing（Phemex；僅標題）",
+   "url": "https://phemex.com/news/article/nvidia-jumps-55-in-grey-market-after-ag-confirms-no-evidence-of-wrongdoing-105816"
+  },
+  {
+   "title": "Nvidia subpoenaed by Justice Department in alleged AI chip smuggling probe: Sources - ABC News（ABC News；僅標題）",
+   "url": "https://abcnews.com/Politics/nvidia-subpoenaed-justice-department-part-investigation-alleged-china/story?id=138602407"
+  },
+  {
+   "title": "NVIDIA’s Jensen Huang Set to Appear for Classified Hearing Before House Intel Committee on December 10 - House Permanent Select Committee on Intelligence（美國眾議院情報委員會公告，2026-12-04；僅標題與搜尋摘要）",
+   "url": "https://intelligence.house.gov/2026/12/04/nvidias-jensen-huang-set-to-appear-for-classified-hearing-before-house-intel-committee-on-december-10/"
+  },
+  {
+   "title": "Nvidia's Jensen Huang to appear for classified hearing with House Intelligence Committee - CBS News（CBS News；僅標題）",
+   "url": "https://www.cbsnews.com/news/nvidia-jensen-huang-house-intelligence-committee-hearing/"
+  },
+  {
+   "title": "Jensen Huang set to appear before House Intelligence Committee（The Hill；僅標題與搜尋摘要）",
+   "url": "https://thehill.com/policy/technology/6261352-nvidia-ceo-huang-house-intelligence-hearing/"
+  },
+  {
+   "title": "Nvidia CEO Jensen Huang faces barrage of questions at contentious Senate hearing : NPR（NPR，2026-12-04；僅標題）",
+   "url": "https://www.npr.org/2026/12/04/nx-s1-6062503/nvidia-ceo-jensen-huang-faces-barrage-of-questions-at-contentious-senate-hearing"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "司法與監管：司法部、SEC、加州檢察長、國會——表態只涵蓋司法部對輝達與黃仁勳的刑事證據立場",
+   "description": "ABC 12/6：部長稱沒有證據顯示輝達或黃仁勳犯罪、多項出口法調查進行中、輝達協助；輝達被傳票為證人（匿名消息）；SEC、加州檢察長、國會（12/10 閉門聽證）各自進行；沒有任何起訴。",
+   "global_players": [
+    "NVIDIA",
+    "U.S. Department of Justice",
+    "SEC"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "輝達治理與申報：董事會獨立調查、10-Q 延後、復職",
+   "description": "董事會調查（自 11/8，摘要）導致 12/4 提交 12b-25；10-Q 預計約 12/9（單一來源）；黃仁勳 11/23 復職；股價 12/4 收盤 138.81 美元（−7.81%）、週末灰盤約 +5.5%（未核對）。",
+   "global_players": [
+    "NVIDIA"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "出貨審查與台灣供應鏈：仁寶、華碩暫停出貨與合規審查——瓶頸在出貨放行",
+   "description": "輝達要求仁寶、華碩暫停出貨搭載先進晶片的 AI 伺服器，審查 8 週以上（報導）；司法部的表態不處理商業合規審查；沒有訂單取消證據。",
+   "global_players": [
+    "NVIDIA"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2357",
+     "name": "華碩",
+     "role": "被報導列入暫停出貨名單；Q4 伺服器衝刺季；本事件沒有改變出貨審查（庫內條件式受傷）",
+     "impact": "受傷"
+    },
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "role": "被報導列入暫停出貨名單；本事件沒有改變出貨審查（庫內條件式受傷）",
+     "impact": "受傷"
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "輝達先進製程與封裝供應商；沒有訂單或產能變動證據",
+     "impact": "中性"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "AI 伺服器 ODM；沒有訂單變動證據",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "AI 伺服器 ODM；沒有訂單變動證據",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "雲端資料中心伺服器 ODM；沒有訂單變動證據",
+     "impact": "中性"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器與整機櫃代工；沒有訂單變動證據",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}
