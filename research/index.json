@@ -16517,5 +16517,67 @@
   "usd": 0.0,
   "auto": false,
   "evidence": "媒體報導"
+ },
+ "Situational Awareness第三季投資信：2027年OpenAI與Anthropic營收上看1兆美元說法求證（M觀點 EP359）": {
+  "file": "2026-12-06-Situational-Awareness第三季投資信：2027年OpenAI與.md",
+  "date": "2026-12-06",
+  "keywords": [
+   "Situational Awareness",
+   "Leopold Aschenbrenner",
+   "Anthropic",
+   "OpenAI",
+   "年化營收",
+   "1 兆美元",
+   "輝達",
+   "台積電",
+   "記憶體",
+   "Citadel",
+   "IPO",
+   "M觀點"
+  ],
+  "codes": [
+   "2382",
+   "3231",
+   "6669",
+   "2317",
+   "2330",
+   "2408",
+   "2344"
+  ],
+  "status": "混合",
+  "usd": 0.0,
+  "auto": false,
+  "evidence": "媒體報導"
+ },
+ "富采（3714）題材與產業": {
+  "file": "2026-12-06-富采（3714）題材與產業.md",
+  "date": "2026-12-06",
+  "keywords": [
+   "富采",
+   "Ennostar",
+   "3714",
+   "Micro LED",
+   "光通訊",
+   "CPO",
+   "Avicena",
+   "LightBundle",
+   "VCSEL",
+   "車用 LED",
+   "感測",
+   "現金減資",
+   "友達",
+   "鼎元"
+  ],
+  "codes": [
+   "3714",
+   "2409",
+   "2426",
+   "5234",
+   "8111"
+  ],
+  "status": "混合",
+  "usd": 0.0,
+  "auto": false,
+  "evidence": "媒體報導"
  }
 }

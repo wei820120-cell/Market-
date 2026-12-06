@@ -79,7 +79,83 @@
    ],
    "more_flat": 5,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-06-MicroLED顯示與光互連（Threads說法求證）.md",
-   "added": "2026-12-06T10:05:50+08:00"
+   "added": "2026-12-06T11:13:36+08:00"
+  },
+  {
+   "topic": "Situational Awareness第三季投資信：2027年OpenAI與Anthropic營收上看1兆美元說法求證（M觀點 EP359）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：基金 Q3 淨 −65%（毛 −67%）、今年到 9 月 +88.5%",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    }
+   ],
+   "more_flat": 3,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-06-Situational-Awareness第三季投資信：2027年OpenAI與.md",
+   "added": "2026-12-06T11:13:37+08:00"
+  },
+  {
+   "topic": "富采（3714）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/2 Avicena 宣布由富采製造並供應部分 LightBundle 的 Micro LED 產品（多家媒體與新聞稿一致）",
+   "gain": [
+    {
+     "code": "3714",
+     "name": "富采",
+     "fut": true
+    },
+    {
+     "code": "2426",
+     "name": "鼎元",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2409",
+     "name": "友達",
+     "fut": true
+    },
+    {
+     "code": "5234",
+     "name": "達興材料",
+     "fut": false
+    },
+    {
+     "code": "8111",
+     "name": "立碁",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-06-富采（3714）題材與產業.md",
+   "added": "2026-12-06T11:13:39+08:00"
   }
  ],
  "cursor": "2026-12-06T08:05+08:00",
