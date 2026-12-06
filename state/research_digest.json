@@ -34,6 +34,52 @@
    "more_flat": 1,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-06-供需事件：19名質詢黃仁勳的美參議員收受Anthropic.md",
    "added": "2026-12-06T08:31:22+08:00"
+  },
+  {
+   "topic": "MicroLED顯示與光互連（Threads說法求證）",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：Micro LED 顯示營收小（Omdia 2026 年約 1.05 億美元，約 2 倍），光互連在 2026 年成形——微軟與聯發科…",
+   "gain": [
+    {
+     "code": "3714",
+     "name": "富采",
+     "fut": true
+    },
+    {
+     "code": "2426",
+     "name": "鼎元",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2409",
+     "name": "友達",
+     "fut": true
+    },
+    {
+     "code": "3481",
+     "name": "群創",
+     "fut": true
+    },
+    {
+     "code": "8111",
+     "name": "立碁",
+     "fut": false
+    },
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "fut": true
+    }
+   ],
+   "more_flat": 5,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-06-MicroLED顯示與光互連（Threads說法求證）.md",
+   "added": "2026-12-06T10:05:50+08:00"
   }
  ],
  "cursor": "2026-12-06T08:05+08:00",
