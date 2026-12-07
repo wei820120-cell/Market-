@@ -1,5 +1,26 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "凌群（2453）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：凌群是金融與政府系統整合與維護的資訊服務商（系統整合與銷售約 77%、維護與租賃約 23%）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2453",
+     "name": "凌群",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-07-凌群（2453）題材與產業.md",
+   "added": "2026-12-07T12:57:01+08:00"
+  }
+ ],
  "cursor": "2026-12-07T12:10+08:00",
  "last_flush": "2026-12-07T12:14:24+08:00"
 }
