@@ -1,5 +1,20 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "富邦恒生國企（00700）題材與產業",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：恒生指數公司第三季檢討（11/20 公布、12/4 收市後實施、12/7 生效）：恒指 95 檔不變",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-07-富邦恒生國企（00700）題材與產業.md",
+   "added": "2026-12-07T08:12:44+08:00"
+  }
+ ],
  "cursor": "2026-12-07T08:05+08:00",
  "last_flush": "2026-12-07T08:05:53+08:00"
 }
