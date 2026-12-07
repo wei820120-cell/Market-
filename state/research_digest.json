@@ -1,52 +1,5 @@
 {
- "pending": [
-  {
-   "topic": "供需事件：司法部長布蘭奇稱無證據顯示輝達或黃仁勳犯罪（ABC This Week 12月6日）",
-   "status": "已證實",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：ABC『This Week』12/6，司法部長布蘭奇稱司法部沒有證據顯示輝達或黃仁勳犯罪、多項出口法調查進行中、輝達協助調查",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [
-    {
-     "code": "2357",
-     "name": "華碩",
-     "fut": true
-    },
-    {
-     "code": "2324",
-     "name": "仁寶",
-     "fut": true
-    }
-   ],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "fut": true
-    },
-    {
-     "code": "2382",
-     "name": "廣達",
-     "fut": true
-    },
-    {
-     "code": "3231",
-     "name": "緯創",
-     "fut": true
-    },
-    {
-     "code": "6669",
-     "name": "緯穎",
-     "fut": true
-    }
-   ],
-   "more_flat": 1,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-06-供需事件：司法部長布蘭奇稱無證據顯示輝達或黃仁勳犯罪（ABC-This-Week.md",
-   "added": "2026-12-06T23:57:51+08:00"
-  }
- ],
- "cursor": "2026-12-06T22:10+08:00",
- "last_flush": "2026-12-06T12:11:34+08:00"
+ "pending": [],
+ "cursor": "2026-12-07T08:05+08:00",
+ "last_flush": "2026-12-07T08:05:53+08:00"
 }
