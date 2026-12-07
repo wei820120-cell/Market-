@@ -61,6 +61,52 @@
    "added": "2026-12-07T10:04:23+08:00"
   },
   {
+   "topic": "供需事件：華碩拿下輝達訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "更正前提：查不到華碩拿下輝達訂單或認證",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2357",
+     "name": "華碩",
+     "fut": true
+    },
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-07-供需事件：華碩拿下輝達訂單或認證（傳聞求證）.md",
+   "added": "2026-12-07T10:04:28+08:00"
+  },
+  {
    "topic": "供需事件：OpenAI年化營收停滯500億美元、低於內部目標近兩成（WSJ 12月4日）",
    "status": "混合",
    "horizon": "短期（3個月內）",
@@ -109,53 +155,94 @@
    ],
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-07-供需事件：OpenAI年化營收停滯500億美元、低於內部目標近兩成（WSJ-12.md",
-   "added": "2026-12-07T10:04:26+08:00"
+   "added": "2026-12-07T11:03:19+08:00"
   },
   {
-   "topic": "供需事件：華碩拿下輝達訂單或認證（傳聞求證）",
-   "status": "混合",
+   "topic": "供需事件：欣興拿下訂單或認證（傳聞求證）",
+   "status": "傳聞",
    "horizon": "短期（3個月內）",
-   "brief": "更正前提：查不到華碩拿下輝達訂單或認證",
+   "brief": "查不到欣興拿下訂單或認證：觸發文章是 12/7 台股崩跌報導，欣興與富喬是 114 檔跌停股之一，系統解析方向相反",
    "gain": [],
    "more_gain": 0,
    "hurt": [
     {
-     "code": "2357",
-     "name": "華碩",
+     "code": "3037",
+     "name": "欣興",
      "fut": true
     },
     {
-     "code": "2324",
-     "name": "仁寶",
+     "code": "3189",
+     "name": "景碩",
      "fut": true
+    },
+    {
+     "code": "1815",
+     "name": "富喬",
+     "fut": false
     }
    ],
    "more_hurt": 0,
    "flat": [
     {
-     "code": "2382",
-     "name": "廣達",
-     "fut": true
-    },
-    {
-     "code": "3231",
-     "name": "緯創",
-     "fut": true
-    },
-    {
-     "code": "6669",
-     "name": "緯穎",
-     "fut": true
-    },
-    {
-     "code": "2317",
-     "name": "鴻海",
+     "code": "8046",
+     "name": "南電",
      "fut": true
     }
    ],
    "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-07-供需事件：華碩拿下輝達訂單或認證（傳聞求證）.md",
-   "added": "2026-12-07T10:04:28+08:00"
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-07-供需事件：欣興拿下訂單或認證（傳聞求證）.md",
+   "added": "2026-12-07T11:03:19+08:00"
+  },
+  {
+   "topic": "研華（2395）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：中國商務部與海關 11/30 公告、12/29 起對部分腿式與輪足機器人及關鍵零組件、軟體、技術出口實施許可（多家媒體一致，原文沒讀到）",
+   "gain": [
+    {
+     "code": "2049",
+     "name": "上銀",
+     "fut": true
+    },
+    {
+     "code": "4576",
+     "name": "大銀微系統",
+     "fut": false
+    },
+    {
+     "code": "2395",
+     "name": "研華",
+     "fut": true
+    },
+    {
+     "code": "6166",
+     "name": "凌華",
+     "fut": false
+    },
+    {
+     "code": "8234",
+     "name": "新漢",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2453",
+     "name": "凌群",
+     "fut": false
+    },
+    {
+     "code": "2464",
+     "name": "盟立",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-07-研華（2395）題材與產業.md",
+   "added": "2026-12-07T11:03:21+08:00"
   }
  ],
  "cursor": "2026-12-07T08:05+08:00",
