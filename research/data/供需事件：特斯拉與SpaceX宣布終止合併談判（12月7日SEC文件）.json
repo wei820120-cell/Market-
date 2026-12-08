@@ -1,0 +1,401 @@
+{
+ "topic": "供需事件：特斯拉與SpaceX宣布終止合併談判（12月7日SEC文件）",
+ "one_line": "Threads 整理的事實面屬實：特斯拉與 SpaceX 12/7（週一）各向 SEC 提交文件，終止合併談判——兩邊特別委員會對包括估值在內的條款談不攏，委員會解散、顧問聘約終止，馬斯克因受託責任衝突沒有參與討論。特斯拉 12/7 收 368.08 美元、−10.36%（前收約 410.65，早盤一度 −12.3%），回到談判前價位；SpaceX −2.89%（CNBC，時點不明），與 Threads 的『SpaceX 盤前上漲』不一致；預測市場 Kalshi『2028 年前合併』機率由約 97% 降到約 55%。CNBC 消息來源稱談判討論過特斯拉股價 10%～30% 的溢價；The Hill 稱特斯拉約 1.6 兆美元、SpaceX 近 1.8 兆。分析師推測（不是公司說法）：估值、對輝達中國關係的審查、期中選舉、SpaceX 國防承包商角色、特斯拉中國曝險都可能有影響；Ives 稱沒有重啟程序但馬斯克喜歡這個想法，Kallo 稱不認為結束了。要分開：『本益比太高、多付 20% 不划算』與『跌破 300 美元合併契機重現』是主持人的詮釋與看法；同日那指 −1.49%、輝達 −5.72%，特斯拉跌幅無法只算在破局；Threads 的『必應（6625）』標籤是節目名『有求必應』的字面誤配（推論）。台股：沒有訂單變動的證據，SpaceX 題材股（乙盛-KY、萊德光電-KY、啟碁、昇達科、萬泰科）沿用庫內中性；全是標題與搜尋摘要，文件原文沒讀到。",
+ "status": "混合",
+ "horizon": "短期（3個月內）",
+ "keywords": [
+  "特斯拉",
+  "SpaceX",
+  "合併終止",
+  "特別委員會",
+  "SEC文件",
+  "估值",
+  "馬斯克",
+  "Kalshi",
+  "低軌衛星",
+  "星鏈"
+ ],
+ "catalysts": [
+  "SEC 文件原文（Tesla 8-K 與 SpaceX 文件）與馬斯克、兩家董事會的後續聲明",
+  "重啟訊號：新的特別委員會、顧問聘任；Kalshi 與分析師修正",
+  "12/8 開盤：台股與美股盤前的特斯拉、SpaceX 題材股反應（尚未發生）",
+  "台廠月營收（約 12/10 前）：乙盛-KY、啟碁、昇達科等",
+  "庫內相關事件：輝達 10-Q 補交（約 12/9）與 12/10 聽證"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；Tesla 8-K 與 SpaceX 文件原文沒讀到",
+  "特斯拉跌幅同時有大盤與 AI 賣壓（那指 −1.49%、輝達 −5.72%），破局的貢獻拆不出來",
+  "SpaceX 12/7 股價方向（盤前上漲 vs −2.89%）不一致、收盤沒查到",
+  "分析師對破局原因與重啟的看法分歧（Ives：沒有程序；Kallo：不認為結束）；Kalshi 只有單一來源",
+  "台灣供應鏈沒有訂單資料；Threads 標籤『必應（6625）』是誤配"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：12/7 公告與數字核對（全部來自媒體轉述；Tesla 8-K 與 SpaceX 文件原文沒讀到）",
+   "columns": [
+    "項目",
+    "內容",
+    "核對或算術",
+    "來源與限制"
+   ],
+   "rows": [
+    [
+     "公告",
+     "12/7（週一）特斯拉向 SEC 提交文件：兩家特別委員會協商合併條款，未能就包括估值在內的條款達成協議，已終止合併討論；特別委員會解散、顧問聘約終止；SpaceX 也提交文件",
+     "『unable to reach agreement on the terms, including among other things, with respect to valuation』為多家引述的文件原句",
+     "彭博、CNBC、華盛頓郵報、CBS、PBS、AP；SpaceX 文件的措辭只見一則摘要稱『價格是因素之一』，另一次搜尋沒找到更具體說法"
+    ],
+    [
+     "馬斯克的角色",
+     "身為兩家最大持股人，因受託責任衝突沒有與委員會互動、也不清楚討論內容",
+     "—",
+     "CNBC 與 AP 摘要；馬斯克本人在文件後沒有找到新聲明"
+    ],
+    [
+     "市值與溢價",
+     "The Hill：特斯拉市值約 1.6 兆美元、SpaceX 近 1.8 兆；CNBC 消息來源：談判討論過特斯拉股價 10%～30% 的溢價，但沒有在這個區間內談成",
+     "兩家市值相加約 3.4 兆美元（算術）；Fortune 標題寫約 3.5 兆（網址寫 3.6 兆）",
+     "媒體引述；換股比例與主併方沒公開"
+    ],
+    [
+     "預測市場",
+     "Kalshi：2028 年前合併的機率由約 97% 降到約 55%",
+     "—",
+     "CNBC 單一來源"
+    ],
+    [
+     "分析師",
+     "William Blair：估值、對輝達中國關係的審查、期中選舉結果、SpaceX 的國防承包商角色與特斯拉的中國曝險都可能有影響（有分析師稱特斯拉中國曝險是『核心』）；Ives：委員會解散、顧問終止後沒有重啟程序，但馬斯克喜歡這個想法（CBS 另引他稱『這是一種策略』）；Baird 的 Kallo：『我不認為結束了』",
+     "分析師推測，不是公司說法",
+     "CNBC、CBS 摘要；各家說法不一"
+    ]
+   ],
+   "note": "全是標題與搜尋摘要；文件原文沒讀到；分析師對破局原因的說法是推測。"
+  },
+  {
+   "title": "表二：股價反應（12/7 美東）",
+   "columns": [
+    "標的",
+    "數字",
+    "核對或算術",
+    "來源與限制"
+   ],
+   "rows": [
+    [
+     "特斯拉",
+     "收 368.08 美元、−10.36%；早盤一度 −12.3% 到 360.26（−50.39 美元）；Fox Business 稱早盤重挫逾 9%、Yahoo 稱早盤下跌約 10%；文件公布後跌破 370 美元，與馬斯克證實談判前的價位相近",
+     "前收約 410.65（360.26 + 50.39）；收盤比前收低約 42.57 美元（算術）",
+     "民視（收盤）、CBS、Fox Business、Yahoo 摘要；各家時點不同"
+    ],
+    [
+     "SpaceX",
+     "股價下跌 2.89%（CNBC，時點不明）",
+     "與 Threads 整理的『SpaceX 盤前上漲』不一致（可能是不同時點）",
+     "CNBC 摘要；SpaceX 收盤沒查到"
+    ],
+    [
+     "同日大盤",
+     "那指 −1.49%、標普 −1.02%、道瓊 −0.67%、費半 −3.96%；輝達 −5.72%（收 130.87 美元）",
+     "130.87 ÷ 138.81 − 1 ＝ −5.72%（算術，前收對上庫內 12/4 收盤）",
+     "民視、TVBS、FX168 標題與摘要；特斯拉跌幅同時有大盤與 AI 股賣壓"
+    ]
+   ],
+   "note": "特斯拉同日的跌幅有一部分是大盤與 AI 賣壓（那指 −1.49%、輝達 −5.72%），合併破局的貢獻拆不出來。"
+  },
+  {
+   "title": "表三：Threads 整理逐項核對（貼文是個人帳號對 Podcast 的摘要；錄製時點是美股盤前）",
+   "columns": [
+    "說法",
+    "查到的資料",
+    "證據等級",
+    "判讀"
+   ],
+   "rows": [
+    [
+     "特斯拉向 SEC 提交文件宣布合併終止，原因是多項交易條款無法達成一致",
+     "兩家 12/7 都提交文件；原因『包括估值在內的條款』談不攏",
+     "官方文件（媒體引述）",
+     "屬實"
+    ],
+    [
+     "特斯拉盤前一度被傳下跌約 10%",
+     "早盤跌約 10%～12%，收 −10.36%",
+     "媒體報導",
+     "屬實"
+    ],
+    [
+     "SpaceX 盤前反而上漲",
+     "CNBC：SpaceX 股價下跌 2.89%（時點不明）",
+     "媒體報導",
+     "與 CNBC 數字不一致；盤前與盤中可能不同"
+    ],
+    [
+     "特斯拉本益比已很高，SpaceX 多付 20% 溢價不划算",
+     "CNBC 消息來源：討論過 10%～30% 的溢價；文件只說估值",
+     "主持人詮釋＋媒體引述",
+     "20% 在討論區間內；『本益比太高』是主持人的詮釋，文件沒有這樣寫"
+    ],
+    [
+     "特斯拉股價本來就在 400 多美元，只是把先前對溢價的期待吐回去",
+     "前收約 410.65 美元；收 368.08，與馬斯克證實談判前的價位相近（Yahoo）",
+     "媒體報導",
+     "方向對得上"
+    ],
+    [
+     "若特斯拉跌破 300 美元，合併契機可能重現",
+     "Ives：沒有重啟程序，但馬斯克喜歡這個想法；Kallo：不認為結束了；Kalshi 2028 年前合併機率仍約 55%",
+     "主持人個人看法",
+     "300 美元需要再跌約 18.5%（相對收盤，算術）；沒有人給出觸發價位的依據"
+    ],
+    [
+     "標籤『必應（6625）』",
+     "Threads 的標籤欄把節目名『有求必應』的字面誤配成上市櫃公司『必應』",
+     "推論",
+     "與內容無關，不採用"
+    ]
+   ],
+   "note": "貼文的事實面（終止、原因、特斯拉跌幅）屬實；SpaceX 盤前上漲與『跌破 300 美元重啟』是主持人的說法。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（公司結構事件，不適用於產能；補台灣供應鏈對照）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "特斯拉與 SpaceX（合併談判）",
+     "估值與條款（不是產能）",
+     "不適用",
+     "不適用",
+     "談判終止；委員會解散、顧問終止，沒有重啟程序",
+     "估值（含 10%～30% 溢價區間）、受託責任衝突、監管與中國曝險（分析師推測）",
+     "官方文件（媒體引述）"
+    ],
+    [
+     "台灣 SpaceX 題材股（乙盛-KY、萊德光電-KY、啟碁、昇達科、萬泰科）",
+     "低軌衛星機構件、射頻與線材訂單",
+     "沒查到",
+     "沒查到",
+     "沒查到",
+     "沒有因合併破局而改變訂單的證據（庫內《供需事件：SpaceX與特斯拉合併談判進入最終條款階段（彭博、節目說法）》：合併前也沒有）",
+     "庫內研究（引用）"
+    ]
+   ],
+   "note": "本題是公司結構事件，產業鏈框架不適用；台灣供應鏈的訂單由各自客戶需求決定，與合併談判無直接關係（推論）。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "10/20",
+   "composition": "馬斯克在 SpaceX Q3 法說證實兩家各設特別委員會研究合併",
+   "spec": "稱沒有談妥條款（庫內）",
+   "application": "談判開始的公開確認"
+  },
+  {
+   "name": "11/12",
+   "composition": "彭博稱談判進入最終條款階段、最快 12 月宣布",
+   "spec": "匿名消息；主持人預測 SpaceX 為主體、溢價 15%～20%（庫內）",
+   "application": "市場預期合併"
+  },
+  {
+   "name": "12/7",
+   "composition": "兩家向 SEC 提交文件終止合併談判",
+   "spec": "無法就包括估值在內的條款達成協議；委員會解散、顧問終止；CNBC 消息來源：討論過 10%～30% 溢價",
+   "application": "特斯拉 −10.36%（368.08 美元）、SpaceX −2.89%、Kalshi 97% → 55%"
+  },
+  {
+   "name": "12/8 以後",
+   "composition": "是否重啟、台灣供應鏈訂單",
+   "spec": "Ives：沒有重啟程序；Kallo：不認為結束",
+   "application": "待觀察"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "本題是公司結構事件，產業鏈框架不適用：談判終止 → 特斯拉對溢價收購的預期落空（股價回到談判前價位）→ 馬斯克企業群整合敘事降溫 → 對兩家各自供應鏈沒有直接改變訂單的機制（推論）",
+    "台灣 SpaceX 題材股的訂單由低軌衛星需求決定，合併前後都沒有訂單變動的證據（庫內）",
+    "時間線：10/20 特別委員會 → 11/12 彭博稱最終條款階段 → 12/7 終止"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "既有合併研究：《供需事件：SpaceX與特斯拉合併談判進入最終條款階段（彭博、節目說法）》；SpaceX 題材：《供需事件：低軌衛星與SpaceX事件對台股供應鏈的影響》《供需事件：SpaceX算力降價與Anthropic不續租說法（M觀點 EP358 23:49求證）》《供需事件：馬斯克 Terafab 與太空資料中心（Baron 訪談；目標多為本人說法）》",
+    "同日 AI 賣壓：《供需事件：「不知道他在想什麼」》（輝達 −5.72%、費半 −3.96%）",
+    "分析師推測的外部因素：輝達中國關係審查、期中選舉、SpaceX 國防承包商角色、特斯拉中國曝險"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：本題沒有供需缺口，是估值與條款的缺口，馬斯克因受託責任衝突不能居中",
+    "慣性：把終止當成永遠不合併、把特斯拉跌幅全算在破局、把主持人詮釋當成文件原因、把盤前傳聞當成收盤事實、把分析師推測當成公司說法、把標籤誤配當成關聯公司",
+    "痛點與解法：看文件原文要查 EDGAR；看重啟要看後續動作與 Kalshi；看台灣供應鏈要看月營收",
+    "限制：全是標題與搜尋摘要；SpaceX 收盤沒查到；12/8 台股反應尚未發生"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "事件層級沒有明確受惠股；台灣 SpaceX 題材股沿用庫內中性（沒有訂單變動證據）",
+    "非台股：特斯拉 −10.36%（含大盤與 AI 賣壓）、SpaceX −2.89%",
+    "條件式反轉：兩家重啟談判或馬斯克公開表態 → 溢價與整合敘事回升；再大跌是否重啟沒有依據"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "SEC 文件原文與後續聲明；新的特別委員會、顧問聘任",
+    "12/8 開盤的台股與美股盤前反應；台廠月營收（約 12/10 前）",
+    "Kalshi 與分析師的修正"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：特斯拉與 SpaceX 12/7 各向 SEC 提交文件，宣布終止合併談判，原因是兩邊特別委員會對包括估值在內的條款談不攏，委員會解散、顧問聘約終止；特斯拉收 368.08 美元（−10.36%）；多家一致。",
+  "要分開：SpaceX 盤前上漲與 CNBC 的 −2.89% 不一致；『本益比太高』與『跌破 300 美元重啟』是主持人的看法；破局原因的列舉與重啟判斷是分析師推測；特斯拉跌幅同時有大盤與 AI 賣壓；『必應（6625）』標籤是誤配。",
+  "台股：沒有訂單變動的證據，SpaceX 題材股沿用庫內中性。要補：SEC 文件原文、重啟訊號、12/8 開盤反應、台廠月營收。"
+ ],
+ "sources": [
+  {
+   "title": "SpaceX and Tesla terminate merger talks after valuation clash（CNBC，2026-12-07；僅標題與搜尋摘要）",
+   "url": "https://www.cnbc.com/2026/12/07/spacex-and-tesla-terminate-merger-talks.html"
+  },
+  {
+   "title": "Kalshi traders caught holding ‘worthless’ Tesla-SpaceX merger…（CNBC，2026-12-07；僅標題與搜尋摘要）",
+   "url": "https://www.cnbc.com/2026/12/07/tesla-spacex-merger-talks-kalshi-odds.html"
+  },
+  {
+   "title": "Tesla Ends Talks to Combine With SpaceX, Unable to Agree Terms…（彭博；僅標題與搜尋摘要）",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-07/tesla-ends-talks-to-combine-with-spacex-unable-to-agree-terms"
+  },
+  {
+   "title": "Tesla and SpaceX end merger talks after failing to agree on va…（華盛頓郵報；僅標題）",
+   "url": "https://www.washingtonpost.com/business/2026/12/07/tesla-spacex-end-merger-talks-after-failing-agree-valuation-terms/"
+  },
+  {
+   "title": "Tesla and SpaceX end merger talks after failing to agree on va…（Fox Business；僅標題與搜尋摘要）",
+   "url": "https://www.foxbusiness.com/markets/tesla-spacex-end-talks-combine-companies-over-core-disagreement"
+  },
+  {
+   "title": "Tesla and SpaceX end talks over merger that would’ve resulted…（NBC News；僅標題）",
+   "url": "https://www.nbcnews.com/business/corporations/tesla-spacex-end-merger-talks-largest-deal-time-rcna613248"
+  },
+  {
+   "title": "Tesla and SpaceX call off merger talks after failing to agree…（PBS NewsHour；僅標題）",
+   "url": "https://www.pbs.org/newshour/economy/tesla-and-spacex-call-off-merger-talks-after-failing-to-agree-to-terms"
+  },
+  {
+   "title": "Tesla and SpaceX end merger talks after failing to reach agree…（CBS News；僅標題與搜尋摘要）",
+   "url": "https://www.cbsnews.com/news/tesla-spacex-call-off-merger-discussions/"
+  },
+  {
+   "title": "Elon Musk's Tesla, SpaceX scrap massive merger（The Hill；僅標題與搜尋摘要）",
+   "url": "https://thehill.com/policy/technology/6262976-tesla-spacex-merger-talks-end/"
+  },
+  {
+   "title": "Elon Musk’s dream to consolidate his business empire hit a wal…（Fortune；僅標題與搜尋摘要）",
+   "url": "https://fortune.com/2026/12/07/elon-musk-tesla-spacex-3-6-trillion-merger-talks-collapse-valuation-disagreement-shareholder-approval-dan-ives-ai-business-empire/"
+  },
+  {
+   "title": "SpaceX and Tesla have ended those merger talks - Engadget（Engadget；僅標題）",
+   "url": "https://www.engadget.com/2338102/spacex-and-tesla-have-ended-those-merger-talks/"
+  },
+  {
+   "title": "Tesla, SpaceX call off merger talks after failing to agree to…（9NEWS（AP）；僅標題）",
+   "url": "https://www.9news.com/article/news/nation-world/tesla-spacex-call-off-merger-elon-musk/507-a6c0806b-f8e0-4c8b-be4c-1538118b85f7"
+  },
+  {
+   "title": "Tesla, SpaceX merger is off the table（Yahoo Finance；僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-spacex-merger-off-table-200500179.html"
+  },
+  {
+   "title": "Tesla says merger with SpaceX is called off（Yahoo Finance；僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-says-merger-spacex-called-160517580.html"
+  },
+  {
+   "title": "Tesla Sinks 10% as SpaceX Merger Talks Collapse Over Valuation（Yahoo Finance；僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/tesla-sinks-10-spacex-merger-154001220.html"
+  },
+  {
+   "title": "Tesla, SpaceX fail to agree on terms, ending merger negotiatio…（Yahoo；僅標題）",
+   "url": "https://www.yahoo.com/news/articles/tesla-spacex-fail-agree-terms-182625977.html"
+  },
+  {
+   "title": "Tesla and SpaceX call off merger talks（Yahoo Finance；僅標題）",
+   "url": "https://finance.yahoo.com/markets/stocks/article/tesla-and-spacex-call-off-merger-talks-121204937.html"
+  },
+  {
+   "title": "快新聞／科技巨頭利空連環爆！美股四大指數齊挫 費半摔近4％ - 民視新聞網（民視新聞網，12/8 清晨美股收盤；僅標題與搜尋摘要）",
+   "url": "https://www.ftvnews.com.tw/news/detail/2026C08W0064"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "公司結構與估值：兩家特別委員會談不攏（含 10%～30% 的溢價區間討論），文件宣布終止",
+   "description": "12/7 特斯拉與 SpaceX 各向 SEC 提交文件，稱無法就包括估值在內的條款達成協議，特別委員會解散、顧問聘約終止；馬斯克因受託責任衝突未參與；The Hill：特斯拉約 1.6 兆美元、SpaceX 近 1.8 兆；Kalshi 2028 年前合併機率 97% → 55%。",
+   "global_players": [
+    "特斯拉",
+    "SpaceX"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "股價與市場情緒：特斯拉 −10.36%（含大盤與 AI 賣壓）、SpaceX −2.89%",
+   "description": "特斯拉收 368.08 美元（前收約 410.65，早盤一度 −12.3%），回到談判前價位；同日那指 −1.49%、輝達 −5.72%、費半 −3.96%；SpaceX 12/7 收盤沒查到。",
+   "global_players": [
+    "特斯拉",
+    "SpaceX"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "台灣 SpaceX 低軌衛星題材股：訂單與合併無關，沒有變動證據",
+   "description": "庫內：乙盛-KY（機構件）、萊德光電-KY（星間雷射）、啟碁（用戶端設備）、昇達科（射頻被動元件）、萬泰科（線材）；沒有因合併或破局而改變訂單的證據。12/8 台股反應本檔寫作時尚未發生。",
+   "global_players": [
+    "SpaceX"
+   ],
+   "tw_stocks": [
+    {
+     "code": "5243",
+     "name": "乙盛-KY",
+     "role": "媒體稱是 SpaceX 低軌衛星關鍵機構件主要供應商（「逾 60%」是模具與訂單描述）；見《乙盛-KY（5243）題材與產業》",
+     "impact": "中性"
+    },
+    {
+     "code": "7717",
+     "name": "萊德光電-KY",
+     "role": "股價與 SpaceX／星間雷射通訊消息連動；公司只說打入美系衛星大廠供應鏈、未點名 SpaceX（既有研究）",
+     "impact": "中性"
+    },
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "role": "低軌衛星用戶端設備（既有研究）；本次沒查數字",
+     "impact": "中性"
+    },
+    {
+     "code": "3491",
+     "name": "昇達科",
+     "role": "低軌衛星射頻被動元件（既有研究）；本次沒查數字",
+     "impact": "中性"
+    },
+    {
+     "code": "6190",
+     "name": "萬泰科",
+     "role": "線材；董事長稱 Starlink 地面端電源線今年拉貨翻倍（既有研究，公司說法）",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}
