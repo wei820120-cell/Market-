@@ -1,0 +1,451 @@
+{
+ "topic": "供需事件：范斯為黃仁勳復職辯護！稱輝達執行長「從未遭聯邦調",
+ "one_line": "范斯的說法範圍很窄，而且不是新的：12/7（週一）白宮反詐欺工作小組記者會（司法部長 Blanche 同場），范斯說政府告知黃仁勳他不是司法部的調查對象、『而且從來沒有』，政府『只是說了實話』；被問到如何保證復職不構成國安風險時，報導指他曾告訴輝達董事會政府願意提供保證（黃仁勳 12/1 證詞也這樣說）；他同時呼籲國會『非常認真地強化出口管制』、政府會『非常積極』執法，並稱黃仁勳是競爭與開源 AI 的倡導者。要分開：『從未遭聯邦調查』只針對司法部對黃仁勳個人；司法部對 Megaspeed 的刑事調查、SEC、聯邦檢察官傳票（輝達為證人）、加州檢察長與國會調查都在進行；『未給特殊保證』與『願意提供保證』的界線沒有定義；『彭博指范斯直接與董事會溝通』本輪沒找到彭博原文，能核對的是黃仁勳 12/1 訪談（卡納轉述）、12/3 聽證（范斯提出讓董事會接觸可提供保證的政府官員）、WSJ（週末與董事討論）與輝達 11/23 8-K（董事會接獲美國政府高層意見）；CNN 網址日期 11/25 已有同標題報導，12/7 可能是重述（推論）。台股：沒有取消訂單的證據；強化出口管制是否變成法案與時程沒查到，台積電、鴻海、廣達、緯創、緯穎中性；全是標題與搜尋摘要，記者會逐字稿與彭博、WSJ 原文沒讀到。",
+ "status": "混合",
+ "horizon": "短期（3個月內）",
+ "keywords": [
+  "范斯",
+  "副總統",
+  "黃仁勳",
+  "輝達",
+  "復職",
+  "聯邦調查",
+  "司法部",
+  "出口管制",
+  "國會",
+  "董事會",
+  "國安保證",
+  "Blanche"
+ ],
+ "catalysts": [
+  "白宮記者會逐字稿與影片；Reuters、CNBC、華盛頓郵報原文",
+  "輝達 8-K、委託書與國會逐字稿（黃仁勳 12/1 訪談、12/3 聽證）",
+  "司法部、SEC、加州檢察長調查進度；Megaspeed 是否列實體清單",
+  "FY2027 NDAA 晶片出口條文（12 月協商）；12/10 盧特尼克聽證（庫內）",
+  "輝達 10-Q 補交（約 12/9，單一來源）；首任法遵長人選（另檔）"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；記者會逐字稿、彭博與 WSJ 原文、輝達 8-K 全文沒讀到",
+  "『從未遭聯邦調查』範圍窄於字面：只有司法部對黃仁勳個人；公司、客戶與 SEC 調查並行",
+  "保證的內容與形式沒公開；『未給特殊保證』與『願意提供保證』並存",
+  "各來源措辭與日期略有出入（『他與 Blanche 都能確認』vs『我相信 Blanche 會確認』；聽證日期寫 12/1 或週四）",
+  "出口管制立法是否推進沒有證據；對台灣供應鏈的影響沒有數據"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：范斯 12/7 的說法與可核對的資料（全部來自標題與搜尋摘要；記者會逐字稿與彭博原文沒讀到）",
+   "columns": [
+    "項目",
+    "說法或資料",
+    "核對與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "場合",
+     "12/7（週一）白宮反詐欺工作小組（范斯為負責人）記者會，司法部長 Blanche 同場；被問到如何向黃仁勳保證復職不構成國安風險",
+     "不是專門談輝達的聲明；問答中談到輝達",
+     "CNBC、華盛頓郵報、路透（韓國時報轉載）"
+    ],
+    [
+     "『黃仁勳不在調查中』",
+     "政府告知黃仁勳他不是司法部的調查對象，『而且從來沒有』；范斯稱他相信 Blanche 會確認（另一版本寫成『他與 Blanche 都能確認』）",
+     "範圍只有司法部對黃仁勳個人；不含 SEC、加州檢察長、司法部對公司與 Megaspeed 的調查（見表二）；沒說明是誰、何時告知",
+     "CNBC、路透、India TV、Tribune 的措辭略有不同"
+    ],
+    [
+     "『政府只是說了實話、未給特殊保證』",
+     "范斯稱政府只是如實告知；報導：他曾告訴董事會政府願意提供保證，讓黃仁勳回任不構成國安風險",
+     "『保證』與『未給特殊保證』的界線沒有定義；黃仁勳 12/1 的證詞說政府願意在對董事會有幫助時站出來提供保證（CNBC）",
+     "CNBC、IBTimes、Axios 摘要"
+    ],
+    [
+     "與董事會的接觸",
+     "黃仁勳 12/1 閉門訪談：范斯打電話給董事會（卡納轉述）；12/3 參院聽證：范斯提出讓董事會接觸可提供國安保證的政府官員（IBTimes 摘要，不確定是否由范斯親自聯絡董事）；WSJ 報導范斯在該週末與董事討論；川普稱與董事『直接與間接』談過；CNBC：川普親自請范斯介入",
+     "輝達 11/23 的 8-K 稱董事會接獲美國政府高層意見；『彭博指范斯直接與董事會溝通』本輪沒找到彭博原文",
+     "Axios、Benzinga、Yahoo、IBTimes、Express Gazette、輝達 8-K"
+    ],
+    [
+     "出口管制呼籲",
+     "希望國會『非常認真地強化出口管制』，政府同時『非常積極』執法；稱黃仁勳是競爭與開源 AI 模型的倡導者；願意與議員談自己在復職案中的角色",
+     "沒有點名法案；Forbes 標題稱他拿黃仁勳的婚外情開玩笑、建議議員把焦點移向出口管制（只見標題）",
+     "華盛頓郵報、CNBC、Yahoo、Forbes"
+    ],
+    [
+     "Blanche 的說法",
+     "12/6 與 12/7：沒有證據顯示黃仁勳或輝達違法，但司法部對輝達出口實務的調查持續（WaPo 摘要寫『並非因犯罪活動』）",
+     "『沒有證據』是表態，不是結案；庫內《供需事件：司法部長布蘭奇稱無證據顯示輝達或黃仁勳犯罪（ABC This Week 12月6日）》",
+     "CNBC 12/6、華盛頓郵報"
+    ],
+    [
+     "更早的說法",
+     "CNN 網址日期 11/25 同標題：范斯稱他被告知黃仁勳不在調查中；Investing.com 同類標題",
+     "12/7 可能是重述（推論）；11/25 內文沒讀到",
+     "CNN、Investing.com 標題"
+    ]
+   ],
+   "note": "全是標題與搜尋摘要；范斯的原話在不同報導中措辭略有出入；彭博的『直接溝通』與 WSJ 的『週末討論』是不同來源，本輪只讀到摘要。"
+  },
+  {
+   "title": "表二：『從未遭聯邦調查』的範圍——庫內與本輪查到的各項調查",
+   "columns": [
+    "調查",
+    "對象",
+    "狀態",
+    "來源與限制"
+   ],
+   "rows": [
+    [
+     "司法部（Megaspeed 案）",
+     "輝達的客戶 Megaspeed；刑事調查，司法部主導",
+     "進行中；12/6 Blanche：沒有證據顯示黃仁勳或輝達違法，但調查持續",
+     "庫內《供需事件：美商務部、司法部為Megaspeed案發聯合聲明》《供需事件：司法部長布蘭奇稱無證據顯示輝達或黃仁勳犯罪（ABC This Week 12月6日）》"
+    ],
+    [
+     "聯邦檢察官傳票",
+     "向輝達發傳票，輝達為證人（彭博，庫內 12/2）",
+     "進行中；匿名消息",
+     "庫內《供需事件：黃仁勳國會作證頻答「不記得、不知道」 美議員批對》"
+    ],
+    [
+     "SEC",
+     "輝達的揭露與會計處理（WSJ 11/17：民事調查，焦點不明）",
+     "進行中；輝達未回應",
+     "庫內《供需事件：《路透》SEC調查輝達會計處理！新加坡營收揭露、》"
+    ],
+    [
+     "加州檢察長",
+     "輝達先進晶片流入中國與是否誤導投資人（州，不是聯邦）",
+     "11/19 傳票，初步調查",
+     "庫內《供需事件：加州檢察長向輝達「發傳票」 追查先進晶片是否違規》"
+    ],
+    [
+     "國會",
+     "眾院外交委員會與中國問題特別委員會、參院銀行委員會；範圍已擴大到審查川普政府出口管制的執行（aiaffairs 摘要）",
+     "12/7 公布法務長逐字稿，議員稱將續查",
+     "庫內《供需事件：「不知道他在想什麼」》"
+    ]
+   ],
+   "note": "范斯說的是『司法部沒有調查黃仁勳個人』；同一時間，司法部、SEC 與州檢察長對輝達與其客戶的調查都在進行，所以『從未遭調查』只對黃仁勳個人的一個面向成立。"
+  },
+  {
+   "title": "表三：復職案時間線",
+   "columns": [
+    "日期",
+    "事件",
+    "來源",
+    "限制"
+   ],
+   "rows": [
+    [
+     "11/12",
+     "輝達 8-K：黃仁勳辭去總裁、執行長與董事職務（Kress 任臨時執行長）",
+     "輝達 8-K、庫內《供需事件：輝達傳改組董事會 擬增席或換人回應治理質疑》",
+     "—"
+    ],
+    [
+     "11/22～11/23（週末）",
+     "范斯與董事討論（WSJ）；川普稱與董事『直接與間接』談過；11/23 董事會一致通過恢復黃仁勳職務，8-K 稱董事會接獲美國政府高層意見",
+     "輝達 8-K、Express Gazette 轉述 WSJ",
+     "WSJ 原文沒讀到"
+    ],
+    [
+     "11/25",
+     "CNN 同標題報導范斯稱被告知黃仁勳不在調查中；華盛頓郵報報導國防部官員曾考慮用戰時法律重新任命黃仁勳（標題）",
+     "CNN、華盛頓郵報標題",
+     "內文沒讀到"
+    ],
+    [
+     "12/1～12/3",
+     "黃仁勳眾院閉門訪談（卡納轉述范斯打電話給董事會）→ 法務長受詢 → 參院公開聽證（庫內：川普兩度來電表示支持復職）",
+     "庫內《供需事件：「沒有國安風險？根據什麼？」》《供需事件：黃仁勳國會作證頻答「不記得、不知道」 美議員批對》《供需事件：6個問題看懂3個半小時攻防》《供需事件：川普持有數千萬美元輝達股票！黃仁勳聽證會稱「我不》",
+     "—"
+    ],
+    [
+     "12/6",
+     "司法部長稱沒有證據顯示黃仁勳或輝達犯罪，調查持續",
+     "庫內《供需事件：司法部長布蘭奇稱無證據顯示輝達或黃仁勳犯罪（ABC This Week 12月6日）》",
+     "政治官員表態"
+    ],
+    [
+     "12/7",
+     "范斯與 Blanche 同場回答；法務長逐字稿公開（另檔）",
+     "CNBC、華盛頓郵報",
+     "—"
+    ]
+   ],
+   "note": "時間線只列與本題直接相關的節點；各檔細節以庫內檔案為準。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（政策與治理事件，不適用於產能；補實體端對照）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "輝達（客戶端）",
+     "出口管制合規與政治背書（不是產能）",
+     "不適用；庫內：FQ3 營收年增 103%",
+     "不適用",
+     "不適用",
+     "調查與聽證壓力；行政部門背書的可信度",
+     "媒體報導"
+    ],
+    [
+     "台灣 AI 伺服器代工（鴻海、廣達、緯創、緯穎）與台積電",
+     "出貨前的終端客戶認證與許可；出口管制立法的不確定性",
+     "沒查到；庫內：台積電稱沒有多餘晶圓",
+     "沒查到",
+     "沒查到",
+     "國會若強化出口管制，許可與審查時間可能拉長（推論）；沒有取消訂單證據",
+     "庫內研究（引用）"
+    ]
+   ],
+   "note": "本題是政策與治理事件，產業鏈框架不適用；范斯呼籲強化出口管制是否轉成法案與時程沒查到。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "11/12～11/23",
+   "composition": "黃仁勳辭職（8-K）→ 週末范斯與董事討論（WSJ）→ 董事會一致通過復職（8-K：接獲美國政府高層意見）",
+   "spec": "川普稱與董事直接與間接談過；CNBC：川普請范斯介入",
+   "application": "復職的政治背書"
+  },
+  {
+   "name": "11/25",
+   "composition": "CNN 同標題：范斯稱被告知黃仁勳不在調查中；華盛頓郵報：國防部官員曾考慮用戰時法律重新任命（標題）",
+   "spec": "內文沒讀到",
+   "application": "說法首次出現（推論）"
+  },
+  {
+   "name": "12/1～12/3",
+   "composition": "黃仁勳閉門訪談與參院聽證",
+   "spec": "卡納轉述范斯打電話給董事會；IBTimes：范斯提出讓董事會接觸提供保證的官員",
+   "application": "保證的角色浮上檯面"
+  },
+  {
+   "name": "12/6～12/7",
+   "composition": "Blanche：沒有證據顯示犯罪、調查持續（12/6）；范斯與 Blanche 記者會（12/7）",
+   "spec": "范斯：黃仁勳不在司法部調查中、從來沒有；呼籲強化出口管制",
+   "application": "公開辯護與出口管制呼籲並存"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "本題是政策與治理事件，產業鏈框架不適用：行政部門公開辯護復職＋呼籲強化出口管制 → 輝達治理可信度與出口管制走向的預期 → 國會立法與調查的政治空間 → 台灣 AI 伺服器鏈的出貨前認證與許可時間（推論）",
+    "沒有訂單取消的證據；庫內輝達 FQ3 營收年增 103%、台積電稱沒有多餘晶圓可分配",
+    "張力：說不調查個人、背書復職，同時要積極執法並強化出口管制——對象不同（個人 vs 制度），市場讀出的訊號方向沒有證據"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "復職與背書：《供需事件：「沒有國安風險？根據什麼？」》《供需事件：「謝謝給我第二次機會」黃仁勳重返輝達總部 員工歡》《供需事件：輝達傳改組董事會 擬增席或換人回應治理質疑》；聽證與辭職要求：《供需事件：黃仁勳國會作證頻答「不記得、不知道」 美議員批對》《供需事件：黃仁勳應立即辭職 不然董事會就該開除他》《供需事件：川普持有數千萬美元輝達股票！黃仁勳聽證會稱「我不》",
+    "調查線：《供需事件：美商務部、司法部為Megaspeed案發聯合聲明》《供需事件：《路透》SEC調查輝達會計處理！新加坡營收揭露、》《供需事件：加州檢察長向輝達「發傳票」 追查先進晶片是否違規》《供需事件：司法部長布蘭奇稱無證據顯示輝達或黃仁勳犯罪（ABC This Week 12月6日）》",
+    "同日其他進展：《供需事件：「不知道他在想什麼」》《供需事件：法遵長管得動黃仁勳？輝達委託獵才公司尋人 實權成》；立法線：《供需事件：Banks聽證追問輝達500萬美元遊說反對GAIN AI法案》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：本題沒有供需缺口，是行政部門介入私人公司人事、同時國會與司法機關仍在調查所造成的治理與政治風險",
+    "慣性：把從未遭聯邦調查當成輝達沒有被查、把只是說了實話當成沒有背書、把不同來源的說法當成同一件事、把 12/7 當成新說法、把呼籲當成立法、把政治背書當成法律結論",
+    "痛點與解法：看記者會原話要逐字稿；看董事會接觸要看 8-K 與國會逐字稿；看立法要看 NDAA 協商",
+    "限制：全是標題與搜尋摘要；彭博、WSJ 與記者會原文沒讀到；日期與措辭有出入"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "事件層級沒有明確受惠股；台積電、鴻海、廣達、緯創、緯穎中性（曝險沒查到，沒有取消訂單的證據）",
+    "非台股：輝達（政治背書與調查並存）",
+    "條件式反轉：出口管制條文寫進 NDAA 並點名伺服器廠 → 風險升高；司法部與 SEC 結案、法遵長到任並有實權 → 風險降低"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "記者會逐字稿與影片；輝達 8-K、委託書與國會逐字稿",
+    "司法部、SEC、加州檢察長調查進度；Megaspeed 實體清單",
+    "FY2027 NDAA 晶片出口條文；12/10 聽證；10-Q 補交（約 12/9）"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：副總統范斯 12/7 在白宮反詐欺工作小組記者會（Blanche 同場）稱政府告知黃仁勳他不是司法部的調查對象、『而且從來沒有』，並呼籲國會強化出口管制；多家一致。復職過程中范斯與政府高層對董事會的接觸有黃仁勳證詞、WSJ 與輝達 8-K 佐證。",
+  "要分開：『從未遭聯邦調查』只針對司法部對黃仁勳個人，公司、客戶、SEC 與州檢察長調查仍在進行；保證的內容與形式沒公開；『彭博指直接溝通』本輪沒找到原文；11/25 已有同標題報導，12/7 可能是重述；呼籲強化出口管制沒有點名法案與時程。",
+  "台股：沒有取消訂單的證據，台積電、鴻海、廣達、緯創、緯穎中性。要補：記者會逐字稿、輝達 8-K 與委託書、國會逐字稿、調查進度、NDAA 晶片出口條文。"
+ ],
+ "sources": [
+  {
+   "title": "Vance says Jensen Huang hearing shows Congress should strength…（CNBC，2026-12-07；僅標題與搜尋摘要）",
+   "url": "https://www.cnbc.com/2026/12/07/vance-huang-nvidia-congress-export-controls.html"
+  },
+  {
+   "title": "Vance urges greater focus on export controls after Nvidia gril…（華盛頓郵報，2026-12-07；僅標題與搜尋摘要）",
+   "url": "https://www.washingtonpost.com/nation/2026/12/07/vance-urges-greater-focus-export-controls-after-nvidia-grilling/"
+  },
+  {
+   "title": "Vance says US told Nvidia's Jensen Huang he is not under inves…（韓國時報（路透轉載），2026-12-08；僅標題與搜尋摘要）",
+   "url": "https://www.koreatimes.co.kr/world/20261208/vance-says-us-told-nvidias-jensen-huang-he-is-not-under-investigation"
+  },
+  {
+   "title": "Vance leaves open idea of talking to lawmakers about Nvidia’s…（Yahoo 政治版；僅標題與搜尋摘要）",
+   "url": "https://www.yahoo.com/news/politics/articles/vance-leaves-open-idea-talking-200435314.html"
+  },
+  {
+   "title": "Vance Urges Tougher Export Controls Amid Nvidia Scandal（Yahoo 政治版；僅標題）",
+   "url": "https://www.yahoo.com/news/politics/articles/vance-urges-tougher-export-controls-213020375.html"
+  },
+  {
+   "title": "Vance Defends Jensen Huang ... Urges U.S. Congress to Tighten…（Financial News；僅標題）",
+   "url": "https://en.fnnews.com/news/202612080435058773"
+  },
+  {
+   "title": "Jensen Huang not under investigation, hasn't been: JD Vance de…（India TV；僅標題）",
+   "url": "https://www.indiatvnews.com/news/world/jd-vance-says-jensen-huang-not-under-investigation-urges-congress-to-strengthen-export-controls-2026-12-08-1061333"
+  },
+  {
+   "title": "\"Jensen Huang not under investigation, hasn't been\": JD Vance…（The Tribune；僅標題）",
+   "url": "https://www.tribuneindia.com/news/usa-news/jensen-huang-not-under-investigation-hasnt-been-jd-vance-defends-nvidia-ceo-urges-congress-to-strengthen-export-controls"
+  },
+  {
+   "title": "Vance Urges Congress to Tighten Chip Export Rules — CASRAI（CASRAI；僅標題與搜尋摘要）",
+   "url": "https://casrai.org/news/vance-urges-congress-tighten-chip-export-controls-after-huang-testimony-2026"
+  },
+  {
+   "title": "Vance says Nvidia chief is not under investigation and urges t…（AI Affairs；僅標題與搜尋摘要）",
+   "url": "https://www.aiaffairs.com/government/vance-huang-nvidia-chip-export-controls/"
+  },
+  {
+   "title": "Vance Defends Lobbying NVIDIA Board to Rehire Jensen Huang: Em…（Longbridge；僅標題）",
+   "url": "https://longbridge.com/en/news/307990549"
+  },
+  {
+   "title": "Vance Makes Rare Intervention in Nvidia Personnel Matter, Publ…（BigGo Finance；僅標題）",
+   "url": "https://finance.biggo.com/news/31461a76-e9b2-4c37-8014-dedd3859e2f4"
+  },
+  {
+   "title": "Vance Jokes About Huang’s Affairs And Suggests Lawmakers Shoul…（Forbes，2026-12-07；僅標題）",
+   "url": "https://www.forbes.com/sites/saradorn/2026/12/07/vance-jokes-about-huangs-affairs-and-suggests-lawmakers-should-shift-focus-from-nvidia-export-controls/"
+  },
+  {
+   "title": "鉅亨網，佇列觸發原文（標題沒有出現在搜尋結果中；僅佇列摘要）",
+   "url": "https://news.cnyes.com/news/id/6683826"
+  },
+  {
+   "title": "No evidence Huang, Nvidia committed a crime but investigation…（CNBC，2026-12-06；僅標題）",
+   "url": "https://cnbc.com/2026/12/06/no-evidence-huang-nvidia-committed-crime-but-probe-continues-blanche.html"
+  },
+  {
+   "title": "Vance says he was told Huang was not under investigation（CNN，網址日期 2026-11-25；僅標題，內文沒讀到）",
+   "url": "https://www.cnn.com/2026/11/25/politics/vance-jensen-huang-investigation"
+  },
+  {
+   "title": "VP Vance defends Huang’s reinstatement, cites no probe By Inve…（Investing.com，日期推為 11/25；僅標題）",
+   "url": "https://www.investing.com/news/stock-market-news/vp-vance-defends-huangs-reinstatement-cites-no-probe-5051380"
+  },
+  {
+   "title": "Jensen Huang said Vance urged Nvidia board to reinstate him, K…（Axios，2026-12-02；僅標題與搜尋摘要）",
+   "url": "https://www.axios.com/2026/12/02/vance-huang-nvidia-congress-interview-khanna"
+  },
+  {
+   "title": "Ro Khanna Says Vance Called Nvidia Board to Reinstate Jensen H…（Benzinga；僅標題）",
+   "url": "https://www.benzinga.com/markets/tech/26/12/63779906/ro-khanna-jd-vance-called-nvidia-board-reinstate-jensen-huang-donald-trump"
+  },
+  {
+   "title": "JD Vance Personally Called Nvidia’s Board to Reinstate Jensen…（Yahoo 政治版；僅標題）",
+   "url": "https://www.yahoo.com/news/politics/articles/jd-vance-personally-called-nvidia-171522717.html"
+  },
+  {
+   "title": "'Vance Called Me': Jensen Huang Reveals JD Vance's Role in His…（IBTimes UK；僅標題與搜尋摘要）",
+   "url": "https://www.ibtimes.co.uk/jensen-huang-jd-vance-nvidia-return-assurances-1836554"
+  },
+  {
+   "title": "Jensen Huang Reveals That Vance, Not Trump, Made Call to Nvidi…（TheWrap；僅標題）",
+   "url": "https://www.thewrap.com/media-platforms/politics/jensen-huang-reveals-that-vance-not-trump-made-call-to-nvidia-board-for-reinstatement/"
+  },
+  {
+   "title": "Vance Called Nvidia Board Directly to Secure Huang's Reinstate…（Express Gazette；僅標題與搜尋摘要）",
+   "url": "https://www.express-gazette.com/us-politics/vance-called-nvidia-board-directly-to-secure-huang-s-reinstatement-rep-khanna-claims-257979"
+  },
+  {
+   "title": "Hegseth, Pentagon officials floated using wartime law to reapp…（華盛頓郵報，2026-11-25；僅標題）",
+   "url": "https://www.washingtonpost.com/technology/2026/11/25/hegseth-pentagon-officials-floated-using-wartime-law-reappoint-nvidia-ceo/"
+  },
+  {
+   "title": "NVIDIA CORP - Form 8-K - FY2026（輝達 8-K（11/23 新聞稿）；僅標題與搜尋摘要）",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+  },
+  {
+   "title": "NVIDIA CORP - Form 8-K - FY2026（輝達 8-K（11/12 執行長交接）；僅標題）",
+   "url": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000082/nvidiaannouncesceotransiti.htm"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "行政部門的公開立場：范斯與司法部長 12/7 同場回答——黃仁勳不在司法部調查中、政府只是如實告知，同時呼籲強化出口管制",
+   "description": "12/7 白宮反詐欺工作小組記者會：范斯稱政府告知黃仁勳他不是司法部的調查對象、『而且從來沒有』；被問到如何保證復職不構成國安風險；呼籲國會『非常認真地強化出口管制』；Blanche 稱沒有證據顯示黃仁勳或輝達違法，但司法部對輝達出口實務的調查持續。",
+   "global_players": [
+    "輝達"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "復職案與董事會：政府高層意見與保證的內容沒公開，獨立調查尚未結束",
+   "description": "輝達 11/23 的 8-K：董事會一致通過恢復黃仁勳職務並接獲美國政府高層意見；黃仁勳 12/1 訪談（卡納轉述）稱范斯打電話給董事會；12/3 聽證（IBTimes）：范斯提出讓董事會接觸可提供國安保證的政府官員；WSJ：范斯週末與董事討論；川普稱與董事直接與間接談過。",
+   "global_players": [
+    "輝達"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "台灣 AI 供應鏈（台積電與伺服器代工）：沒有取消訂單的證據；強化出口管制的立法時程未知",
+   "description": "國會若把強化出口管制寫進 FY2027 NDAA，出貨前的許可與審查時間可能拉長（推論）；庫內：輝達 FQ3 營收年增 103%、台積電稱沒有多餘晶圓可分配；各家曝險比例沒查到。",
+   "global_players": [
+    "輝達"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "晶圓代工龍頭；沒有取消訂單的證據；出口管制立法影響沒查到",
+     "impact": "中性"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器代工；終端客戶審查與出貨認證風險，曝險沒查到",
+     "impact": "中性"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "AI 伺服器代工；曝險沒查到",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "AI 伺服器代工；曝險沒查到",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "雲端伺服器；曝險沒查到",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}

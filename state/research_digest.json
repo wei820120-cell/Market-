@@ -19,6 +19,41 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-08-廣豐（1416）題材與產業.md",
    "added": "2026-12-08T08:28:00+08:00"
+  },
+  {
+   "topic": "供需事件：范斯為黃仁勳復職辯護！稱輝達執行長「從未遭聯邦調",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：副總統范斯 12/7 在白宮反詐欺工作小組記者會（Blanche 同場）稱政府告知黃仁勳他不是司法部的調查對象、『而且從來沒有』，並呼籲國會強化出口管制",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-08-供需事件：范斯為黃仁勳復職辯護！稱輝達執行長「從未遭聯邦調.md",
+   "added": "2026-12-08T11:03:19+08:00"
   }
  ],
  "cursor": "2026-12-08T08:05+08:00",
