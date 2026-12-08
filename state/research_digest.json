@@ -1,5 +1,26 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "廣豐（1416）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：廣豐 12/3、12/4 連續漲停（16.15、17.75 元），12/4 +9.91%、成交約 19,803 張，與佇列的 +9.91%、3.4 億一致…",
+   "gain": [
+    {
+     "code": "1416",
+     "name": "廣豐",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-08-廣豐（1416）題材與產業.md",
+   "added": "2026-12-08T08:28:00+08:00"
+  }
+ ],
  "cursor": "2026-12-08T08:05+08:00",
  "last_flush": "2026-12-08T08:09:18+08:00"
 }
