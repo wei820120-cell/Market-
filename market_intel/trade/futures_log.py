@@ -6,6 +6,10 @@
 - 歷史補錄：日盤上線（2026-11-04）到夜盤加入之間，當天沒把訊號全文存下來，只剩當天存檔裡的觸發代號與損益，
   所以補錄的事件只有「順序＋能從代號推回的時間」，標 source=補錄；損益是當時存檔的數字（準）。
 
+交易成本：手續費＝每口、單邊 fee_per_side 元，期交稅＝契約價值 × tax_rate，開倉、平倉各收一次（設定在 settings.yaml 的 futures_day）。
+summary 的 twd 是扣完手續費與期交稅的淨損益，gross_twd＝點數 × 每點元數（未扣）、fee＝手續費、tax＝期交稅；pts 仍是價差點數。
+這些欄位上線前存的場次沒有 fee／tax，讀檔時（load）依事件數出開倉口數補算，下一次寫檔就一併存下來（補算只用事件，所以不需要動 state/ 的舊紀錄）。
+
 只是模擬計畫帳的紀錄，不是真實成交，也不是投資建議。
 """
 from __future__ import annotations
@@ -36,12 +40,57 @@ def _paths(path: Path | None) -> tuple[Path, Path, Path]:
     return path.parent / "futures_log.json", path.parent / "futures_log.md", path.parent / "futures_yearly.md"
 
 
+def _cost_cfg() -> dict:
+    """手續費、期交稅的設定（fee_per_side、tax_rate、每點元數）；設定讀不到就用預設，不能讓讀紀錄失敗。"""
+    keys = ("fee_per_side", "tax_rate", "contract_multiplier")
+    try:
+        c = futures_day.settings()
+    except Exception:  # noqa: BLE001
+        c = futures_day.DEFAULTS
+    return {k: c.get(k, futures_day.DEFAULTS[k]) for k in keys}
+
+
+def _fee_rate() -> float:
+    return float(_cost_cfg().get("fee_per_side") or 0)
+
+
+def _legacy_fee_lots(s: dict) -> int:
+    """手續費上線前存的場次：開倉口數＝事件裡的進場＋加碼（每筆 1 口）。補錄場次沒有任何事件時（11/16 只剩收盤彙總），用彙總的進場＋加碼次數估。"""
+    n = sum(1 for e in s.get("events", []) if e.get("kind") in ("進場", "加碼"))
+    if n:
+        return n
+    m = s.get("summary") or {}
+    return int(m.get("entries", 0)) + int(m.get("adds", 0)) if s.get("source") == "補錄" else 0
+
+
+def _apply_legacy_fees(d: dict) -> dict:
+    """沒有 fee 欄位的舊場次補上手續費與期交稅：gross_twd＝原本的 twd、twd 改成扣完交易成本的淨額。已經有 fee 的不動（重複讀不會重複扣）。
+    期交稅用該場開盤價估（開盤價沒留存的場次，例如只剩彙總的 11/16 補錄，借用前一場的開盤價）。"""
+    cfg = {"contract_multiplier": 10, "unit_lots": 1, **{k: v for k, v in _cost_cfg().items()}}
+    ref = 0.0
+    for s in sorted(d["sessions"], key=_sort_key):
+        m = s.get("summary")
+        if not isinstance(m, dict):
+            continue
+        ref = m.get("open") or ref
+        if not m.get("entries") or "fee" in m:
+            continue
+        # 日盤上線（FIRST_SETTLE_MONTH）以前只有一筆 10/30 的測試紀錄、不是真的在做單，不收交易成本
+        lots = _legacy_fee_lots(s) if _month(s) >= FIRST_SETTLE_MONTH else 0
+        fee = round(lots * 2 * float(cfg.get("fee_per_side") or 0))
+        tax = lots * 2 * futures_day.tax_side(m.get("open") or ref, cfg, 1)
+        m["gross_twd"] = m.get("twd", 0)
+        m["fee"], m["tax"] = fee, tax
+        m["twd"] = m["gross_twd"] - fee - tax
+    return d
+
+
 def load(path: Path | None = None) -> dict:
     jp = _paths(path)[0]
     try:
         d = json.loads(jp.read_text(encoding="utf-8"))
         if isinstance(d, dict) and isinstance(d.get("sessions"), list):
-            return d
+            return _apply_legacy_fees(d)
     except (OSError, ValueError):
         pass
     return {"sessions": []}
@@ -187,7 +236,8 @@ def stats(data: dict) -> dict:
         peak = max(peak, cum)
         dd = min(dd, cum - peak)
     return {"n": len(rows), "win": sum(1 for x in twd if x > 0), "lose": sum(1 for x in twd if x < 0),
-            "pts": round(sum(s["summary"]["pts"] for s in rows), 1), "twd": cum, "max_dd": dd}
+            "pts": round(sum(s["summary"]["pts"] for s in rows), 1), "twd": cum, "max_dd": dd,
+            "fee": sum(s["summary"].get("fee", 0) for s in rows), "tax": sum(s["summary"].get("tax", 0) for s in rows)}
 
 
 def rule_changes(data: dict) -> list[dict]:
@@ -238,18 +288,31 @@ def _rules_lines(data: dict) -> list[str]:
     return out + [""]
 
 
+def _fee_note() -> str:
+    c = _cost_cfg()
+    rate, tax = float(c.get("fee_per_side") or 0), float(c.get("tax_rate") or 0)
+    parts = ([f"手續費單邊每口 {rate:g} 元"] if rate else []) + ([f"期交稅十萬分之 {tax * 100000:g}"] if tax else [])
+    return f"（{'、'.join(parts)}，開倉、平倉各收一次）" if parts else ""
+
+
+def _twd_txt(twd: int, fee: int = 0, tax: int = 0) -> str:
+    """「+1,234 元」；有交易成本時註明已扣多少：「+1,234 元，已扣手續費 120 元、期交稅 30 元」。"""
+    cost = ([f"手續費 {fee:,} 元"] if fee else []) + ([f"期交稅 {tax:,} 元"] if tax else [])
+    return f"{twd:+,} 元" + (f"，已扣{'、'.join(cost)}" if cost else "")
+
+
 def render_md(data: dict) -> str:
     sess = data["sessions"]
     st = stats(data)
     lines = ["# 微台計畫帳 — 觸發紀錄（模擬、不下單）", "",
-             "> 日盤＋夜盤每次觸發（進場、加碼、出場、停損）與每場損益，累積存放。元 ＝ 點數 × 每點 10 元（微台）。",
+             "> 日盤＋夜盤每次觸發（進場、加碼、出場、停損）與每場損益，累積存放。元 ＝ 點數 × 每點 10 元（微台）− 交易成本" + _fee_note() + "。",
              "> 「補錄」＝記錄功能上線前的場次（日盤 11/4～11/12、夜盤 11/12 前半場）：當時沒存訊號全文，只剩觸發順序與損益（損益是當時存檔的數字）；事件時間只在代號帶得出來時才寫。",
              "> 另外 11/16 日盤也是補錄：當天的存檔步驟失敗（已修正），只剩收盤推播的彙總數字（進場、加碼次數與損益），沒有逐筆訊號與方向。",
              "> 夜盤的門檻是暫定值，尚未校準；以上只是模擬計畫帳，不是真實成交，也不是投資建議。",
              "> 每月結算與年度績效表：state/futures_yearly.md。", ""]
     if not st["n"]:
         return "\n".join(lines + ["（還沒有觸發紀錄）", ""])
-    lines += [f"**累計**：{st['n']} 場有進場，賺 {st['win']}／賠 {st['lose']}，合計 {st['pts']:+,.0f} 點（{st['twd']:+,} 元）；"
+    lines += [f"**累計**：{st['n']} 場有進場，賺 {st['win']}／賠 {st['lose']}，合計 {st['pts']:+,.0f} 點（{_twd_txt(st['twd'], st['fee'], st['tax'])}）；"
               f"累計損益曲線最大回落 {st['max_dd']:,} 元。", ""]
     lines += _rules_lines(data)
     lines += ["## 總表", "", "| 日期 | 場次 | 方向 | 進場 | 加碼 | 點數 | 元 | 累計元 | 備註 |", "|---|---|---|---|---|---:|---:|---:|---|"]
@@ -274,7 +337,7 @@ def render_md(data: dict) -> str:
         d = {"long": "做多", "short": "做空"}.get(m.get("dir"), "")
         head = f"### {_day_label(s)} {_name(s)}" + (f"｜{d}" if d else "")
         if m:
-            head += f"｜{m.get('pts', 0):+,.0f} 點（{m.get('twd', 0):+,} 元）"
+            head += f"｜{m.get('pts', 0):+,.0f} 點（{_twd_txt(m.get('twd', 0), m.get('fee', 0), m.get('tax', 0))}）"
         lines += [head, ""]
         if m and m.get("open") is not None:
             lines.append(f"開 {m['open']:,.0f}、高 {m['high']:,.0f}、低 {m['low']:,.0f}、收／最新 {m['close']:,.0f}，振幅 {m['range_pct']:.2f}%"
@@ -336,7 +399,7 @@ def performance_text(data: dict, now: datetime, live: list[dict] | None = None, 
     flat = st["n"] - len(wins) - len(losses)
     lines = [head,
              f"累計 {st['n']} 場有進場：賺 {len(wins)}／賠 {len(losses)}" + (f"／平 {flat}" if flat else "") +
-             f"，合計 {st['pts']:+,.0f} 點（{st['twd']:+,} 元）",
+             f"，合計 {st['pts']:+,.0f} 點（{_twd_txt(st['twd'], st['fee'], st['tax'])}）",
              f"累計損益曲線最大回落 {st['max_dd']:,} 元"]
     changes = rule_changes({"sessions": sess})
     if changes:
@@ -368,13 +431,14 @@ def _entered(sessions: list[dict]) -> list[dict]:
     return [s for s in sessions if (s.get("summary") or {}).get("entries")]
 
 
-def _sum(sessions: list[dict]) -> tuple[float, int]:
+def _sum(sessions: list[dict]) -> tuple[float, int, int, int]:
     rows = _entered(sessions)
-    return round(sum(s["summary"]["pts"] for s in rows), 1), sum(s["summary"]["twd"] for s in rows)
+    return (round(sum(s["summary"]["pts"] for s in rows), 1), sum(s["summary"]["twd"] for s in rows),
+            sum(s["summary"].get("fee", 0) for s in rows), sum(s["summary"].get("tax", 0) for s in rows))
 
 
-def _money(pts: float, twd: int) -> str:
-    return f"{pts:+,.0f} 點（{twd:+,} 元）"
+def _money(pts: float, twd: int, fee: int = 0, tax: int = 0) -> str:
+    return f"{pts:+,.0f} 點（{_twd_txt(twd, fee, tax)}）"
 
 
 def _tag(s: dict) -> str:
@@ -390,11 +454,11 @@ def pnl_line(st: dict, cfg: dict, session: str = "day", path: Path | None = None
         sess.append({"date": st["date"], "session": session, "summary": snap, "events": []})
         month = st["date"].rstrip("N")[:7]
         year = month[:4]
-        m_pts, m_twd = _sum([s for s in sess if _month(s) == month])
-        y_pts, y_twd = _sum([s for s in sess if _month(s)[:4] == year])
+        m_pts, m_twd, m_fee, m_tax = _sum([s for s in sess if _month(s) == month])
+        y_pts, y_twd, y_fee, y_tax = _sum([s for s in sess if _month(s)[:4] == year])
         unreal = f"（含未平 {snap['lots_left']} 口浮動 {snap['open_pts']:+,.0f} 點）" if snap["lots_left"] else ""
-        return (f"💰 損益總結（模擬）：本場 {_money(snap['pts'], snap['twd'])}{unreal}\n"
-                f"本月累計 {_money(m_pts, m_twd)}｜今年累計 {_money(y_pts, y_twd)}")
+        return (f"💰 損益總結（模擬）：本場 {_money(snap['pts'], snap['twd'], snap.get('fee', 0), snap.get('tax', 0))}{unreal}\n"
+                f"本月累計 {_money(m_pts, m_twd, m_fee, m_tax)}｜今年累計 {_money(y_pts, y_twd, y_fee, y_tax)}")
     except Exception as e:  # noqa: BLE001
         log.warning("微台損益總結計算失敗：%s", e)
         return ""
@@ -411,7 +475,7 @@ def monthly(data: dict, now: datetime | None = None) -> list[dict]:
         best = max(rows, key=lambda s: s["summary"]["twd"])
         worst = min(rows, key=lambda s: s["summary"]["twd"])
         out.append({"month": m, "n": st["n"], "win": st["win"], "lose": st["lose"], "flat": st["n"] - st["win"] - st["lose"],
-                    "pts": st["pts"], "twd": st["twd"], "max_dd": st["max_dd"],
+                    "pts": st["pts"], "twd": st["twd"], "fee": st["fee"], "tax": st["tax"], "max_dd": st["max_dd"],
                     "best": {"tag": _tag(best), "twd": best["summary"]["twd"]},
                     "worst": {"tag": _tag(worst), "twd": worst["summary"]["twd"]}})
     return out
@@ -432,7 +496,7 @@ def yearly(data: dict, now: datetime | None = None) -> list[dict]:
         best = max(months, key=lambda m: m["twd"])
         worst = min(months, key=lambda m: m["twd"])
         out.append({"year": y, "n": st["n"], "win": st["win"], "lose": st["lose"], "flat": st["n"] - st["win"] - st["lose"],
-                    "pts": st["pts"], "twd": st["twd"], "max_dd": st["max_dd"], "months": months,
+                    "pts": st["pts"], "twd": st["twd"], "fee": st["fee"], "tax": st["tax"], "max_dd": st["max_dd"], "months": months,
                     "best_month": {"month": best["month"], "twd": best["twd"]}, "worst_month": {"month": worst["month"], "twd": worst["twd"]}})
     return out
 
@@ -440,26 +504,26 @@ def yearly(data: dict, now: datetime | None = None) -> list[dict]:
 def render_yearly_md(data: dict, now: datetime) -> str:
     """state/futures_yearly.md：每月結算表＋年度績效表（只算已結束、有進場的場次；進行中的場次收盤後才計入）。"""
     lines = ["# 微台計畫帳 — 每月結算與年度績效表（模擬、不下單）", "",
-             "> 由 state/futures_log.json 自動排出，每次紀錄更新就重寫。只算已結束、有進場的場次；元 ＝ 點數 × 每點 10 元（微台）。",
+             "> 由 state/futures_log.json 自動排出，每次紀錄更新就重寫。只算已結束、有進場的場次；元 ＝ 點數 × 每點 10 元（微台）− 交易成本" + _fee_note() + "，表內的元都是扣完手續費與期交稅的淨額。",
              "> 場次歸月份＝場次代號的日期（夜盤算開盤那天）。含「補錄」場次（記錄功能上線前或當天存檔失敗，只剩收盤彙總數字）。",
              "> 只是模擬計畫帳，不是真實成交，也不是投資建議；門檻是暫定值，尚未校準。", ""]
     years = yearly(data, now)
     if not years:
         return "\n".join(lines + ["（還沒有已結束且有進場的場次）", ""])
     cur = f"{now:%Y-%m}"
-    lines += ["## 年度績效表", "", "| 年度 | 場次 | 賺／賠／平 | 勝率 | 點數 | 元 | 年內最大回落（元） | 最佳月 | 最差月 |", "|---|---:|---|---:|---:|---:|---:|---|---|"]
+    lines += ["## 年度績效表", "", "| 年度 | 場次 | 賺／賠／平 | 勝率 | 點數 | 元（淨） | 手續費 | 期交稅 | 年內最大回落（元） | 最佳月 | 最差月 |", "|---|---:|---|---:|---:|---:|---:|---:|---:|---|---|"]
     for y in years:
-        lines.append(f"| {y['year']} | {y['n']} | {y['win']}／{y['lose']}／{y['flat']} | {_rate(y['win'], y['lose'])} | {y['pts']:+,.0f} | {y['twd']:+,} | {y['max_dd']:,} | "
+        lines.append(f"| {y['year']} | {y['n']} | {y['win']}／{y['lose']}／{y['flat']} | {_rate(y['win'], y['lose'])} | {y['pts']:+,.0f} | {y['twd']:+,} | {y['fee']:,} | {y['tax']:,} | {y['max_dd']:,} | "
                      f"{y['best_month']['month']}（{y['best_month']['twd']:+,}） | {y['worst_month']['month']}（{y['worst_month']['twd']:+,}） |")
     for y in years:
         lines += ["", f"## {y['year']} 年每月結算", "",
-                  "| 月份 | 場次 | 賺／賠／平 | 勝率 | 點數 | 元 | 累計元 | 當月最大回落（元） | 最佳一場 | 最差一場 | 備註 |",
-                  "|---|---:|---|---:|---:|---:|---:|---:|---|---|---|"]
+                  "| 月份 | 場次 | 賺／賠／平 | 勝率 | 點數 | 元（淨） | 手續費 | 期交稅 | 累計元 | 當月最大回落（元） | 最佳一場 | 最差一場 | 備註 |",
+                  "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|---|---|"]
         cum = 0
         for m in y["months"]:
             cum += m["twd"]
             note = "進行中（尚未結算）" if m["month"] >= cur else ("已結算" if m["month"] >= FIRST_SETTLE_MONTH else "")
-            lines.append(f"| {m['month']} | {m['n']} | {m['win']}／{m['lose']}／{m['flat']} | {_rate(m['win'], m['lose'])} | {m['pts']:+,.0f} | {m['twd']:+,} | {cum:+,} | "
+            lines.append(f"| {m['month']} | {m['n']} | {m['win']}／{m['lose']}／{m['flat']} | {_rate(m['win'], m['lose'])} | {m['pts']:+,.0f} | {m['twd']:+,} | {m['fee']:,} | {m['tax']:,} | {cum:+,} | "
                          f"{m['max_dd']:,} | {m['best']['tag']}（{m['best']['twd']:+,}） | {m['worst']['tag']}（{m['worst']['twd']:+,}） | {note} |")
     return "\n".join(lines).rstrip() + "\n"
 
@@ -469,12 +533,13 @@ def settle_text(m: dict, year_rows: list[dict]) -> str:
     mon = int(m["month"][5:])
     ytd = [r for r in year_rows if r["month"] <= m["month"] and r["month"][:4] == m["month"][:4]]
     y_pts, y_twd = round(sum(r["pts"] for r in ytd), 1), sum(r["twd"] for r in ytd)
+    y_fee, y_tax = sum(r.get("fee", 0) for r in ytd), sum(r.get("tax", 0) for r in ytd)
     return "\n".join([
         f"🗓 微台計畫帳 {m['month'][:4]} 年 {mon} 月結算（模擬、不下單）",
         f"共 {m['n']} 場有進場：賺 {m['win']}／賠 {m['lose']}／平 {m['flat']}，勝率 {_rate(m['win'], m['lose'])}",
-        f"本月損益 {_money(m['pts'], m['twd'])}｜當月累計最大回落 {m['max_dd']:,} 元",
+        f"本月損益 {_money(m['pts'], m['twd'], m.get('fee', 0), m.get('tax', 0))}｜當月累計最大回落 {m['max_dd']:,} 元",
         f"最佳一場 {m['best']['tag']} {m['best']['twd']:+,} 元｜最差一場 {m['worst']['tag']} {m['worst']['twd']:+,} 元",
-        f"今年累計（{ytd[0]['month'][5:].lstrip('0') or '1'}～{mon} 月）{_money(y_pts, y_twd)}",
+        f"今年累計（{ytd[0]['month'][5:].lstrip('0') or '1'}～{mon} 月）{_money(y_pts, y_twd, y_fee, y_tax)}",
         "年度績效表：傳「年度」看，或 state/futures_yearly.md。",
         "只是模擬計畫帳，不是真實成交，也不是投資建議。"])
 
@@ -503,7 +568,7 @@ def monthly_text(data: dict, now: datetime) -> str:
     lines = ["🗓 微台計畫帳每月結算（模擬、不下單）"]
     for m in reversed(rows[-6:]):
         lines.append(f"{m['month']}{'（進行中）' if m['month'] >= cur else ''}：{m['n']} 場，賺 {m['win']}／賠 {m['lose']}／平 {m['flat']}，勝率 {_rate(m['win'], m['lose'])}，"
-                     f"{_money(m['pts'], m['twd'])}，最大回落 {m['max_dd']:,} 元")
+                     f"{_money(m['pts'], m['twd'], m.get('fee', 0), m.get('tax', 0))}，最大回落 {m['max_dd']:,} 元")
     lines.append("只是模擬計畫帳，不是真實成交，也不是投資建議。")
     return "\n".join(lines)
 
@@ -514,7 +579,7 @@ def yearly_text(data: dict, now: datetime) -> str:
         return "還沒有已結束且有進場的場次，沒有年度績效。"
     lines = ["📆 微台計畫帳年度績效（模擬、不下單）"]
     for y in reversed(years):
-        lines += ["", f"{y['year']} 年：{y['n']} 場，賺 {y['win']}／賠 {y['lose']}／平 {y['flat']}，勝率 {_rate(y['win'], y['lose'])}，{_money(y['pts'], y['twd'])}",
+        lines += ["", f"{y['year']} 年：{y['n']} 場，賺 {y['win']}／賠 {y['lose']}／平 {y['flat']}，勝率 {_rate(y['win'], y['lose'])}，{_money(y['pts'], y['twd'], y.get('fee', 0), y.get('tax', 0))}",
                   f"年內累計最大回落 {y['max_dd']:,} 元｜最佳月 {y['best_month']['month']} {y['best_month']['twd']:+,} 元｜最差月 {y['worst_month']['month']} {y['worst_month']['twd']:+,} 元",
                   "月別：" + "；".join(f"{int(m['month'][5:])} 月 {m['twd']:+,}" for m in y["months"])]
     lines += ["", "完整表格：state/futures_yearly.md。只是模擬計畫帳，不是真實成交，也不是投資建議。"]
@@ -530,7 +595,7 @@ HELP = """微台機器人指令（直接傳文字）：
 月結（或：月報）：每月結算（最近 6 個月）
 年度（或：年報）：年度績效表
 說明：這份說明
-日盤／夜盤的進出場訊號、收盤彙總也都從這個機器人推送。
+日盤／夜盤的進出場訊號、收盤彙總也都從這個機器人推送。損益的「元」都已扣掉手續費與期交稅（開倉、平倉各收一次）。
 注意：進行中的場次要等收盤後才會存進紀錄，盤中看到的是上一場結束時的數字。
 只是模擬計畫帳，不是真實成交，也不是投資建議。"""
 
