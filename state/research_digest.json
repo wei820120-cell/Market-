@@ -97,6 +97,42 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-09-銘異（3060）題材與產業.md",
    "added": "2026-12-09T22:05:43+08:00"
+  },
+  {
+   "topic": "洋基工程（6691）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：洋基工程 12/9 公告 11 月合併營收 46.78 億（+151.02%）、前 11 月 421.59 億（+119.12%）",
+   "gain": [
+    {
+     "code": "6691",
+     "name": "洋基工程",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2404",
+     "name": "漢唐",
+     "fut": true
+    },
+    {
+     "code": "6139",
+     "name": "亞翔",
+     "fut": true
+    },
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-09-洋基工程（6691）題材與產業.md",
+   "added": "2026-12-09T22:09:16+08:00"
   }
  ],
  "cursor": "2026-12-09T17:10+08:00",
