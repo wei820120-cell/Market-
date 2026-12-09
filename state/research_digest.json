@@ -35,6 +35,68 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-09-光洋科（1785）題材與產業.md",
    "added": "2026-12-09T21:57:40+08:00"
+  },
+  {
+   "topic": "金益鼎（8390）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：金益鼎（8390，上櫃）前三季營收 48.72 億（+43.38%）、毛利率 26.7%、EPS 7.82 元",
+   "gain": [
+    {
+     "code": "8390",
+     "name": "金益鼎",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "1785",
+     "name": "光洋科",
+     "fut": false
+    },
+    {
+     "code": "9955",
+     "name": "佳龍",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-09-金益鼎（8390）題材與產業.md",
+   "added": "2026-12-09T22:05:43+08:00"
+  },
+  {
+   "topic": "銘異（3060）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：銘異（3060，上市）是 HDD 音圈馬達與上蓋廠，客戶為希捷與威騰",
+   "gain": [
+    {
+     "code": "3060",
+     "name": "銘異",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2312",
+     "name": "金寶",
+     "fut": true
+    },
+    {
+     "code": "1785",
+     "name": "光洋科",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-09-銘異（3060）題材與產業.md",
+   "added": "2026-12-09T22:05:43+08:00"
   }
  ],
  "cursor": "2026-12-09T17:10+08:00",
