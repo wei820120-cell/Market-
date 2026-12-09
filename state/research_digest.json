@@ -1,5 +1,42 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "光洋科（1785）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：光洋科（1785，上櫃）12/8 09:54 +6.11%（加權 +0.24%），11:32 為 82.1 元（+6.76%）",
+   "gain": [
+    {
+     "code": "1785",
+     "name": "光洋科",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "8390",
+     "name": "金益鼎",
+     "fut": false
+    },
+    {
+     "code": "3060",
+     "name": "銘異",
+     "fut": false
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-09-光洋科（1785）題材與產業.md",
+   "added": "2026-12-09T21:57:40+08:00"
+  }
+ ],
  "cursor": "2026-12-09T17:10+08:00",
  "last_flush": "2026-12-08T17:15:13+08:00"
 }
