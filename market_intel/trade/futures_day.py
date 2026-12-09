@@ -27,6 +27,7 @@ DEFAULTS = {
     "contract": "微台",              # 操作的契約名稱（只用在訊息文字）；報價一律用成交量最大的台指期近月（TXF）當訊號來源，微台與它同價同步
     "contract_multiplier": 10,      # 每點多少元：微台 10、小台 50、大台 200（用在損益與「當日虧損上限」的換算）
     "fee_per_side": 20,             # 手續費：每口、單邊（開倉一次、平倉一次各收一次）幾元。損益的「元」會扣掉它；只影響損益數字，不影響訊號（停損、虧損上限仍只看價差）。0＝不算
+    "tax_rate": 0.00002,            # 期貨交易稅率：契約價值（點數 × 每點元數）的十萬分之二，買、賣各課一次（微台約每口每邊 8 元）。和手續費一樣只影響損益數字。0＝不算
     "capital": 1_000_000,           # 台指期的操作資金（原文：至少 100 萬）
     "unit_lots": 1,                 # 每次進場／加碼幾口（微台每口只有大台的 1/20，想放大請調這裡）
     "max_lots": 4,                  # 滿倉口數上限（原文：單筆 1 口，新手從 1:4 開始，他自己 1:120；微台一口很小，要放大比值就調高）
@@ -179,6 +180,24 @@ def fee_twd(st: dict, cfg: dict) -> int:
     return round(fee_lots(st, cfg) * 2 * float(cfg.get("fee_per_side") or 0))
 
 
+def _half_up(x: float) -> int:
+    return int(x + 0.5)
+
+
+def tax_side(price: float, cfg: dict, lots: int | None = None) -> int:
+    """一次成交（單邊）的期交稅（元）：價格 × 每點元數 × 口數 × tax_rate，四捨五入到元（期交所逐筆計算）。"""
+    n = max(1, int(cfg.get("unit_lots") or 1)) if lots is None else lots
+    return _half_up(price * cfg["contract_multiplier"] * n * float(cfg.get("tax_rate") or 0))
+
+
+def tax_twd(st: dict, cfg: dict) -> int:
+    """這一場的期交稅合計（元）：每次成交開、平各課一次，同手續費的口數算法。每筆成交的價格沒另外存，
+    所以用本場開盤價估每次成交的稅（日內價差通常不到 5%，每口每邊差不到 0.5 元）；還沒平倉的口數同樣先預扣平倉那一邊。"""
+    unit = max(1, int(cfg.get("unit_lots") or 1))
+    ref = st.get("open") or st.get("last_price") or 0
+    return fee_lots(st, cfg) // unit * 2 * tax_side(ref, cfg, unit)
+
+
 def _alert(st: dict, key: str, kind: str, now: datetime, price: float, text: str, out: list) -> None:
     if key in st["alerts"]:
         return
@@ -196,7 +215,8 @@ def _board(st: dict, cfg: dict) -> str:
 def _risk_line(cfg: dict) -> str:
     cap = cfg["capital"] * cfg["daily_loss_pct"] / 100
     fee = float(cfg.get("fee_per_side") or 0)
-    fee_txt = f"、手續費單邊每口 {fee:g} 元" if fee else ""
+    tax = float(cfg.get("tax_rate") or 0)
+    fee_txt = (f"、手續費單邊每口 {fee:g} 元" if fee else "") + (f"、期交稅十萬分之 {tax * 100000:g}" if tax else "")
     return (f"風控：{cfg['contract']}每點 {cfg['contract_multiplier']:g} 元{fee_txt}；{cfg['loss_word']}虧損上限 {cap:,.0f} 元"
             f"（資金 {cfg['capital']:,.0f} 的 {cfg['daily_loss_pct']}%），賠錢不加碼。")
 
@@ -351,8 +371,9 @@ def step(st: dict, now: datetime, price: float, cfg: dict, closes: list[float] |
             st["stop_dist"] = dist if widened else None      # 加寬過就把距離存下來（加碼、平均成本移動也不變）；沒加寬維持照 stop_pct
             stop_px = price - sgn * dist
             fee = unit * 2 * float(cfg.get("fee_per_side") or 0)          # 這一單來回的手續費
-            risk = dist * unit * cfg["contract_multiplier"] + fee
-            fee_note = f"（含手續費 {fee:,.0f} 元）" if fee else ""
+            tax = 2 * tax_side(price, cfg, unit)                            # 與期交稅（買、賣各一次）
+            risk = dist * unit * cfg["contract_multiplier"] + fee + tax
+            fee_note = (f"（含手續費 {fee:,.0f} 元" + (f"、期交稅 {tax:,} 元" if tax else "") + "）") if fee or tax else ""
             stop_how = (f"＝近期報價平均每筆跳 {noise:,.0f} 點的 {cfg['stop_noise_mult']:g} 倍，比 {cfg['stop_pct']}% 寬，免得被報價雜訊洗出去"
                         if widened else f"，{cfg['stop_pct']}%")
             tail = ("盤面已合格，後續拉回可依訊號加碼。" if st["qualified"] else
@@ -528,7 +549,8 @@ def shock_alert(st: dict, cfg: dict) -> str | None:
 
 def summary(st: dict, cfg: dict) -> str:
     snap = snapshot(st, cfg)
-    money = (f"{snap['gross_twd']:+,} 元，手續費 {snap['fee']:,} 元，淨 {snap['twd']:+,} 元" if snap["fee"] else f"{snap['twd']:+,} 元")
+    money = (f"{snap['gross_twd']:+,} 元，手續費 {snap['fee']:,} 元、期交稅 {snap['tax']:,} 元，淨 {snap['twd']:+,} 元"
+             if snap["fee"] or snap["tax"] else f"{snap['twd']:+,} 元")
     return (f"計畫帳：{st['entries']} 次進場、加碼 {st['adds']} 次、"
             f"{'持倉 ' + str(st['lots']) + ' 口' if st['lots'] else '空手'}、損益約 {snap['pts']:+,.0f} 點（{money}）；"
             f"振幅 {_range_pct(st):.2f}%。")
@@ -536,14 +558,14 @@ def summary(st: dict, cfg: dict) -> str:
 
 def snapshot(st: dict, cfg: dict) -> dict:
     """這一場目前的計畫帳數字（給觸發紀錄用）：點數＝已實現＋未平倉浮動（價差，不含手續費）；
-    gross_twd＝點數 × 每點元數；fee＝手續費（fee_twd）；twd＝gross_twd − fee＝扣完手續費的淨損益，所有報表、累計都用這個。"""
+    gross_twd＝點數 × 每點元數；fee＝手續費（fee_twd）；tax＝期交稅（tax_twd）；twd＝gross_twd − fee − tax＝扣完交易成本的淨損益，所有報表、累計都用這個。"""
     last = st.get("last_price")
     open_pts = _unreal(st, last) if st["lots"] and last else 0.0
     pts = st["realized_pts"] + open_pts
-    gross, fee = round(pts * cfg["contract_multiplier"]), fee_twd(st, cfg)
+    gross, fee, tax = round(pts * cfg["contract_multiplier"]), fee_twd(st, cfg), tax_twd(st, cfg)
     return {"dir": st["dir"], "entries": st["entries"], "adds": st["adds"], "lots_left": st["lots"],
             "realized_pts": round(st["realized_pts"], 1), "open_pts": round(open_pts, 1),
-            "pts": round(pts, 1), "gross_twd": gross, "fee": fee, "twd": gross - fee,
+            "pts": round(pts, 1), "gross_twd": gross, "fee": fee, "tax": tax, "twd": gross - fee - tax,
             "open": st.get("open"), "high": st.get("day_high"), "low": st.get("day_low"), "close": last,
             "range_pct": round(_range_pct(st), 2), "qualified": bool(st["qualified"]), "halted": bool(st["halted"])}
 

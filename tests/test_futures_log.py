@@ -40,7 +40,7 @@ def test_record_appends_events_with_running_pnl_and_dedupes(tmp_path):
     assert s["events"][0]["kind"] in ("進場", "盤面") and s["events"][0]["ts"]
     snap = fd.snapshot(st, cfg)
     assert s["summary"]["entries"] == st["entries"] and s["summary"]["twd"] == snap["twd"]
-    assert s["summary"]["twd"] == round(snap["pts"] * cfg["contract_multiplier"]) - snap["fee"] and snap["fee"] > 0      # 元＝價差 × 每點 − 手續費
+    assert s["summary"]["twd"] == round(snap["pts"] * cfg["contract_multiplier"]) - snap["fee"] - snap["tax"] and snap["fee"] > 0 and snap["tax"] > 0      # 元＝價差 × 每點 − 手續費 − 期交稅
     assert (tmp_path / "futures_log.md").exists()
 
 
@@ -76,7 +76,7 @@ def test_backfill_uses_stored_alert_keys_and_skips_days_without_entries(tmp_path
     assert fl.backfill(flat, cfg, "day", p) is False    # 沒進場 → 沒有觸發，不補
     s = fl.load(p)["sessions"][0]
     assert s["source"] == "補錄" and s["summary"]["gross_twd"] == -3820
-    assert s["summary"]["fee"] == 160 and s["summary"]["twd"] == -3980       # 4 次成交（2 進場＋2 加碼）× 來回 2 邊 × 20 元
+    assert s["summary"]["fee"] == 160 and s["summary"]["tax"] == 72 and s["summary"]["twd"] == -4052       # 4 次成交（2 進場＋2 加碼）× 來回 2 邊 × 20 元；期交稅 42,623 × 10 × 十萬分之 2 ≈ 9 元 × 8 邊
     assert [e["kind"] for e in s["events"]] == ["盤面", "進場", "加碼", "停損", "進場", "加碼", "停損"]
     assert s["events"][2]["time"] == "約 09:25"                   # 加碼代號自帶 5 分 K 時間
     assert s["events"][4]["time"].startswith("約 12:00～12:05")   # 最後一次進場用 entry_bar
@@ -97,7 +97,7 @@ def test_render_md_has_totals_cumulative_and_overnight_label(tmp_path):
     md = (tmp_path / "futures_log.md").read_text(encoding="utf-8")
     assert "| 2026-11-04 | 日盤 | 做多 | 1 | 0 | -220 | -2,240 | -2,240 | 補錄 |" in md          # 每場 1 口來回手續費 40 元已扣
     assert "| 2026-11-05 | 日盤 | 做多 | 1 | 0 | +300 | +2,960 | +720 | 補錄 |" in md
-    assert "已扣手續費 40 元" in md and "手續費（單邊每口 20 元，開倉、平倉各收一次）" in md
+    assert "已扣手續費 40 元" in md and "手續費單邊每口 20 元、期交稅十萬分之 2，開倉、平倉各收一次" in md
     assert "隔天 01:20" in md and "夜盤" in md
     assert fl.stats(fl.load(p))["n"] == 3
 
@@ -197,7 +197,7 @@ def _fee_state(alerts, lots=0, realized=0.0, avg=None, last=100.0):
 
 
 def test_fee_counts_every_fill_open_and_close_and_prepays_the_close_of_open_lots():
-    cfg = dict(CFG, fee_per_side=20, unit_lots=1)
+    cfg = dict(CFG, fee_per_side=20, unit_lots=1, tax_rate=0)
     st = _fee_state(["qualified", "enter1", "add:20261201-0920", "ext:1:3", "stop1", "enter2"], realized=-30.0, lots=1, avg=100.0, last=100.0)
     assert fd.fee_lots(st, cfg) == 4 and fd.fee_twd(st, cfg) == 4 * 2 * 20            # 開 4 口、全部來回：還沒平的那口先預扣平倉那邊
     snap = fd.snapshot(st, cfg)
@@ -207,17 +207,17 @@ def test_fee_counts_every_fill_open_and_close_and_prepays_the_close_of_open_lots
 
 
 def test_fee_is_in_summary_text_risk_line_and_entry_stop_estimate():
-    cfg = dict(CFG, fee_per_side=20)
+    cfg = dict(CFG, fee_per_side=20, tax_rate=0)
     st = _fee_state(["enter1"], realized=5.0)
     assert "手續費 40 元" in fd.summary(st, cfg) and "淨 " in fd.summary(st, cfg)
     assert "手續費單邊每口 20 元" in fd._risk_line(cfg) and "手續費" not in fd._risk_line(dict(cfg, fee_per_side=0))
     sigs, _ = fd.replay(TREND, cfg)
-    assert "含手續費 40 元" in sigs[0]["text"]                                           # 進場訊息的「這一單停損約虧」含來回手續費
+    assert "含手續費 40 元）" in sigs[0]["text"]                                         # 進場訊息的「這一單停損約虧」含來回手續費
 
 
 def test_fee_does_not_change_the_signals():
-    a, sa = fd.replay(TREND, dict(CFG, fee_per_side=0))
-    b, sb = fd.replay(TREND, dict(CFG, fee_per_side=20))
+    a, sa = fd.replay(TREND, dict(CFG, fee_per_side=0, tax_rate=0))
+    b, sb = fd.replay(TREND, dict(CFG, fee_per_side=20, tax_rate=0.00002))
     assert [(x["kind"], x["time"], x["price"]) for x in a] == [(x["kind"], x["time"], x["price"]) for x in b]
     assert sa["realized_pts"] == sb["realized_pts"] and sa["entries"] == sb["entries"] and sa["adds"] == sb["adds"]
 
@@ -250,7 +250,7 @@ def test_legacy_sessions_without_fee_get_it_from_their_events_once(tmp_path):
 
 def test_reports_show_the_fee(tmp_path):
     from datetime import datetime
-    cfg = dict(CFG, fee_per_side=20)
+    cfg = dict(CFG, fee_per_side=20, tax_rate=0)
     p = tmp_path / "futures_day.json"
     st = _fee_state(["enter1", "add:20261201-0920", "stop1"], realized=60.0)
     st["date"] = "2026-12-01"
@@ -263,3 +263,61 @@ def test_reports_show_the_fee(tmp_path):
     assert "| 元（淨） | 手續費 |" in md and "| +520 | 80 |" in md
     assert "已扣手續費 80 元" in fl.monthly_text(data, now) and "已扣手續費 80 元" in fl.yearly_text(data, now)
     assert "已扣手續費 80 元" in "\n".join(fl.settle(data, datetime.fromisoformat("2027-01-02T10:00:00+08:00")))
+
+
+# ---------------------------------------------------------------- 期交稅（契約價值的十萬分之二，買賣各一次，四捨五入到元）
+
+def test_tax_is_rounded_half_up_per_fill_and_scales_with_lots():
+    cfg = dict(CFG, tax_rate=0.00002, contract_multiplier=10, unit_lots=1)
+    assert fd.tax_side(38_500, cfg) == 8 and fd.tax_side(35_500, cfg) == 7 and fd.tax_side(44_000, cfg) == 9      # 7.7→8、7.1→7、8.8→9
+    assert fd.tax_side(37_500, cfg) == 8 and fd.tax_side(42_500, cfg) == 9                                          # 7.5、8.5 都進位（不是銀行家捨入）
+    assert fd.tax_side(38_500, cfg, 3) == 23 and fd.tax_side(38_500, dict(cfg, tax_rate=0)) == 0
+
+
+def test_snapshot_nets_fee_and_tax_and_both_stay_out_of_the_signals():
+    cfg = dict(CFG, fee_per_side=20, tax_rate=0.00002, unit_lots=1)
+    st = _fee_state(["enter1", "add:20261201-0920", "stop1"], realized=60.0)
+    st["open"] = 38_500.0
+    snap = fd.snapshot(st, cfg)
+    assert (snap["gross_twd"], snap["fee"], snap["tax"], snap["twd"]) == (600, 80, 32, 488)        # 2 口：手續費 2×2×20；期交稅 2×2×8
+    assert fd.snapshot(st, dict(cfg, tax_rate=0))["twd"] == 520 and fd.snapshot(st, dict(cfg, fee_per_side=0, tax_rate=0))["twd"] == 600
+    a, sa = fd.replay(TREND, dict(CFG, fee_per_side=0, tax_rate=0))
+    b, sb = fd.replay(TREND, dict(CFG, fee_per_side=20, tax_rate=0.00002))
+    assert [(x["kind"], x["time"], x["price"]) for x in a] == [(x["kind"], x["time"], x["price"]) for x in b] and sa["realized_pts"] == sb["realized_pts"]
+    assert "期交稅" in b[0]["text"] and "期交稅" not in a[0]["text"]                                # 進場訊息的停損估計列出期交稅（設 0 就不列）
+
+
+def test_daily_loss_cap_ignores_fee_and_tax():
+    cfg = dict(CFG, capital=200_000, daily_loss_pct=0.5, stop_pct=5.0, contract_multiplier=50, fee_per_side=20, tax_rate=0.00002)
+    sigs, st = fd.replay(TREND, cfg)
+    cfg0 = dict(cfg, fee_per_side=0, tax_rate=0)
+    sigs0, st0 = fd.replay(TREND, cfg0)
+    assert [(s["kind"], s["time"]) for s in sigs] == [(s["kind"], s["time"]) for s in sigs0] and st["halted"] == st0["halted"]
+
+
+def test_legacy_sessions_get_tax_from_their_open_price_and_borrow_the_previous_open(tmp_path):
+    ev = lambda kind: {"ts": None, "time": "", "kind": kind, "price": 1.0, "text": kind}      # noqa: E731
+    legacy = {"sessions": [
+        {"date": "2026-11-12", "session": "day", "source": "即時", "events": [ev("進場"), ev("停損")],
+         "summary": {"dir": "long", "entries": 1, "adds": 0, "lots_left": 0, "pts": 10.0, "twd": 100, "open": 38_500.0}},
+        {"date": "2026-11-16", "session": "day", "source": "補錄", "events": [],
+         "summary": {"dir": None, "entries": 2, "adds": 0, "lots_left": 0, "pts": 10.0, "twd": 100, "open": None}}]}
+    (tmp_path / "futures_log.json").write_text(json.dumps(legacy), encoding="utf-8")
+    a = fl.load(tmp_path / "futures_day.json")["sessions"]
+    assert (a[0]["summary"]["fee"], a[0]["summary"]["tax"], a[0]["summary"]["twd"]) == (40, 16, 100 - 40 - 16)
+    assert (a[1]["summary"]["fee"], a[1]["summary"]["tax"], a[1]["summary"]["twd"]) == (80, 4 * 8, 100 - 80 - 32)      # 沒有開盤價：借前一場的 38,500
+
+
+def test_reports_show_fee_and_tax(tmp_path):
+    from datetime import datetime
+    cfg = dict(CFG, fee_per_side=20, tax_rate=0.00002)
+    p = tmp_path / "futures_day.json"
+    st = _fee_state(["enter1", "add:20261201-0920", "stop1"], realized=60.0)
+    st["open"] = 38_500.0
+    fl.backfill(st, cfg, "day", p)
+    data = fl.load(p)
+    now = datetime.fromisoformat("2026-12-02T10:00:00+08:00")
+    assert "已扣手續費 80 元、期交稅 32 元" in fl.performance_text(data, now)
+    assert "已扣手續費 80 元、期交稅 32 元" in fl.monthly_text(data, now) and "已扣手續費 80 元、期交稅 32 元" in fl.yearly_text(data, now)
+    assert "| 元（淨） | 手續費 | 期交稅 |" in fl.render_yearly_md(data, now) and "| +488 | 80 | 32 |" in fl.render_yearly_md(data, now)
+    assert "已扣手續費 80 元、期交稅 32 元" in "\n".join(fl.settle(data, datetime.fromisoformat("2027-01-02T10:00:00+08:00")))
