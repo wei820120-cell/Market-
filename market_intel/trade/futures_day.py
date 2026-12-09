@@ -26,6 +26,7 @@ DEFAULTS = {
     "enabled": True,
     "contract": "微台",              # 操作的契約名稱（只用在訊息文字）；報價一律用成交量最大的台指期近月（TXF）當訊號來源，微台與它同價同步
     "contract_multiplier": 10,      # 每點多少元：微台 10、小台 50、大台 200（用在損益與「當日虧損上限」的換算）
+    "fee_per_side": 20,             # 手續費：每口、單邊（開倉一次、平倉一次各收一次）幾元。損益的「元」會扣掉它；只影響損益數字，不影響訊號（停損、虧損上限仍只看價差）。0＝不算
     "capital": 1_000_000,           # 台指期的操作資金（原文：至少 100 萬）
     "unit_lots": 1,                 # 每次進場／加碼幾口（微台每口只有大台的 1/20，想放大請調這裡）
     "max_lots": 4,                  # 滿倉口數上限（原文：單筆 1 口，新手從 1:4 開始，他自己 1:120；微台一口很小，要放大比值就調高）
@@ -164,6 +165,20 @@ def _unreal(st: dict, price: float) -> float:
     return (price - st["avg"]) * sign * st["lots"]
 
 
+FILL_KEYS = ("enter", "add:", "ext:")      # 開倉的觸發代號：進場、拉回加碼、順勢加碼（每個代號＝一次成交 unit_lots 口）
+
+
+def fee_lots(st: dict, cfg: dict) -> int:
+    """這一場開倉的口數（進場、加碼各 unit_lots 口）。由 st["alerts"] 的觸發代號數出來，所以中途換版、重播都算得出來，不用另外存計數。"""
+    unit = max(1, int(cfg.get("unit_lots") or 1))
+    return sum(1 for k in st.get("alerts", []) if str(k).startswith(FILL_KEYS)) * unit
+
+
+def fee_twd(st: dict, cfg: dict) -> int:
+    """這一場的手續費合計（元）：每口開倉、平倉各收 fee_per_side。還沒平倉的口數先預扣平倉那一邊（和浮動損益一樣，照「現在就出」算）。"""
+    return round(fee_lots(st, cfg) * 2 * float(cfg.get("fee_per_side") or 0))
+
+
 def _alert(st: dict, key: str, kind: str, now: datetime, price: float, text: str, out: list) -> None:
     if key in st["alerts"]:
         return
@@ -180,7 +195,9 @@ def _board(st: dict, cfg: dict) -> str:
 
 def _risk_line(cfg: dict) -> str:
     cap = cfg["capital"] * cfg["daily_loss_pct"] / 100
-    return (f"風控：{cfg['contract']}每點 {cfg['contract_multiplier']:g} 元；{cfg['loss_word']}虧損上限 {cap:,.0f} 元"
+    fee = float(cfg.get("fee_per_side") or 0)
+    fee_txt = f"、手續費單邊每口 {fee:g} 元" if fee else ""
+    return (f"風控：{cfg['contract']}每點 {cfg['contract_multiplier']:g} 元{fee_txt}；{cfg['loss_word']}虧損上限 {cap:,.0f} 元"
             f"（資金 {cfg['capital']:,.0f} 的 {cfg['daily_loss_pct']}%），賠錢不加碼。")
 
 
@@ -333,14 +350,16 @@ def step(st: dict, now: datetime, price: float, cfg: dict, closes: list[float] |
             dist = floor_dist if widened else pct_dist
             st["stop_dist"] = dist if widened else None      # 加寬過就把距離存下來（加碼、平均成本移動也不變）；沒加寬維持照 stop_pct
             stop_px = price - sgn * dist
-            risk = dist * unit * cfg["contract_multiplier"]
+            fee = unit * 2 * float(cfg.get("fee_per_side") or 0)          # 這一單來回的手續費
+            risk = dist * unit * cfg["contract_multiplier"] + fee
+            fee_note = f"（含手續費 {fee:,.0f} 元）" if fee else ""
             stop_how = (f"＝近期報價平均每筆跳 {noise:,.0f} 點的 {cfg['stop_noise_mult']:g} 倍，比 {cfg['stop_pct']}% 寬，免得被報價雜訊洗出去"
                         if widened else f"，{cfg['stop_pct']}%")
             tail = ("盤面已合格，後續拉回可依訊號加碼。" if st["qualified"] else
                     f"盤面還沒到真正行情（振幅未達 {cfg['active_range_pct']}%），先只試單、不要太積極，也不要加碼。")
             _alert(st, f"enter{st['entries']}", "進場", now, price,
                    f"{'🔺 做多' if want == 'long' else '🔻 做空'}試單 {unit} 口{cfg['contract']} {price:,.0f}：{'突破' + cfg['today_word'] + '高點' if want == 'long' else '跌破' + cfg['today_word'] + '低點'} {prev_high if want == 'long' else prev_low:,.0f}。"
-                   f"停損 {stop_px:,.1f}（平均成本外 {dist:,.0f} 點{stop_how}；這一單停損約虧 {risk:,.0f} 元，快市場會滑價、實際可能更大）。"
+                   f"停損 {stop_px:,.1f}（平均成本外 {dist:,.0f} 點{stop_how}；這一單停損約虧 {risk:,.0f} 元{fee_note}，快市場會滑價、實際可能更大）。"
                    f"{tail}{cfg['period']}只做這個方向。", out)
     return out
 
@@ -508,20 +527,23 @@ def shock_alert(st: dict, cfg: dict) -> str | None:
 
 
 def summary(st: dict, cfg: dict) -> str:
-    pts = st["realized_pts"] + (_unreal(st, st["last_price"]) if st["lots"] and st["last_price"] else 0)
+    snap = snapshot(st, cfg)
+    money = (f"{snap['gross_twd']:+,} 元，手續費 {snap['fee']:,} 元，淨 {snap['twd']:+,} 元" if snap["fee"] else f"{snap['twd']:+,} 元")
     return (f"計畫帳：{st['entries']} 次進場、加碼 {st['adds']} 次、"
-            f"{'持倉 ' + str(st['lots']) + ' 口' if st['lots'] else '空手'}、損益約 {pts:+,.0f} 點（{pts * cfg['contract_multiplier']:+,.0f} 元）；"
+            f"{'持倉 ' + str(st['lots']) + ' 口' if st['lots'] else '空手'}、損益約 {snap['pts']:+,.0f} 點（{money}）；"
             f"振幅 {_range_pct(st):.2f}%。")
 
 
 def snapshot(st: dict, cfg: dict) -> dict:
-    """這一場目前的計畫帳數字（給觸發紀錄用）：點數＝已實現＋未平倉浮動，元＝點數 × 每點元數。"""
+    """這一場目前的計畫帳數字（給觸發紀錄用）：點數＝已實現＋未平倉浮動（價差，不含手續費）；
+    gross_twd＝點數 × 每點元數；fee＝手續費（fee_twd）；twd＝gross_twd − fee＝扣完手續費的淨損益，所有報表、累計都用這個。"""
     last = st.get("last_price")
     open_pts = _unreal(st, last) if st["lots"] and last else 0.0
     pts = st["realized_pts"] + open_pts
+    gross, fee = round(pts * cfg["contract_multiplier"]), fee_twd(st, cfg)
     return {"dir": st["dir"], "entries": st["entries"], "adds": st["adds"], "lots_left": st["lots"],
             "realized_pts": round(st["realized_pts"], 1), "open_pts": round(open_pts, 1),
-            "pts": round(pts, 1), "twd": round(pts * cfg["contract_multiplier"]),
+            "pts": round(pts, 1), "gross_twd": gross, "fee": fee, "twd": gross - fee,
             "open": st.get("open"), "high": st.get("day_high"), "low": st.get("day_low"), "close": last,
             "range_pct": round(_range_pct(st), 2), "qualified": bool(st["qualified"]), "halted": bool(st["halted"])}
 
