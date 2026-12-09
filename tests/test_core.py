@@ -229,6 +229,22 @@ def test_tag_codes_all_listed_codes():
     assert it.codes == ["8147"]
 
 
+def test_tag_codes_skips_company_name_inside_longer_non_company_word():
+    """「東南亞」裡的「南亞」不是南亞（1303）：個股新聞標籤與選股的新聞題材加分都靠 tag_codes，排除清單跟早期訊號共用（name_match）。"""
+    n2c = {"南亞": "1303", "南亞科": "2408", "國巨": "2327"}
+    tag = lambda title: news_signals.tag_codes(news.NewsItem("t", title), n2c).codes  # noqa: E731
+    assert tag("美收緊晶片管制拖累東南亞！摩根士丹利下修東南亞資料中心容量預測") == []
+    assert tag("東南亞科技業擴大投資，國巨在當地設廠") == ["2327"]        # 「東南亞科」整段既不是南亞科、也不是南亞
+    assert tag("東南亞需求疲弱，但南亞接單") == ["1303"]                   # 只擋「東南亞」那一處，後面真正的南亞照常標
+    for title in ["南亞（1303）漲停", "南亞董座吳嘉昭接受訪問", "南亞塑膠 6 月營收年增"]:
+        assert tag(title) == ["1303"], title
+    assert "2408" in tag("南亞科 DRAM 報價上漲")                          # 較長的名稱照常標（tag_codes 本來就沒有長詞優先，南亞也會一起標，這次不動）
+    # 選股的新聞題材加分、個股新聞標籤走的 rank：東南亞的新聞不會掛到南亞身上
+    kw = {"categories": {"缺貨": {"weight": 3, "words": ["缺貨"]}}}
+    ranked = news_signals.rank([news.NewsItem("t", "東南亞塑膠原料缺貨"), news.NewsItem("t", "南亞塑膠原料缺貨")], kw, n2c)
+    assert [(it.title, it.codes) for it in ranked] == [("南亞塑膠原料缺貨", ["1303"]), ("東南亞塑膠原料缺貨", [])]
+
+
 def test_build_summary(monkeypatch):
     from market_intel import cli
     monkeypatch.setenv("GITHUB_REPOSITORY", "me/repo")
@@ -2514,6 +2530,80 @@ def test_cli_ambiguous_names_keep_common_words_out_of_company_matches():
     listings = {"3167": {"name": "大量"}, "5287": {"name": "數字"}, "6486": {"name": "互動"}, "6274": {"name": "台燿"}}
     names = signals.signal_names(listings, cli.AMBIGUOUS_NAMES)
     assert names == {"台燿": "6274"}
+
+
+def test_signals_company_name_inside_longer_non_company_word_is_not_a_match():
+    """「東南亞」裡的「南亞」不是南亞（1303）；原本的寫法（南亞（1303）、南亞董座、南亞塑膠、南亞科）照常比對。"""
+    from market_intel import cli, signals
+    names = signals.signal_names({"1303": {"name": "南亞"}, "2408": {"name": "南亞科"}}, cli.AMBIGUOUS_NAMES)
+    assert signals.find_terms("大摩下修東南亞資料中心容量預測", names) == []
+    assert signals.find_terms("東南亞科技業擴大投資", names) == []          # 「東南亞科」整段既不是南亞科、也不是南亞
+    assert signals.find_terms("西南亞與南亞地區的局勢", names) == []
+    # 只擋「東南亞」那一處，同一句裡真正的南亞照常比對
+    assert signals.find_terms("東南亞需求疲弱，但南亞接單", names) == [(9, 11, "1303")]
+    assert signals.find_terms("南亞董座吳嘉昭", names) == [(0, 2, "1303")]
+    assert signals.find_terms("南亞（1303）", names) == [(0, 2, "1303")]
+    assert signals.find_terms("南亞科 DRAM 報價上漲", names) == [(0, 3, "2408")]     # 較長的名稱優先：不會同時算成南亞
+    # 擋掉的那一處仍佔住那幾個字：「東南亞電力」旁邊的短名稱（亞電）不會從縫裡冒出來
+    two = signals.signal_names({"1303": {"name": "南亞"}, "4939": {"name": "亞電"}}, cli.AMBIGUOUS_NAMES)
+    assert signals.find_terms("正加速東南亞電力設備產能布局", two) == []
+    assert signals.find_terms("亞電（4939）受惠", two) == [(0, 2, "4939")]
+    # 別名（config/signals.yaml 的 aliases）也一樣：南亞塑膠照常比對，「東南亞塑膠」不是南亞塑膠
+    aliases = {"南亞塑膠": "南亞"}
+    assert signals.find_companies("南亞塑膠 M9 遭 AWS 淘汰", names, aliases, set()) == [(0, 4, "1303")]
+    assert signals.find_companies("東南亞塑膠業需求疲弱", names, aliases, set()) == []
+    assert signals.find_companies("南亞（1303）", names, aliases, set())[0] == (0, 2, "1303")
+
+
+# 2026-12-01 11:22 的誤判：鉅亨網這篇談東南亞資料中心的新聞，因為「東南亞」含「南亞」，被當成「南亞拿下 AWS 訂單」排進研究佇列
+SIG_SEA_NEWS = ("美收緊晶片管制拖累東南亞！摩根士丹利：經濟增速降0.2個百分點  但股市浮現買點\n"
+                "大摩示警，美國出口管制升級，恐壓抑新加坡、馬來西亞、泰國明年至後年經濟增速約0.2個百分點&#10;"
+                "大摩下修東南亞資料中心容量預測15%，中資雲端租機櫃熱潮因遠端算力供中國訓練受阻而急凍&#10;"
+                "大摩估至2030年AWS、Azure、GCP、Meta等約20GW算力用電需求將轉向亞洲，東南亞股市迎結構性買入窗口")
+
+
+def test_signals_southeast_asia_news_is_not_queued_as_a_supply_chain_signal(tmp_path, monkeypatch):
+    from market_intel import cli, notify, research, signals
+    from market_intel.signals import Item
+    monkeypatch.setattr(research, "ROOT", tmp_path)
+    monkeypatch.setattr(research, "INDEX_PATH", tmp_path / "research" / "index.json")
+    monkeypatch.setattr(research, "QUEUE_DIR", tmp_path / "state" / "research_queue")
+    monkeypatch.setattr(research, "RELATED_PATH", tmp_path / "state" / "research_related.json")
+    monkeypatch.setattr(signals, "STATE_PATH", tmp_path / "state" / "signals.json")
+    sent = []
+    monkeypatch.setattr(notify, "send", lambda text, channel="market": sent.append((channel, text)))
+    names = signals.signal_names(SIG_LISTINGS, cli.AMBIGUOUS_NAMES)
+    news_item = Item("鉅亨網", SIG_SEA_NEWS, "https://news.cnyes.com/x", "媒體")
+    assert signals.detect(news_item, names) is None
+    assert signals.process([news_item], SIG_LISTINGS, names) == []
+    assert not sent and not list((tmp_path / "state" / "research_queue").glob("*.json"))
+    # 對照：同一篇文字再加上真的在講南亞，訊號照常偵測得到（東南亞那幾處不干擾）
+    real = signals.detect(Item("鉅亨網", SIG_SEA_NEWS + "\n傳南亞拿下 AWS 訂單", kind="媒體"), names)
+    assert real and real.winners == ["1303"] and real.customers == ["AWS", "微軟", "Meta"] and real.label == "接單／認證"
+
+
+def test_name_context_excludes_one_shared_list_for_signals_and_news_tagging(monkeypatch):
+    """兩條路徑（signals.find_terms、news_signals.tag_codes）看的是同一份 name_match.NAME_CONTEXT_EXCLUDES，不各自維護。"""
+    from market_intel import name_match, signals
+    text, names = "全國巨變", {"國巨": "2327"}                      # 假的詞組，只用來驗證兩邊都聽同一份清單的
+    tags = lambda: news_signals.tag_codes(news.NewsItem("t", text), names).codes  # noqa: E731
+    assert signals.find_terms(text, names) == [(1, 3, "2327")] and tags() == ["2327"]
+    monkeypatch.setitem(name_match.NAME_CONTEXT_EXCLUDES, "國巨", ("全國巨變",))
+    assert signals.find_terms(text, names) == [] and tags() == []
+
+
+def test_name_context_excludes_entries_block_their_phrases_but_not_the_bare_name():
+    from market_intel import name_match, signals
+    assert name_match.NAME_CONTEXT_EXCLUDES["南亞"][:2] == ("東南亞", "西南亞") and "南亞地區" in name_match.NAME_CONTEXT_EXCLUDES["南亞"]
+    for name, phrases in name_match.NAME_CONTEXT_EXCLUDES.items():
+        assert signals.find_terms(f"前{name}後", {name: "X"}) == [(1, 1 + len(name), "X")], name   # 單獨的簡稱照常比對
+        for phrase in phrases:
+            assert name in phrase and len(phrase) > len(name), (name, phrase)                     # 詞組要包含簡稱、而且比簡稱長
+            assert signals.find_terms(f"前{phrase}後", {name: "X"}) == [], (name, phrase)
+    # 只擋落在詞組裡的那一處
+    assert name_match.blocked_starts("東南亞需求疲弱，但南亞接單", "南亞") == frozenset({1})
+    assert name_match.blocked_starts("東南亞科技", "南亞科") == frozenset({1}) and name_match.blocked_starts("東南亞", "台積電") == frozenset()
+    assert not name_match.has_name("東南亞", "南亞") and name_match.has_name("東南亞與南亞", "南亞") and name_match.has_name("南亞", "南亞")
 
 
 # ---------------------------------------------------------------- Podcast（RSS、逐字稿、待檢視清單）

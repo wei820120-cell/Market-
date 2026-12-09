@@ -363,6 +363,8 @@ GitHub 的排程常常延遲 30 分鐘以上，所以 `.github/workflows/watch.y
 ③ PTT 股版（`ptt_boards`；實測 GitHub 機房被擋 403，預設關閉）；④ RSS／Atom 來源（`signal_feeds`：AWS What's New、NVIDIA Blog、SemiAnalysis，可加 YouTube 頻道與公司新聞室）；
 ⑤ 供應鏈關鍵字的 Google 新聞搜尋（`signal_queries`）；⑥ 一般新聞標題（用同一套偵測）。監看迴圈每輪執行 `python -m market_intel signals`（內建 10 分鐘節流）；
 除錯：`signals --text "台燿掉AWS，訂單去南亞"`（只檢查一段文字）、`signals --dry --latest 40`（乾跑，不推播、不存記錄；Actions 的 research 工作流程有 `signals` 輸入）。
+公司名稱是純字串比對，所以簡稱藏在較長的非公司詞裡的那一處不算（「東南亞」裡的「南亞」、「海力士」裡的「力士」）：詞組清單是 `market_intel/name_match.py` 的 `NAME_CONTEXT_EXCLUDES`，
+早期訊號與新聞個股標籤（`news_signals.tag_codes`）共用同一份，只收確定不是該公司的詞組；簡稱本身就是常用詞的（全新、大同…）放 `cli.AMBIGUOUS_NAMES`，改成只認代號。
 
 ## 資料來源與限制
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import re
 
+from .. import name_match
 from ..fetchers.news import NewsItem
 
 
@@ -131,11 +132,11 @@ def tag_codes(item: NewsItem, name_to_code: dict[str, str], us_symbols: set[str]
         code = m.group(1) or m.group(2) or m.group(3)
         if code not in valid:
             continue
-        if m.group(3) and not any(n in text for n, c in name_to_code.items() if c == code):
+        if m.group(3) and not any(name_match.has_name(text, n) for n, c in name_to_code.items() if c == code):
             continue  # 「2027 財年」這種數字後面不是公司名稱，不算
         codes.append(code)
     for name, code in name_to_code.items():
-        if len(name) >= 2 and name in text:
+        if len(name) >= 2 and name_match.has_name(text, name):  # 「東南亞」裡的「南亞」不算（見 name_match）
             codes.append(code)
     if us_symbols:
         for tok in re.findall(r"\b[A-Z]{1,5}\b", text):
