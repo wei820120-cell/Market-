@@ -319,6 +319,92 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-盛餘（2029）題材與產業.md",
    "added": "2026-12-10T10:14:21+08:00"
+  },
+  {
+   "topic": "儒鴻（1476）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：儒鴻（1476）12/8 漲停的直接原因是 11 月營收 34.89 億元（年增 20.66%、創同期新高）與族群行情",
+   "gain": [
+    {
+     "code": "1476",
+     "name": "儒鴻",
+     "fut": true
+    },
+    {
+     "code": "1477",
+     "name": "聚陽",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-儒鴻（1476）題材與產業.md",
+   "added": "2026-12-10T11:06:45+08:00"
+  },
+  {
+   "topic": "其陽（3564）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：其陽（3564）不是傳統工業電腦廠，是網路安全與網通設備加 AI 伺服器的設計製造商",
+   "gain": [
+    {
+     "code": "6245",
+     "name": "立端",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3564",
+     "name": "其陽",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-其陽（3564）題材與產業.md",
+   "added": "2026-12-10T11:06:48+08:00"
+  },
+  {
+   "topic": "威強電（3022）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：威強電（3022）Q3 營收 26.96 億元（年增 77.7%）、毛利率 32.25%、EPS 2.42 元",
+   "gain": [
+    {
+     "code": "3022",
+     "name": "威強電",
+     "fut": false
+    },
+    {
+     "code": "2395",
+     "name": "研華",
+     "fut": true
+    },
+    {
+     "code": "8234",
+     "name": "新漢",
+     "fut": false
+    },
+    {
+     "code": "6245",
+     "name": "立端",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-威強電（3022）題材與產業.md",
+   "added": "2026-12-10T11:06:49+08:00"
   }
  ],
  "cursor": "2026-12-10T08:05+08:00",
