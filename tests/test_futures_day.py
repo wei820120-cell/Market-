@@ -3,8 +3,17 @@ from __future__ import annotations
 
 from datetime import datetime
 
+import pytest
+
 from market_intel.trade import futures_day as fd
 from market_intel.utils import TW_TZ
+
+
+@pytest.fixture(autouse=True)
+def _night_enabled_for_these_tests(monkeypatch):
+    """真的 config/settings.yaml 的夜盤已停用（enabled: false）；這個檔案的夜盤測試要測的是開著時的行為，停用的情形在最後面另外測。"""
+    orig = fd.settings
+    monkeypatch.setattr(fd, "settings", lambda session="day": {**orig(session), "enabled": True} if session == "night" else orig(session))
 
 CFG = dict(fd.DEFAULTS)     # 預設：1.6% 合格、停損 0.15%、日虧 3%（資金 100 萬、小台）、13:10 出一半／13:25 全出
 DAY = (2026, 10, 30)
@@ -744,3 +753,72 @@ def test_trade_false_still_manages_an_open_position():
     stop_px = st["avg"] * (1 - cfg["stop_pct"] / 100) - 50 if st["dir"] == "long" else st["avg"] * (1 + cfg["stop_pct"] / 100) + 50
     sigs = fd.step(st, first[-1][0], stop_px, dict(cfg, trade=False), [])      # 這時才把 trade 關掉：持倉照常停損
     assert [s["kind"] for s in sigs] == ["停損"] and st["lots"] == 0
+
+
+# ---------------------------------------------------------------- futures_night.enabled: false（夜盤整個停用）：沒部位就不啟動；有部位管到平倉才收工
+
+def _disabled_night(monkeypatch, tmp_path, now, quote_price, holding):
+    import argparse
+    from market_intel import cli, notify
+    from market_intel.trade import futures_log
+    orig = fd.settings
+    monkeypatch.setattr(fd, "settings", lambda session="day": {**orig(session), "enabled": False} if session == "night" else orig(session))
+    monkeypatch.setattr(fd, "STATE_PATH", tmp_path / "futures_day.json")
+    monkeypatch.setattr(futures_log, "LOG_PATH", tmp_path / "futures_log.json")
+    monkeypatch.setattr(futures_log, "MD_PATH", tmp_path / "futures_log.md")
+    monkeypatch.setattr(cli, "now_tw", lambda: now)
+    monkeypatch.setattr(cli, "_futures_settle", lambda: None)
+    monkeypatch.setattr(cli.txf, "fetch", lambda night=False: {"symbol": "TXFK6-M", "price": quote_price, "high": 44000.0, "low": 42000.0,
+                                                           "open": 43180.0, "volume": 1.0, "ts": now})
+    sent = []
+    monkeypatch.setattr(notify, "send", lambda text, channel="market": sent.append(text) or True)
+    sid, _, _ = fd.night_session(now)
+    if holding:
+        st = fd.new_day(sid)
+        st.update(dir="long", lots=2, avg=43000.0, entries=1, last_fill=43000.0, last_fill_ts=now.isoformat(timespec="seconds"), open=43000.0,
+                  day_high=43500.0, day_low=42900.0, qualified=True, alerts=["enter1", "add:20261210-2100"], last_price=43100.0,
+                  ticks=[[now.isoformat(timespec="seconds"), 43100.0]])
+        fd.save_state(st, session="night")
+    return sid, sent, argparse.Namespace(status=False, force=False, no_push=False, once=True, minutes=0, interval=1)
+
+
+def test_disabled_night_does_not_start_when_flat_and_status_says_skip(monkeypatch, tmp_path, capsys):
+    from market_intel import cli
+    now = datetime(2026, 12, 10, 21, 0, 0, tzinfo=TW_TZ)
+    sid, sent, args = _disabled_night(monkeypatch, tmp_path, now, 43588.0, holding=False)
+    try:
+        cli.cmd_futures_night(args)
+        raise AssertionError("停用又沒部位：應該直接結束")
+    except SystemExit as e:
+        assert e.code == 10
+    assert "夜盤已停用" in capsys.readouterr().out and sent == [] and fd.load_state(sid, session="night")["ticks"] == []
+    args.status = True
+    cli.cmd_futures_night(args)
+    assert capsys.readouterr().out.strip() == "skip"
+
+
+def test_disabled_night_keeps_managing_an_open_position_without_new_entries(monkeypatch, tmp_path, capsys):
+    from market_intel import cli
+    now = datetime(2026, 12, 10, 21, 0, 0, tzinfo=TW_TZ)
+    sid, sent, args = _disabled_night(monkeypatch, tmp_path, now, 43588.0, holding=True)       # 價格在均價上方：沒碰停損
+    cli.cmd_futures_night(args)
+    st = fd.load_state(sid, session="night")
+    out = capsys.readouterr().out
+    assert "還有 2 口部位沒平" in out and st["lots"] == 2 and not st.get("finished") and st["entries"] == 1      # 沒有新單，部位還在
+    args.status = True
+    cli.cmd_futures_night(args)
+    assert capsys.readouterr().out.strip() == "run"                                                          # 有部位：watch 的保險仍會把它接續起來
+
+
+def test_disabled_night_finishes_once_the_leftover_position_is_stopped_out(monkeypatch, tmp_path, capsys):
+    from market_intel import cli
+    now = datetime(2026, 12, 10, 21, 0, 0, tzinfo=TW_TZ)
+    sid, sent, args = _disabled_night(monkeypatch, tmp_path, now, 42800.0, holding=True)       # 跌破均價 43,000 的 0.15% 停損
+    try:
+        cli.cmd_futures_night(args)
+        raise AssertionError("停損平倉後應該收工（結束碼 10）")
+    except SystemExit as e:
+        assert e.code == 10
+    st = fd.load_state(sid, session="night")
+    assert st["lots"] == 0 and st["finished"] is True and st["entries"] == 1
+    assert any("停損全出" in t for t in sent) and any("夜盤計畫帳收盤" in t for t in sent)

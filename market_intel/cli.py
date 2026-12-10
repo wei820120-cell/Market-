@@ -1365,13 +1365,19 @@ def cmd_futures_night(args) -> None:
     st = futures_day.load_state(sid, session="night")
     closes = futures_day.load_closes(sid)
     over = end + timedelta(minutes=2)
+    holding = bool(st["lots"]) and not st.get("finished")        # 停用的當下還有沒平的部位：要管到平倉才收工
     if args.status:
-        live = cfg["enabled"] and not st.get("finished") and now < over and start.weekday() < 5
+        live = (cfg["enabled"] or holding) and not st.get("finished") and now < over and start.weekday() < 5
         print("run" if live or (args.force and cfg["enabled"]) else "skip")
         return
+    winding_down = False
     if not cfg["enabled"]:
-        print("夜盤訊號已停用（settings.yaml 的 futures_night.enabled）")
-        raise SystemExit(10)
+        if not holding:
+            print("夜盤已停用（settings.yaml 的 futures_night.enabled）")
+            raise SystemExit(10)
+        winding_down = True
+        cfg = dict(cfg, trade=False)                  # 不再開新單，照常看停損、出場；平倉後收工
+        print(f"夜盤已停用，但還有 {st['lots']} 口部位沒平：照常管到平倉再收工。")
     if not args.force and (st.get("finished") or now >= over or start.weekday() >= 5):
         print(f"{sid} 這一場已結束或沒有夜盤，不啟動。")
         raise SystemExit(10)
@@ -1424,6 +1430,9 @@ def cmd_futures_night(args) -> None:
                 futures_day.outbox_push(st, shock, now.isoformat(timespec="seconds"), send)
             st["stale_alerted"] = False
             futures_day.save_state(st, session="night")
+            if winding_down and not st["lots"]:
+                rc = 10                                # 停用後留下的部位已平倉：這一場收工（寫收盤狀態、存報價）
+                break
         elif not args.force and now < end and (note := futures_day.stale_notice(st, now, "夜盤")):
             # 夜盤進行中卻超過 20 分鐘沒有有效報價：不要靜悄悄（2026-11-13 午夜報價被擋了一個多小時沒人知道），發一次提醒；有持倉要講停損沒人看
             futures_day.outbox_push(st, note, now.isoformat(timespec="seconds"), send)

@@ -139,6 +139,7 @@ def test_collect_with_fake_runs_and_state_files(tmp_path):
     assert by["盤後報告"]["level"] == "bad" and by["常駐監看"]["level"] == "ok" and by["日盤即時"]["level"] == "ok"
     assert by["研究佇列"]["note"].startswith("1 題待研究") and by["市場流動性紀錄"]["level"] == "ok"
     assert by["期貨日盤報價"]["level"] == "warn" and by["監看存檔"]["level"] == "ok"                      # 沒有場次存檔 → 提醒
+    assert by["期貨夜盤報價"]["level"] == "ok" and "夜盤已停用" in by["期貨夜盤報價"]["note"]               # 夜盤停用：不檢查夜盤報價（否則每天早上都報異常）
     empty = health.collect(tmp_path, NOW, runs_fn=lambda n: [], commit_fn=lambda root: None)
     assert any("查不到執行紀錄" in c["note"] for c in empty)                                              # gh 失敗不崩，標查不到
 
@@ -536,3 +537,13 @@ def test_send_falls_back_when_bot_token_rejected(monkeypatch, caplog):
     monkeypatch.setattr(notify.requests, "post", lambda url, json=None, timeout=None: (calls.append(url) or Resp(400, "chat not found")))
     notify.send("x", channel="futures")
     assert len(calls) == 1                                                                 # 400（Chat ID 錯）不是金鑰問題：不換機器人重送
+
+
+def test_collect_checks_night_ticks_again_when_night_is_enabled(tmp_path, monkeypatch):
+    from market_intel import config
+    monkeypatch.setattr(config, "settings", lambda: {"futures_night": {"enabled": True}})
+    (tmp_path / "state").mkdir()
+    (tmp_path / "state" / "futures_day.json").write_text(json.dumps({"today": None, "night": None}), encoding="utf-8")
+    checks = health.collect(tmp_path, NOW, runs_fn=lambda n: [], commit_fn=lambda root: None)
+    by = {c["name"]: c for c in checks}
+    assert by["期貨夜盤報價"]["level"] == "warn"                                                           # 開著而且沒有場次存檔 → 照常提醒
