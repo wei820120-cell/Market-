@@ -151,6 +151,87 @@
    "more_flat": 1,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴-Me.md",
    "added": "2026-12-10T08:17:08+08:00"
+  },
+  {
+   "topic": "供需事件：天二科技拿下輝達訂單或認證（傳聞求證）",
+   "status": "傳聞",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：天二科技（6834）是晶片電阻廠，10 月營收 2.87 億元（年增 179.6%）、前 10 月 20.61 億元",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6834",
+     "name": "天二科技",
+     "fut": false
+    },
+    {
+     "code": "3624",
+     "name": "光頡",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-供需事件：天二科技拿下輝達訂單或認證（傳聞求證）.md",
+   "added": "2026-12-10T08:32:51+08:00"
+  },
+  {
+   "topic": "供需事件：新應材、廣達拿下台積電訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：新應材（4749）是台積電既有供應商（3 奈米後 Rinse、2 奈米 EBR 與 BARC），11 月營收 5.41 億元（年增 48.1%、歷史新高）…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "4749",
+     "name": "新應材",
+     "fut": false
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-供需事件：新應材、廣達拿下台積電訂單或認證（傳聞求證）.md",
+   "added": "2026-12-10T08:32:52+08:00"
+  },
+  {
+   "topic": "青雲（5386）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：青雲（5386）是記憶體與伺服器通路商，代理技嘉、美超微等",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2376",
+     "name": "技嘉",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5386",
+     "name": "青雲",
+     "fut": false
+    },
+    {
+     "code": "6561",
+     "name": "是方",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-青雲（5386）題材與產業.md",
+   "added": "2026-12-10T08:32:53+08:00"
   }
  ],
  "cursor": "2026-12-10T08:05+08:00",
