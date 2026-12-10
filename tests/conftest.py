@@ -22,7 +22,7 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     from market_intel.fetchers import tw_daily
     monkeypatch.setattr(tw_daily, "load_alerts", lambda *a, **k: {})                    # 選股會標處置／注意股：測試不連網抓公告清單（要測的測試自己再覆蓋）
     # AI 進出場判斷（trade/ai_judge.py、exit_watch.py）和它用到的模擬帳、實單帳：存檔一律寫暫存，不碰真的 state/trade/
-    from market_intel.trade import ai_judge, exit_watch, paper, real
+    from market_intel.trade import ai_judge, exit_watch, paper, real, review
     t = d / "trade"
     monkeypatch.setattr(paper, "STATE", t / "paper.json")
     monkeypatch.setattr(real, "STATE", t / "real.json")
@@ -33,3 +33,5 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(ai_judge, "POOL_PATH", t / "ai_pool.json")
     monkeypatch.setattr(ai_judge, "PROCESSED_PATH", t / "ai_processed.json")
     monkeypatch.setattr(exit_watch, "STATE_PATH", t / "exit_alerts.json")
+    monkeypatch.setattr(ai_judge, "REVIEW_PATH", t / "ai_review.json")                   # Claude 盤後寫的檢討
+    monkeypatch.setattr(review, "LOG_PATH", t / "review_log.json")                       # 每日賺賠快照

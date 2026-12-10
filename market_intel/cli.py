@@ -4036,7 +4036,7 @@ def _ai_build(slot: str, now: datetime, listings: dict, futures: dict, hist: dic
         prepped=prepped, futures=futures, names={c: (v.get("name") or c) for c, v in listings.items()}, rates=rates,
         alerts=alerts, real_st=real.load(), ai_st=paper.load(ai_judge.LEDGER), index_df=index_df,
         day=index_df.index[-1] if index_df is not None and len(index_df) else None, notes=ai_judge.notes_for(today),
-        **_ai_context(today), **extra)
+        reviews=ai_judge.recent_reviews(), **_ai_context(today), **extra)
     packet = ai_judge.build_packet(slot, now, inp)
     path = ai_judge.save_packet(packet)
     log.info("AI 決策包 %s：候選 %d 檔、持倉 %d 檔 → %s", packet["id"], len(packet["candidates"]), len(packet["positions"]), path)
@@ -4103,9 +4103,22 @@ def _trade_ai_cycle(now: datetime, done: dict, mark, force: str | None = None) -
             log.warning("AI 盤前結論逾時提醒失敗：%s", e)
 
 
+def _trade_review(day: pd.Timestamp, rst: dict, data: dict) -> dict | None:
+    """今日賺賠檢討資料（trade/review.py）：實單，加上 AI 判斷開著時的 AI 模擬帳。關閉或失敗回 None，不影響盤後報告的其他部分。"""
+    from .trade import ai_judge, paper, review
+    if not review.enabled():
+        return None
+    try:
+        return review.build(day, rst, paper.load(ai_judge.LEDGER) if ai_judge.enabled() else None, data)
+    except Exception as e:  # noqa: BLE001
+        log.warning("今日賺賠檢討產生失敗：%s", e)
+        return None
+
+
 def _trade_ai_post(now: datetime, today: str, data: dict, index_df: pd.DataFrame, futures: dict, listings: dict,
-                   rates: dict) -> str:
+                   rates: dict, review_fn=None) -> str:
     """盤後：結算 AI 帳（成交等開盤的計劃、停損、+2R、20 日線）、產生下一個交易日的決策包、存關卡與候選池。
+    review_fn＝算出今日賺賠檢討資料的函式（AI 帳結算完才呼叫；盤後報告用同一份），決策包附上它讓 Claude 寫檢討。
     回傳附在盤後報告後面的 AI 帳摘要；功能關閉回空字串，失敗只記警告。"""
     from .trade import ai_judge, intraday, paper
     from .trade import backtest as bt
@@ -4121,7 +4134,7 @@ def _trade_ai_post(now: datetime, today: str, data: dict, index_df: pd.DataFrame
     except Exception as e:  # noqa: BLE001
         log.warning("AI 帳盤後結算失敗：%s", e)
     try:
-        packet = _ai_build("post", now, listings, futures, data, index_df, rates)
+        packet = _ai_build("post", now, listings, futures, data, index_df, rates, review=review_fn() if review_fn else None)
         ai_judge.save_pool(packet)
         ai_judge.save_levels(intraday.levels(data), f"{day:%Y-%m-%d}")
     except Exception as e:  # noqa: BLE001
@@ -4231,8 +4244,16 @@ def cmd_trade(args) -> None:
         closes = {c: float(d["close"].iloc[-1]) for c, d in prepped.items()}
         section = real.positions_text(rst, closes) + ("\n\n【出場提醒】\n" + "\n".join(alerts) if alerts else "")
         section += _market_stress_section(rst, closes, today)
-        msg = section + "\n\n━━━━ 以下為模擬帳戶（對照用）━━━━\n" + (msg or "")
-        ai_text = _trade_ai_post(now, today, data, index_df, futures, listings, rates)     # AI 判斷關閉時是空字串
+        memo: dict = {}
+
+        def review_fn():    # 盤後報告與 AI 盤後決策包共用同一份檢討（只算一次，快照只寫一次）
+            if "rv" not in memo:
+                memo["rv"] = _trade_review(day, rst, data)
+            return memo["rv"]
+        ai_text = _trade_ai_post(now, today, data, index_df, futures, listings, rates, review_fn)   # AI 判斷關閉時是空字串
+        from .trade import review as trade_review
+        rv_text = trade_review.text(review_fn())               # 今日賺賠檢討（逐筆、累計成績）；關閉或失敗是空字串
+        msg = section + ("\n\n" + rv_text if rv_text else "") + "\n\n━━━━ 以下為模擬帳戶（對照用）━━━━\n" + (msg or "")
         if ai_text:
             msg += "\n\n" + ai_text
     paper.push(msg)
