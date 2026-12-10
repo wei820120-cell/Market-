@@ -96,6 +96,92 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-聯光通（4903）題材與產業.md",
    "added": "2026-12-10T13:03:07+08:00"
+  },
+  {
+   "topic": "供需事件：台積電11月營收5,619億元年增63.5%、Q4財測523～543億美元（Threads說法求證）",
+   "status": "已證實",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：台積電 11 月營收 5,619 億元（彭博）、年增 63.5%、月減 4.3%（對 2025/11 與 10 月的數字算出），年增從 10 月 59.7% 加速",
+   "gain": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-供需事件：台積電11月營收5,619億元年增63.5%、Q4財測523～543億.md",
+   "added": "2026-12-10T14:12:50+08:00"
+  },
+  {
+   "topic": "微程式（7721）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：微程式（7721）2025/7/29 上市，主要業務智慧設備、電子支付、半導體感測控制",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "7721",
+     "name": "微程式",
+     "fut": false
+    },
+    {
+     "code": "3680",
+     "name": "家登",
+     "fut": true
+    },
+    {
+     "code": "6438",
+     "name": "迅得",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-微程式（7721）題材與產業.md",
+   "added": "2026-12-10T14:12:56+08:00"
+  },
+  {
+   "topic": "普鴻（6590）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：普鴻（6590）2018/12/24 上櫃，做資安國造、金融機一體化伺服器、HSM、自研 Hardened OS 與監理科技（捷智商訊）",
+   "gain": [
+    {
+     "code": "7765",
+     "name": "中華資安",
+     "fut": false
+    },
+    {
+     "code": "6690",
+     "name": "安碁資訊",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6590",
+     "name": "普鴻",
+     "fut": false
+    },
+    {
+     "code": "2471",
+     "name": "資通",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-普鴻（6590）題材與產業.md",
+   "added": "2026-12-10T14:12:58+08:00"
   }
  ],
  "cursor": "2026-12-10T12:10+08:00",
