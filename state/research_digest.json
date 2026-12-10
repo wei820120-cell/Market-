@@ -178,31 +178,6 @@
    "added": "2026-12-10T08:32:51+08:00"
   },
   {
-   "topic": "供需事件：新應材、廣達拿下台積電訂單或認證（傳聞求證）",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：新應材（4749）是台積電既有供應商（3 奈米後 Rinse、2 奈米 EBR 與 BARC），11 月營收 5.41 億元（年增 48.1%、歷史新高）…",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "4749",
-     "name": "新應材",
-     "fut": false
-    },
-    {
-     "code": "2382",
-     "name": "廣達",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-供需事件：新應材、廣達拿下台積電訂單或認證（傳聞求證）.md",
-   "added": "2026-12-10T08:32:52+08:00"
-  },
-  {
    "topic": "青雲（5386）題材與產業",
    "status": "混合",
    "horizon": "中期（3-12個月）",
@@ -232,6 +207,118 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-青雲（5386）題材與產業.md",
    "added": "2026-12-10T08:32:53+08:00"
+  },
+  {
+   "topic": "供需事件：新應材、廣達拿下台積電訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：新應材（4749）是台積電既有供應商（3 奈米後 Rinse、2 奈米 EBR 與 BARC），11 月營收 5.41 億元（年增 48.1%、歷史新高）…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "4749",
+     "name": "新應材",
+     "fut": false
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-供需事件：新應材、廣達拿下台積電訂單或認證（傳聞求證）.md",
+   "added": "2026-12-10T10:14:15+08:00"
+  },
+  {
+   "topic": "新應材（4749）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：新應材（4749）是台積電先進製程的特化材料供應商（3 奈米後 Rinse、2 奈米 EBR 與 BARC），半導體材料近九成",
+   "gain": [
+    {
+     "code": "4749",
+     "name": "新應材",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "5234",
+     "name": "達興材料",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-新應材（4749）題材與產業.md",
+   "added": "2026-12-10T10:14:15+08:00"
+  },
+  {
+   "topic": "榮惠-KY創（6924）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：榮惠-KY創（6924）是輕資產的 PCB 整合服務商，2026 前 9 月營收 17.07 億元已超越 2025 全年（16.93 億元）…",
+   "gain": [
+    {
+     "code": "6924",
+     "name": "榮惠-KY創",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3324",
+     "name": "雙鴻",
+     "fut": true
+    },
+    {
+     "code": "3017",
+     "name": "奇鋐",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-榮惠-KY創（6924）題材與產業.md",
+   "added": "2026-12-10T10:14:17+08:00"
+  },
+  {
+   "topic": "盛餘（2029）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：盛餘（2029）12/9 董事會決議設立美國子公司，理由是拓展美國業務、因應美國對外國進口商要求趨嚴、強化客戶服務與反傾銷風險管理",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2029",
+     "name": "盛餘",
+     "fut": false
+    },
+    {
+     "code": "2023",
+     "name": "燁輝",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-盛餘（2029）題材與產業.md",
+   "added": "2026-12-10T10:14:21+08:00"
   }
  ],
  "cursor": "2026-12-10T08:05+08:00",
