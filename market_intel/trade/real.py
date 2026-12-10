@@ -86,6 +86,9 @@ def parse(text: str) -> dict | None:
     m = re.match(r"^\s*(取消|刪除|撤銷|刪掉|作廢)\s*[:：]?\s*(\S+)", t)
     if m:  # 記錯了就刪掉：取消 聚陽
         return {"cmd": "remove", "query": m.group(2)}
+    m = re.match(r"^\s*(沒進|沒有進|未進|不進|沒買|沒成交)\s*[:：]?\s*(\S+)", t)
+    if m:  # AI 推的進場你沒做：沒進 聚陽（AI 判斷開著才有用；要在一般的成交回報解析之前，否則「沒買」會被當成買進）
+        return {"cmd": "skip", "query": m.group(2)}
     m = re.match(r"^\s*(更正|修正|改成|改為)\s*[:：]?\s*(.+)$", t)
     if m:  # 更正：小聚陽 206 1口 ＝ 刪掉今天記錯的那筆，再記這筆
         inner = parse(m.group(2))
@@ -315,6 +318,8 @@ HELP = """📖 進出場機器人指令
 ・持倉：查看持倉、損益、權益
 ・檢查：檢查 國巨（看今天有沒有訊號、停損距離、一口虧多少、為什麼能做或不能做）
 回報後機器人會算停損、+2R 目標、最大虧損，並在每天盤後提醒出場。機器人不會自動下單。"""
+
+HELP_AI = "\n・AI 推的進場你沒做：沒進 亞泥（之後不再提醒這檔的停損停利）"
 
 
 def explain(code: str, name: str, df: pd.DataFrame, info: dict, market_ok: bool, equity: float, rate: float) -> str:
