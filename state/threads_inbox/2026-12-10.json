@@ -108,6 +108,36 @@
     "博通"
    ],
    "score": 4
+  },
+  {
+   "id": "ai.podcast.summarist/DgxNkU3kn14",
+   "author": "ai.podcast.summarist",
+   "url": "https://www.threads.com/@ai.podcast.summarist/post/DgxNkU3kn14",
+   "at": "2026-12-10T13:00:41.000Z",
+   "seen_at": "2026-12-10T21:03:19+08:00",
+   "reply_to": "",
+   "text": "股海飯桶wilsonrice\n1分鐘\n🎙️ 股海飯桶WilsonRice · EP112｜歡迎乾爹乾媽 短期利空緩解 持股應對\n台股收在 38,880 點、還在年線下，主持人持股只留五成左右，並指出供應鏈上 AWS 的氣冷伺服器訂單大約砍了 10% 到 20%，液冷伺服器的訂單則沒有砍。\npod-summarist.rock070.dev/e/2qk…",
+   "tags": [
+    "AWS",
+    "液冷"
+   ],
+   "score": 4
+  },
+  {
+   "id": "ai.podcast.summarist/DgxNnBSkvSs",
+   "author": "ai.podcast.summarist",
+   "url": "https://www.threads.com/@ai.podcast.summarist/post/DgxNnBSkvSs",
+   "at": "2026-12-10T13:01:09.000Z",
+   "seen_at": "2026-12-10T21:03:19+08:00",
+   "reply_to": "",
+   "text": "供應鏈顯示 AWS（亞馬遜雲端服務）的氣冷伺服器訂單大約被砍 10% 到 20%，但液冷伺服器的訂單沒砍。Google 則還沒看到砍單跡象，主要問題是載板和封測產能拿不夠，出貨因此受限。",
+   "tags": [
+    "AWS",
+    "谷歌",
+    "載板",
+    "液冷"
+   ],
+   "score": 4
   }
  ]
 }
