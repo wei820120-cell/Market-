@@ -143,6 +143,15 @@ def find_gaps(ticks: list, gap_min: int = GAP_MIN) -> list[tuple[datetime, datet
     return out
 
 
+def _night_enabled() -> bool:
+    """夜盤監看有沒有開（config/settings.yaml 的 futures_night.enabled）；讀不到就當有開，照常檢查。"""
+    try:
+        from . import config
+        return bool(((config.settings() or {}).get("futures_night") or {}).get("enabled", True))
+    except Exception:  # noqa: BLE001
+        return True
+
+
 def check_session_ticks(name: str, st: dict | None, want_date: str, end: datetime) -> dict:
     """期貨日盤／夜盤報價：該場次存在、沒有超過 GAP_MIN 的中斷、最後一筆接近收盤 end。
     存檔的場次日期比 want_date 新（新一場已經開始）就略過；比較舊或不存在就提醒。"""
@@ -235,5 +244,8 @@ def collect(root: Path, now: datetime, workflows: list[dict] | None = None, runs
     fut = _load_json(root / "state" / "futures_day.json", {})
     wd = prev_weekday(now)
     checks.append(check_session_ticks("期貨日盤報價", fut.get("today"), wd.strftime("%Y-%m-%d"), wd.replace(hour=13, minute=30)))
-    checks.append(check_session_ticks("期貨夜盤報價", fut.get("night"), wd.strftime("%Y-%m-%d"), (wd + timedelta(days=1)).replace(hour=5, minute=0)))
+    if _night_enabled():
+        checks.append(check_session_ticks("期貨夜盤報價", fut.get("night"), wd.strftime("%Y-%m-%d"), (wd + timedelta(days=1)).replace(hour=5, minute=0)))
+    else:
+        checks.append({"level": "ok", "name": "期貨夜盤報價", "note": "夜盤已停用（futures_night.enabled: false），略過"})
     return checks
