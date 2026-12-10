@@ -21,3 +21,15 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(theme_card, "SENT_PATH", d / "cards_sent.json")                 # 「今天推過了」記錄（研究完成的可卡位標的、題材卡）同理
     from market_intel.fetchers import tw_daily
     monkeypatch.setattr(tw_daily, "load_alerts", lambda *a, **k: {})                    # 選股會標處置／注意股：測試不連網抓公告清單（要測的測試自己再覆蓋）
+    # AI 進出場判斷（trade/ai_judge.py、exit_watch.py）和它用到的模擬帳、實單帳：存檔一律寫暫存，不碰真的 state/trade/
+    from market_intel.trade import ai_judge, exit_watch, paper, real
+    t = d / "trade"
+    monkeypatch.setattr(paper, "STATE", t / "paper.json")
+    monkeypatch.setattr(real, "STATE", t / "real.json")
+    monkeypatch.setattr(ai_judge, "TRADE_DIR", t)
+    monkeypatch.setattr(ai_judge, "PACKET_DIR", t / "ai_packet")
+    monkeypatch.setattr(ai_judge, "LISTS_DIR", t / "ai_lists")
+    monkeypatch.setattr(ai_judge, "LEVELS_PATH", t / "ai_levels.json")
+    monkeypatch.setattr(ai_judge, "POOL_PATH", t / "ai_pool.json")
+    monkeypatch.setattr(ai_judge, "PROCESSED_PATH", t / "ai_processed.json")
+    monkeypatch.setattr(exit_watch, "STATE_PATH", t / "exit_alerts.json")

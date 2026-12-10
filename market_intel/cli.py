@@ -664,7 +664,7 @@ def _group_surge_check(gs: dict, quotes: dict, themes_tw: dict, listings: dict, 
     """同一族群 ≥3 檔同時漲 ≥5% → 選股機器人整組推一則（漲幅、鎖死漲停、股期、2% 規則）；
     有研究或今天的重大事件撐腰、而且有進出場機器人時，再推『事件族群』進場候選。每個族群每級每天各一次（跨重啟用 cards_sent 去重）。"""
     from .analysis import group_surge
-    from .trade import event_group
+    from .trade import ai_judge, event_group
     conf = gs["conf"]
     if f"{now:%H:%M}" < conf["start"]:
         return
@@ -706,7 +706,8 @@ def _group_surge_check(gs: dict, quotes: dict, themes_tw: dict, listings: dict, 
         notify.send(group_surge.message(g, now, fut_labels, sizing, research_line, market), channel="picks")
         proof = event_group.backing(topic, topic_date, events)
         if trade_rt and proof:
-            notify.send(event_group.message(g, cands, proof, trade_rt["market_ok"], now), channel="trade")
+            ai_judge.route("事件族群", event_group.message(g, cands, proof, trade_rt["market_ok"], now), codes=[r["code"] for r in cands],
+                           title=g["theme"], now=now)
 
 
 VOLPRICE_SEEN = research.ROOT / "state" / "volprice_seen.json"
@@ -1091,6 +1092,14 @@ def cmd_realtime(args) -> None:
         log.warning("盤中進場訊號準備失敗：%s", e)
     if trade_rt:
         codes = list(dict.fromkeys(codes + list(trade_rt["levels"])))
+    ew = None
+    try:
+        ew = _exit_watch_setup()
+    except Exception as e:  # noqa: BLE001
+        log.warning("盤中停損／停利提醒準備失敗：%s", e)
+    if ew:
+        from .trade import exit_watch
+        codes = list(dict.fromkeys(codes + exit_watch.tracked_codes(ew["real"], ew["ai"])))
     vp = None
     try:
         vp = _volprice_setup(listings, themes_tw)
@@ -1147,6 +1156,11 @@ def cmd_realtime(args) -> None:
                     _trade_intraday_check(trade_rt, quotes, futures, now)
                 except Exception as e:  # noqa: BLE001
                     log.warning("盤中進場訊號失敗：%s", e)
+            if ew and _in_session(now):
+                try:
+                    _exit_watch_check(ew, quotes, codes, now)
+                except Exception as e:  # noqa: BLE001
+                    log.warning("盤中停損／停利提醒失敗：%s", e)
             if vp and _in_session(now):
                 try:
                     _volprice_check(vp, quotes, listings, now)
@@ -2522,12 +2536,13 @@ def push_trade_candidates(title: str, codes: list[str], listings: dict, context:
     if not os.environ.get("TELEGRAM_TRADE_BOT_TOKEN") or not codes:
         return
     try:
+        from .trade import ai_judge
         from .trade import backtest as bt
         from .trade import candidates, real
         futures = futures if futures is not None else stock_futures.load_stock_futures()
         codes = [c for c in codes if (futures.get(c) or {}).get("std") or (futures.get(c) or {}).get("mini")]
         if not codes:
-            notify.send(f"🎯 {title}：題材裡沒有股票期貨標的", channel="trade")
+            ai_judge.route("可卡位標的", f"🎯 {title}：題材裡沒有股票期貨標的", title=title)
             return
         hist = _yahoo_histories(codes, listings, range_="1y")
         index_df, _ = yahoo.fetch_chart("^TWII", range_="1y")
@@ -2543,7 +2558,7 @@ def push_trade_candidates(title: str, codes: list[str], listings: dict, context:
             text += early.laggard_section(lead, lag, {x["code"]: x for x in rs}, names)
         except Exception as e:  # noqa: BLE001
             log.warning("補漲候選 %s 產生失敗：%s", title, e)
-        notify.send(text, channel="trade")
+        ai_judge.route("可卡位標的", text, codes=codes, title=title)
     except Exception as e:  # noqa: BLE001
         log.warning("可卡位標的 %s 產生失敗：%s", title, e)
 
@@ -2587,7 +2602,8 @@ def push_lead_list(listings: dict, futures: dict, channel: str = "trade", force:
         text += "\n\n" + _lead_paper_plan(picks_, hist, futures, listings, mkt)
     except Exception as e:  # noqa: BLE001
         log.warning("模擬帳戶 L 領先計劃失敗：%s", e)
-    notify.send(text, channel=channel)
+    from .trade import ai_judge
+    ai_judge.route("領先名單", text, channel=channel, codes=[p["code"] for p in picks_], title="盤前領先名單", force=force)
     return text
 
 
@@ -3910,7 +3926,7 @@ def _trade_intraday_setup(listings: dict, futures: dict) -> dict | None:
 
 
 def _trade_intraday_check(tr: dict, quotes: dict, futures: dict, now: datetime) -> None:
-    from .trade import intraday
+    from .trade import ai_judge, intraday
     frac = sector_flow.expected_fraction(now)
     sigs = intraday.check(quotes, tr["levels"], frac)
     confirm = not tr["confirmed"] and f"{now:%H:%M}" >= intraday.CONFIRM_AT
@@ -3925,17 +3941,210 @@ def _trade_intraday_check(tr: dict, quotes: dict, futures: dict, now: datetime) 
         if s["code"] not in tr["themes"] and not doable:
             continue  # 沒題材、規則也做不了的不推，避免洗版
         tr["alerted"].add(s["code"])
-        notify.send(intraday.message(s, futures.get(s["code"], {}), tr["themes"].get(s["code"], ""), tr["equity"],
-                                     tr["rates"].get(s["code"], 0.2025), tr["market_ok"], "alert", now), channel="trade")
+        ai_judge.route("盤中突破", intraday.message(s, futures.get(s["code"], {}), tr["themes"].get(s["code"], ""), tr["equity"],
+                                                     tr["rates"].get(s["code"], 0.2025), tr["market_ok"], "alert", now),
+                       codes=[s["code"]], title=f"{s['code']} 盤中突破", now=now)
     if confirm:
         tr["confirmed"] = True
         ok = [s for s in sigs if s["code"] in tr["alerted"]]
         if not ok:
-            notify.send(f"📋 {now:%H:%M} 收盤前確認：今天沒有仍站穩 20 日高的突破標的", channel="trade")
+            ai_judge.route("盤中突破", f"📋 {now:%H:%M} 收盤前確認：今天沒有仍站穩 20 日高的突破標的", title="收盤前確認", now=now)
         for s in ok[:8]:
-            notify.send(intraday.message(s, futures.get(s["code"], {}), tr["themes"].get(s["code"], ""), tr["equity"],
-                                         tr["rates"].get(s["code"], 0.2025), tr["market_ok"], "confirm", now),
-                        channel="trade")
+            ai_judge.route("盤中突破", intraday.message(s, futures.get(s["code"], {}), tr["themes"].get(s["code"], ""), tr["equity"],
+                                                         tr["rates"].get(s["code"], 0.2025), tr["market_ok"], "confirm", now),
+                           codes=[s["code"]], title=f"{s['code']} 收盤前確認", now=now)
+
+
+def _exit_watch_setup() -> dict | None:
+    """盤中停損／停利提醒（trade/exit_watch.py）。AI 判斷功能開著（settings trade_ai.enabled）、exit_alerts 沒關、
+    有進出場機器人時才啟用；持倉檔只讀，自己只寫 state/trade/exit_alerts.json。"""
+    if not os.environ.get("TELEGRAM_TRADE_BOT_TOKEN"):
+        return None
+    from .trade import ai_judge, exit_watch, paper, real
+    cfg = ai_judge.settings()
+    if not (cfg["enabled"] and cfg["exit_alerts"]):
+        return None
+    ew = {"watch": exit_watch.ExitWatch.load(f"{now_tw():%Y-%m-%d}"), "real": real.load(), "ai": paper.load(ai_judge.LEDGER),
+          "every": float(cfg["exit_refresh_sec"]), "last": time.monotonic()}
+    log.info("盤中停損／停利提醒：盯 %d 檔", len(exit_watch.tracked_codes(ew["real"], ew["ai"])))
+    return ew
+
+
+def _exit_watch_check(ew: dict, quotes: dict, codes: list[str], now: datetime) -> None:
+    """每一輪：必要時重讀 main 上最新的持倉（你剛回報的成交、剛發布的 AI 進場），再用即時報價檢查停損／+2R。"""
+    from .trade import exit_watch
+    if time.monotonic() - ew["last"] >= ew["every"]:
+        ew["last"] = time.monotonic()
+        files = exit_watch.refresh()
+        if files:
+            ew["real"] = files.get("state/trade/real.json", ew["real"])
+            ew["ai"] = files.get("state/trade/paper_AI.json", ew["ai"])
+            codes.extend(c for c in exit_watch.tracked_codes(ew["real"], ew["ai"]) if c not in codes)
+    rs = exit_watch.rows(ew["real"], ew["ai"], quotes, be=ew["watch"].be)
+    ew["watch"].run(rs, quotes, now, lambda text: notify.send(text, channel="trade"))
+
+
+def _market_open_today(now: datetime) -> bool | None:
+    """今天台股有沒有開盤：加權指數即時報價的日期是不是今天（盤中監控判斷休市也是這樣）。盤前還不準，連不上回 None。"""
+    try:
+        taiex = tw_realtime.fetch_indices().get("加權指數")
+    except Exception as e:  # noqa: BLE001
+        log.warning("判斷今天有沒有開盤失敗：%s", e)
+        return None
+    return (taiex.date == f"{now:%Y%m%d}") if taiex and taiex.date else None
+
+
+def _ai_context(today: str) -> dict:
+    """決策包附的題材、研究、今天的重大事件（都是現成的設定與存檔，不連網）。"""
+    from .trade import event_group
+    themes_tw = {k: [str(c) for c in v] for k, v in (config.themes().get("tw") or {}).items()}
+    try:
+        major_state = json.loads(MAJOR_PATH.read_text(encoding="utf-8")) if MAJOR_PATH.exists() else {}
+    except (ValueError, OSError):
+        major_state = {}
+    events_cfg = config.major_events().get("events") or {}
+    themes_of: dict[str, list[str]] = {}
+    events_of: dict[str, list[str]] = {}
+    for name, members in themes_tw.items():
+        evs = event_group.events_for_theme(name, major_state, events_cfg, today)
+        for c in members:
+            themes_of.setdefault(c, []).append(name.replace("研究:", ""))
+            for e in evs:
+                if e not in events_of.setdefault(c, []):
+                    events_of[c].append(e)
+    research_of: dict[str, list[dict]] = {}
+    for topic, e in research.load_index().items():
+        for c in e.get("codes", []):
+            research_of.setdefault(str(c), []).append({"topic": topic, "date": e.get("date", ""), "file": e.get("file", "")})
+    return {"themes_of": themes_of, "research_of": research_of, "events_of": events_of,
+            "events_today": [n for n in events_cfg if int(major_state.get(f"{n}|{today}") or 0) > 0]}
+
+
+def _ai_build(slot: str, now: datetime, listings: dict, futures: dict, hist: dict, index_df: pd.DataFrame, rates: dict,
+              **extra) -> dict:
+    """產生並存下一份決策包（trade/ai_judge.py）。hist＝{代號: 日 K}，已截到這個時段能用的最後一天；extra＝PacketInput 的其他欄位。"""
+    from .trade import ai_judge, paper, real
+    from .trade import backtest as bt
+    today = f"{now:%Y-%m-%d}"
+    prepped = {c: bt.prepare(df, paper.PARAMS) for c, df in hist.items() if df is not None and len(df) > 80}
+    try:
+        alerts = tw_daily.load_alerts()
+    except Exception as e:  # noqa: BLE001
+        log.warning("處置／注意股清單抓取失敗，決策包不標處置股：%s", e)
+        alerts = {}
+    inp = ai_judge.PacketInput(
+        prepped=prepped, futures=futures, names={c: (v.get("name") or c) for c, v in listings.items()}, rates=rates,
+        alerts=alerts, real_st=real.load(), ai_st=paper.load(ai_judge.LEDGER), index_df=index_df,
+        day=index_df.index[-1] if index_df is not None and len(index_df) else None, notes=ai_judge.notes_for(today),
+        **_ai_context(today), **extra)
+    packet = ai_judge.build_packet(slot, now, inp)
+    path = ai_judge.save_packet(packet)
+    log.info("AI 決策包 %s：候選 %d 檔、持倉 %d 檔 → %s", packet["id"], len(packet["candidates"]), len(packet["positions"]), path)
+    return packet
+
+
+def _ai_slot_packet(slot: str, now: datetime) -> dict:
+    """盤前（pre）、收盤前（mid）的決策包：只看候選池（昨晚盤後的候選）、今天被存檔的清單推播點名的股票和持倉，日 K 到昨天為止；
+    收盤前再加即時報價與盤中突破（關卡是昨晚盤後存的）。"""
+    from .trade import ai_judge, paper, real
+    listings = _listings()
+    futures = stock_futures.load_stock_futures()
+    usable = {c for c, v in futures.items() if c in listings and not c.startswith("00") and (v.get("std") or v.get("mini"))}
+    pool = ai_judge.load_pool()
+    sources, quality = ai_judge.split_pool(pool)
+    notes = ai_judge.notes_for(f"{now:%Y-%m-%d}")
+    held = [x["code"] for x in real.load()["positions"] + paper.load(ai_judge.LEDGER)["positions"]]
+    want = [c for c in dict.fromkeys(list(pool) + [str(c) for n in notes for c in n.get("codes", [])] + held) if c in usable]
+    hist = {c: _upto_yesterday(df) for c, df in _yahoo_histories(want, listings, range_="1y").items() if df is not None and len(df)}
+    index_df = _upto_yesterday(yahoo.fetch_chart("^TWII", range_="1y")[0])
+    extra: dict = {"pool": sources, "quality": quality}
+    if slot == "pre":
+        extra["overnight"] = overnight.build()      # 盤前還不知道今天開不開盤（market_open 留 None），Claude 自己判斷休市日
+    else:
+        levels = ai_judge.load_levels()
+        extra.update(levels=levels, frac=sector_flow.expected_fraction(now), market_open=_market_open_today(now),
+                     quotes=tw_realtime.fetch_quotes(list(dict.fromkeys(list(levels) + want)), listings))
+    return _ai_build(slot, now, listings, futures, hist, index_df, _margin_rates(), **extra)
+
+
+def _trade_ai_cycle(now: datetime, done: dict, mark, force: str | None = None) -> None:
+    """AI 進出場判斷（trade/ai_judge.py）常駐監看每輪要做的事。功能關閉（預設）、沒有進出場機器人就什麼都不做。
+    ① 發布 Claude 寫好的決策（驗證 → 推進場訊息 → 記進 AI 帳）② 盤前、收盤前各產生一份決策包（盤後那份在盤後結算時產生）
+    ③ 盤前結論逾時提醒。每一步失敗都只記警告，不影響其他監看。force＝手動指定時段（不記「今天做過了」）。"""
+    if not os.environ.get("TELEGRAM_TRADE_BOT_TOKEN"):
+        return
+    from .trade import ai_judge, paper
+    cfg = ai_judge.settings()
+    if not cfg["enabled"]:
+        return
+    today, hm = f"{now:%Y-%m-%d}", f"{now:%H:%M}"
+    try:
+        ai_judge.run_publish(now)
+    except Exception as e:  # noqa: BLE001
+        log.warning("AI 決策發布失敗：%s", e)
+    weekday = paper.is_weekday(now)
+    slot = force
+    if not slot and weekday:
+        if cfg["pre_at"] <= hm < cfg["pre_deadline"] and done.get("ai_pre") != today:
+            slot = "pre"
+        elif cfg["mid_at"] <= hm <= cfg["mid_until"] and done.get("ai_mid") != today:
+            slot = "mid"
+    if slot in ("pre", "mid"):
+        try:
+            _ai_slot_packet(slot, now)
+            if not force:
+                mark(f"ai_{slot}")
+        except Exception as e:  # noqa: BLE001
+            log.warning("AI %s 決策包產生失敗（下一輪再試）：%s", slot, e)
+    if weekday and not force:
+        try:
+            ai_judge.deadline_notice(now, is_open=lambda: _market_open_today(now))
+        except Exception as e:  # noqa: BLE001
+            log.warning("AI 盤前結論逾時提醒失敗：%s", e)
+
+
+def _trade_ai_post(now: datetime, today: str, data: dict, index_df: pd.DataFrame, futures: dict, listings: dict,
+                   rates: dict) -> str:
+    """盤後：結算 AI 帳（成交等開盤的計劃、停損、+2R、20 日線）、產生下一個交易日的決策包、存關卡與候選池。
+    回傳附在盤後報告後面的 AI 帳摘要；功能關閉回空字串，失敗只記警告。"""
+    from .trade import ai_judge, intraday, paper
+    from .trade import backtest as bt
+    if not ai_judge.enabled():
+        return ""
+    day = index_df.index[-1]
+    text = ""
+    try:
+        ai_st = paper.load(ai_judge.LEDGER)
+        codes = {x["code"] for x in ai_st["positions"] + ai_st.get("plan", [])}
+        prepped = {c: bt.prepare(data[c], paper.PARAMS) for c in codes if c in data and len(data[c]) > 80}
+        text = ai_judge.ledger_section(ai_judge.settle_ledger(day, prepped, rates, today), day, prepped)
+    except Exception as e:  # noqa: BLE001
+        log.warning("AI 帳盤後結算失敗：%s", e)
+    try:
+        packet = _ai_build("post", now, listings, futures, data, index_df, rates)
+        ai_judge.save_pool(packet)
+        ai_judge.save_levels(intraday.levels(data), f"{day:%Y-%m-%d}")
+    except Exception as e:  # noqa: BLE001
+        log.warning("AI 盤後決策包產生失敗：%s", e)
+    return text
+
+
+def _trade_skip(query: str, rst: dict, listings: dict, futures: dict) -> str:
+    """使用者回覆「沒進 名稱」：AI 推的進場他沒做 → AI 帳標成沒進（不再提醒停損停利、不占名額；AI 帳照樣記錄供對照）。"""
+    from .trade import ai_judge, paper, real
+    hit = real.resolve(query, listings, futures)
+    if not hit:
+        return f"找不到「{query}」的股票期貨"
+    code, name = hit[0], hit[1]
+    if not ai_judge.enabled():
+        return "AI 進場判斷目前沒有開啟，沒有需要取消的追蹤"
+    if any(x["code"] == code for x in rst["positions"]):
+        return f"{name} 在你的實單持倉裡（有回報過成交），要刪掉那筆記錄請打「取消 {name}」"
+    st = paper.load(ai_judge.LEDGER)
+    if not ai_judge.skip(st, code):
+        return f"AI 帳上沒有 {name} 的持倉或等開盤的計劃（可能早就標過沒進）"
+    paper.save(st, ai_judge.LEDGER)
+    return f"👌 記下了：{name} 你沒進場，不再提醒它的停損停利、也不占 AI 的名額（AI 模擬帳照樣記錄，供對照）"
 
 
 def cmd_trade(args) -> None:
@@ -3955,6 +4164,8 @@ def cmd_trade(args) -> None:
     if args.commands:
         _trade_commands()
         _futures_commands()
+    if args.auto or args.ai_packet or args.ai_publish:
+        _trade_ai_cycle(now, done, mark, force=args.ai_packet)
     if args.explain:
         listings = _listings()
         print(_trade_explain(args.explain, listings, stock_futures.load_stock_futures(), 100_000))
@@ -3973,8 +4184,9 @@ def cmd_trade(args) -> None:
         paper.push(env_text)
         return
     if want_pre:
-        from .trade import real
-        paper.push(paper.run_pre(overnight.build()) + "\n\n" + real.positions_text(real.load()))
+        from .trade import ai_judge, real
+        # AI 進出場判斷開著時，B 的盤前計劃改存檔（決策包的候選會參考它），盤前只推 AI 的結論
+        ai_judge.route("盤前計劃", paper.run_pre(overnight.build()) + "\n\n" + real.positions_text(real.load()), title="盤前計劃", now=now)
         mark("pre")
         try:  # 美股昨夜領先指標 → 台股還沒跟上的對應股（失敗不影響盤前計劃）
             push_lead_list(_listings(), stock_futures.load_stock_futures())
@@ -4020,6 +4232,9 @@ def cmd_trade(args) -> None:
         section = real.positions_text(rst, closes) + ("\n\n【出場提醒】\n" + "\n".join(alerts) if alerts else "")
         section += _market_stress_section(rst, closes, today)
         msg = section + "\n\n━━━━ 以下為模擬帳戶（對照用）━━━━\n" + (msg or "")
+        ai_text = _trade_ai_post(now, today, data, index_df, futures, listings, rates)     # AI 判斷關閉時是空字串
+        if ai_text:
+            msg += "\n\n" + ai_text
     paper.push(msg)
     mark("post")
 
@@ -4146,7 +4361,11 @@ def _trade_commands() -> None:
                         f"例如：{cmd['query']} {cmd['price']:,g} 1口", channel="trade")
             continue
         if cmd["cmd"] == "help":
-            notify.send(real.HELP, channel="trade")
+            from .trade import ai_judge
+            notify.send(real.HELP + (real.HELP_AI if ai_judge.enabled() else ""), channel="trade")
+            continue
+        if cmd["cmd"] == "skip":
+            notify.send(_trade_skip(cmd["query"], st, listings, futures), channel="trade")
             continue
         if cmd["cmd"] == "positions":
             notify.send(real.positions_text(st), channel="trade")
@@ -4302,6 +4521,8 @@ def main(argv: list[str] | None = None) -> None:
     tr.add_argument("--overnight", action="store_true", help="立即推開盤前環境（台指期夜盤、美股收盤、那指期貨、亞股早盤＋風險燈號）")
     tr.add_argument("--post", action="store_true", help="立即盤後結算")
     tr.add_argument("--commands", action="store_true", help="處理機器人收到的成交回報")
+    tr.add_argument("--ai-packet", choices=["pre", "mid"], help="立即產生 AI 決策包（盤前或收盤前；盤後那份跟著 --post 產生）。需要 settings trade_ai.enabled")
+    tr.add_argument("--ai-publish", action="store_true", help="立即處理 AI 分支上的決策檔（驗證、推播、記進 AI 帳）。需要 settings trade_ai.enabled")
     tr.add_argument("--explain", help="檢查某檔股票的訊號與口數，例如：--explain 國巨")
     tr.set_defaults(func=cmd_trade)
     fl = sub.add_parser("inflow", help="盤後資金流入族群 → 研究機器人題材卡")

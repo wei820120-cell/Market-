@@ -190,3 +190,17 @@ leverage:                    # 槓桿階梯與自我檢查（提醒用、不下�
   drawdown_defense_pct: 10   # 帳戶距歷史高點回落 ≥ 此 % → 防守
   profit_expand_pct: 10      # 累積獲利 ≥ 此 % 且市場正常 → 可擴張
   gap_pct: 10                # 壓力測試：全部持倉一次跌這個 %（≈跌停）
+
+trade_ai:                    # AI 進出場判斷（2026-12-10 使用者：進場改由 Claude 判斷，只推「進場」與「停損／停利出場」；trade/ai_judge.py、trade/exit_watch.py、操作手冊 knowledge/trade_ai/RUNBOOK.md）
+  enabled: false             # 預設關閉：關著時整套完全不動作（推播、存檔、盤中提醒都和以前一模一樣）。要上線把它改成 true
+  mute_lists: true           # 開著時，可卡位標的、盤中突破、領先名單、事件族群候選、盤前計劃不再推進出場機器人（改存到 state/trade/ai_lists/ 供事後查）；false＝清單照推、AI 決策另外加
+  exit_alerts: true          # 盤中即時停損／停利提醒（實單＋AI 帳上沒被「沒進」取消的部位；跑在盤中監控 realtime.yml）。收盤才成立的出場（跌破 20 日線、時間停損）照舊盤後推
+  exit_refresh_sec: 90       # 盤中監控每隔幾秒用 git 重讀一次最新持倉（你剛回報的成交、剛發布的 AI 進場才盯得到）
+  counter_regime_max: 1      # 大盤空頭／盤整時，逆大盤的單最多同時幾檔（含已進場與等開盤的）；0＝紅燈就不進
+  branch: claude/trade-ai-decisions   # 排程的 Claude 工作階段把決策檔推到這條分支的 pending_dir，監看程式從這裡拿
+  pending_dir: state/trade/ai_pending
+  pre_at: "08:20"            # 盤前決策包從幾點起產生（Claude 在這之後讀）
+  pre_deadline: "09:10"      # 到這時間還沒有盤前決策，推一則「AI 還沒給結論」（一天一次）；超過這時間才處理到的盤前決策，開盤進場一律作廢（時機已過）
+  mid_at: "13:00"            # 收盤前決策包（盤中突破確認）的時間窗；常駐監看一輪約 3～6 分鐘，所以比 13:20 的盤中突破確認早一點
+  mid_until: "13:15"
+  max_candidates: 25         # 決策包最多列幾檔候選
