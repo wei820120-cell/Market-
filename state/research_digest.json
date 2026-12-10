@@ -405,6 +405,108 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-威強電（3022）題材與產業.md",
    "added": "2026-12-10T11:06:49+08:00"
+  },
+  {
+   "topic": "供需事件：美晶片禁令擴大輸中半導體設備、維修納管",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：國會把 AI OVERWATCH Act、Chip Security Act 與 MATCH Act 併入 2027 財年 NDAA 協商文本（美國當地 12/8 公布）",
+   "gain": [
+    {
+     "code": "2303",
+     "name": "聯電",
+     "fut": true
+    },
+    {
+     "code": "6770",
+     "name": "力積電",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3131",
+     "name": "弘塑",
+     "fut": false
+    },
+    {
+     "code": "3680",
+     "name": "家登",
+     "fut": true
+    },
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "fut": false
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-供需事件：美晶片禁令擴大輸中半導體設備、維修納管.md",
+   "added": "2026-12-10T12:07:30+08:00"
+  },
+  {
+   "topic": "光頡（3624）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：光頡（3624）10 月營收 3.71 億元（年增 73.11%）、前 10 月 30.92 億元（年增 38.51%）",
+   "gain": [
+    {
+     "code": "3624",
+     "name": "光頡",
+     "fut": false
+    },
+    {
+     "code": "6834",
+     "name": "天二科技",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2327",
+     "name": "國巨*",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-光頡（3624）題材與產業.md",
+   "added": "2026-12-10T12:07:33+08:00"
+  },
+  {
+   "topic": "達明（4585）題材與產業",
+   "status": "傳聞",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：達明（4585）是廣達集團的協作機器人廠",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "4585",
+     "name": "達明",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-達明（4585）題材與產業.md",
+   "added": "2026-12-10T12:07:34+08:00"
   }
  ],
  "cursor": "2026-12-10T08:05+08:00",
