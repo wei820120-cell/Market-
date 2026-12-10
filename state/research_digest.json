@@ -1,5 +1,103 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：〈能源盤後〉中東能源設施遭襲推升風險溢價 原油止",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：美國財政部 12/8 的『Operation Economic Outcast』制裁 11 名個人與 21 家公司並列兩艘油輪為受管制財產",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6505",
+     "name": "台塑化",
+     "fut": true
+    },
+    {
+     "code": "1301",
+     "name": "台塑",
+     "fut": true
+    },
+    {
+     "code": "2610",
+     "name": "華航",
+     "fut": true
+    },
+    {
+     "code": "2618",
+     "name": "長榮航",
+     "fut": true
+    }
+   ],
+   "more_flat": 3,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-供需事件：〈能源盤後〉中東能源設施遭襲推升風險溢價-原油止.md",
+   "added": "2026-12-10T13:03:02+08:00"
+  },
+  {
+   "topic": "創泓科技（7714）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：創泓科技（7714）是資安軟硬體代理與整合商，持有 Sentrycs 反無人機代理權",
+   "gain": [
+    {
+     "code": "7765",
+     "name": "中華資安",
+     "fut": false
+    },
+    {
+     "code": "6245",
+     "name": "立端",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "7714",
+     "name": "創泓科技",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-創泓科技（7714）題材與產業.md",
+   "added": "2026-12-10T13:03:05+08:00"
+  },
+  {
+   "topic": "聯光通（4903）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：聯光通（4903）隸屬台鋼集團，2025 年營收 91.13% 來自系統整合",
+   "gain": [
+    {
+     "code": "3163",
+     "name": "波若威",
+     "fut": false
+    },
+    {
+     "code": "6442",
+     "name": "光聖",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "4903",
+     "name": "聯光通",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-聯光通（4903）題材與產業.md",
+   "added": "2026-12-10T13:03:07+08:00"
+  }
+ ],
  "cursor": "2026-12-10T12:10+08:00",
  "last_flush": "2026-12-10T12:10:23+08:00"
 }
