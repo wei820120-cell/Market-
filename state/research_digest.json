@@ -182,6 +182,47 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-普鴻（6590）題材與產業.md",
    "added": "2026-12-10T14:12:58+08:00"
+  },
+  {
+   "topic": "訊達（6140）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：訊達（6140）2026 前三季稅後淨利 5,679 萬元、EPS 1.03 元（去年同期 −1.16 元）",
+   "gain": [
+    {
+     "code": "8099",
+     "name": "大世科",
+     "fut": false
+    },
+    {
+     "code": "3029",
+     "name": "零壹",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6140",
+     "name": "訊達",
+     "fut": false
+    },
+    {
+     "code": "6112",
+     "name": "邁達特",
+     "fut": false
+    },
+    {
+     "code": "2453",
+     "name": "凌群",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-訊達（6140）題材與產業.md",
+   "added": "2026-12-10T14:58:55+08:00"
   }
  ],
  "cursor": "2026-12-10T12:10+08:00",
