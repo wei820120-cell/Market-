@@ -4377,25 +4377,34 @@
      "text": "➕ 順勢加碼 1 口微台（空）38,790：創夜盤新低，比上一筆成交 38,822 又多走 32 點、目前獲利。累計 4 口，平均成本 38,860.2（上限 4 口）。",
      "lots_after": 4,
      "pts_after": 281.0
+    },
+    {
+     "ts": "2026-12-10T19:05:19+08:00",
+     "time": "19:05",
+     "kind": "停損",
+     "price": 38925.0,
+     "text": "🛑 停損全出 38,925：突破平均成本 38,860.2 的停損 38,918.5。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（4 口，約 -259 點）",
+     "lots_after": 0,
+     "pts_after": -259.0
     }
    ],
    "summary": {
     "dir": "short",
     "entries": 1,
     "adds": 3,
-    "lots_left": 4,
-    "realized_pts": 0.0,
-    "open_pts": 281.0,
-    "pts": 281.0,
-    "gross_twd": 2810,
+    "lots_left": 0,
+    "realized_pts": -259.0,
+    "open_pts": 0.0,
+    "pts": -259.0,
+    "gross_twd": -2590,
     "fee": 160,
     "tax": 64,
-    "twd": 2586,
+    "twd": -2814,
     "open": 39002.0,
     "high": 39125.0,
-    "low": 38790.0,
-    "close": 38790.0,
-    "range_pct": 0.86,
+    "low": 38615.0,
+    "close": 38925.0,
+    "range_pct": 1.31,
     "qualified": true,
     "halted": false
    },
@@ -4422,7 +4431,8 @@
     "max_lots": 4,
     "contract_multiplier": 10,
     "capital": 1000000
-   }
+   },
+   "finished": true
   }
  ],
  "settled": [
