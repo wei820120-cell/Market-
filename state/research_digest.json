@@ -1,5 +1,158 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "佳龍（9955）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：佳龍（9955）2025 年營收 87.01% 是貴金屬、毛利率約 3%～5%",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "9955",
+     "name": "佳龍",
+     "fut": false
+    },
+    {
+     "code": "1785",
+     "name": "光洋科",
+     "fut": false
+    },
+    {
+     "code": "8390",
+     "name": "金益鼎",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-佳龍（9955）題材與產業.md",
+   "added": "2026-12-10T08:17:03+08:00"
+  },
+  {
+   "topic": "供需事件：友達拿下台積電訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：友達董事會 10/29 通過把台中二期廠以 388 億元賣給台積電、預估處分利益約 185 億元（董事長說今年底前不會入帳）、台積電同日確認",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2409",
+     "name": "友達",
+     "fut": true
+    },
+    {
+     "code": "3481",
+     "name": "群創",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-供需事件：友達拿下台積電訂單或認證（傳聞求證）.md",
+   "added": "2026-12-10T08:17:04+08:00"
+  },
+  {
+   "topic": "供需事件：從未授權、也未僱用",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：美超微 12/8 聲明稱合規機制 2025/2 擋下 Megaspeed、公司不是起訴對象（公司自己的說法，多家一致轉述）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2376",
+     "name": "技嘉",
+     "fut": true
+    },
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "fut": true
+    },
+    {
+     "code": "2357",
+     "name": "華碩",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5386",
+     "name": "青雲",
+     "fut": false
+    },
+    {
+     "code": "6561",
+     "name": "是方",
+     "fut": false
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-供需事件：從未授權、也未僱用.md",
+   "added": "2026-12-10T08:17:07+08:00"
+  },
+  {
+   "topic": "供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：12/8（美東週二）司法部公布更新起訴書，三名被告被控共謀把含輝達 GPU 的伺服器轉運中國，新增被告 Shuwei “Sam” Shao",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2376",
+     "name": "技嘉",
+     "fut": true
+    },
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "fut": true
+    },
+    {
+     "code": "2357",
+     "name": "華碩",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-10-供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴-Me.md",
+   "added": "2026-12-10T08:17:08+08:00"
+  }
+ ],
  "cursor": "2026-12-10T08:05+08:00",
  "last_flush": "2026-12-10T08:07:07+08:00"
 }

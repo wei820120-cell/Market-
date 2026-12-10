@@ -1,0 +1,477 @@
+{
+ "topic": "供需事件：從未授權、也未僱用",
+ "one_line": "三方各說各話，而且台灣端已經被點名：Megaspeed（鉅亨網轉述，原文沒找到）稱沒有授權 Shao 代表它行事、也沒有僱用他，已啟動內部調查並保留提告權利；美超微 12/8 聲明稱公司的合規機制 2025/2 就擋下 Megaspeed、它從未是客戶，公司不是起訴對象，涉案三人是失控個人、已不在公司（公司自己的說法，股價 12/9 上漲約 5%～7.6%）；起訴書（Barron's 轉述）卻稱美超微共同創辦人 Liaw 得知 Megaspeed 無法通過合規檢查仍要求逾 1,000 台伺服器。台灣端三條線：彭博 11/27 以序號查到上海一處與 Alice Huang 有關的資料中心裡有一組技嘉（2376）製 GB300 機櫃，技嘉說是 2025 年底合法出貨馬來西亞客戶的樣本機、無法確認是否流入中國、違約就禁運，11/30 盤中一度 −6.76%；基隆地檢署 6/29 搜索美超微台灣分公司與上櫃的青雲（5386）、是方（6561），8/24 起訴 9 人（130 台 B300、74 台運往中國），檢方說與美國案的關聯尚未確立；日經 12/2～12/3 稱輝達要求仁寶、華碩停止出貨並重走合規檢查（二手報導，兩家 12/6 重訊否認）。股癌 EP721（12/9）的個人說法：買方在檢驗 ODM 金流，風險看 Buy and Sell 或 Consignment、客戶是巨頭或靠融資的新雲端業者、庫存多少。判斷：這是執法與合規事件，不是供需缺口，產業鏈框架不適用；影響是出貨前許可與盡職調查的時間差與營運資金，沒有訂單取消的證據；技嘉、仁寶、華碩標受傷（條件式），青雲、是方、廣達中性。更正：庫內 12/9 的 Megaspeed 檔寫『沒有台廠被點名』並不正確，已同步更正。全是標題與搜尋摘要，起訴書與各方聲明原文沒讀到。",
+ "status": "混合",
+ "horizon": "短期（3個月內）",
+ "keywords": [
+  "Megaspeed",
+  "Shao",
+  "美超微",
+  "輝達",
+  "技嘉",
+  "GB300",
+  "基隆地檢署",
+  "青雲",
+  "是方電訊",
+  "仁寶",
+  "華碩",
+  "出口管制",
+  "伺服器轉運",
+  "Buy and Sell",
+  "Consignment",
+  "股癌"
+ ],
+ "catalysts": [
+  "司法部新聞稿與起訴書原文：Shao 與 Megaspeed 的關係（中間商或代理人）、Liaw 與合規擋下的描述",
+  "Megaspeed 聲明原文與內部調查結果；是否提告",
+  "技嘉查證結果（馬來西亞客戶、出貨紀錄、是否違約禁運）與經濟部說明；彭博原文",
+  "基隆地檢署案後續：青雲、是方、美超微台灣分公司；是否與美國案併案",
+  "輝達 10-Q 補交（約 12/9，庫內單一來源）對台灣出貨檢查的揭露；各家 11 月營收與 Q4 財報",
+  "12/10 盧特尼克聽證與 FY2027 NDAA 晶片出口條文（庫內）"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；起訴書、美超微聲明全文、Megaspeed 聲明原文、彭博原文都沒讀到",
+  "各方說法都是自利說法或指控，沒有法院認定；『2025/2 合規保留』的主體在摘要中不一致（輝達或美超微）",
+  "技嘉與基隆地檢署案的 12 月後續沒查到；青雲代號出自搜尋摘要；台股當日反應沒查到",
+  "受傷標籤是條件式（出貨與認列時點），沒有訂單取消證據；各家組裝模式與客戶結構沒查到",
+  "股癌說法是個人節目說法，逐字稿是語音轉文字"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：三方說法對照（全部來自標題與搜尋摘要；起訴書、美超微聲明全文、Megaspeed 聲明原文都沒讀到）",
+   "columns": [
+    "說法來源",
+    "說法",
+    "核對與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "Megaspeed（12/9～12/10，鉅亨網轉述）",
+     "稱沒有授權 Shao 代表它行事、也沒有僱用他；已展開內部調查，並保留提告的權利",
+     "只見鉅亨網（佇列）一則，英文搜尋沒找到聲明原文；方向與 11/15 聲明一致（外部律師做內部調查、稱合法合規、Alice Huang 2025/8/30 已離職）",
+     "鉅亨網（佇列）、南華早報、KUTV"
+    ],
+    [
+     "美超微（12/8 聲明）",
+     "公司的合規機制在 2025/2 擋下 Megaspeed（未通過合規檢查），Megaspeed 從未是客戶或終端用戶；公司沒有被起訴、也不是目標；涉案的三名個人是『失控個人』（rogue），已不在公司；外部律所與鑑識會計查核認為合規人員善意行事",
+     "公司自己的說法；外部查核的報告沒公開；Benzinga 與 Barron's 是二手摘要；11/13 財星已有『Megaspeed 從不是客戶』的說法",
+     "美超微官網、Investing.com、Benzinga、Yahoo（Barron's）、財星"
+    ],
+    [
+     "司法部（起訴書，Barron's 轉述）",
+     "美超微共同創辦人 Liaw 得知 Megaspeed 無法通過合規檢查，仍要求逾 1,000 台伺服器；Shao 被控出資採購並安排運往中國",
+     "起訴書原文沒讀到；是指控，不是認定；StockTitan 標題寫『共同創辦人協助繞過 Megaspeed 的合規擋下』",
+     "Yahoo（Barron's）、StockTitan"
+    ],
+    [
+     "3 月案的被告（中文報導）",
+     "廖益賢（Wally Liaw，美超微共同創辦人）、張瑞滄（美超微台灣區業務經理）、孫廷偉（協助轉運的外部承包商；另有寫作孫廷瑋）",
+     "12/8 更新起訴書標題稱『三名被告』並新增 Shao，與 3 月三人的對應關係本輪沒核對",
+     "聯合報等中文報導（搜尋摘要）、財星、The Register"
+    ],
+    [
+     "市場反應",
+     "美超微股價 12/9 上漲，幅度各家不同（約 +5%～+7.6%）",
+     "兩篇摘要數字不同；非台股",
+     "Yahoo（Barron's）、Unusual Whales"
+    ],
+    [
+     "互相對不上的地方",
+     "Megaspeed 說 Shao 不是它的代理人，司法部說 Shao 的公司替 Megaspeed 與中國客戶下單；美超微說 Megaspeed 從未是客戶，司法部說美超微共同創辦人協助繞過它的合規擋下",
+     "三方各說各話；是否真的衝突要看起訴書原文（Shao 是中間商還是代理人？『授權』怎麼定義？）",
+     "本檔推論"
+    ]
+   ],
+   "note": "全部是各方自己的說法與指控；沒有法院認定。美超微把責任歸給個人、Megaspeed 把責任推給中間商，都是自利說法。"
+  },
+  {
+   "title": "表二：台灣端已被點名的三條線，加一則節目說法（只列和本題直接相關的節點）",
+   "columns": [
+    "線索",
+    "事實與說法",
+    "核對與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "技嘉（2376）被彭博點名",
+     "彭博 11/27 報導：上海一處與 Alice Huang 有關的資料中心裡，有一組搭載 72 顆 Blackwell Ultra GPU 的 GB300 NVL72 機櫃，一家中國企業以它向銀行抵押貸款約人民幣 9,600 萬元；彭博用序號查公開保固資料庫，確認是技嘉製造；彭博沒有證據顯示 Megaspeed 本身把輝達硬體轉到那裡。技嘉 11/29 重訊、11/30 說明會：該序號是 2025 年底出貨馬來西亞客戶的樣本機、出口前已取得許可證、客戶簽有不得轉運的協議，無法確認機器是否真的到了上海，將調閱出貨紀錄與合約並用海關檔案查證，客戶違約就禁運；該客戶占營收個位數百分比、對庫存與營運無影響；技嘉自稱受害者，並說會協助客戶申請美方出口許可、核准後再出貨。國科會主委吳誠文說政府要配合美國、遵守國際貿易規範，細節由經濟部說明。11/30 股價盤中一度 −6.76% 到 255 元（前收約 273.5 元，推算）",
+     "彭博原文沒讀到；馬來西亞客戶的身分沒公開，和 Megaspeed 是否有關未證實（馬來西亞官方稱 Speedmatrix 是 Megaspeed 的馬來西亞關係企業，但沒有證據顯示它就是技嘉的客戶）；『樣本機』是公司說法；路透稱當天跌近 6%、另一彙整稱收 −1.10%（單一來源）；12 月的後續沒查到",
+     "TechCrunch、Yahoo 財經（彭博整理）、TechNews、優分析、公視、民報、自由時報、Pocket"
+    ],
+    [
+     "基隆地檢署案（美超微台灣分公司、青雲、是方）",
+     "5 月檢方先拘提 3 人；6/29（週一）第二波搜索 12 處，含美超微台灣分公司、上櫃的青雲科技（5386，美超微經銷商）與是方電訊（6561，中華電信關係企業、機房業者）；青雲重訊說沒有從事伺服器晶片交易、全力配合調查、營運正常，總經理停職，股價連兩日跌停，是方說配合調查、盤中一度跌逾 6%。8/24 偵結起訴 9 人，含輝達台灣分公司經銷事業部資深合作夥伴經理張登隆與美超微台灣員工 2 人：130 台美超微 B300 伺服器，用偽造的機房查核文件出口，其中 74 台轉銷中國（經印尼 50、直送 16、日本再轉香港 8），56 台被海關攔截，獲利逾 2,120 萬美元；罪名是背信與偽造文書，3 人另涉證交法特別背信；檢方說與美國案的關聯尚未確立",
+     "各家對被告身分與職稱的描述略有出入；青雲代號 5386、是方 6561 出自搜尋摘要；起訴書原文沒讀到；輝達說會配合台灣當局，美超微說兩名前員工被捕是因公司配合調查",
+     "Tom's Hardware、聯合報、TechNews、ETtoday、PBS、數位時代、The Next Web"
+    ],
+    [
+     "日經（12/2～12/3）與輝達自己的申報",
+     "日經亞洲（二手轉述）稱輝達要求仁寶、華碩暫停出貨先進 AI 伺服器，已核准的訂單要重走全球貿易合規檢查（通常 8 週以上）；範圍互相矛盾（全面 vs 東南亞四國）；輝達 12/4 收盤 −7.81%；仁寶、華碩 12/6 發重訊否認被要求暫停出貨，12/7 早盤華碩一度跌逾 7%、仁寶跌逾 5%。輝達 12/4～12/5 的延後申報（12b-25）文件稱正在重新評估部分在台灣的受管制產品出貨對合規與財務報告的影響（沒有說是哪些出貨），董事會 11/8 起對黃仁勳與前 Megaspeed 主管的關係做獨立調查（二手摘要）",
+     "日經原文與輝達申報原文沒讀到；仁寶、華碩部分沿用庫內兩檔的結論；10-Q 的補交期限約 12/9（美東），本輪搜尋沒找到已補交的報導",
+     "庫內《仁寶（2324）題材與產業》《華碩拿下輝達訂單或認證（傳聞求證）》、南華早報、Devdiscourse"
+    ],
+    [
+     "股癌 EP721（12/9 發布）",
+     "主持人說最近有買方在檢驗 ODM／OEM 的金流，擔心美國對黃仁勳的調查外溢到台灣，『一定會有相當程度的影響』；若美國來查終端客戶，可能先要求停止出貨或配合調查。風險高低看四件事：①Buy and Sell（組裝廠自己買 GPU 組好整機再賣，營收大、毛利低、現金卡最多）還是 Consignment（客戶供料、廠商收加工費 MVA，毛利較高）；②客戶是現金充裕的科技巨頭，還是靠融資、以債養債的新雲端業者；③庫存扛多少；④調查的先後順序。他提到彭博查到中國有伺服器出自技嘉，但提醒不要直接認定是技嘉出貨給中國，也可能輾轉流入；他自己改選擇受 AI 硬體調查影響較小的題材（衛星、資安、民生消費）",
+     "主持人個人說法，未證實；逐字稿是語音轉文字，彭博與技嘉的部分可和上面第一列對上；他自己也說『不敢把話說死』；不是投資建議",
+     "股癌 EP721 逐字稿"
+    ]
+   ],
+   "note": "三條線互相獨立：技嘉那條連到 Megaspeed 的上海機櫃，基隆地檢署案連到美超微與 B300，日經那條連到輝達的出貨檢查；台灣檢方說與美國案的關聯尚未確立。"
+  },
+  {
+   "title": "表三：對台股的標籤與理由（受傷都是條件式：出貨前許可與審查的時間差，不是訂單取消）",
+   "columns": [
+    "公司",
+    "和本題的關係",
+    "標籤與理由",
+    "來源"
+   ],
+   "rows": [
+    [
+     "技嘉（2376）",
+     "被彭博點名製造上海那組 GB300 機櫃；公司說是合法出貨馬來西亞的樣本機",
+     "受傷（條件式）：出貨前要先替客戶申請美方許可、客戶審查拉長；11/30 盤中一度 −6.76%；公司稱該客戶占營收個位數百分比、對庫存與營運無影響；庫內《技嘉》檔寫於此事之前，沒有這一段",
+     "TechCrunch、技嘉重訊的媒體轉述、庫內《技嘉（2376）題材與產業》"
+    ],
+    [
+     "仁寶（2324）、華碩（2357）",
+     "日經稱輝達要求兩家停止出貨並重走合規檢查；兩家 12/6 重訊否認",
+     "受傷（條件式）：沿用庫內標籤；Q4 是出貨衝刺季，放行時點延後的風險集中（推論）",
+     "庫內《仁寶》《華碩》兩檔"
+    ],
+    [
+     "青雲（5386）",
+     "美超微經銷商；基隆地檢署案 6/29 被搜索、總經理停職；6 月股價連兩日跌停",
+     "中性：本題（12/8 起訴與 12/9～12/10 切割）沒有牽涉它的新資訊；案子 6～8 月已發酵，12 月股價與案情沒查到",
+     "TechNews、ETtoday、聯合報"
+    ],
+    [
+     "是方（6561）",
+     "機房業者，6/29 被搜索；公司說配合調查",
+     "中性：同上；庫內有《是方（6561）題材與產業》",
+     "聯合報、庫內《是方（6561）題材與產業》"
+    ],
+    [
+     "廣達（2382）",
+     "庫內：日經分析十家組裝廠中只有廣達 1～9 月自由現金流為正；股癌說現金流好的組裝廠不一定受傷、甚至可能脫穎而出",
+     "中性：沒有被點名；現金流是緩衝（推論）",
+     "庫內《華碩拿下輝達訂單或認證》、股癌 EP721"
+    ]
+   ],
+   "note": "股癌提到的另一層：Buy and Sell 的組裝廠現金卡最多，客戶是靠融資的新雲端業者時風險最高；各家模式與客戶結構本輪沒查到，不能直接套標籤。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（執法與合規事件，不適用於產能；補實體端對照）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "輝達（客戶端）",
+     "出口管制合規與轉運查核（不是產能）",
+     "不適用",
+     "不適用",
+     "不適用",
+     "刑事與行政調查；終端客戶盡職調查",
+     "媒體報導"
+    ],
+    [
+     "台灣 AI 伺服器組裝廠（技嘉、仁寶、華碩、廣達、緯創、緯穎、鴻海）",
+     "出貨前的終端客戶審查與出口許可；營運資金",
+     "沒查到",
+     "沒查到",
+     "沒查到",
+     "沒有訂單取消證據；許可與查核時間拉長時，Buy and Sell 模式的現金壓力最大（股癌說法，推論）",
+     "媒體報導（含庫內檔引用）"
+    ],
+    [
+     "青雲（5386）、是方（6561）",
+     "與基隆地檢署案相關的經銷與機房業務",
+     "不適用",
+     "不適用",
+     "不適用",
+     "檢調案件；公司稱營運正常",
+     "媒體報導"
+    ]
+   ],
+   "note": "逐列檢查：①稼動：不適用或沒查到；②擴產：不適用或沒查到；③單一客戶：不適用（技嘉的馬來西亞客戶占營收個位數百分比，公司說法）；④設計產能：不適用。本題是執法與合規事件，產業鏈框架不適用。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2025/2～6：擋下與禁售",
+   "composition": "2025/2 Megaspeed 被合規保留（主體摘要不一致）；2025/5 調取銷售紀錄；2025/6 輝達列內部禁售名單",
+   "spec": "新加坡警方 2025/2 立案調查伺服器採購申報（庫內）",
+   "application": "調查與內部管控，沒有公開起訴"
+  },
+  {
+   "name": "2026/3～8：美國案與台灣案",
+   "composition": "3 月美國起訴美超微共同創辦人 Liaw 等 3 人；5～6 月基隆地檢署拘提並搜索美超微台灣分公司、青雲、是方；8/24 起訴 9 人",
+   "spec": "130 台 B300、74 台運往中國；檢方說與美國案的關聯尚未確立",
+   "application": "兩條獨立的刑事線"
+  },
+  {
+   "name": "2026/11：實體清單與技嘉被點名",
+   "composition": "11/23 BIS 列 Megaspeed 與 6 家關聯公司；11/27 彭博報導上海機櫃序號對上技嘉；11/29～30 技嘉重訊與說明會",
+   "spec": "技嘉：樣本機、已取得許可、客戶簽不轉運協議；11/30 盤中 −6.76%",
+   "application": "台灣上市公司被點名"
+  },
+  {
+   "name": "2026/12：更新起訴書與各方切割",
+   "composition": "12/8 起訴書新增 Shao；美超微聲明；12/9～12/10 Megaspeed 稱未授權未僱用",
+   "spec": "各方說法互相對不上",
+   "application": "責任歸屬之爭；台灣端關注出貨放行時點"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "本題是執法與合規事件，產業鏈框架不適用：美國刑事案與實體清單 → 台灣組裝廠出貨前要補終端使用者與機房查核文件、客戶先拿到許可 → 出貨與營收認列時點延後 → 營運資金被占用 → 靠融資的新雲端客戶風險最大（股癌說法）",
+    "瓶頸是許可與查核的時間差，不是產能；沒有訂單取消的證據；技嘉說馬來西亞客戶占營收個位數百分比",
+    "庫內：日經稱已核准訂單要重走 8 週以上的檢查；十家組裝廠九家自由現金流為負、只有廣達為正"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "輝達的出貨檢查：《供需事件：NVIDIA財務長Kress瑞銀大會：客戶出貨前要認證資料中心、成長75%不變；12/4未如期提交10-Q》；立法與聽證：FY2027 NDAA、12/10 盧特尼克聽證（庫內）",
+    "預付款 50%～100%（TrendForce，庫內單一來源鏈）；《仁寶（2324）題材與產業》《供需事件：華碩拿下輝達訂單或認證（傳聞求證）》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：本題沒有供需缺口；執法與合規造成的是放行時間差",
+    "慣性：把切割聲明當事實、把公司層級說法和個人行為混為一談、把技嘉機櫃當成已證實流入中國、把三條線當成同一案、把受傷標籤當成訂單取消、把節目說法當成事實",
+    "痛點與解法：核對 Shao 與 Megaspeed 的關係（起訴書原文）；核對技嘉那組機櫃（查證結果、經濟部說明、彭博原文）；核對各家出貨影響（營收、財報與法說）",
+    "限制：全是標題與摘要；12 月後續與台股當日反應沒查到"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "受傷（條件式）：技嘉（2376）、仁寶（2324）、華碩（2357）——出貨與認列時點，不是訂單取消",
+    "中性：青雲（5386）、是方（6561）、廣達（2382）；沒有證據可列受惠股",
+    "條件式反轉：技嘉查證證實客戶違約、美方要求補查更多訂單、國會把終端使用者驗證寫成義務 → 審查成本上升；責任在個人與中間商、出貨照常放行 → 風險下降"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "司法部新聞稿與起訴書；Megaspeed 聲明原文與內部調查結果",
+    "技嘉的查證結果與經濟部說明；基隆地檢署案後續",
+    "各家 11 月營收、Q4 財報與法說；輝達 10-Q；12/10 聽證與 NDAA 條文"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：美超微 12/8 聲明稱合規機制 2025/2 擋下 Megaspeed、公司不是起訴對象（公司自己的說法，多家一致轉述）；Megaspeed 稱未授權也未僱用 Shao（單一來源）；彭博 11/27 以序號查到上海機櫃出自技嘉、技嘉 11/29～11/30 說明是合法出貨馬來西亞的樣本機；基隆地檢署 8/24 起訴 9 人（130 台 B300、74 台運往中國）。",
+  "要分開：各方切割說法都是自利說法，和起訴書的指控互相對不上（Liaw 得知無法通過合規仍要求逾 1,000 台）；技嘉的機櫃是否流入中國、馬來西亞客戶是誰、和 Megaspeed 有沒有關係都未證實；三條線互相獨立，台灣檢方說與美國案的關聯尚未確立；『2025/2 合規保留』的主體不一致；股癌的說法是個人判斷。更正：庫內 12/9 的 Megaspeed 檔寫『沒有台廠被點名』並不正確。",
+  "台股：這是執法與合規事件，不是供需缺口；技嘉、仁寶、華碩標受傷（條件式：出貨與認列時點），青雲、是方、廣達中性，沒有訂單取消的證據。要補：起訴書與各方聲明原文、技嘉查證結果、基隆地檢署案後續、各家營收與財報、輝達 10-Q 與 12/10 聽證。"
+ ],
+ "sources": [
+  {
+   "title": "鉅亨網，佇列觸發原文（標題沒有出現在搜尋結果中；僅佇列摘要）",
+   "url": "https://news.cnyes.com/news/id/6687362"
+  },
+  {
+   "title": "Supermicro Issues Statement on US Department of Justice Supers…（美超微官網，12/8；僅標題與搜尋摘要）",
+   "url": "https://www.supermicro.com/en/pressreleases/supermicro-issues-statement-us-department-justice-superseding-indictment"
+  },
+  {
+   "title": "Supermicro responds to DOJ superseding indictment on export ca…（Investing.com；僅標題與搜尋摘要）",
+   "url": "https://www.investing.com/news/company-news/supermicro-responds-to-doj-superseding-indictment-on-export-case-93CH-5074595"
+  },
+  {
+   "title": "Super Micro Soars 5% as It Pins DOJ Chip-Smuggling Case on “Th…（Yahoo 財經（Barron's 轉載）；僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/super-micro-soars-5-pins-150848807.html"
+  },
+  {
+   "title": "Super Micro Stock Jumps After Company Says It Blocked Megaspee…（Benzinga，12/9；僅標題與搜尋摘要）",
+   "url": "https://www.benzinga.com/trading-ideas/movers/26/12/63978887/super-micro-stock-jumps-after-company-says-it-blocked-megaspeed"
+  },
+  {
+   "title": "Super Micro shares rise 7.6% a day after it says it isn't a ta…（Unusual Whales，12/9；僅標題）",
+   "url": "https://unusualwhales.com/news/super-micro-stock-rises-doj-superseding-indictment-statement-2026-12-09"
+  },
+  {
+   "title": "Indictment Alleges Co-Founder Helped Bypass Supermicro (SMCI)…（StockTitan；僅標題）",
+   "url": "https://www.stocktitan.net/articles/supermicro-megaspeed-indictment-co-founder-compliance-block-2026"
+  },
+  {
+   "title": "nvidia super micro jensen huang friend never megaspeed（財星，11/13；僅標題與搜尋摘要）",
+   "url": "https://fortune.com/2026/11/13/nvidia-super-micro-jensen-huang-friend-never-megaspeed/"
+  },
+  {
+   "title": "megaspeed rejects claims over supply chain distances itself al…（南華早報，11/15；僅標題）",
+   "url": "https://www.scmp.com/tech/article/3374493/megaspeed-rejects-claims-over-supply-chain-distances-itself-alice-huang"
+  },
+  {
+   "title": "Alice Huang left Megaspeed in 2025 company claims as it conduc…（KUTV；僅標題與搜尋摘要）",
+   "url": "https://kutv.com/news/nation-world/alice-huang-left-megaspeed-in-2025-company-claims-as-it-conducts-internal-probe"
+  },
+  {
+   "title": "supermicro launches probe arrest nvidia chip（財星，4/7；僅標題）",
+   "url": "https://fortune.com/2026/04/07/supermicro-launches-probe-arrest-nvidia-chip/"
+  },
+  {
+   "title": "supermicro china chip smuggling（The Register，4/8；僅標題）",
+   "url": "https://www.theregister.com/2026/04/08/supermicro_china_chip_smuggling/"
+  },
+  {
+   "title": "Taiwan’s Gigabyte says Nvidia servers reportedly in China were…（TechCrunch，11/30；僅標題與搜尋摘要）",
+   "url": "https://techcrunch.com/2026/11/30/taiwans-gigabyte-says-nvidia-server-reportedly-in-china-was-shipped-to-malaysia/"
+  },
+  {
+   "title": "Nvidia Blackwell Chips Turn Up at China Site Tied to Alice Hua…（Yahoo 財經（彭博報導的二手整理）；僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/technology/articles/nvidia-blackwell-chips-turn-china-114546617.html"
+  },
+  {
+   "title": "gigabyte clarifies reports of gb300 entering china（TechNews，11/30；僅標題與搜尋摘要）",
+   "url": "https://finance.technews.tw/2026/11/30/gigabyte-clarifies-reports-of-gb300-entering-china/"
+  },
+  {
+   "title": "遭外媒點名GB300流入中國 技嘉重訊澄清去年底銷往馬來西亞且合法合規（優分析；僅標題與搜尋摘要）",
+   "url": "https://uanalyze.com.tw/articles/2786161911"
+  },
+  {
+   "title": "輝達GB300疑遭轉運中國 技嘉:合法售予大馬的樣本機（公視；僅標題）",
+   "url": "https://news.pts.org.tw/article/837924"
+  },
+  {
+   "title": "技嘉GB300捲流向中國疑雲 國科會:配合美國、遵守國際規範（民報；僅標題與搜尋摘要）",
+   "url": "https://www.peoplenews.tw/articles/economic-news/70481"
+  },
+  {
+   "title": "輝達GB300流入中國疑雲 技嘉喊冤:我們也是受害者（自由時報；僅標題）",
+   "url": "https://ec.ltn.com.tw/article/paper/1780613"
+  },
+  {
+   "title": "技嘉 GB300 機櫃疑流入中國,AI 伺服器出貨會延後嗎?（Pocket；僅標題）",
+   "url": "https://www.pocket.tw/school/articles/article-mx2qi9jq/"
+  },
+  {
+   "title": "taiwan raids super micro and two supply chain partners in wide…（Tom's Hardware，6 月底；僅標題與搜尋摘要）",
+   "url": "https://www.tomshardware.com/tech-industry/taiwan-raids-super-micro-and-two-supply-chain-partners-in-widening-nvidia-smuggling-probe"
+  },
+  {
+   "title": "非法出口高階AI伺服器案 檢再發動搜索…美超微台分公司、上櫃公司入列（聯合報，6 月底；僅標題）",
+   "url": "https://udn.com/news/story/7321/9595999"
+  },
+  {
+   "title": "檢調擴大偵辦 AI 伺服器走私中港澳案,搜索青雲、是方與美超微台灣分公司（TechNews，6/30；僅標題）",
+   "url": "https://technews.tw/2026/06/30/prosecutors-expand-investigation-into-ai-server-smuggling-case-involving-china-hong-kong-and-macau/"
+  },
+  {
+   "title": "青雲科技遭搜索慘吞2根跌停!公司連發3重訊回應（ETtoday；僅標題）",
+   "url": "https://finance.ettoday.net/news/3193598"
+  },
+  {
+   "title": "高階AI伺服器非法出口案 青雲科技聲明:總經理停職加強檢討內部管控（聯合報；僅標題）",
+   "url": "https://udn.com/news/story/7321/9600987"
+  },
+  {
+   "title": "taiwan charges 9 over illegal ai server exports to china inclu…（PBS NewsHour，8/24；僅標題與搜尋摘要）",
+   "url": "https://pbs.org/newshour/world/taiwan-charges-9-over-illegal-ai-server-exports-to-china-including-nvidia-and-super-micro-staffers"
+  },
+  {
+   "title": "輝達、美超微有內鬼!台灣經理助攻AI伺服器B300走私中國,繞過白名單稽核吸金6.7億元（數位時代；僅標題）",
+   "url": "https://www.bnext.com.tw/article/91981/nvidia-taiwan-manager-indicted-ai-server-smuggling-china"
+  },
+  {
+   "title": "Nine charged in Taiwan over 130 Nvidia B300 servers bound for…（The Next Web；僅標題與搜尋摘要）",
+   "url": "https://thenextweb.com/news/taiwan-indicts-nine-ai-server-smuggling"
+  },
+  {
+   "title": "nvidia crisis deepens material weaknesses financial controls e…（南華早報；僅標題與搜尋摘要）",
+   "url": "https://scmp.com/tech/big-tech/article/3376975/nvidia-crisis-deepens-material-weaknesses-financial-controls-emerge-delays-filing"
+  },
+  {
+   "title": "Nvidia delays 10-Q, admits management failings as scrutiny ove…（Devdiscourse；僅標題與搜尋摘要）",
+   "url": "https://www.devdiscourse.com/article/international/4016903-nvidia-delays-10-q-admits-management-failings-as-scrutiny-over-huang-mounts"
+  },
+  {
+   "title": "股癌 EP721（12/9 發布）逐字稿 16:26～28:06（主持人個人說法，未證實；逐字稿是語音轉文字）",
+   "url": "https://player.soundon.fm/p/954689a5-3096-43a4-a80b-7810b219cef3/episodes/840da0e7-17d5-4437-a7f4-fbd900c181a7"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "美國刑事案與各方說法：Megaspeed 切割 Shao、美超微稱 2025/2 擋下 Megaspeed、司法部指美超微共同創辦人協助繞過",
+   "description": "Megaspeed 稱未授權也未僱用 Shao、已啟動內部調查並保留提告權利（鉅亨網轉述）；美超微 12/8 聲明稱合規機制 2025/2 擋下 Megaspeed、公司不是目標、涉案三人是失控個人；起訴書（Barron's 轉述）稱 Liaw 得知 Megaspeed 無法通過合規檢查仍要求逾 1,000 台伺服器。各方說法互相對不上，全是自利說法與指控。",
+   "global_players": [
+    "Megaspeed",
+    "美超微（Super Micro）",
+    "輝達"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "台灣端三條線：技嘉被彭博點名、基隆地檢署案（青雲、是方、美超微台灣分公司）、日經稱輝達要求仁寶華碩停止出貨",
+   "description": "彭博 11/27：上海資料中心的 GB300 機櫃序號對上技嘉，技嘉說是 2025 年底合法出貨馬來西亞客戶的樣本機；基隆地檢署 6/29 搜索、8/24 起訴 9 人（130 台 B300、74 台運往中國，檢方說與美國案的關聯尚未確立）；日經 12/2～12/3（二手轉述，兩家否認）。台灣組裝廠的風險是放行時點與營運資金，不是訂單取消。",
+   "global_players": [
+    "輝達",
+    "美超微（Super Micro）",
+    "Megaspeed"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2376",
+     "name": "技嘉",
+     "role": "AI 伺服器與板卡；被彭博點名製造上海那組 GB300 機櫃，公司說是合法出貨馬來西亞的樣本機；出貨前要再申請許可、客戶審查拉長；公司稱客戶占營收個位數百分比、無影響",
+     "impact": "受傷"
+    },
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "role": "筆電 ODM 與 AI 伺服器；沿用庫內：日經稱輝達要求停止出貨（兩家否認），Q4 出貨與認列時點風險",
+     "impact": "受傷"
+    },
+    {
+     "code": "2357",
+     "name": "華碩",
+     "role": "PC 與 AI 伺服器；沿用庫內：同上，Q4 是伺服器出貨衝刺季",
+     "impact": "受傷"
+    },
+    {
+     "code": "5386",
+     "name": "青雲",
+     "role": "美超微經銷商；6/29 被搜索、總經理停職；本題沒有新資訊",
+     "impact": "中性"
+    },
+    {
+     "code": "6561",
+     "name": "是方",
+     "role": "機房業者（中華電信關係企業）；6/29 被搜索、公司說配合調查；本題沒有新資訊",
+     "impact": "中性"
+    }
+   ]
+  },
+  {
+   "layer": "營運資金與客戶結構：Buy and Sell 或 Consignment、巨頭或新雲端客戶、庫存（股癌框架；各家資料沒查到）",
+   "description": "股癌說風險看四件事：組裝模式（自己買料再賣 vs 客戶供料收加工費）、客戶類型（現金充裕的巨頭 vs 靠融資的新雲端業者）、庫存、調查先後順序；庫內：十家組裝廠九家自由現金流為負、只有廣達為正。這是個人說法與框架，不是各家的實際數字。",
+   "global_players": [
+    "輝達"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "AI 伺服器；庫內：日經分析十家組裝廠中只有廣達自由現金流為正；沒有被點名",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}
