@@ -42,6 +42,10 @@ LISTS_DIR = TRADE_DIR / "ai_lists"
 LEVELS_PATH = TRADE_DIR / "ai_levels.json"
 POOL_PATH = TRADE_DIR / "ai_pool.json"
 PROCESSED_PATH = TRADE_DIR / "ai_processed.json"
+REVIEW_PATH = TRADE_DIR / "ai_review.json"       # Claude 盤後寫的賺賠檢討與教訓：隔天盤前結論開頭附上，決策包也帶最近幾天的
+REVIEW_MAX_CHARS = 900
+LESSON_MAX, LESSON_CHARS = 3, 120
+REVIEW_KEEP = 60                                 # 檢討存幾天
 LEDGER = "AI"                                    # paper.load("AI") → state/trade/paper_AI.json
 SLOTS = ("pre", "mid", "post")
 SLOT_LABEL = {"pre": "盤前", "mid": "收盤前", "post": "盤後"}
@@ -211,6 +215,8 @@ class PacketInput:
     frac: float | None = None                       # 收盤前：同時段正常量比例（sector_flow.expected_fraction）
     market_open: bool | None = None                 # 收盤前：今天有沒有開盤（報價日期是不是今天）；盤前不知道＝None
     events_today: list = field(default_factory=list)
+    review: dict | None = None                      # 盤後：今天的賺賠檢討資料（trade/review.py build() 的結果），Claude 據此寫檢討
+    reviews: list = field(default_factory=list)     # 最近幾天 Claude 寫過的檢討與教訓（recent_reviews()），判斷前先讀
 
 
 def _market(index_df: pd.DataFrame | None) -> dict:
@@ -353,7 +359,10 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
                                                           for x in inp.real_st.get("positions", []) + inp.ai_st.get("positions", [])},
         "decision": {"path": f"{cfg['pending_dir']}/{date}-{slot}.json", "branch": cfg["branch"],
                      "runbook": "knowledge/trade_ai/RUNBOOK.md"},
+        "recent_reviews": list(inp.reviews),
     }
+    if slot == "post" and inp.review:
+        packet["review"] = inp.review
     return packet
 
 
@@ -493,8 +502,14 @@ def parse_decision(text: str) -> dict:
         pref = str(it.get("contract", "auto")).lower()
         row["contract"] = pref if pref in ("mini", "std", "auto") else "auto"
         out.append(row)
+    review, lessons = "", []
+    if m.group(2) == "post":        # 賺賠檢討只有盤後的決策檔才有（其他時段寫了也不收）
+        review = str(d.get("review") or "").strip()[:REVIEW_MAX_CHARS]
+        raw = d.get("lessons")
+        if isinstance(raw, list):
+            lessons = [s for s in (str(x).strip()[:LESSON_CHARS] for x in raw[:LESSON_MAX]) if s]
     return {"id": m.group(0), "date": m.group(1), "slot": m.group(2), "rev": max(1, int(d.get("rev", 1))),
-            "summary": str(d.get("summary", "")).strip()[:600], "decisions": out}
+            "summary": str(d.get("summary", "")).strip()[:600], "decisions": out, "review": review, "lessons": lessons}
 
 
 def is_stale(dec_id: str, now: datetime) -> bool:
@@ -658,8 +673,9 @@ def _positions_line(packet: dict) -> str:
     return "持倉：" + "、".join(f"{x['name']} {x['qty']} 口（停損 {x['stop']:,.2f}）" for x in ps)
 
 
-def format_message(packet: dict, dec: dict, res: Result, cfg: dict | None = None) -> str | None:
-    """要推進出場機器人的文字。盤前每天一定有一則（連「今天不進場」也說）；收盤前、盤後只有進場或取消時才推。"""
+def format_message(packet: dict, dec: dict, res: Result, cfg: dict | None = None, review: dict | None = None) -> str | None:
+    """要推進出場機器人的文字。盤前每天一定有一則（連「今天不進場」也說）；收盤前、盤後只有進場或取消時才推。
+    review＝前一個交易日 Claude 盤後寫的賺賠檢討（pending_review()）：只附在盤前這則的開頭，不另外多推一則。"""
     cfg = cfg or settings()
     slot, mk = packet["slot"], packet["market"]
     if slot != "pre" and not (res.accepted or res.cancels):
@@ -673,6 +689,8 @@ def format_message(packet: dict, dec: dict, res: Result, cfg: dict | None = None
     else:
         head = f"🌙 AI 進出場判斷（試行）盤後 {date[5:7]}/{date[8:]}｜明天開盤的計劃｜大盤：{regime}"
     lines = [head]
+    if slot == "pre" and review:
+        lines.append(_review_text(review))
     ov = (mk.get("overnight") or "").splitlines()
     if slot == "pre" and ov:
         lines.append(ov[0])
@@ -701,6 +719,58 @@ def format_message(packet: dict, dec: dict, res: Result, cfg: dict | None = None
     if res.accepted:
         lines += ["", "成交後回報：名稱 價位 口數｜沒進場請回覆：沒進 名稱（之後不再提醒它的停損停利）"]
     return "\n".join(lines)
+
+
+# ---------------------------------------------------------------- 賺賠檢討（Claude 盤後寫、隔天盤前結論開頭附上）
+
+def save_review(dec: dict, now: datetime) -> bool:
+    """盤後決策檔裡的檢討（review）與教訓（lessons）存起來。同一天以 rev 大的為準；已經附過的不會因為改版再附一次。回傳有沒有存。"""
+    if dec.get("slot") != "post" or not (dec.get("review") or dec.get("lessons")):
+        return False
+    store = _read_json(REVIEW_PATH, {})
+    rows = store.setdefault("reviews", {})
+    old = rows.get(dec["date"]) or {}
+    if int(old.get("rev", 0)) > dec["rev"]:
+        return False
+    rows[dec["date"]] = {"text": dec["review"], "lessons": dec["lessons"], "rev": dec["rev"], "saved": f"{now:%Y-%m-%d %H:%M}",
+                         "shown": old.get("shown", "")}
+    for d in sorted(rows)[:-REVIEW_KEEP]:
+        del rows[d]
+    _write_json(REVIEW_PATH, store)
+    return True
+
+
+def recent_reviews(n: int = 3, before: str | None = None) -> list[dict]:
+    """最近 n 天的檢討與教訓（舊→新），放進決策包讓 Claude 判斷前先讀。"""
+    rows = _read_json(REVIEW_PATH, {}).get("reviews", {})
+    return [{"date": d, "text": rows[d].get("text", ""), "lessons": list(rows[d].get("lessons") or [])}
+            for d in sorted(k for k in rows if not before or k < before)[-n:]]
+
+
+def pending_review(today: str, max_age_days: int = 7) -> dict | None:
+    """今天盤前結論要附的檢討：今天之前、還沒附過的最新一份（超過 max_age_days 天的不附）。"""
+    rows = _read_json(REVIEW_PATH, {}).get("reviews", {})
+    cutoff = (pd.Timestamp(today) - pd.Timedelta(days=max_age_days)).strftime("%Y-%m-%d")
+    ds = [d for d, r in rows.items() if cutoff <= d < today and not r.get("shown") and (r.get("text") or r.get("lessons"))]
+    return {"date": max(ds), **rows[max(ds)]} if ds else None
+
+
+def mark_review_shown(upto: str, by: str) -> None:
+    """upto（含）以前還沒附過的檢討都標成已附：只附最新一份，更舊的不補發。"""
+    store = _read_json(REVIEW_PATH, {})
+    hit = [r for d, r in store.get("reviews", {}).items() if d <= upto and not r.get("shown")]
+    for r in hit:
+        r["shown"] = by
+    if hit:
+        _write_json(REVIEW_PATH, store)
+
+
+def _review_text(rv: dict) -> str:
+    d = rv["date"]
+    s = f"📝 {d[5:7]}/{d[8:]} 賺賠檢討（AI 盤後寫的）：{rv['text']}" if rv.get("text") else f"📝 {d[5:7]}/{d[8:]} 賺賠檢討："
+    if rv.get("lessons"):
+        s += "\n教訓：" + "；".join(rv["lessons"])
+    return s
 
 
 # ---------------------------------------------------------------- 讀 AI 分支、發布
@@ -772,11 +842,16 @@ def publish_files(files: dict[str, str], now: datetime, send=None, cfg: dict | N
         res = validate(dec, packet, real.load(), ai_st, cfg)
         mark_late(res, dec, now, cfg)
         apply(ai_st, res, packet, dec, now)
-        text = format_message(packet, dec, res, cfg)
+        rv = pending_review(dec["date"]) if dec["slot"] == "pre" else None     # 盤前結論開頭附上前一個交易日的檢討
+        text = format_message(packet, dec, res, cfg, rv)
         if text and send(text) is False:
             log.warning("AI 決策 %s 推播失敗，下一輪再試", dec["id"])
             continue
         paper.save(ai_st, LEDGER)
+        if dec["slot"] == "post":
+            save_review(dec, now)
+        if rv and text:
+            mark_review_shown(rv["date"], dec["id"])
         processed[dec["id"]] = dec["rev"]
         if text:
             sent.append(text)
@@ -838,8 +913,8 @@ def _new_position(x: dict, entry: float, qty: int, mult: int, contract: str, sto
     return {"code": x["code"], "name": x["name"], "setup": x.get("setup") or "AI", "contract": contract, "mult": mult,
             "qty": qty, "qty0": qty, "entry_date": str(day.date()), "entry": entry, "stop": stop, "r0": entry - stop,
             "realized": -c, "half_done": False, "days": 0, "exit_next": "", "src": "AI", "decision": x.get("decision"),
-            "reason": x.get("reason", ""), "counter": bool(x.get("counter")), "user_skipped": bool(x.get("user_skipped")),
-            "rate": x.get("rate")}
+            "reason": x.get("reason", ""), "entry_reason": x.get("reason", ""),      # 平倉時 reason 會被改成出場原因，進場理由另存給檢討用
+            "counter": bool(x.get("counter")), "user_skipped": bool(x.get("user_skipped")), "rate": x.get("rate")}
 
 
 def _fill(st: dict, x: dict, entry: float, day: pd.Timestamp, rates: dict, p: bt.Params) -> tuple[dict | None, str]:

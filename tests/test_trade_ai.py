@@ -16,7 +16,7 @@ import pytest
 
 from market_intel import cli, notify
 from market_intel.fetchers.tw_realtime import Quote
-from market_intel.trade import ai_judge, exit_watch, paper, real
+from market_intel.trade import ai_judge, exit_watch, paper, real, review
 from market_intel.trade import backtest as bt
 
 TZ = ZoneInfo("Asia/Taipei")
@@ -1024,3 +1024,207 @@ def test_end_to_end_decision_to_exit_alert(ai_on):
     ast = paper.load(ai_judge.LEDGER)
     ai_judge.skip(ast, "8046")
     assert exit_watch.rows(real.load(), ast, {}) == []
+
+
+# ---------------------------------------------------------------- 每天賺賠檢討：Claude 盤後寫 → 存起來 → 隔天盤前結論開頭附上
+
+def _post_review_file(text="今天賠在追高", lessons=("不追跳空",), rev=1, id=f"{LAST_BAR}-post") -> dict:
+    return {f"state/trade/ai_pending/{id}.json": json.dumps(
+        {"id": id, "rev": rev, "summary": "", "decisions": [], "review": text, "lessons": list(lessons)})}
+
+
+def test_parse_decision_review_and_lessons_only_for_post():
+    raw = {"id": f"{LAST_BAR}-post", "decisions": [], "review": "  賠在追高。 " + "字" * 1000,
+           "lessons": [" 別追高 ", "", "x" * 300, "第四條不收", "第五條不收"]}
+    d = ai_judge.parse_decision(json.dumps(raw))
+    assert d["review"].startswith("賠在追高。") and len(d["review"]) == ai_judge.REVIEW_MAX_CHARS
+    assert d["lessons"] == ["別追高", "x" * ai_judge.LESSON_CHARS]                               # 只收前 3 條、空的丟掉、太長截斷
+    for slot in ("pre", "mid"):                                                                    # 其他時段寫了也不收
+        other = ai_judge.parse_decision(json.dumps({**raw, "id": f"2026-12-10-{slot}"}))
+        assert other["review"] == "" and other["lessons"] == []
+    weird = ai_judge.parse_decision(json.dumps({"id": f"{LAST_BAR}-post", "review": None, "lessons": "不是清單"}))
+    assert weird["review"] == "" and weird["lessons"] == []
+    assert ai_judge.parse_decision(json.dumps({"id": f"{LAST_BAR}-post"}))["review"] == ""         # 舊格式的決策檔照常能讀
+
+
+def test_review_store_roundtrip_pending_and_shown(ai_on, monkeypatch):
+    mk = lambda date, text, rev=1, lessons=(), slot="post": {"slot": slot, "date": date, "review": text, "lessons": list(lessons), "rev": rev}  # noqa: E731
+    assert ai_judge.save_review(mk("2026-12-07", "週一檢討", lessons=["不追高"]), POST)
+    assert ai_judge.save_review(mk("2026-12-08", "週二檢討"), POST)
+    assert not ai_judge.save_review(mk("2026-12-09", ""), POST)                                   # 沒有內容不存
+    assert not ai_judge.save_review(mk("2026-12-10", "x", slot="pre"), POST)                      # 不是盤後不存
+    assert ai_judge.save_review(mk("2026-12-08", "週二檢討 v2", rev=2), POST)
+    assert not ai_judge.save_review(mk("2026-12-08", "舊版", rev=1), POST)                         # 舊版不蓋新版
+    assert [r["text"] for r in ai_judge.recent_reviews(5)] == ["週一檢討", "週二檢討 v2"]
+    assert [r["date"] for r in ai_judge.recent_reviews(1)] == ["2026-12-08"]
+    assert [r["date"] for r in ai_judge.recent_reviews(5, before="2026-12-08")] == ["2026-12-07"]
+    assert ai_judge.recent_reviews(5)[0]["lessons"] == ["不追高"]
+    pr = ai_judge.pending_review("2026-12-09")
+    assert pr["date"] == "2026-12-08" and pr["text"] == "週二檢討 v2"                               # 今天之前、沒附過的最新一份
+    assert ai_judge.pending_review("2026-12-08")["date"] == "2026-12-07"                          # 當天的還沒發生，不附
+    assert ai_judge.pending_review("2026-12-30") is None                                          # 超過 7 天太舊，不附
+    ai_judge.mark_review_shown("2026-12-08", "2026-12-09-pre")
+    assert ai_judge.pending_review("2026-12-10") is None                                          # 更舊那份一併標成已附，不補發
+    assert ai_judge.save_review(mk("2026-12-08", "週二檢討 v3", rev=3), POST)
+    assert ai_judge.pending_review("2026-12-10") is None                                          # 已附過的，改版不會再附一次
+    monkeypatch.setattr(ai_judge, "REVIEW_KEEP", 2)
+    assert ai_judge.save_review(mk("2026-12-09", "週三檢討"), POST)
+    assert [r["date"] for r in ai_judge.recent_reviews(9)] == ["2026-12-08", "2026-12-09"]        # 只留最近幾天
+
+
+def test_format_message_pre_puts_review_right_after_the_head(ai_on):
+    pre = ai_judge.build_packet("pre", NOW, make_inp(overnight=("🌙 開盤前環境\n夜盤 +0.5%", "green")))
+    rv = {"date": "2026-12-09", "text": "聚陽停損是追高買在跳空之後，下次等拉回。", "lessons": ["不追跳空", "量不足不做"]}
+    lines = ai_judge.format_message(pre, dec_of(id="2026-12-10-pre"), ai_judge.Result(), ai_on, rv).splitlines()
+    assert lines[0].startswith("🌅 AI 進出場判斷（試行）盤前") and lines[1].startswith("📝 12/09 賺賠檢討") and "聚陽停損" in lines[1]
+    assert lines[2] == "教訓：不追跳空；量不足不做" and lines[3] == "🌙 開盤前環境"                  # 檢討在開頭，隔夜環境與結論在後面
+    assert any(x.startswith("結論：今天不進場") for x in lines[4:])
+    only_lessons = ai_judge.format_message(pre, dec_of(id="2026-12-10-pre"), ai_judge.Result(), ai_on,
+                                           {"date": "2026-12-09", "text": "", "lessons": ["不追跳空"]})
+    assert "📝 12/09 賺賠檢討：\n教訓：不追跳空" in only_lessons
+    post = post_packet()
+    res = ai_judge.validate(dec_of(enter()), post, real.load(), paper.load(ai_judge.LEDGER), ai_on)
+    assert "賺賠檢討" not in ai_judge.format_message(post, dec_of(enter()), res, ai_on, rv)         # 只附在盤前結論，不附在其他訊息
+
+
+def test_publish_post_review_only_is_saved_without_a_message(ai_on):
+    ai_judge.save_packet(post_packet())
+    out, sent = _publish(_post_review_file())
+    assert out == [] and sent == []                                                                 # 沒有進場或取消：盤後本來就不推，檢討也不另外多推一則
+    assert ai_judge.recent_reviews() == [{"date": LAST_BAR, "text": "今天賠在追高", "lessons": ["不追跳空"]}]
+    assert paper.load(ai_judge.LEDGER)["plan"] == []
+    assert _publish(_post_review_file())[1] == []                                                   # 同一版不重複處理
+    out, sent = _publish(_post_review_file(text="改寫後的檢討", rev=2))                                # 改版：以新版為準
+    assert sent == [] and ai_judge.recent_reviews()[0]["text"] == "改寫後的檢討"
+
+
+def test_publish_pre_attaches_yesterdays_review_once(ai_on):
+    ai_judge.save_packet(post_packet())
+    _publish(_post_review_file())
+    ai_judge.save_packet(ai_judge.build_packet("pre", NOW, make_inp()))
+    out, sent = _publish(_decision_file(id="2026-12-10-pre", summary="先觀望"))
+    assert len(sent) == 1 and "📝 12/09 賺賠檢討" in sent[0] and "今天賠在追高" in sent[0] and "教訓：不追跳空" in sent[0]
+    assert sent[0].index("📝") < sent[0].index("結論：")                                              # 檢討在結論前面（開頭）
+    out, sent = _publish(_decision_file(id="2026-12-10-pre", summary="先觀望", rev=2))                # 同一天改版：結論再推一次，但檢討不重複附
+    assert len(sent) == 1 and "賺賠檢討" not in sent[0]
+    assert ai_judge.pending_review("2026-12-11") is None
+
+
+def test_publish_pre_send_failure_keeps_the_review_pending(ai_on):
+    ai_judge.save_packet(post_packet())
+    _publish(_post_review_file())
+    ai_judge.save_packet(ai_judge.build_packet("pre", NOW, make_inp()))
+    out, _ = _publish(_decision_file(id="2026-12-10-pre"), send=lambda t: False)
+    assert out == [] and ai_judge.pending_review("2026-12-10")["date"] == LAST_BAR                  # 沒送到：不算附過
+    out, sent = _publish(_decision_file(id="2026-12-10-pre"))
+    assert len(sent) == 1 and "賺賠檢討" in sent[0] and ai_judge.pending_review("2026-12-10") is None
+
+
+def test_publish_pre_skips_same_day_and_stale_reviews(ai_on):
+    ai_judge.save_review({"slot": "post", "date": "2026-12-10", "review": "今天的", "lessons": [], "rev": 1}, NOW)
+    ai_judge.save_review({"slot": "post", "date": "2026-11-20", "review": "太舊了", "lessons": [], "rev": 1}, NOW)
+    ai_judge.save_packet(ai_judge.build_packet("pre", NOW, make_inp()))
+    out, sent = _publish(_decision_file(id="2026-12-10-pre"))
+    assert len(sent) == 1 and "賺賠檢討" not in sent[0]
+
+
+def test_build_packet_carries_recent_reviews_and_the_post_review(ai_on):
+    recent = [{"date": "2026-12-08", "text": "檢討", "lessons": ["不追高"]}]
+    rv = {"date": LAST_BAR, "accounts": {"real": {"day_pnl": 300}}}
+    post = ai_judge.build_packet("post", POST, make_inp(reviews=recent, review=rv))
+    assert post["recent_reviews"] == recent and post["review"] == rv
+    pre = ai_judge.build_packet("pre", NOW, make_inp(reviews=recent, review=rv))
+    assert pre["recent_reviews"] == recent and "review" not in pre                                  # 檢討資料只在盤後那份
+    assert ai_judge.build_packet("mid", NOW, make_inp(market_open=True))["recent_reviews"] == []
+    assert "review" not in post_packet() and post_packet()["recent_reviews"] == []
+
+
+def test_ledger_keeps_the_entry_reason_after_the_exit_overwrites_reason(ai_on):
+    _plan_from_packet(qty=1, reason="帶量突破、題材有研究")
+    d1 = add_bar(bars(), "2026-12-10", o=170.0, h=171.0, low=169.0, c=170.5)
+    ai_judge.settle_ledger(pd.Timestamp("2026-12-10"), {"8046": bt.prepare(d1, paper.PARAMS)}, RATES, "2026-12-10")
+    stop = paper.load(ai_judge.LEDGER)["positions"][0]["stop"]
+    d2 = add_bar(d1, "2026-12-11", o=stop + 1, h=stop + 2, low=stop - 1, c=stop - 0.5)
+    ai_judge.settle_ledger(pd.Timestamp("2026-12-11"), {"8046": bt.prepare(d2, paper.PARAMS)}, RATES, "2026-12-11")
+    c = paper.load(ai_judge.LEDGER)["closed"][0]
+    assert c["reason"] == "停損" and c["entry_reason"] == "帶量突破、題材有研究"                        # reason 變成出場原因，進場理由另外留著
+    rv = review.build(pd.Timestamp("2026-12-11"), real.load(), paper.load(ai_judge.LEDGER), {"8046": d2})
+    row = rv["accounts"]["ai"]["closed_new"][0]
+    assert row["entry_reason"] == "帶量突破、題材有研究" and row["reason"] == "停損" and row["r"] < 0
+    assert "當初進場理由：帶量突破、題材有研究" in review.text(rv)
+
+
+# ---------------------------------------------------------------- 盤後報告的接線
+
+def test_cli_trade_review_respects_the_switch_and_swallows_errors(monkeypatch):
+    day, data = pd.Timestamp(LAST_BAR), {"8046": bars()}
+    monkeypatch.setattr(review, "settings", lambda: {"enabled": False, "max_rows": 6})
+    assert cli._trade_review(day, real.load(), data) is None and not review.LOG_PATH.exists()      # 關閉：什麼都不算、不寫快照
+    monkeypatch.setattr(review, "settings", lambda: {"enabled": True, "max_rows": 6})
+    rv = cli._trade_review(day, real.load(), data)
+    assert set(rv["accounts"]) == {"real"} and review.LOG_PATH.exists()                             # AI 判斷沒開：沒有 AI 那一段
+    monkeypatch.setattr(review, "build", lambda *a, **k: (_ for _ in ()).throw(RuntimeError("壞了")))
+    assert cli._trade_review(day, real.load(), data) is None                                       # 失敗不影響盤後報告其他部分
+
+
+def test_cli_trade_review_adds_the_ai_account_when_enabled(ai_on):
+    st = paper.load(ai_judge.LEDGER)
+    st["decisions"] = [{"id": "x"}]
+    paper.save(st, ai_judge.LEDGER)
+    assert set(cli._trade_review(pd.Timestamp(LAST_BAR), real.load(), {})["accounts"]) == {"real", "ai"}
+
+
+def test_cli_post_packet_carries_the_review_and_pre_packet_the_recent_reviews(ai_on, monkeypatch):
+    rv = {"date": LAST_BAR, "accounts": {"real": {"day_pnl": 300}}}
+    data = {"8046": bars(), "2368": bars(base=107)}
+    cli._trade_ai_post(POST, LAST_BAR, data, index_frame(), FUT, _listings(), RATES, review_fn=lambda: rv)
+    assert ai_judge.load_packet(f"{LAST_BAR}-post")["review"] == rv
+    _publish(_post_review_file())                                                                   # Claude 看完寫的檢討
+    _wire_network(monkeypatch)
+    pk = cli._ai_slot_packet("pre", NOW)                                                            # 隔天的決策包帶著昨天的檢討，判斷前先讀
+    assert pk["recent_reviews"] == [{"date": LAST_BAR, "text": "今天賠在追高", "lessons": ["不追跳空"]}]
+
+
+def _post_args():
+    return _trade_args(auto=False, post=True)
+
+
+def _wire_post(monkeypatch, tmp_path):
+    from market_intel import net, research
+    monkeypatch.setenv("TELEGRAM_TRADE_BOT_TOKEN", "x")
+    monkeypatch.setattr(research, "ROOT", tmp_path)
+    monkeypatch.setattr(net, "get_json", lambda *a, **k: [])                                       # 期交所保證金比例：不連網
+    _wire_network(monkeypatch)
+    monkeypatch.setattr(cli, "_market_stress_section", lambda *a, **k: "")
+    sent = []
+    monkeypatch.setattr(notify, "send", lambda text, channel="market": sent.append((channel, text)) or True)
+    rst = real.load()
+    rst["closed"].append({"code": "8046", "name": "南電", "contract": "QSF", "mult": 100, "qty": 0, "qty0": 1, "entry": 150.0, "stop": 146.0,
+                          "r0": 4.0, "entry_date": "2026-12-04", "exit_date": LAST_BAR, "exit": 158.0, "pnl": 780, "half_done": False,
+                          "days": 3, "realized": 780.0})
+    rst["equity"] += 780
+    real.save(rst)
+    return sent
+
+
+def test_cmd_trade_post_puts_the_review_before_the_sim_accounts_and_feeds_the_ai_packet(ai_on, monkeypatch, tmp_path):
+    sent = _wire_post(monkeypatch, tmp_path)
+    calls, real_build = [], review.build
+    monkeypatch.setattr(review, "build", lambda *a, **k: calls.append(1) or real_build(*a, **k))
+    cli.cmd_trade(_post_args())
+    assert calls == [1]                                                                             # 盤後報告與 AI 決策包共用同一份，只算一次
+    text = "\n".join(t for c, t in sent if c == "trade")
+    assert "📊 今日賺賠檢討 12/09" in text and "【實單】" in text and "✅ 平倉 小型南電（8046）QSF 1 口" in text and "損益 +780" in text
+    assert text.index("📊 今日賺賠檢討") < text.index("以下為模擬帳戶")                                 # 在實單持倉之後、模擬帳戶之前
+    assert "【AI 模擬帳（試行）】" not in text                                                       # AI 帳還沒有任何記錄：不列
+    pk = ai_judge.load_packet(f"{LAST_BAR}-post")
+    assert pk["review"]["accounts"]["real"]["closed_new"][0]["code"] == "8046"                      # 同一份資料給 Claude 寫文字檢討
+    assert list(json.loads(review.LOG_PATH.read_text(encoding="utf-8"))["real"]) == [LAST_BAR]      # 只算一次、快照只寫一次
+
+
+def test_cmd_trade_post_with_review_off_matches_the_old_report(monkeypatch, tmp_path):
+    sent = _wire_post(monkeypatch, tmp_path)
+    monkeypatch.setattr(review, "settings", lambda: {"enabled": False, "max_rows": 6})
+    cli.cmd_trade(_post_args())
+    text = "\n".join(t for c, t in sent if c == "trade")
+    assert "以下為模擬帳戶" in text and "今日賺賠檢討" not in text and not review.LOG_PATH.exists()
