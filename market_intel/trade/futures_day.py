@@ -24,6 +24,7 @@ log = logging.getLogger(__name__)
 STATE_PATH = Path(__file__).resolve().parents[2] / "state" / "futures_day.json"
 DEFAULTS = {
     "enabled": True,
+    "trade": True,                  # False＝只監看報價、不發新的進場訊號（急拉急殺快訊、報價存檔照常；已經有部位的照常停損、出場）。夜盤停做用 futures_night.trade: false
     "contract": "微台",              # 操作的契約名稱（只用在訊息文字）；報價一律用成交量最大的台指期近月（TXF）當訊號來源，微台與它同價同步
     "contract_multiplier": 10,      # 每點多少元：微台 10、小台 50、大台 200（用在損益與「當日虧損上限」的換算）
     "fee_per_side": 20,             # 手續費：每口、單邊（開倉一次、平倉一次各收一次）幾元。損益的「元」會扣掉它；只影響損益數字，不影響訊號（停損、虧損上限仍只看價差）。0＝不算
@@ -262,7 +263,8 @@ def step(st: dict, now: datetime, price: float, cfg: dict, closes: list[float] |
     if first:
         prev_high, prev_low = exch_high, exch_low    # 中途才啟動：交易所的今日高低就是參考點（沒有就等下一筆）
     rng = _range_pct(st)
-    if not st["qualified"] and not st["halted"] and rng >= cfg["active_range_pct"]:
+    trade = bool(cfg.get("trade", True))
+    if not st["qualified"] and not st["halted"] and rng >= cfg["active_range_pct"] and (trade or st["lots"]):
         st["qualified"] = True
         early = f"，{cfg['early_word']}" if not _after(now, cfg["early_until"], cfg["session_start"]) and rng >= cfg["early_trend_pct"] else ""
         _alert(st, "qualified", "盤面", now, price,
@@ -347,7 +349,7 @@ def step(st: dict, now: datetime, price: float, cfg: dict, closes: list[float] |
         return out
 
     # ---- 空手：突破今日高低點 → 試單（一天一個方向）
-    if (st["entries"] < cfg["max_entries"] and _after(now, cfg["entry_start"], base) and not _after(now, cfg["entry_until"], base)
+    if (trade and st["entries"] < cfg["max_entries"] and _after(now, cfg["entry_start"], base) and not _after(now, cfg["entry_until"], base)
             and prev_high is not None and rng >= cfg["min_open_range_pct"]
             and not _after(now, cfg["exit_times"][-1], base)):
         want = None

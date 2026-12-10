@@ -720,3 +720,27 @@ def test_night_cli_pushes_the_shock_alert_without_touching_the_plan_and_queues_i
     now2 = now + timedelta(seconds=20)
     st, sent = _night_cli(monkeypatch, tmp_path, now2, now2 - timedelta(seconds=5))
     assert sent and sent[0].startswith("🔁 補發") and "急拉" in sent[0] and st["outbox"] == []
+
+
+# ---------------------------------------------------------------- trade: false（夜盤停做）：只監看報價，不發新的進場訊號
+
+def test_trade_false_sends_no_entry_signals_but_keeps_tracking_the_range():
+    cfg = dict(CFG, trade=False)
+    sigs, st = fd.replay(TREND, cfg)
+    assert sigs == [] and st["entries"] == 0 and st["lots"] == 0 and st["ticks"] and st["day_high"] is not None
+    on, st_on = fd.replay(TREND, dict(CFG, trade=True))
+    assert on and st_on["entries"] >= 1                                       # 對照：開著就會進場
+
+
+def test_trade_false_still_manages_an_open_position():
+    cfg = dict(CFG)
+    st = fd.new_day("2026-10-30")
+    first = [(ts, p) for ts, p in TREND]
+    for ts, p in first:                                                       # 先照常進場，停在持倉中
+        fd.step(st, ts, p, cfg, [])
+        if st["lots"]:
+            break
+    assert st["lots"] >= 1
+    stop_px = st["avg"] * (1 - cfg["stop_pct"] / 100) - 50 if st["dir"] == "long" else st["avg"] * (1 + cfg["stop_pct"] / 100) + 50
+    sigs = fd.step(st, first[-1][0], stop_px, dict(cfg, trade=False), [])      # 這時才把 trade 關掉：持倉照常停損
+    assert [s["kind"] for s in sigs] == ["停損"] and st["lots"] == 0
