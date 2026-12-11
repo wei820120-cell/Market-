@@ -238,6 +238,32 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-供需事件：韓國DRAM出口1～9月重量只增5.6%、金額暴增389%（Podca.md",
    "added": "2026-12-11T10:11:25+08:00"
+  },
+  {
+   "topic": "安普新（6743）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：11 月營收 8.33 億元、年增 97.01%，與 2025 年 11 月基期 4.226 億元對得上",
+   "gain": [
+    {
+     "code": "6743",
+     "name": "安普新",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6526",
+     "name": "達發",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-安普新（6743）題材與產業.md",
+   "added": "2026-12-11T10:59:43+08:00"
   }
  ],
  "cursor": "2026-12-11T08:05+08:00",
