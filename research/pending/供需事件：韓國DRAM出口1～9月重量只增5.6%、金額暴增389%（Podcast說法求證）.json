@@ -1,0 +1,421 @@
+{
+  "topic": "供需事件：韓國DRAM出口1～9月重量只增5.6%、金額暴增389%（Podcast說法求證）",
+  "one_line": "『重量只增 5.6%、金額暴增 389%』這兩個數字中、英、韓文搜尋都沒找到出處，但方向與量級對得上：韓國海關資料經 wccftech 等轉述，DRAM 每公斤單價 4 月 $89,498（年增 +497.4%）、8 月 1～20 日 $92,183（年增 +401.0%，不含模組）、10 月 $79,901（約為去年同月 3.9 倍，口徑沒核對）；以 Podcast 的兩個數字推算每公斤單價約 +363%（推算），落在這些月度年增之間；TrendForce 6/11 也有『韓國晶片出口量下降、營收暴增』的標題。要分開：重量不是位元（製程微縮與容量提升使每公斤位元數上升）；每公斤單價同時含價格與產品組合，重量與金額拆不開，MCP（HBM 代理）4 月單價只有 DRAM 的約 88%，不支持『HBM 比重把單價拉高』是主因（推論）；年增率從 +497% 降到約 +290%～+390% 是基期效應與斜率收斂，不是價格下跌；『裸晶』可能對應不含模組的 DRAM（推論）；韓國出口不含美光、長鑫與台廠。對台股：沿用庫內，南亞科（10 月營收年增 487.73%、Q3 毛利率 85.7%）與華邦電（Q2 毛利率 66.2%、產能售罄）受惠，旺宏中性；說法若成立，支持『2026 年 DRAM 價格主導、位元供給放大有限』，但推不到 2027 年（庫內：供給成長約 24% 對需求約 22%）。全是標題與搜尋摘要，節目逐字稿與海關原始統計沒讀到。",
+  "status": "混合",
+  "horizon": "中期（3-12個月）",
+  "layers": [
+    {
+      "layer": "全球 DRAM 供給：三星、SK 海力士、美光與長鑫（庫內：2026Q1 市占 38%／29%／22%／約 8%）",
+      "description": "HBM 與伺服器 DRAM 排擠一般型 DRAM 的先進晶圓與封測產能，位元供給放大有限；2027 年供給成長約 24% 對需求約 22%（庫內）。韓國海關出口是三星與 SK 海力士的視角。",
+      "global_players": [
+        "三星",
+        "SK 海力士",
+        "美光",
+        "長鑫存儲"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "海關單價（每公斤）：價格與產品組合的合成指標",
+      "description": "4 月 DRAM $89,498/kg（年增 +497.4%）；8 月 1～20 日 $92,183/kg（年增 +401.0%，不含模組）；10 月 $79,901/kg（約為去年同月 3.9 倍）；以 Podcast 的兩個數字推算約 +363%（推算）；MCP（HBM 代理）4 月 $78,752/kg。",
+      "global_players": [
+        "韓國海關",
+        "三星",
+        "SK 海力士"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "台灣 DRAM 與記憶體廠：價格主導的受惠者（沿用庫內）",
+      "description": "南亞科 10 月營收年增 487.73%、Q3 毛利率 85.7%；華邦電 Q2 毛利率 66.2%、CMS 營收季增 78%、產能售罄；旺宏為 NOR 與 NAND（庫內）。",
+      "global_players": [
+        "南亞科",
+        "華邦電",
+        "旺宏"
+      ],
+      "tw_stocks": [
+        {
+          "code": "2408",
+          "name": "南亞科",
+          "role": "DRAM 製造；庫內：10 月營收年增 487.73%、Q3 毛利率 85.7%，與價格主導一致；本檔數字未證實（沿用《南亞科（2408）題材與產業》）",
+          "impact": "受惠"
+        },
+        {
+          "code": "2344",
+          "name": "華邦電",
+          "role": "利基型 DRAM 與 NOR、SLC NAND；庫內：Q2 毛利率 66.2%、產能售罄（沿用《華邦電（2344）題材與產業》）",
+          "impact": "受惠"
+        },
+        {
+          "code": "2337",
+          "name": "旺宏",
+          "role": "NOR 與 NAND，非 DRAM；不在本檔數字範圍（沿用《旺宏（2337）題材與產業》）",
+          "impact": "中性"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "韓國",
+    "DRAM",
+    "出口",
+    "海關",
+    "每公斤單價",
+    "價格主導",
+    "重量",
+    "裸晶",
+    "MCP",
+    "南亞科",
+    "華邦電",
+    "記憶體"
+  ],
+  "catalysts": [
+    "韓國海關 TRASS／K-stat 的 DRAM 逐月重量與金額（區分含不含模組）",
+    "Meritz 2026-09-21 報告與其他證券報告的原圖",
+    "TrendForce 12 月合約價與 1Q27 展望",
+    "南亞科、華邦電 11 月營收與毛利",
+    "節目逐字稿：數字的原始出處"
+  ],
+  "risks": [
+    "兩個核心數字沒有出處；節目逐字稿與海關原始統計沒讀到",
+    "每公斤單價含價格與產品組合，重量與金額拆不開",
+    "各月單價口徑不同（整月、1～20 日、含不含模組），『3.9 倍』口徑沒核對",
+    "年增率下滑是基期效應與斜率收斂，容易被誤讀為價格下跌",
+    "韓國出口不代表全球供給；2027 年供需推不到"
+  ],
+  "spec_tables": [
+    {
+      "title": "表一：Podcast 說法逐項核對（兩個核心數字都沒找到出處；方向與量級有佐證）",
+      "columns": [
+        "說法（Podcast 摘要）",
+        "核對",
+        "結果",
+        "來源"
+      ],
+      "rows": [
+        [
+          "韓國 2026 年前 9 個月 DRAM『裸晶』出口，重量只增加 5.6%",
+          "沒找到：中、英、韓文搜尋都沒有這個數字，也沒有海關（TRASS）或貿易協會的原始頁面；只有 Podcast 摘要。方向有佐證：TrendForce 6/11 標題稱韓國晶片出口『量下降、營收暴增』（5 月 DRAM +370%、NAND +207%，僅標題）。『裸晶』可能對應『不含模組的 DRAM』（TRASS 經 ChosunBiz 的口徑，推論）",
+          "未證實（方向有佐證）",
+          "Podcast 摘要、TrendForce、wccftech"
+        ],
+        [
+          "金額卻暴增 389%",
+          "沒找到同一口徑的 1～9 月數字。可比較的是每公斤單價：4 月 DRAM $89,498、年增 +497.4%（wccftech 引海關資料）；8 月 1～20 日 $92,183、年增 +401.0%（不含模組；TRASS 經 ChosunBiz，wccftech、KuCoin、Metal.com）；10 月 $79,901、約為去年同月的 3.9 倍（Maeil 引海關，搜尋摘要；『3.9 倍』可解讀為 +290% 或 +390%，口徑沒核對）。整體出口：1～9 月 8,145 億美元（+56.8%）、9 月晶片 603 億美元（+262.8%）",
+          "未證實（量級合理）",
+          "wccftech、KuCoin、Metal.com、搜尋摘要、Korea Times、CEO Score Daily、NewsBytes"
+        ],
+        [
+          "貨沒多出多少，錢主要是靠漲價賺來的",
+          "算術自洽：重量 +5.6%、金額 +389% 推得每公斤單價約 +363%（推算），落在上列月度年增（4 月 +497%、8 月 +401%、10 月 +290%～+390%）的範圍內。但每公斤單價同時包含價格與產品組合（DDR4／DDR5、容量、製程）；MCP（外界視為 HBM 代理，混有非 HBM 封裝）4 月單價 $78,752/kg 只有 DRAM 的約 88%（推算），不支持『HBM 比重把平均單價拉高』是主因（推論）",
+          "推論合理（價格與組合拆不開）",
+          "wccftech、本檔推算"
+        ],
+        [
+          "重量增幅＝實體出貨量",
+          "重量不是位元：製程微縮與容量提升使每公斤的位元數上升，所以重量 +5.6% 不等於位元出貨 +5.6%（背景知識，未查證）；它只能說明實體出貨量沒有明顯放大",
+          "口徑限制",
+          "本檔判斷"
+        ]
+      ],
+      "note": "兩個數字沒有出處，但每公斤單價的年增（+497%、+401%、約 +290%～+390%）與 +363% 的推算互相吻合，所以『價格主導』的結論有支持，數字本身要看海關原始資料。"
+    },
+    {
+      "title": "表二：海關單價與整體出口數字（搜尋摘要；『推算』是本檔算術）",
+      "columns": [
+        "項目",
+        "數字",
+        "核對與限制",
+        "來源"
+      ],
+      "rows": [
+        [
+          "4 月 DRAM 單價",
+          "$89,498/kg；年增 +497.4%；月增 +20.9%；MCP $78,752/kg（年增 +165.5%）",
+          "wccftech 5 月報導引海關資料（4 月）",
+          "wccftech"
+        ],
+        [
+          "8 月 1～20 日 DRAM 單價",
+          "$92,183/kg；年增 +401.0%（不含模組）",
+          "TRASS 經 ChosunBiz 轉述；部分月份",
+          "wccftech、KuCoin、Metal.com、TrendForce"
+        ],
+        [
+          "9 月 MCP 單價",
+          "$101,542/kg",
+          "外界視為 HBM 代理；混有非 HBM 封裝",
+          "搜尋摘要"
+        ],
+        [
+          "10 月 DRAM 單價",
+          "$79,901/kg；約為去年同月 3.9 倍",
+          "比 8 月 1～20 日低約 13.3%、比 4 月低約 10.7%（推算）；DDR4 現貨價下滑、DDR5 持平（搜尋摘要）",
+          "搜尋摘要、Money Today"
+        ],
+        [
+          "整體出口",
+          "1～9 月 8,145 億美元（+56.8%）；9 月晶片 603 億美元（+262.8%，占出口 49.9%）；9 月整體約 1,209 億美元；1～8 月晶片出口 +169.6%（搜尋摘要）",
+          "對 2025 年 1～9 月 5,197 億美元（Newsis）：8,145÷5,197−1 ≈ +56.7%（推算，對得上）；603÷49.9% ≈ 1,208 億美元（推算，對得上）",
+          "NewsBytes、Newsis、Korea Times、CEO Score Daily、Asia News Network"
+        ],
+        [
+          "本檔推算：每公斤單價",
+          "(1+389%)÷(1+5.6%)−1 ≈ +363%",
+          "若 Podcast 的兩個數字成立；落在 4 月 +497%、8 月 +401%、10 月 +290%～+390% 之間",
+          "本檔推算"
+        ]
+      ],
+      "note": "10 月單價比 4 月與 8 月低，年增率也從 +497% 降到約 +290%～+390%——價格仍遠高於去年，但斜率與基期效應已在改變，和庫內『市場交易二階變化』一致。"
+    },
+    {
+      "title": "表三：台股傳導與庫內對照（沿用庫內記憶體專檔；本檔的數字未證實，受惠標籤來自庫內的營收與毛利證據）",
+      "columns": [
+        "環節",
+        "傳導與核對",
+        "庫內對照",
+        "台股"
+      ],
+      "rows": [
+        [
+          "南亞科（2408）",
+          "庫內：10 月營收 464.76 億元（年增 487.73%）、Q3 毛利率 85.7%——營收與毛利的暴增和『價格主導』一致；若韓國重量只增 5.6%，說明全球 DRAM 位元供給放大有限（推論）",
+          "《南亞科（2408）題材與產業》《DRAM供需》",
+          "受惠（沿用另檔）"
+        ],
+        [
+          "華邦電（2344）",
+          "庫內：Q2 毛利率 66.2%、利基型 DRAM（CMS）營收季增 78%、年增逾 400%、產能售罄",
+          "《華邦電（2344）題材與產業》",
+          "受惠（沿用另檔）"
+        ],
+        [
+          "旺宏（2337）",
+          "NOR 與 NAND，非 DRAM；不在本檔數字範圍",
+          "《旺宏（2337）題材與產業》",
+          "中性"
+        ],
+        [
+          "價格斜率",
+          "庫內：3Q 合約價季增 13%～18%、4Q 預估 10%～15%（含 HBM 15%～20%）——價格仍漲但斜率收斂；年增率因基期墊高自然下降（見表二）",
+          "《記憶體供需》《DRAM供需》",
+          "市場交易二階變化（庫內）"
+        ],
+        [
+          "2027 年",
+          "庫內：供給成長約 24% 對需求約 22%、緩衝很薄；韓國 1～9 月重量只增 5.6% 說明 2026 年位元供給緊，但不能直接推到 2027 年",
+          "《DRAM供需》《HBM供需》",
+          "不適用"
+        ]
+      ],
+      "note": "這個說法如果成立，支持的是『2026 年 DRAM 是價格主導、供給放大有限』，台廠的受惠來自價格；對 2027 年的判斷要看供給成長與需求成長的差。"
+    },
+    {
+      "title": "表四：擴產與稼動檢核（DRAM 廠；多為庫內檔與標題，本輪沒有新增產能數字）",
+      "columns": [
+        "公司",
+        "瓶頸環節",
+        "現況稼動",
+        "擴產與資本支出",
+        "投產或放量時點",
+        "主要限制",
+        "證據等級"
+      ],
+      "rows": [
+        [
+          "三星、SK 海力士（韓國 DRAM 出口主力）",
+          "HBM 與伺服器 DRAM 排擠一般型 DRAM 的先進晶圓與封測產能",
+          "沒查到稼動率；庫內：一般型 DRAM 仍緊",
+          "各家擴產（庫內）；標題稱三星傳鎖定 70% 記憶體產能到 2031、HBM3E 現貨價為長約的 4.5 倍（TrendForce 9/1 標題）",
+          "庫內：2027～2028 年新產能陸續出現",
+          "HBM 排擠；長約鎖定",
+          "媒體報導（庫內檔與標題）"
+        ],
+        [
+          "美光",
+          "同上",
+          "沒查到稼動率；庫內：毛利率約 87%（媒體編譯）",
+          "FQ4 資本支出約 108 億美元（推算，見《供需事件：美光庫藏股解禁了！352 億美元額度成 AI 震》）",
+          "同上",
+          "同上",
+          "媒體報導"
+        ],
+        [
+          "長鑫（CXMT）",
+          "一般型 DRAM；出口管制",
+          "沒查到",
+          "沒查到",
+          "庫內：品牌廠搶單、訂單排到 2027 年底",
+          "落後約 2 代；DDR5 成本高於三巨頭 30% 以上（庫內）",
+          "媒體報導（庫內檔）"
+        ],
+        [
+          "南亞科、華邦電",
+          "自有晶圓；利基型",
+          "華邦電產能售罄（庫內）；南亞科沒查到稼動率",
+          "南亞科調高資本支出（庫內）",
+          "沒查到",
+          "與長鑫產品重疊、2027 年可能價格競爭",
+          "庫內檔"
+        ]
+      ],
+      "note": "逐列檢查：①稼動：滿載與售罄只見庫內與媒體；②擴產：新產能 2027～2028 才到；③單一客戶：長約鎖定集中在 AI 客戶；④設計產能不等於可出貨：HBM 受封裝與良率限制（庫內《HBM供需》）。"
+    }
+  ],
+  "evolution": [
+    {
+      "name": "2026-04：DRAM 單價 $89,498/kg",
+      "composition": "年增 +497.4%、月增 +20.9%；MCP $78,752/kg（年增 +165.5%）",
+      "spec": "wccftech 引海關資料",
+      "application": "價格主導的起點之一"
+    },
+    {
+      "name": "2026-05～06：量減收入增",
+      "composition": "TrendForce 6/11 標題：韓國晶片出口量下降、營收暴增（5 月 DRAM +370%、NAND +207%）",
+      "spec": "僅標題",
+      "application": "量價背離的先例"
+    },
+    {
+      "name": "2026-08：單價 $92,183/kg",
+      "composition": "8 月 1～20 日年增 +401.0%（不含模組）；TrendForce 8/26 標題：三年內單價漲 12.5 倍、勝過黃金",
+      "spec": "TRASS 經 ChosunBiz",
+      "application": "單價的高點附近"
+    },
+    {
+      "name": "2026-10：單價 $79,901/kg",
+      "composition": "約為去年同月 3.9 倍；DDR4 現貨下滑、DDR5 持平",
+      "spec": "搜尋摘要",
+      "application": "斜率收斂"
+    },
+    {
+      "name": "2026-12-11：Podcast 說法",
+      "composition": "1～9 月重量 +5.6%、金額 +389%",
+      "spec": "沒有出處",
+      "application": "核對海關原始數據"
+    }
+  ],
+  "concepts": [
+    {
+      "title": "產業鏈因果（垂直）",
+      "points": [
+        "AI 伺服器需求 → HBM 與伺服器 DRAM 搶先進晶圓與封測 → 一般型 DRAM 位元供給放大有限 → 價格大漲 → 韓國海關『重量不變、金額暴增』→ 台灣 DRAM 廠營收與毛利",
+        "瓶頸在上游晶圓與封測；重量只是結果的一個側面，位元供給的真實成長要看製程與容量",
+        "每公斤單價是價格與產品組合的合成指標，重量與金額拆不開"
+      ]
+    },
+    {
+      "title": "相關推進力（水平）",
+      "points": [
+        "價格與供給：《DRAM供需》《記憶體供需》；HBM：《HBM供需》",
+        "美光與同一天的美股：《供需事件：美光庫藏股解禁了！352 億美元額度成 AI 震》《供需事件：美股》",
+        "台灣記憶體廠：《南亞科（2408）題材與產業》《華邦電（2344）題材與產業》《旺宏（2337）題材與產業》"
+      ]
+    },
+    {
+      "title": "慣性、痛點與限制（思辯）",
+      "points": [
+        "供需缺口怎麼來的：位元供給被 HBM 排擠與晶圓、封測限制，需求使價格大漲，所以金額暴增、重量幾乎不變",
+        "慣性：把重量當位元、把金額全算漲價、把年增率下降當價格下跌、把沒出處的數字當已查證、把韓國出口當全球供給",
+        "痛點與解法：看海關 TRASS／K-stat 原始數據；看 Meritz 報告原圖；看 TrendForce 12 月合約價；看 2027 年供需成長差",
+        "限制：全是標題與搜尋摘要；節目逐字稿與海關原始統計沒讀到"
+      ]
+    },
+    {
+      "title": "誰受惠、誰受傷",
+      "points": [
+        "受惠（沿用另檔）：南亞科（2408）、華邦電（2344）；中性：旺宏（2337）；受傷：沒有證據",
+        "條件式反轉：海關原始數據顯示重量成長遠高於 5.6% → 位元供給放大有限的說法減弱；每公斤單價年增降到接近 0 → 價格動能轉弱；2027 年供給成長超過需求成長 → 價格轉弱"
+      ]
+    },
+    {
+      "title": "怎麼驗證",
+      "points": [
+        "韓國海關 TRASS／K-stat 的 DRAM 逐月重量與金額（區分含不含模組）",
+        "Meritz 報告原圖；TrendForce 12 月合約價與 1Q27 展望",
+        "南亞科、華邦電 11 月營收與毛利；節目逐字稿"
+      ]
+    }
+  ],
+  "conclusion": [
+    "可確認：韓國海關資料經 wccftech 等轉述，DRAM 每公斤單價 4 月年增 +497.4%、8 月 1～20 日年增 +401.0%、10 月約為去年同月 3.9 倍；1～9 月韓國出口 8,145 億美元（+56.8%）、9 月晶片出口 603 億美元（+262.8%）；TrendForce 6/11 標題有『量下降、營收暴增』的先例。",
+    "要分開：『重量 +5.6%、金額 +389%』沒有出處；推算的每公斤單價約 +363% 與月度年增吻合，『價格主導』的方向有支持；但重量不是位元、每公斤單價含產品組合、年增率下降是基期效應；MCP 單價低於 DRAM，不支持 HBM 比重是主因（推論）。",
+    "台股：沿用庫內，南亞科、華邦電受惠（營收與毛利證據），旺宏中性；說法若成立支持 2026 年價格主導、位元供給放大有限，推不到 2027 年。要補：海關 TRASS／K-stat 原始數據、Meritz 報告原圖、TrendForce 12 月合約價、11 月營收。"
+  ],
+  "sources": [
+    {
+      "title": "Threads：@ai.podcast.summarist 2026-12-11 09:34（台北；AI 摘要轉述『游庭皓的財經皓角』12/11 早晨節目；本檔核對的說法，未證實）",
+      "url": "https://www.threads.com/@ai.podcast.summarist/post/DgyjzxkkscE"
+    },
+    {
+      "title": "wccftech（2026-05；韓國 4 月海關資料）：koreas dram nand export massive prices bump versus last month ssd memory up 63 percent（僅標題與搜尋摘要；DRAM $89,498/kg、年增 +497.4%、月增 +20.9%；MCP $78,752/kg、年增 +165.5%）",
+      "url": "https://wccftech.com/koreas-dram-nand-export-massive-prices-bump-versus-last-month-ssd-memory-up-63-percent/"
+    },
+    {
+      "title": "wccftech（2026-08；韓國 8 月 1～20 日）：dram prices explode 401 as one kilogram of korean memory now costs as much as 620 grams of 24k gold（僅標題與搜尋摘要；$92,183/kg、年增 +401.0%）",
+      "url": "https://wccftech.com/dram-prices-explode-401-as-one-kilogram-of-korean-memory-now-costs-as-much-as-620-grams-of-24k-gold/"
+    },
+    {
+      "title": "KuCoin：South Korea DRAM export prices surged 401% year-over-year in August（僅標題與搜尋摘要）",
+      "url": "https://www.kucoin.com/news/flash/south-korea-dram-export-prices-surge-401-yoy-in-august"
+    },
+    {
+      "title": "Metal.com：[South Korea DRAM August Export Price Surges 401% YoY]（僅標題與搜尋摘要）",
+      "url": "https://news.metal.com/newscontent/104079120-south-korea-dram-august-export-price-surges-401-yoy"
+    },
+    {
+      "title": "TrendForce（2026-06-11）：South Korea chip export volume falls yet revenue surges — May DRAM +370%, NAND +207%（僅網址 slug；搜尋結果標題顯示為站名）",
+      "url": "https://www.trendforce.com/news/2026/06/11/news-south-korea-chip-export-volume-falls-yet-revenue-surges-may-dram-370-nand-207/"
+    },
+    {
+      "title": "TrendForce（2026-08-26）：South Korea's DRAM prices reportedly soar 12.5-fold in 3 years, outpacing gold（僅網址 slug；搜尋結果標題顯示為站名）",
+      "url": "https://www.trendforce.com/news/2026/08/26/news-south-koreas-dram-prices-reportedly-soar-12-5-fold-in-3-years-outpacing-gold/"
+    },
+    {
+      "title": "TrendForce（2026-09-01）：HBM3E spot prices said to be 4.5x LTA levels, with Samsung reportedly locking 70% of memory capacity through 2031（僅網址 slug；搜尋結果標題顯示為站名）",
+      "url": "https://www.trendforce.com/news/2026/09/01/news-hbm3e-spot-prices-said-to-be-4-5x-lta-levels-with-samsung-reportedly-locking-70-of-memory-capacity-through-2031/"
+    },
+    {
+      "title": "XenoSpectrum：korea dram export price surge 2026（僅標題與搜尋摘要）",
+      "url": "https://xenospectrum.com/en/korea-dram-export-price-surge-2026/"
+    },
+    {
+      "title": "Digital Citizen：Korean export data shows DRAM and NAND prices are rising fast（僅標題與搜尋摘要）",
+      "url": "https://www.digitalcitizen.life/korean-export-data-shows-dram-and-nand-prices-are-rising-fast/"
+    },
+    {
+      "title": "Money Today（mt.co.kr，2026-11-28）：標題沒顯示；搜尋摘要稱 10 月 DRAM 出口單價 $79,901/kg、約為去年同月 3.9 倍（引海關資料、Maeil Business；與此頁的對應不確定）",
+      "url": "https://www.mt.co.kr/en/industry/2026/11/28/2026112716110753675"
+    },
+    {
+      "title": "The Korea Times（2026-10-01）：Korea's Sept exports hit record $120.9 bil. on robust chip sales（僅網址 slug；搜尋結果標題顯示為站名）",
+      "url": "https://www.koreatimes.co.kr/economy/20261001/koreas-sept-exports-hit-record-1209-bil-on-robust-chip-sales"
+    },
+    {
+      "title": "Al Jazeera（2026-10）：South Korea’s exports hit record high on AI boom（僅標題與搜尋摘要）",
+      "url": "https://www.aljazeera.com/economy/2026/10/2/south-koreas-exports-hit-record-high-on-ai-boom"
+    },
+    {
+      "title": "CEO Score Daily（2026-10-01）：반도체 수출, 1년 새 262.8% 오른 603억달러（僅標題與搜尋摘要）",
+      "url": "https://www.ceoscoredaily.com/page/view/2026100110203355439"
+    },
+    {
+      "title": "NewsBytes：South Korea exports reach record $814.5 billion in 9 months（僅標題與搜尋摘要）",
+      "url": "https://www.newsbytesapp.com/news/business/south-korea-exports-reach-record-8145-billion-in-9-months/tldr"
+    },
+    {
+      "title": "Newsis（2025-10-20；2025 年 1～9 月出口 5,197 億美元）：1~9월 수출 2.2% 증가 5197억불（僅標題與搜尋摘要）",
+      "url": "https://mobile.newsis.com/view/NISX20251020_0003368484"
+    },
+    {
+      "title": "Asia News Network：How semiconductors powered South Korea’s US$1tr export milestone（僅標題與搜尋摘要）",
+      "url": "https://asianews.network/?p=316230"
+    },
+    {
+      "title": "메리츠증권 리서치센터（2026-09-21）PDF：標題沒顯示；搜尋摘要稱含以 TRASS 為出處的 DRAM 出口金額與重量單價圖表，本輪沒讀到數字",
+      "url": "https://home.imeritz.com/include/resource/research/WorkFlow/20260921101305090K_02.pdf"
+    }
+  ],
+  "evidence": "數據報告",
+  "report": "# 供需事件：韓國 DRAM 出口 1～9 月『重量只增 5.6%、金額暴增 389%』｜兩個數字沒找到出處，但每公斤單價年增（+497%、+401%、約 +290%～+390%）與推算的 +363% 吻合，『價格主導』的方向有支持（2026-12-11）\n\n> 資料說明：寫於 **2026-12-11 上午（台北時間，09:52 輪）**，來自待檢視清單 Threads（@ai.podcast.summarist，12/11 09:34，AI 摘要轉述 Podcast『游庭皓的財經皓角』12/11 早晨節目；同一則摘要的標題『輝達跌回原形』不在本檔範圍，輝達議題庫內已有多檔）。**全是標題與搜尋摘要：節目逐字稿與韓國海關原始統計沒取得；文中引用的 wccftech、TrendForce 等數字都是報導轉述。**標明『推算』或『推論』的是本檔的算術與判斷。不是投資建議。\n\n## 0. 一句話\n**一句話**：**『重量 +5.6%、金額 +389%』這兩個數字三種語言都搜不到出處，但方向和量級對得上。**韓國海關資料經 wccftech 等轉述：DRAM 每公斤單價 4 月 $89,498（年增 +497.4%）、8 月 1～20 日 $92,183（年增 +401.0%，不含模組）、10 月 $79,901（約為去年同月的 3.9 倍）；以 Podcast 的兩個數字推算，每公斤單價約 +363%（推算），落在這些月度年增之間，TrendForce 6/11 也有『韓國晶片出口量下降、營收暴增』的標題。**要分開**：①『重量』不是位元，製程微縮與容量提升讓每公斤的位元數上升；②每公斤單價同時含價格與產品組合，重量與金額拆不開，MCP（HBM 代理）單價反而比 DRAM 低約 12%（4 月，推算），不支持『HBM 比重把單價拉高』是主因；③年增率已從 +497% 降到約 +290%～+390%，是基期效應與斜率收斂，不是價格下跌；④『裸晶』可能對應『不含模組的 DRAM』（推論）。**對台股**：沿用庫內：南亞科、華邦電受惠（營收與毛利證據），旺宏中性；這個說法若成立，支持『2026 年 DRAM 價格主導、位元供給放大有限』，但推不到 2027 年。**狀態：混合（方向有佐證，兩個核心數字未證實）。**\n\n## 1. 觸發與核對\n- **觸發**：待檢視清單 Threads（@ai.podcast.summarist，12/11 09:34 台北，score 3）：『韓國 2026 年前 9 個月的 DRAM 裸晶出口，重量只增加 5.6%，金額卻暴增 389%，貨沒多出多少，錢主要是靠漲價賺來的』（AI 摘要轉述，未證實）。\n- **庫內現況**：《DRAM供需》《記憶體供需》《HBM供需》（價格與供給）、《南亞科（2408）題材與產業》《華邦電（2344）題材與產業》《旺宏（2337）題材與產業》（台灣記憶體廠）、《供需事件：美光庫藏股解禁了！352 億美元額度成 AI 震》《供需事件：美股》（美光與 12/9 的美股）。\n- **核對方向**：①兩個核心數字有沒有出處；②可比較的海關單價數據；③『價格主導』的推論是否站得住；④對台股的傳導。**本輪結論**：證據等級是數據報告（海關統計經媒體轉述）；兩個核心數字沒有出處。\n\n## 2. Podcast 說法逐項核對\n**表一：Podcast 說法逐項核對（兩個核心數字都沒找到出處；方向與量級有佐證）**\n\n| 說法（Podcast 摘要） | 核對 | 結果 | 來源 |\n|---|---|---|---|\n| 韓國 2026 年前 9 個月 DRAM『裸晶』出口，重量只增加 5.6% | 沒找到：中、英、韓文搜尋都沒有這個數字，也沒有海關（TRASS）或貿易協會的原始頁面；只有 Podcast 摘要。方向有佐證：TrendForce 6/11 標題稱韓國晶片出口『量下降、營收暴增』（5 月 DRAM +370%、NAND +207%，僅標題）。『裸晶』可能對應『不含模組的 DRAM』（TRASS 經 ChosunBiz 的口徑，推論） | 未證實（方向有佐證） | Podcast 摘要、TrendForce、wccftech |\n| 金額卻暴增 389% | 沒找到同一口徑的 1～9 月數字。可比較的是每公斤單價：4 月 DRAM $89,498、年增 +497.4%（wccftech 引海關資料）；8 月 1～20 日 $92,183、年增 +401.0%（不含模組；TRASS 經 ChosunBiz，wccftech、KuCoin、Metal.com）；10 月 $79,901、約為去年同月的 3.9 倍（Maeil 引海關，搜尋摘要；『3.9 倍』可解讀為 +290% 或 +390%，口徑沒核對）。整體出口：1～9 月 8,145 億美元（+56.8%）、9 月晶片 603 億美元（+262.8%） | 未證實（量級合理） | wccftech、KuCoin、Metal.com、搜尋摘要、Korea Times、CEO Score Daily、NewsBytes |\n| 貨沒多出多少，錢主要是靠漲價賺來的 | 算術自洽：重量 +5.6%、金額 +389% 推得每公斤單價約 +363%（推算），落在上列月度年增（4 月 +497%、8 月 +401%、10 月 +290%～+390%）的範圍內。但每公斤單價同時包含價格與產品組合（DDR4／DDR5、容量、製程）；MCP（外界視為 HBM 代理，混有非 HBM 封裝）4 月單價 $78,752/kg 只有 DRAM 的約 88%（推算），不支持『HBM 比重把平均單價拉高』是主因（推論） | 推論合理（價格與組合拆不開） | wccftech、本檔推算 |\n| 重量增幅＝實體出貨量 | 重量不是位元：製程微縮與容量提升使每公斤的位元數上升，所以重量 +5.6% 不等於位元出貨 +5.6%（背景知識，未查證）；它只能說明實體出貨量沒有明顯放大 | 口徑限制 | 本檔判斷 |\n\n> 註：兩個數字沒有出處，但每公斤單價的年增（+497%、+401%、約 +290%～+390%）與 +363% 的推算互相吻合，所以『價格主導』的結論有支持，數字本身要看海關原始資料。\n\n## 3. 海關單價與整體出口數字\n**表二：海關單價與整體出口數字（搜尋摘要；『推算』是本檔算術）**\n\n| 項目 | 數字 | 核對與限制 | 來源 |\n|---|---|---|---|\n| 4 月 DRAM 單價 | $89,498/kg；年增 +497.4%；月增 +20.9%；MCP $78,752/kg（年增 +165.5%） | wccftech 5 月報導引海關資料（4 月） | wccftech |\n| 8 月 1～20 日 DRAM 單價 | $92,183/kg；年增 +401.0%（不含模組） | TRASS 經 ChosunBiz 轉述；部分月份 | wccftech、KuCoin、Metal.com、TrendForce |\n| 9 月 MCP 單價 | $101,542/kg | 外界視為 HBM 代理；混有非 HBM 封裝 | 搜尋摘要 |\n| 10 月 DRAM 單價 | $79,901/kg；約為去年同月 3.9 倍 | 比 8 月 1～20 日低約 13.3%、比 4 月低約 10.7%（推算）；DDR4 現貨價下滑、DDR5 持平（搜尋摘要） | 搜尋摘要、Money Today |\n| 整體出口 | 1～9 月 8,145 億美元（+56.8%）；9 月晶片 603 億美元（+262.8%，占出口 49.9%）；9 月整體約 1,209 億美元；1～8 月晶片出口 +169.6%（搜尋摘要） | 對 2025 年 1～9 月 5,197 億美元（Newsis）：8,145÷5,197−1 ≈ +56.7%（推算，對得上）；603÷49.9% ≈ 1,208 億美元（推算，對得上） | NewsBytes、Newsis、Korea Times、CEO Score Daily、Asia News Network |\n| 本檔推算：每公斤單價 | (1+389%)÷(1+5.6%)−1 ≈ +363% | 若 Podcast 的兩個數字成立；落在 4 月 +497%、8 月 +401%、10 月 +290%～+390% 之間 | 本檔推算 |\n\n> 註：10 月單價比 4 月與 8 月低，年增率也從 +497% 降到約 +290%～+390%——價格仍遠高於去年，但斜率與基期效應已在改變，和庫內『市場交易二階變化』一致。\n\n## 4. 台股傳導與庫內對照\n**表三：台股傳導與庫內對照（沿用庫內記憶體專檔；本檔的數字未證實，受惠標籤來自庫內的營收與毛利證據）**\n\n| 環節 | 傳導與核對 | 庫內對照 | 台股 |\n|---|---|---|---|\n| 南亞科（2408） | 庫內：10 月營收 464.76 億元（年增 487.73%）、Q3 毛利率 85.7%——營收與毛利的暴增和『價格主導』一致；若韓國重量只增 5.6%，說明全球 DRAM 位元供給放大有限（推論） | 《南亞科（2408）題材與產業》《DRAM供需》 | 受惠（沿用另檔） |\n| 華邦電（2344） | 庫內：Q2 毛利率 66.2%、利基型 DRAM（CMS）營收季增 78%、年增逾 400%、產能售罄 | 《華邦電（2344）題材與產業》 | 受惠（沿用另檔） |\n| 旺宏（2337） | NOR 與 NAND，非 DRAM；不在本檔數字範圍 | 《旺宏（2337）題材與產業》 | 中性 |\n| 價格斜率 | 庫內：3Q 合約價季增 13%～18%、4Q 預估 10%～15%（含 HBM 15%～20%）——價格仍漲但斜率收斂；年增率因基期墊高自然下降（見表二） | 《記憶體供需》《DRAM供需》 | 市場交易二階變化（庫內） |\n| 2027 年 | 庫內：供給成長約 24% 對需求約 22%、緩衝很薄；韓國 1～9 月重量只增 5.6% 說明 2026 年位元供給緊，但不能直接推到 2027 年 | 《DRAM供需》《HBM供需》 | 不適用 |\n\n> 註：這個說法如果成立，支持的是『2026 年 DRAM 是價格主導、供給放大有限』，台廠的受惠來自價格；對 2027 年的判斷要看供給成長與需求成長的差。\n\n## 5. 產業鏈因果（垂直）\n\n**傳導路徑**：AI 伺服器需求 → HBM 與伺服器 DRAM 搶先進晶圓與封測產能 → 一般型 DRAM 位元供給放大有限 → 合約價與現貨價上漲 → **韓國海關的 DRAM 出口『重量不變、金額暴增』**（三星與 SK 海力士占韓國出口主力）→ 台灣 DRAM 廠（南亞科、華邦電）的營收與毛利。**瓶頸在上游晶圓與封測**：重量只是結果的一個側面——它顯示實體出貨沒放大，但位元供給的真實成長要看製程與容量。\n\n## 6. 相關推進力（水平）\n- **價格與供給**：《DRAM供需》《記憶體供需》——4Q 合約價季增 10%～15%、斜率收斂；2027 年供給成長約 24% 對需求約 22%。\n- **HBM**：《HBM供需》——HBM 排擠一般型 DRAM；HBM3E 現貨價傳為長約的 4.5 倍（TrendForce 9/1 標題）。\n- **美光**：《供需事件：美光庫藏股解禁了！352 億美元額度成 AI 震》——CHIPS 買回限制到期、FQ4 自由現金流與資本支出的推算。\n- **台灣記憶體廠**：《南亞科（2408）題材與產業》《華邦電（2344）題材與產業》《旺宏（2337）題材與產業》。\n\n## 7. 慣性、痛點與限制（思辯）\n\n**供需缺口怎麼來的**：位元供給被 HBM 排擠與晶圓、封測產能限制住，成長有限；需求（AI 伺服器）使價格大漲，所以出口金額暴增、重量幾乎不變。韓國的重量與金額對照，是把『價格主導』結構看得最清楚的角度之一。\n\n**慣性**：\n1. **把『重量 +5.6%』當成『位元供給 +5.6%』**：重量不是位元。\n2. **把『金額暴增』全算成漲價**：每公斤單價同時含價格與產品組合。\n3. **把年增率下降當成價格下跌**：基期效應與斜率收斂（+497% → +401% → 約 +290%～+390%）。\n4. **把 Podcast 的兩個數字當成已查證**：沒有出處。\n5. **把韓國出口當成全球供給**：不含美光、長鑫與台廠。\n\n**痛點與最快的解法**（標時點與卡點）：\n- **看韓國海關（TRASS）或貿易協會的 DRAM 逐月重量與金額**：卡點是原始頁面沒讀到；解法是 TRASS／K-stat 的 DRAM 類別（注意是否含模組）。\n- **看 Meritz 9/21 報告的原圖**：卡點是 PDF 數字沒讀到；解法是報告原文。\n- **看 12 月 TrendForce 合約價與 1Q27 展望**：時點是 12 月底；解法是 TrendForce 公告。\n- **看 2027 年供給與需求成長的差**：庫內只有單一來源估算，屬推論。\n\n**限制**：全是標題與搜尋摘要；節目逐字稿與海關原始統計沒讀到；『3.9 倍』的口徑沒核對；wccftech 等是二手轉述。\n\n**擴產與稼動檢核**：見第 8 節表四。\n\n**敘事陷阱自查**：\n1. **重量≠位元**。\n2. **單價≠純漲價**（含產品組合）。\n3. **年增率下降≠價格下跌**。\n4. **兩個數字≠已查證**。\n5. **韓國出口≠全球供給**。\n\n## 8. 擴產與稼動檢核\n**表四：擴產與稼動檢核（DRAM 廠；多為庫內檔與標題，本輪沒有新增產能數字）**\n\n| 公司 | 瓶頸環節 | 現況稼動 | 擴產與資本支出 | 投產或放量時點 | 主要限制 | 證據等級 |\n|---|---|---|---|---|---|---|\n| 三星、SK 海力士（韓國 DRAM 出口主力） | HBM 與伺服器 DRAM 排擠一般型 DRAM 的先進晶圓與封測產能 | 沒查到稼動率；庫內：一般型 DRAM 仍緊 | 各家擴產（庫內）；標題稱三星傳鎖定 70% 記憶體產能到 2031、HBM3E 現貨價為長約的 4.5 倍（TrendForce 9/1 標題） | 庫內：2027～2028 年新產能陸續出現 | HBM 排擠；長約鎖定 | 媒體報導（庫內檔與標題） |\n| 美光 | 同上 | 沒查到稼動率；庫內：毛利率約 87%（媒體編譯） | FQ4 資本支出約 108 億美元（推算，見《供需事件：美光庫藏股解禁了！352 億美元額度成 AI 震》） | 同上 | 同上 | 媒體報導 |\n| 長鑫（CXMT） | 一般型 DRAM；出口管制 | 沒查到 | 沒查到 | 庫內：品牌廠搶單、訂單排到 2027 年底 | 落後約 2 代；DDR5 成本高於三巨頭 30% 以上（庫內） | 媒體報導（庫內檔） |\n| 南亞科、華邦電 | 自有晶圓；利基型 | 華邦電產能售罄（庫內）；南亞科沒查到稼動率 | 南亞科調高資本支出（庫內） | 沒查到 | 與長鑫產品重疊、2027 年可能價格競爭 | 庫內檔 |\n\n> 註：逐列檢查：①稼動：滿載與售罄只見庫內與媒體；②擴產：新產能 2027～2028 才到；③單一客戶：長約鎖定集中在 AI 客戶；④設計產能不等於可出貨：HBM 受封裝與良率限制（庫內《HBM供需》）。\n\n## 9. 誰受惠、誰受傷\n- **受惠（沿用另檔）**：**南亞科（2408）**——庫內：10 月營收年增 487.73%、Q3 毛利率 85.7%，與價格主導一致；**華邦電（2344）**——庫內：利基型 DRAM 與 NOR，Q2 毛利率 66.2%、產能售罄。本檔的兩個數字未證實，受惠的證據來自庫內的營收與毛利。\n- **中性**：**旺宏（2337）**——NOR 與 NAND，非 DRAM。\n- **受傷**：沒有證據；記憶體成本敏感的下游（模組廠、PC 與手機品牌）承受高價是庫內既有說法，本檔沒有新增。\n- **條件式反轉**：①海關原始數據顯示重量成長遠高於 5.6% → 『位元供給放大有限』的說法減弱；②每公斤單價年增繼續下滑到接近 0 → 價格動能轉弱；③2027 年供給成長（約 24%）超過需求成長（約 22%）→ 價格轉弱。\n\n## 10. 怎麼驗證\n1. **韓國海關 TRASS／K-stat 的 DRAM 逐月重量與金額**（區分含不含模組）。\n2. **Meritz 2026-09-21 報告與其他證券報告的原圖**。\n3. **TrendForce 12 月合約價與 1Q27 展望**。\n4. **南亞科、華邦電 11 月營收與毛利**（庫內：南亞科 10 月年增 487.73%）。\n5. **節目逐字稿**：數字的原始出處。\n\n## 11. 舉一反三：和研究庫相鄰題材對照\n- **《DRAM供需》《記憶體供需》**：價格與供給的主檔。\n- **《HBM供需》**：HBM 排擠與長約。\n- **《供需事件：美光庫藏股解禁了！352 億美元額度成 AI 震》《供需事件：美股》**：美光與同一天的美股。\n\n## 12. 傳聞與未證實\n- **『重量只增加 5.6%、金額暴增 389%』**：沒找到出處。\n- **『10 月單價約為去年同月 3.9 倍』**：搜尋摘要，口徑沒核對（+290% 或 +390%）。\n- **『裸晶』的定義**：可能是不含模組的 DRAM，推論。\n- **『錢主要是靠漲價賺來的』**：推論合理，但價格與組合拆不開。\n\n## 13. 風險與矛盾\n- 節目逐字稿與海關原始統計沒讀到；全是標題與搜尋摘要。\n- **口徑不同**：4 月單價是整月、8 月是 1～20 日、10 月的 3.9 倍口徑不明；DRAM 與 MCP 的分類各報導不同；『含不含模組』沒有統一。\n- **與既有研究**：《DRAM供需》的價格與供給判斷沒有被本檔推翻；本檔只補一個海關角度的旁證。\n\n## 資料來源\n- [Threads：@ai.podcast.summarist 2026-12-11 09:34（台北；AI 摘要轉述『游庭皓的財經皓角』12/11 早晨節目；本檔核對的說法，未證實）](https://www.threads.com/@ai.podcast.summarist/post/DgyjzxkkscE)\n- [wccftech（2026-05；韓國 4 月海關資料）：koreas dram nand export massive prices bump versus last month ssd memory up 63 percent（僅標題與搜尋摘要；DRAM $89,498/kg、年增 +497.4%、月增 +20.9%；MCP $78,752/kg、年增 +165.5%）](https://wccftech.com/koreas-dram-nand-export-massive-prices-bump-versus-last-month-ssd-memory-up-63-percent/)\n- [wccftech（2026-08；韓國 8 月 1～20 日）：dram prices explode 401 as one kilogram of korean memory now costs as much as 620 grams of 24k gold（僅標題與搜尋摘要；$92,183/kg、年增 +401.0%）](https://wccftech.com/dram-prices-explode-401-as-one-kilogram-of-korean-memory-now-costs-as-much-as-620-grams-of-24k-gold/)\n- [KuCoin：South Korea DRAM export prices surged 401% year-over-year in August（僅標題與搜尋摘要）](https://www.kucoin.com/news/flash/south-korea-dram-export-prices-surge-401-yoy-in-august)\n- [Metal.com：[South Korea DRAM August Export Price Surges 401% YoY]（僅標題與搜尋摘要）](https://news.metal.com/newscontent/104079120-south-korea-dram-august-export-price-surges-401-yoy)\n- [TrendForce（2026-06-11）：South Korea chip export volume falls yet revenue surges — May DRAM +370%, NAND +207%（僅網址 slug；搜尋結果標題顯示為站名）](https://www.trendforce.com/news/2026/06/11/news-south-korea-chip-export-volume-falls-yet-revenue-surges-may-dram-370-nand-207/)\n- [TrendForce（2026-08-26）：South Korea's DRAM prices reportedly soar 12.5-fold in 3 years, outpacing gold（僅網址 slug；搜尋結果標題顯示為站名）](https://www.trendforce.com/news/2026/08/26/news-south-koreas-dram-prices-reportedly-soar-12-5-fold-in-3-years-outpacing-gold/)\n- [TrendForce（2026-09-01）：HBM3E spot prices said to be 4.5x LTA levels, with Samsung reportedly locking 70% of memory capacity through 2031（僅網址 slug；搜尋結果標題顯示為站名）](https://www.trendforce.com/news/2026/09/01/news-hbm3e-spot-prices-said-to-be-4-5x-lta-levels-with-samsung-reportedly-locking-70-of-memory-capacity-through-2031/)\n- [XenoSpectrum：korea dram export price surge 2026（僅標題與搜尋摘要）](https://xenospectrum.com/en/korea-dram-export-price-surge-2026/)\n- [Digital Citizen：Korean export data shows DRAM and NAND prices are rising fast（僅標題與搜尋摘要）](https://www.digitalcitizen.life/korean-export-data-shows-dram-and-nand-prices-are-rising-fast/)\n- [Money Today（mt.co.kr，2026-11-28）：標題沒顯示；搜尋摘要稱 10 月 DRAM 出口單價 $79,901/kg、約為去年同月 3.9 倍（引海關資料、Maeil Business；與此頁的對應不確定）](https://www.mt.co.kr/en/industry/2026/11/28/2026112716110753675)\n- [The Korea Times（2026-10-01）：Korea's Sept exports hit record $120.9 bil. on robust chip sales（僅網址 slug；搜尋結果標題顯示為站名）](https://www.koreatimes.co.kr/economy/20261001/koreas-sept-exports-hit-record-1209-bil-on-robust-chip-sales)\n- [Al Jazeera（2026-10）：South Korea’s exports hit record high on AI boom（僅標題與搜尋摘要）](https://www.aljazeera.com/economy/2026/10/2/south-koreas-exports-hit-record-high-on-ai-boom)\n- [CEO Score Daily（2026-10-01）：반도체 수출, 1년 새 262.8% 오른 603억달러（僅標題與搜尋摘要）](https://www.ceoscoredaily.com/page/view/2026100110203355439)\n- [NewsBytes：South Korea exports reach record $814.5 billion in 9 months（僅標題與搜尋摘要）](https://www.newsbytesapp.com/news/business/south-korea-exports-reach-record-8145-billion-in-9-months/tldr)\n- [Newsis（2025-10-20；2025 年 1～9 月出口 5,197 億美元）：1~9월 수출 2.2% 증가 5197억불（僅標題與搜尋摘要）](https://mobile.newsis.com/view/NISX20251020_0003368484)\n- [Asia News Network：How semiconductors powered South Korea’s US$1tr export milestone（僅標題與搜尋摘要）](https://asianews.network/?p=316230)\n- [메리츠증권 리서치센터（2026-09-21）PDF：標題沒顯示；搜尋摘要稱含以 TRASS 為出處的 DRAM 出口金額與重量單價圖表，本輪沒讀到數字](https://home.imeritz.com/include/resource/research/WorkFlow/20260921101305090K_02.pdf)\n",
+  "trigger": "2026-12-11 09:41（台北）待檢視清單 Threads：@ai.podcast.summarist（https://www.threads.com/@ai.podcast.summarist/post/DgyjzxkkscE；AI 摘要轉述 Podcast『游庭皓的財經皓角』5 分鐘｜2026/12/11(五)『輝達跌回原形 老黃救不了股價?AI殺估值 下一步殺獲利?【早晨財經速解讀】』）：『韓國2026年前9個月的DRAM裸晶出口，重量只增加5.6%，金額卻暴增389%，貨沒多出多少，錢主要是靠漲價賺來的』（節目的說法經 AI 摘要轉述，未證實；數字的原始出處與節目時間點沒取得）"
+}
