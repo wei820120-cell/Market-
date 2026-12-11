@@ -1,0 +1,507 @@
+{
+  "topic": "供需事件：把賺錢擺在國安前面",
+  "one_line": "『把賺錢擺在國安前面』是民主黨眾議員 Josh Gottheimer（情報委員會成員）12/11 在 CNBC 的說法：黃仁勳『專注於一件事：現金優先於國家（cash over country）』，閉門證詞令人不滿意、美國晶片安全政策有許多漏洞——單一議員的評語，不是委員會結論。同一場 12/10 聽證（10 天內第 3 度赴國會：12/1 眾院訪談、12/3 參院聽證、12/10 眾院情報委員會）後兩黨議員普遍不滿：Himes 被 NBC 標為『反情報災難』、Fallon、Krishnamoorthi、Crenshaw 各有批評，主席 Crawford 的評語有『講得比較好』與『失望』兩個版本，有議員稱他不該再當執行長（具體是誰沒查到）。輝達 12/10 書面聲明對區域型雲端改成『只租不賣』（使用年限內保留所有權、業者揭露最終使用者、即日起適用 Vera Rubin、『雲端業者無法轉售不屬於它的系統』），議員仍不滿；完整條件沒公布。Megaspeed 與 12/8 的起訴仍是指控與調查；沒有新規則、制裁或罰則生效，沒有台廠被點名。Warner 擬 2027 年 1 月接任參院情報委員會主席後傳喚；下一個硬節點是 12 月 NDAA 談判與新國會。市場：12/10 美股道瓊 −3.13%、輝達 −5.46%（標題），12/11 道瓊 −0.31%、標普 +0.28%、那指 +1.09%，無法把聽證與 AI 融資疑慮拆開。政策與治理事件，不是供給缺口：技嘉、仁寶、華碩沿用受傷，台積電、鴻海、廣達、緯創、緯穎中性。全是標題與搜尋摘要。",
+  "status": "混合",
+  "horizon": "中期（3-12個月）",
+  "layers": [
+    {
+      "layer": "國會與監管：議員評語、NDAA 三項法案、BIS 11/16 規則、新國會（瓶頸在許可與合規）",
+      "description": "12/10 眾院情報委員會閉門聽證（黃仁勳 10 天內第 3 度赴國會）後，Gottheimer 稱『cash over country』、Himes 稱『反情報災難』、Fallon、Krishnamoorthi、Crenshaw 批評；Warner 擬 2027 年 1 月傳喚；沒有新規則生效。",
+      "global_players": [
+        "美國眾議院情報委員會",
+        "美國參議院情報委員會",
+        "美國商務部 BIS"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "輝達的出貨與銷售模式：區域型雲端改只租不賣、保留所有權、追蹤使用者",
+      "description": "12/10 書面聲明：對區域型雲端提供整合系統並在使用年限內保留所有權、業者揭露最終使用者、即日起適用 Vera Rubin；議員仍不滿意；完整條件沒公布；設備留在輝達帳上（分析）。",
+      "global_players": [
+        "輝達",
+        "區域型雲端業者",
+        "Megaspeed（被指控與調查）"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "台灣 AI 伺服器鏈：ODM 與晶圓代工（沿用庫內標籤）",
+      "description": "12/10 聽證報導沒有點名台廠；庫內有技嘉（彭博序號報導）、仁寶與華碩（日經二手報導，兩家否認）三條線；出貨放行時點與營運資金是風險（推論）。",
+      "global_players": [
+        "伺服器 ODM"
+      ],
+      "tw_stocks": [
+        {
+          "code": "2376",
+          "name": "技嘉",
+          "role": "彭博 11/27 序號報導（沿用《技嘉（2376）題材與產業》）；本輪沒有新增佐證",
+          "impact": "受傷"
+        },
+        {
+          "code": "2324",
+          "name": "仁寶",
+          "role": "日經 12/2～12/3 二手報導、12/6 重訊否認（沿用《仁寶（2324）題材與產業》）",
+          "impact": "受傷"
+        },
+        {
+          "code": "2357",
+          "name": "華碩",
+          "role": "同上（沿用《華碩（2357）題材與產業》）",
+          "impact": "受傷"
+        },
+        {
+          "code": "2330",
+          "name": "台積電",
+          "role": "聽證談的是成品晶片與伺服器流向，不是晶圓代工；沒有證據顯示受影響（沿用《台積電（2330）題材與產業》）",
+          "impact": "中性"
+        },
+        {
+          "code": "2317",
+          "name": "鴻海",
+          "role": "AI 伺服器代工；曝險沒查到、沒被點名（沿用《鴻海（2317）題材與產業》）",
+          "impact": "中性"
+        },
+        {
+          "code": "2382",
+          "name": "廣達",
+          "role": "AI 伺服器代工；沿用《廣達（2382）題材與產業》",
+          "impact": "中性"
+        },
+        {
+          "code": "3231",
+          "name": "緯創",
+          "role": "AI 伺服器代工；沿用《緯創（3231）題材與產業》",
+          "impact": "中性"
+        },
+        {
+          "code": "6669",
+          "name": "緯穎",
+          "role": "雲端伺服器；沿用《緯穎（6669）題材與產業》",
+          "impact": "中性"
+        }
+      ]
+    }
+  ],
+  "keywords": [
+    "黃仁勳",
+    "輝達",
+    "Gottheimer",
+    "眾議院情報委員會",
+    "閉門聽證",
+    "cash over country",
+    "只租不賣",
+    "Megaspeed",
+    "出口管制",
+    "NDAA",
+    "Warner",
+    "反情報"
+  ],
+  "catalysts": [
+    "FY2027 NDAA 兩院談判：AI OVERWATCH、Chip Security、MATCH 三項法案是否納入",
+    "輝達 10-Q／8-K 與正式公告：只租不賣的適用名單、生效時點與會計處理",
+    "2027 年 1 月新國會：Warner 擬接任參院情報委員會主席並傳喚黃仁勳",
+    "BIS 11/16 暫行最終規則意見截止 2027-01-19",
+    "台廠 Q4 財報與法說：出貨放行時點、應收帳款與終端客戶審查"
+  ],
+  "risks": [
+    "全是標題與搜尋摘要；議員原話只到摘要；聽證不公開、不公布逐字稿；12/10 聲明全文沒讀到",
+    "Crawford 與 Himes 的說法各有兩個版本，未核原文；『有議員稱他不該再當執行長』的說話者沒查到",
+    "只租不賣的完整條件輝達尚未公布；『限制 Vera Rubin 取用』只在一則摘要",
+    "聽證與股價無法拆分（12/10 同時有 Fed、Nscale 與 AI 融資疑慮）",
+    "Megaspeed 與起訴是指控與調查；沒有新規則生效，立法結果未定"
+  ],
+  "spec_tables": [
+    {
+      "title": "表一：佇列說法逐項核對（來源：鉅亨網 12/12 00:34；CNBC、NBC、The Hill、Axios 等）",
+      "columns": [
+        "佇列說法",
+        "查到什麼",
+        "判斷",
+        "來源"
+      ],
+      "rows": [
+        [
+          "「黃仁勳只在乎一件事」、把賺錢擺在國安前面",
+          "民主黨眾議員 Josh Gottheimer（紐澤西，情報委員會成員）12/11 在 CNBC『Squawk Box』說：黃仁勳『專注於一件事：現金優先於國家（cash over country）』；他說聽完證詞仍有許多問題、美國晶片安全政策有許多漏洞",
+          "有出處，是單一議員（民主黨）的評語，不是委員會結論；黃仁勳的發言人對這段訪談不評論",
+          "CNBC、Quartz、鉅亨網"
+        ],
+        [
+          "閉門證詞『無法令人滿意』",
+          "Gottheimer 說證詞『令人不滿意』；The Hill、UPI、NBC 標題稱情報委員會成員聽完仍不滿意（The Hill：他轉變語氣、更道歉，但議員仍沒有得到對國安風險的完整答案）；主席 Crawford 一則摘要稱他『講得比較好、不需要逼供』，另一則摘要稱他對黃仁勳答不出一些問題感到失望",
+          "對，兩黨都有批評；共和黨主席的評語兩個版本不一致，未核原文",
+          "CNBC、The Hill、UPI、NBC、Yahoo News"
+        ],
+        [
+          "10 天內第 3 度赴國會",
+          "12/1（週二）眾院外交與美中戰略競爭委員會閉門訪談、12/3（週四）參院銀行委員會公開聽證、12/10（週四）眾院情報委員會閉門聽證；12/1 到 12/10 相隔 9 天（含首尾 10 天）",
+          "對；Gottheimer 與 Quartz 也用『10 天內第三次』",
+          "CNBC、Quartz、庫內"
+        ],
+        [
+          "晶片疑經 Megaspeed 轉運中國、國會質疑出口管制漏洞",
+          "Megaspeed 是新加坡客戶；CNBC 稱調查人員在查它運往中國的輝達晶片，NPR 稱公司否認不當行為；庫內另有 12/8 起訴三人、檢方稱沒有證據顯示輝達共謀",
+          "是指控與調查，不是定論；Himes 稱美國保護晶片供應鏈『漏得不能再漏』（一則摘要）",
+          "CNBC、NPR（轉述）、庫內《供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me》"
+        ]
+      ],
+      "note": "標題的四句都有出處，但都是議員與媒體的評語；沒有新規則、制裁或罰則生效，也沒有台廠被點名。"
+    },
+    {
+      "title": "表二：議員反應一覽（12/10 閉門聽證後；多為搜尋摘要，未逐句對照原文）",
+      "columns": [
+        "議員",
+        "黨派與角色",
+        "說法",
+        "核對與限制",
+        "來源"
+      ],
+      "rows": [
+        [
+          "Josh Gottheimer",
+          "民主黨、紐澤西、情報委員會成員",
+          "『專注於一件事：現金優先於國家』；證詞令人不滿意、仍有許多問題、美國晶片安全政策有許多漏洞",
+          "12/11 CNBC 訪談；沒有具體說明要立什麼法",
+          "CNBC、Quartz"
+        ],
+        [
+          "Jim Himes",
+          "民主黨、情報委員會 ranking member",
+          "NBC 標題與 Yahoo 摘要：『反情報災難』；另一則摘要寫他談的是情報體系對自己掌握的資訊沒有採取行動的『災難性失敗』；另稱晶片供應鏈保護『漏得不能再漏』",
+          "兩種詮釋指涉對象不同（黃仁勳的處境對情報體系的失靈），未核原文",
+          "NBC、Yahoo News、The Hill 摘要"
+        ],
+        [
+          "Rick Crawford",
+          "共和黨、阿肯色、情報委員會主席",
+          "一則摘要：黃仁勳『更會說明資訊了』、委員會『不需要逼供』；另一則摘要：對他答不出一些問題感到失望",
+          "兩個版本不一致；12/4 他宣布黃仁勳同意出席（庫內）",
+          "The Hill、Yahoo News、庫內《供需事件：黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請；Podcast說法求證）》"
+        ],
+        [
+          "Pat Fallon",
+          "共和黨、德州",
+          "『這份工作有些日子會讓你反胃，今天是其中一天』；稱他的天真令人驚訝",
+          "搜尋摘要，出處在上列來源之一，未逐句對應",
+          "搜尋摘要（NBC、The Hill、UPI、Breitbart 之一）"
+        ],
+        [
+          "Raja Krishnamoorthi",
+          "民主黨、伊利諾",
+          "黃仁勳不是『徹底天真的白痴』就是不坦率，他擔心是後者",
+          "搜尋摘要，同上",
+          "搜尋摘要"
+        ],
+        [
+          "Dan Crenshaw",
+          "共和黨、德州",
+          "他聲稱不記得的事情數量『相當可觀』",
+          "搜尋摘要，同上",
+          "搜尋摘要"
+        ],
+        [
+          "（未具名的共和黨議員）",
+          "共和黨",
+          "TVBS 與 The Outpost 標題稱有議員認為他不該再當執行長；具體是誰說的沒查到",
+          "庫內 12/5 已有『應立即辭職』的另檔（克里希納穆爾蒂）",
+          "TVBS、The Outpost、庫內《供需事件：黃仁勳應立即辭職 不然董事會就該開除他》"
+        ],
+        [
+          "Mark Warner",
+          "民主黨、參院情報委員會 top Democrat",
+          "Politico（Political Wire 12/10 轉引）：1 月接任主席後要傳喚黃仁勳到參院情報委員會，『我還有很多問題要問他』",
+          "新國會 2027 年 1 月就任（庫內《供需事件：美國會換人掌權 輝達AI晶片出口將成審查焦點、對》）；是意圖，不是傳票",
+          "Political Wire"
+        ],
+        [
+          "John Moolenaar（對照，12/1 場次）",
+          "共和黨、密西根、美中戰略競爭委員會主席",
+          "稱黃仁勳在 12/1 訪談的答覆『天真得令人震驚』、對他的國安承諾產生嚴重疑慮",
+          "是 12/1 場次的批評，不是 12/10；列出作為前兩場已有的批評",
+          "Yahoo News"
+        ]
+      ],
+      "note": "兩黨議員都批評，但各自的批評對象與強度不同；『把賺錢擺在國安前面』是 Gottheimer 一人的措辭，不是委員會共識。"
+    },
+    {
+      "title": "表三：輝達 12/10 書面聲明的新措施（與議員反應；多為搜尋摘要）",
+      "columns": [
+        "措施",
+        "內容",
+        "核對與限制",
+        "來源"
+      ],
+      "rows": [
+        [
+          "保留所有權（只租不賣）",
+          "輝達對區域型雲端業者提供完整整合好的系統，並在整個使用年限內保留所有權；業者向輝達揭露最終使用者；『雲端業者無法轉售不屬於它的系統』（原話：A cloud provider cannot resell systems it does not own）",
+          "聲明稱即日起適用最新的 Vera Rubin 系統、與美國政府協調；輝達主張這個模式本可解決 Megaspeed 的疑慮；完整適用對象與條件沒公布（12/11 傍晚已在庫內《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》與《供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫》補上）",
+          "Axios、Taipei Times、Yahoo News、BigGo 財經"
+        ],
+        [
+          "位置與使用者追蹤",
+          "輝達得知每套系統的位置與使用者（Fleet Intelligence 等）；11/30 已公告的位置驗證與出貨後現場查驗的延伸",
+          "對得上既有措施（庫內《供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫》）",
+          "Axios、庫內"
+        ],
+        [
+          "財務面（分析）",
+          "改成租賃後設備留在輝達帳上，要承擔設備價值隨新世代而下降的風險；營收依租期認列（單一方向的分析，沒有數字）",
+          "推論；與庫內《供需事件：輝達循環融資規模（股權投資、租約保底、信用擔保）》的租約保底與算力回購是同一條融資鏈",
+          "BigGo 財經、庫內"
+        ],
+        [
+          "議員反應",
+          "Axios 與 Yahoo News 的標題顯示議員仍批評輝達（『儘管有新措施』）；Himes 稱仍是『反情報災難』、Crawford 稱失望",
+          "新措施沒有化解疑慮（搜尋摘要）；『限制 Vera Rubin 取用』只在一則摘要出現，其他報導只講所有權與追蹤，本檔不採用",
+          "Axios、Yahoo News、The Hill"
+        ]
+      ],
+      "note": "輝達在聽證日一邊道歉、一邊推出『只租不賣』，議員仍不滿意：新措施改變的是出貨與融資模式，不是政治評價。"
+    },
+    {
+      "title": "表四：後續時程與政策路徑（本檔只列有出處的節點）",
+      "columns": [
+        "時點",
+        "事件",
+        "核對與限制",
+        "來源"
+      ],
+      "rows": [
+        [
+          "12/11（週五）美股",
+          "道瓊 −154.71 點（−0.31%）收 48,993.88；標普 +0.28% 收 7,066.16；那指 +1.09% 收 23,587.96（接在 12/10 道瓊 −3.13% 之後）",
+          "與 12/10 收盤相加相減對得上；輝達 12/10 −5.46%（標題）；本輪沒查到輝達 12/11 收盤，也無法把聽證與當天 AI 融資疑慮拆開",
+          "FX168、動區動趨、庫內《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》"
+        ],
+        [
+          "12/12（週六）",
+          "台股休市；下一個交易日 12/14（週一）",
+          "12/14 立法院另有國安基金擴編案公聽會（庫內）",
+          "庫內"
+        ],
+        [
+          "12 月 FY2027 NDAA 談判",
+          "AI OVERWATCH、Chip Security、MATCH 三項出口管制法案是否納入（庫內：現況有兩種說法）",
+          "本輪沒查到最新進度",
+          "庫內《供需事件：「沒有國安風險？根據什麼？」》"
+        ],
+        [
+          "2027-01-19",
+          "BIS 11/16 暫行最終規則意見截止；既有者 90 天內（2027-02-17）",
+          "庫內",
+          "庫內《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》"
+        ],
+        [
+          "2027 年 1 月",
+          "新國會就任；Warner 擬接任參院情報委員會主席並傳喚黃仁勳",
+          "新國會席次與主席人選依庫內《供需事件：美國會換人掌權 輝達AI晶片出口將成審查焦點、對》與 Politico 轉引；是意圖，不是傳票",
+          "Political Wire、庫內"
+        ]
+      ],
+      "note": "近期沒有已排定的新聽證；最近的硬約束是 NDAA 談判與 2027 年 1 月的新國會。"
+    },
+    {
+      "title": "表五：擴產與稼動檢核（政策與治理事件，不適用於產能；補實體端對照）",
+      "columns": [
+        "公司",
+        "瓶頸環節",
+        "現況稼動",
+        "擴產與資本支出",
+        "投產或放量時點",
+        "主要限制",
+        "證據等級"
+      ],
+      "rows": [
+        [
+          "輝達（區域型雲端銷售模式）",
+          "出貨後所有權、位置與使用者追蹤（不是產能）",
+          "不適用",
+          "設備留在輝達帳上、資本支出與折舊上升（分析，沒有數字）",
+          "即日起適用 Vera Rubin（聲明）",
+          "完整條件、商務部許可細節沒公布",
+          "媒體報導（搜尋摘要）"
+        ],
+        [
+          "非美國新雲端業者（區域型雲端）",
+          "取得系統的方式改為租賃、融資方式改變",
+          "沒查到",
+          "沒查到",
+          "沒查到",
+          "無法以設備抵押融資（分析，見庫內《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》）",
+          "媒體報導"
+        ],
+        [
+          "台灣 AI 伺服器廠（技嘉、仁寶、華碩、鴻海、廣達、緯創、緯穎）與台積電",
+          "出貨前審查與營運資金",
+          "沒查到",
+          "沒查到",
+          "沒查到",
+          "沒有被點名、曝險比例沒公布；輝達持有設備後訂單對象與付款條件可能改變（推論）",
+          "庫內（媒體報導）"
+        ]
+      ],
+      "note": "逐列檢查：①稼動滿載卻沒擴廠：不適用（政策事件）；②擴產但上游材料沒擴：不適用；③產能被單一客戶專供：不適用，但輝達持有設備讓需求端集中於輝達的資產負債表（推論）；④設計產能不等於可出貨：出貨放行才是瓶頸。"
+    }
+  ],
+  "evolution": [
+    {
+      "name": "12/1～12/3：前兩場",
+      "composition": "12/1 眾院外交與美中戰略競爭委員會閉門訪談；12/3 參院銀行委員會公開聽證；Moolenaar 稱『天真得令人震驚』",
+      "spec": "庫內、Yahoo News",
+      "application": "議員批評開始"
+    },
+    {
+      "name": "12/10：眾院情報委員會閉門聽證",
+      "composition": "10 天內第 3 度赴國會；書面聲明提出只租不賣、保留所有權、追蹤使用者；兩黨議員會後不滿；不公布逐字稿",
+      "spec": "Axios、The Hill、NBC、UPI",
+      "application": "新措施未化解疑慮"
+    },
+    {
+      "name": "12/11：評語擴散",
+      "composition": "Gottheimer 在 CNBC 稱『cash over country』；Warner 擬 2027 年 1 月傳喚（Politico 12/10）；美股收盤道瓊 −0.31%、那指 +1.09%",
+      "spec": "CNBC、Political Wire、FX168",
+      "application": "政治訊號"
+    },
+    {
+      "name": "2027 年 1 月～：新國會",
+      "composition": "新國會就任、Warner 擬接任參院情報委員會主席；NDAA 談判結果與 BIS 規則意見截止 2027-01-19",
+      "spec": "庫內、Political Wire",
+      "application": "待驗證"
+    }
+  ],
+  "concepts": [
+    {
+      "title": "產業鏈因果（垂直）",
+      "points": [
+        "國會調查與議員評語 → 出口管制立法與行政規則（NDAA 三項法案、BIS 11/16 規則）→ 輝達自我約束的出貨模式（位置驗證、現場查驗、只租不賣）→ 區域型雲端的取得成本與融資 → 伺服器 ODM 的出貨放行時點與營運資金 → 台廠",
+        "這條鏈沒有供給缺口：影響的是審查時間差與合規成本，不是產能或原料；沒有訂單取消、客戶名單或出貨比重的數字",
+        "瓶頸在許可與合規；議員評語本身不改變出貨，NDAA 條文、商務部許可與輝達銷售條件才會"
+      ]
+    },
+    {
+      "title": "相關推進力（水平）",
+      "points": [
+        "立法與規則：FY2027 NDAA 三項法案、BIS 11/16 規則：《供需事件：「沒有國安風險？根據什麼？」》《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》；新國會與 Warner：《供需事件：美國會換人掌權 輝達AI晶片出口將成審查焦點、對》",
+        "起訴與台灣端三條線：《供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me》《供需事件：從未授權、也未僱用》；融資鏈：《供需事件：輝達循環融資規模（股權投資、租約保底、信用擔保）》《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》"
+      ]
+    },
+    {
+      "title": "慣性、痛點與限制（思辯）",
+      "points": [
+        "供需缺口怎麼來的：政策與治理事件沒有供給缺口；缺口是出貨放行的時間差與合規成本，輝達改租賃後需求端還有無法抵押設備的融資問題",
+        "慣性：把單一議員評語當委員會結論、把評語當立法、把只租不賣當問題已解決、把聽證日股價下跌歸因於聽證、把台灣端三條線與這次評語混在一起",
+        "痛點與解法：看 NDAA 談判文本、輝達正式條件與 10-Q、議員原話與聲明全文、2027 年 1 月議程",
+        "限制：全是標題與搜尋摘要；聽證不公開；Crawford 與 Himes 各有兩個版本"
+      ]
+    },
+    {
+      "title": "誰受惠、誰受傷",
+      "points": [
+        "受傷（沿用庫內，條件式）：技嘉、仁寶、華碩；中性：台積電、鴻海、廣達、緯創、緯穎；受惠：沒有證據",
+        "條件式反轉：NDAA 納入位置驗證 → 法定義務、合規成本上升；只租不賣擴及大型雲端 → 買方與付款條件重估；Warner 傳喚落實且出現新證據 → 風險升級；沒有後續動作 → 風險溢價回落"
+      ]
+    },
+    {
+      "title": "怎麼驗證",
+      "points": [
+        "NDAA 兩院談判文本；輝達 10-Q／8-K 與正式公告；議員原話與 12/10 聲明全文",
+        "2027 年 1 月參院情報委員會議程；台廠 Q4 財報與法說（出貨放行時點、應收帳款）"
+      ]
+    }
+  ],
+  "conclusion": [
+    "可確認：Gottheimer 12/11 在 CNBC 稱黃仁勳『專注於一件事：現金優先於國家』；12/10 聽證是 10 天內第 3 度赴國會（12/1、12/3、12/10）；兩黨議員普遍批評證詞不令人滿意；輝達 12/10 聲明提出對區域型雲端只租不賣、保留所有權並追蹤使用者；Warner 擬 2027 年 1 月傳喚（Politico 轉引）。",
+    "要分開：『cash over country』是單一議員；Crawford 與 Himes 各有兩個版本；有議員稱他不該再當執行長但說話者沒查到；Megaspeed 是指控與調查；沒有新規則生效、沒有台廠被點名；聽證與 12/10 的輝達 −5.46% 無法拆分；『限制 Vera Rubin 取用』只在一則摘要。",
+    "台股：政策與治理事件，不是供需缺口；技嘉、仁寶、華碩沿用受傷（條件式），台積電、鴻海、廣達、緯創、緯穎中性。要補：NDAA 談判文本、輝達正式條件、議員原話與聲明全文、2027 年 1 月議程。"
+  ],
+  "sources": [
+    {
+      "title": "鉅亨網（佇列觸發原文）：「黃仁勳只在乎一件事」美議員轟：把賺錢擺在國安前面（僅標題與搜尋摘要）",
+      "url": "https://news.cnyes.com/news/id/6691176"
+    },
+    {
+      "title": "Yahoo 股市：「黃仁勳只在乎一件事」美議員轟：把賺錢擺在國安前面（僅標題與搜尋摘要）",
+      "url": "https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E5%8F%AA%E5%9C%A8%E4%B9%8E-%E4%BB%B6%E4%BA%8B-%E7%BE%8E%E8%AD%B0%E5%93%A1%E8%BD%9F-%E6%8A%8A%E8%B3%BA%E9%8C%A2%E6%93%BA%E5%9C%A8%E5%9C%8B%E5%AE%89%E5%89%8D%E9%9D%A2-163154773.html"
+    },
+    {
+      "title": "CNBC（12/11）：Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says（僅標題與搜尋摘要）",
+      "url": "https://www.cnbc.com/2026/12/11/nvidia-jensen-huang-house-intelligence-gotteheimer-chips.html"
+    },
+    {
+      "title": "Quartz：Lawmaker says Jensen Huang put 'cash over country' on AI chip exports（僅標題與搜尋摘要）",
+      "url": "https://qz.com/gottheimer-jensen-huang-cash-over-country-chip-exports-121126"
+    },
+    {
+      "title": "NBC News：Jensen Huang gets bipartisan criticism after his testimony as lawmakers describe ‘counterintelligence catastrophe’（僅標題與搜尋摘要）",
+      "url": "https://www.nbcnews.com/politics/congress/lawmakers-not-satisfied-jensen-huangs-answers-closed-door-testimony-rcna614005"
+    },
+    {
+      "title": "The Hill：House Intelligence members left unsatisfied as Nvidia CEO Jensen Huang changes tone（僅標題與搜尋摘要）",
+      "url": "https://thehill.com/policy/technology/6273556-nvidia-ceo-house-intelligence-briefing/"
+    },
+    {
+      "title": "UPI（12/10）：Jensen Huang doesn't impress lawmakers after closed-door hearing - UPI.com（僅標題與搜尋摘要）",
+      "url": "https://www.upi.com/Top_News/US/2026/12/10/congress-jensen-huang-nvidia/1851796954155/"
+    },
+    {
+      "title": "Breitbart（12/11）：Both Sides of the Aisle Blast Nvidia Boss Jensen Huang After House Intelligence Committee Hearing（僅標題與搜尋摘要）",
+      "url": "https://www.breitbart.com/tech/2026/12/11/both-sides-of-the-aisle-blast-nvidia-boss-jensen-huang-after-house-intelligence-committee-hearing/"
+    },
+    {
+      "title": "Gizmodo：Jensen Huang Continues Undefeated Tour of Making Congressional Committees Really Angry（僅標題與搜尋摘要）",
+      "url": "https://gizmodo.com/jensen-huang-continues-undefeated-tour-of-making-congressional-committees-really-angry-2000851659"
+    },
+    {
+      "title": "Axios（12/10）：Nvidia CEO Jensen Huang unveils new chip security measures in Congress（僅標題與搜尋摘要）",
+      "url": "https://www.axios.com/2026/12/10/nvidia-jensen-huang-congress-chip-diversion"
+    },
+    {
+      "title": "Yahoo News：US lawmakers blast Nvidia despite new move to fight chip smuggling（僅標題與搜尋摘要）",
+      "url": "https://www.yahoo.com/news/politics/articles/us-lawmakers-grill-nvidia-ceo-110438733.html"
+    },
+    {
+      "title": "Taipei Times（12/12）：Nvidia ownership plan targets smuggling to China - Taipei Times（僅標題與搜尋摘要）",
+      "url": "https://www.taipeitimes.com/News/biz/archives/2026/12/12/2003869311"
+    },
+    {
+      "title": "BigGo 財經：Nvidia to Rent, Not Sell, AI Systems to Overseas Cloud Operators in Bid to Halt China Diversion — BigGo Finance（僅標題與搜尋摘要）",
+      "url": "https://finance.biggo.com/news/a87a56f6-a07b-4c83-8526-332ca5e97622"
+    },
+    {
+      "title": "Political Wire（12/10）：Warner Wants Huang to Testify Before Senate Intelligence（僅標題與搜尋摘要）",
+      "url": "https://politicalwire.com/2026/12/10/warner-wants-huang-to-testify-before-senate-intelligence/"
+    },
+    {
+      "title": "聯合新聞網：10天3次尖銳質詢 黃仁勳再赴眾院閉門聽證會（僅標題與搜尋摘要）",
+      "url": "https://money.udn.com/money/story/5599/9933407"
+    },
+    {
+      "title": "TVBS 新聞：從笑容到疲態！黃仁勳3赴國會作證 議員飽和狂轟：反情報災難、該下台了（僅標題與搜尋摘要）",
+      "url": "https://news.tvbs.com.tw/world/4063914"
+    },
+    {
+      "title": "NOWnews：十天三赴國會 黃仁勳從推給客戶到認錯：輝達晶片確實流入中國（僅標題與搜尋摘要）",
+      "url": "https://www.nownews.com/news/6900004"
+    },
+    {
+      "title": "Yahoo News（12/1 場次、對照）：Jensen Huang was shockingly ‘naive’ about Chinese spy threat, House chair says: ‘A dangerous situation’（僅標題與搜尋摘要）",
+      "url": "https://www.yahoo.com/news/politics/articles/jensen-huang-shockingly-naive-chinese-125146235.html"
+    },
+    {
+      "title": "The Outpost：Lawmakers say Nvidia's Huang shouldn't be CEO（僅標題與搜尋摘要）",
+      "url": "https://theoutpost.ai/news-story/lawmakers-say-nvidia-s-huang-should-not-be-ceo-after-classified-hearing-35022/"
+    },
+    {
+      "title": "FX168（12/11 美股收盤）：道琼斯指数12月11日（周五）收盘下跌154.71点，跌幅0.31%，报48993.88点；标普500指数12月11日（周五）收盘上涨19.59点，涨幅0.28%，报7066.16点；纳斯达克综合指数12月11日（周五）收盘上涨253.62点，涨幅1.09%，报23587.96点。-FX168速递（僅標題與搜尋摘要）",
+      "url": "https://www.fx168news.com/express/fastnews/1484870"
+    },
+    {
+      "title": "動區動趨（12/10 美股）：美股潮向（12 月 11 日）：道指暴跌 1586 点，英伟达跌 5.46% 逼近年内低点，AI 数据中心融资危机发酵（僅標題與搜尋摘要）",
+      "url": "https://techflowpost.com/article/36113/us-stocks-dec-11-dow-plunges-1586-nvidia-down-5-46-ai-data-center-funding-fears"
+    }
+  ],
+  "evidence": "媒體報導",
+  "report": "# 供需事件：把賺錢擺在國安前面｜Gottheimer 12/11 在 CNBC 稱黃仁勳『專注於一件事：現金優先於國家』，兩黨議員 12/10 聽證後都批評證詞不令人滿意；輝達當天推出的『只租不賣、保留所有權』沒有化解疑慮；沒有新規則生效，Warner 擬 2027 年 1 月在參院情報委員會再傳喚（2026-12-12）\n\n> 資料說明：寫於 **2026-12-12（週六）台北時間早上（07:52 輪）**，來自佇列『12/12 供需失衡（政策管制）：「黃仁勳只在乎一件事」美議員轟：把賺錢擺在國安前面』（鉅亨網，12/12 00:34）。**全是標題與搜尋摘要：CNBC、NBC、The Hill、UPI、Axios 等全文沒讀到，議員的原話只到搜尋摘要；12/10 聽證不公開、不公布逐字稿。**標明『推算』或『推論』的是本檔的算術與判斷。不是投資建議。\n\n## 0. 一句話\n**一句話**：**『把賺錢擺在國安前面』是民主黨眾議員 Josh Gottheimer（情報委員會成員）12/11 在 CNBC 的說法：黃仁勳『專注於一件事：現金優先於國家』，閉門證詞令人不滿意、美國晶片安全政策有許多漏洞；這是單一議員的評語，不是委員會結論。**同一場 12/10 聽證後，兩黨議員普遍不滿：Himes（民主黨 ranking member）被 NBC 標為『反情報災難』、Fallon、Krishnamoorthi、Crenshaw 各有批評，主席 Crawford 的評語有『講得比較好』與『失望』兩個版本；有議員稱他不該再當執行長（具體是誰沒查到）。**黃仁勳當天的書面聲明提出新措施：對區域型雲端改成『只租不賣』**、輝達在使用年限內保留所有權、業者揭露最終使用者、即日起適用 Vera Rubin（『雲端業者無法轉售不屬於它的系統』），**議員仍不滿**。**Megaspeed 與 12/8 的起訴仍是指控與調查**；**沒有新規則、制裁或罰則生效，沒有台廠被點名**。下一個硬節點是 12 月 NDAA 談判與 2027 年 1 月的新國會（Warner 擬傳喚）。市場：12/10 美股道瓊 −3.13%、輝達 −5.46%（標題），12/11 道瓊 −0.31%、那指 +1.09%，無法把聽證與 AI 融資疑慮拆開。**對台股**：技嘉、仁寶、華碩沿用受傷，台積電、鴻海、廣達、緯創、緯穎中性。**狀態：混合。**\n\n## 1. 觸發與核對\n- **觸發**：佇列（12/12 00:34）：供需失衡（政策管制）：『黃仁勳只在乎一件事』美議員轟：把賺錢擺在國安前面（鉅亨網，https://news.cnyes.com/news/id/6691176）。\n- **庫內現況**：已有 12/1、12/3、12/10 三場的專檔：《供需事件：黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請；Podcast說法求證）》《供需事件：黃仁勳國會作證頻答「不記得、不知道」 美議員批對》《供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫》，以及《供需事件：「沒有國安風險？根據什麼？」》《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》《供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me》《供需事件：從未授權、也未僱用》《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》；本檔補的是 12/10 聽證**之後**的議員反應與輝達當天的新措施細節。\n- **核對方向**：①佇列四句話的出處；②各議員實際說了什麼；③輝達 12/10 聲明的措施；④後續時程與對台廠的傳導。\n\n## 2. 佇列說法逐項核對\n**表一：佇列說法逐項核對（來源：鉅亨網 12/12 00:34；CNBC、NBC、The Hill、Axios 等）**\n\n| 佇列說法 | 查到什麼 | 判斷 | 來源 |\n|---|---|---|---|\n| 「黃仁勳只在乎一件事」、把賺錢擺在國安前面 | 民主黨眾議員 Josh Gottheimer（紐澤西，情報委員會成員）12/11 在 CNBC『Squawk Box』說：黃仁勳『專注於一件事：現金優先於國家（cash over country）』；他說聽完證詞仍有許多問題、美國晶片安全政策有許多漏洞 | 有出處，是單一議員（民主黨）的評語，不是委員會結論；黃仁勳的發言人對這段訪談不評論 | CNBC、Quartz、鉅亨網 |\n| 閉門證詞『無法令人滿意』 | Gottheimer 說證詞『令人不滿意』；The Hill、UPI、NBC 標題稱情報委員會成員聽完仍不滿意（The Hill：他轉變語氣、更道歉，但議員仍沒有得到對國安風險的完整答案）；主席 Crawford 一則摘要稱他『講得比較好、不需要逼供』，另一則摘要稱他對黃仁勳答不出一些問題感到失望 | 對，兩黨都有批評；共和黨主席的評語兩個版本不一致，未核原文 | CNBC、The Hill、UPI、NBC、Yahoo News |\n| 10 天內第 3 度赴國會 | 12/1（週二）眾院外交與美中戰略競爭委員會閉門訪談、12/3（週四）參院銀行委員會公開聽證、12/10（週四）眾院情報委員會閉門聽證；12/1 到 12/10 相隔 9 天（含首尾 10 天） | 對；Gottheimer 與 Quartz 也用『10 天內第三次』 | CNBC、Quartz、庫內 |\n| 晶片疑經 Megaspeed 轉運中國、國會質疑出口管制漏洞 | Megaspeed 是新加坡客戶；CNBC 稱調查人員在查它運往中國的輝達晶片，NPR 稱公司否認不當行為；庫內另有 12/8 起訴三人、檢方稱沒有證據顯示輝達共謀 | 是指控與調查，不是定論；Himes 稱美國保護晶片供應鏈『漏得不能再漏』（一則摘要） | CNBC、NPR（轉述）、庫內《供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me》 |\n\n> 註：標題的四句都有出處，但都是議員與媒體的評語；沒有新規則、制裁或罰則生效，也沒有台廠被點名。\n\n## 3. 議員反應一覽\n**表二：議員反應一覽（12/10 閉門聽證後；多為搜尋摘要，未逐句對照原文）**\n\n| 議員 | 黨派與角色 | 說法 | 核對與限制 | 來源 |\n|---|---|---|---|---|\n| Josh Gottheimer | 民主黨、紐澤西、情報委員會成員 | 『專注於一件事：現金優先於國家』；證詞令人不滿意、仍有許多問題、美國晶片安全政策有許多漏洞 | 12/11 CNBC 訪談；沒有具體說明要立什麼法 | CNBC、Quartz |\n| Jim Himes | 民主黨、情報委員會 ranking member | NBC 標題與 Yahoo 摘要：『反情報災難』；另一則摘要寫他談的是情報體系對自己掌握的資訊沒有採取行動的『災難性失敗』；另稱晶片供應鏈保護『漏得不能再漏』 | 兩種詮釋指涉對象不同（黃仁勳的處境對情報體系的失靈），未核原文 | NBC、Yahoo News、The Hill 摘要 |\n| Rick Crawford | 共和黨、阿肯色、情報委員會主席 | 一則摘要：黃仁勳『更會說明資訊了』、委員會『不需要逼供』；另一則摘要：對他答不出一些問題感到失望 | 兩個版本不一致；12/4 他宣布黃仁勳同意出席（庫內） | The Hill、Yahoo News、庫內《供需事件：黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請；Podcast說法求證）》 |\n| Pat Fallon | 共和黨、德州 | 『這份工作有些日子會讓你反胃，今天是其中一天』；稱他的天真令人驚訝 | 搜尋摘要，出處在上列來源之一，未逐句對應 | 搜尋摘要（NBC、The Hill、UPI、Breitbart 之一） |\n| Raja Krishnamoorthi | 民主黨、伊利諾 | 黃仁勳不是『徹底天真的白痴』就是不坦率，他擔心是後者 | 搜尋摘要，同上 | 搜尋摘要 |\n| Dan Crenshaw | 共和黨、德州 | 他聲稱不記得的事情數量『相當可觀』 | 搜尋摘要，同上 | 搜尋摘要 |\n| （未具名的共和黨議員） | 共和黨 | TVBS 與 The Outpost 標題稱有議員認為他不該再當執行長；具體是誰說的沒查到 | 庫內 12/5 已有『應立即辭職』的另檔（克里希納穆爾蒂） | TVBS、The Outpost、庫內《供需事件：黃仁勳應立即辭職 不然董事會就該開除他》 |\n| Mark Warner | 民主黨、參院情報委員會 top Democrat | Politico（Political Wire 12/10 轉引）：1 月接任主席後要傳喚黃仁勳到參院情報委員會，『我還有很多問題要問他』 | 新國會 2027 年 1 月就任（庫內《供需事件：美國會換人掌權 輝達AI晶片出口將成審查焦點、對》）；是意圖，不是傳票 | Political Wire |\n| John Moolenaar（對照，12/1 場次） | 共和黨、密西根、美中戰略競爭委員會主席 | 稱黃仁勳在 12/1 訪談的答覆『天真得令人震驚』、對他的國安承諾產生嚴重疑慮 | 是 12/1 場次的批評，不是 12/10；列出作為前兩場已有的批評 | Yahoo News |\n\n> 註：兩黨議員都批評，但各自的批評對象與強度不同；『把賺錢擺在國安前面』是 Gottheimer 一人的措辭，不是委員會共識。\n\n## 4. 輝達 12/10 書面聲明的新措施\n**表三：輝達 12/10 書面聲明的新措施（與議員反應；多為搜尋摘要）**\n\n| 措施 | 內容 | 核對與限制 | 來源 |\n|---|---|---|---|\n| 保留所有權（只租不賣） | 輝達對區域型雲端業者提供完整整合好的系統，並在整個使用年限內保留所有權；業者向輝達揭露最終使用者；『雲端業者無法轉售不屬於它的系統』（原話：A cloud provider cannot resell systems it does not own） | 聲明稱即日起適用最新的 Vera Rubin 系統、與美國政府協調；輝達主張這個模式本可解決 Megaspeed 的疑慮；完整適用對象與條件沒公布（12/11 傍晚已在庫內《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》與《供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫》補上） | Axios、Taipei Times、Yahoo News、BigGo 財經 |\n| 位置與使用者追蹤 | 輝達得知每套系統的位置與使用者（Fleet Intelligence 等）；11/30 已公告的位置驗證與出貨後現場查驗的延伸 | 對得上既有措施（庫內《供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫》） | Axios、庫內 |\n| 財務面（分析） | 改成租賃後設備留在輝達帳上，要承擔設備價值隨新世代而下降的風險；營收依租期認列（單一方向的分析，沒有數字） | 推論；與庫內《供需事件：輝達循環融資規模（股權投資、租約保底、信用擔保）》的租約保底與算力回購是同一條融資鏈 | BigGo 財經、庫內 |\n| 議員反應 | Axios 與 Yahoo News 的標題顯示議員仍批評輝達（『儘管有新措施』）；Himes 稱仍是『反情報災難』、Crawford 稱失望 | 新措施沒有化解疑慮（搜尋摘要）；『限制 Vera Rubin 取用』只在一則摘要出現，其他報導只講所有權與追蹤，本檔不採用 | Axios、Yahoo News、The Hill |\n\n> 註：輝達在聽證日一邊道歉、一邊推出『只租不賣』，議員仍不滿意：新措施改變的是出貨與融資模式，不是政治評價。\n\n## 5. 後續時程與政策路徑\n**表四：後續時程與政策路徑（本檔只列有出處的節點）**\n\n| 時點 | 事件 | 核對與限制 | 來源 |\n|---|---|---|---|\n| 12/11（週五）美股 | 道瓊 −154.71 點（−0.31%）收 48,993.88；標普 +0.28% 收 7,066.16；那指 +1.09% 收 23,587.96（接在 12/10 道瓊 −3.13% 之後） | 與 12/10 收盤相加相減對得上；輝達 12/10 −5.46%（標題）；本輪沒查到輝達 12/11 收盤，也無法把聽證與當天 AI 融資疑慮拆開 | FX168、動區動趨、庫內《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》 |\n| 12/12（週六） | 台股休市；下一個交易日 12/14（週一） | 12/14 立法院另有國安基金擴編案公聽會（庫內） | 庫內 |\n| 12 月 FY2027 NDAA 談判 | AI OVERWATCH、Chip Security、MATCH 三項出口管制法案是否納入（庫內：現況有兩種說法） | 本輪沒查到最新進度 | 庫內《供需事件：「沒有國安風險？根據什麼？」》 |\n| 2027-01-19 | BIS 11/16 暫行最終規則意見截止；既有者 90 天內（2027-02-17） | 庫內 | 庫內《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》 |\n| 2027 年 1 月 | 新國會就任；Warner 擬接任參院情報委員會主席並傳喚黃仁勳 | 新國會席次與主席人選依庫內《供需事件：美國會換人掌權 輝達AI晶片出口將成審查焦點、對》與 Politico 轉引；是意圖，不是傳票 | Political Wire、庫內 |\n\n> 註：近期沒有已排定的新聽證；最近的硬約束是 NDAA 談判與 2027 年 1 月的新國會。\n\n## 6. 擴產與稼動檢核\n**表五：擴產與稼動檢核（政策與治理事件，不適用於產能；補實體端對照）**\n\n| 公司 | 瓶頸環節 | 現況稼動 | 擴產與資本支出 | 投產或放量時點 | 主要限制 | 證據等級 |\n|---|---|---|---|---|---|---|\n| 輝達（區域型雲端銷售模式） | 出貨後所有權、位置與使用者追蹤（不是產能） | 不適用 | 設備留在輝達帳上、資本支出與折舊上升（分析，沒有數字） | 即日起適用 Vera Rubin（聲明） | 完整條件、商務部許可細節沒公布 | 媒體報導（搜尋摘要） |\n| 非美國新雲端業者（區域型雲端） | 取得系統的方式改為租賃、融資方式改變 | 沒查到 | 沒查到 | 沒查到 | 無法以設備抵押融資（分析，見庫內《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》） | 媒體報導 |\n| 台灣 AI 伺服器廠（技嘉、仁寶、華碩、鴻海、廣達、緯創、緯穎）與台積電 | 出貨前審查與營運資金 | 沒查到 | 沒查到 | 沒查到 | 沒有被點名、曝險比例沒公布；輝達持有設備後訂單對象與付款條件可能改變（推論） | 庫內（媒體報導） |\n\n> 註：逐列檢查：①稼動滿載卻沒擴廠：不適用（政策事件）；②擴產但上游材料沒擴：不適用；③產能被單一客戶專供：不適用，但輝達持有設備讓需求端集中於輝達的資產負債表（推論）；④設計產能不等於可出貨：出貨放行才是瓶頸。\n\n## 7. 產業鏈因果（垂直）\n\n**傳導路徑**：國會調查與議員評語（政治訊號）→ 出口管制立法與行政規則（NDAA 三項法案、BIS 11/16 規則；庫內《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》《供需事件：「沒有國安風險？根據什麼？」》）→ 輝達自我約束的出貨模式（位置驗證、現場查驗、只租不賣）→ **非美國區域型雲端業者的取得成本與融資方式** → 伺服器 ODM 的出貨放行時點與營運資金（推論）→ 台廠。**這條鏈上沒有供給缺口**：影響的是審查的時間差與合規成本，不是產能或原料；沒有訂單取消、客戶名單或出貨比重的數字。**瓶頸在『許可與合規』而不是晶圓**：議員的評語本身不改變出貨，真正會改變的是 NDAA 條文、商務部許可與輝達的銷售條件。\n\n## 8. 相關推進力（水平）\n- **立法與規則**：FY2027 NDAA（AI OVERWATCH、Chip Security、MATCH 三項法案；庫內《供需事件：「沒有國安風險？根據什麼？」》）、BIS 11/16 暫行最終規則（意見 2027-01-19 截止，庫內《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》）。\n- **新國會**：2027 年 1 月就任，Warner 擬傳喚（庫內《供需事件：美國會換人掌權 輝達AI晶片出口將成審查焦點、對》）。\n- **起訴與調查**：Megaspeed 三人 12/8 遭起訴、檢方稱沒有證據顯示輝達共謀（庫內《供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me》）；台灣端三條線見《供需事件：從未授權、也未僱用》。\n- **融資鏈**：輝達持有設備、區域型雲端無法抵押 GPU，與 AI 融資疑慮同一條鏈（庫內《供需事件：輝達循環融資規模（股權投資、租約保底、信用擔保）》《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》）。\n\n## 9. 慣性、痛點與限制（思辯）\n\n**供需缺口怎麼來的**：這是政策與治理事件，沒有供給缺口。『缺口』是**出貨放行的時間差與合規成本**：每多一道位置驗證、使用者揭露與許可，區域型雲端的取得時間與成本就上升；輝達改租賃後，需求端還要面對無法抵押設備的融資問題。\n\n**慣性（市場的常見誤讀）**：\n1. **把一位議員的評語當成委員會結論**：『cash over country』是 Gottheimer 一人；主席 Crawford 的評語有兩個版本。\n2. **把評語當成立法**：議員批評是政治訊號；沒有新規則生效。\n3. **把『只租不賣』當成已解決問題**：議員在聲明之後仍不滿意；完整條件沒公布。\n4. **把聽證日的股價下跌歸因於聽證**：12/10 還有 Fed、Nscale 與 AI 融資疑慮，輝達 −5.46% 無法拆分。\n5. **把台灣端的三條線與這次議員評語混在一起**：台廠沒有在這次報導被點名。\n\n**痛點與最快的解法**（標時點與卡點）：\n- **看 NDAA 兩院談判版本**：卡點是條文是否納入三項法案；解法是兩院談判文本。\n- **看 Warner 的傳喚與新國會議程**：2027 年 1 月；卡點是目前只是意圖。\n- **看輝達 10-Q／8-K 與正式條件**：適用名單、許可與會計處理。\n- **看台廠的出貨與應收**：卡點是曝險比例沒公布；解法是 Q4 財報與法說。\n\n**限制**：全是標題與搜尋摘要；議員原話只到摘要；聽證不公開；12/10 聲明全文沒讀到；輝達 12/11 收盤沒查到。\n\n**擴產與稼動檢核**：見第 6 節表五（政策事件，不適用於產能）。\n\n**敘事陷阱自查**：\n1. **相關≠因果**：聽證與股價。\n2. **單一議員≠委員會**。\n3. **評語≠規則**。\n4. **公司新措施≠問題解決**。\n5. **指控≠定論**（Megaspeed）。\n\n## 10. 誰受惠、誰受傷\n- **受傷（沿用庫內，條件式）**：**技嘉（2376）、仁寶（2324）、華碩（2357）**——庫內有彭博 11/27 序號報導與日經 12/2～12/3 的二手報導（仁寶、華碩 12/6 重訊否認），本輪沒有新增佐證。\n- **中性**：**台積電（2330）、鴻海（2317）、廣達（2382）、緯創（3231）、緯穎（6669）**——AI 伺服器鏈的終端客戶審查風險，曝險沒查到、沒有被點名。\n- **受惠**：沒有證據。\n- **條件式反轉**：①NDAA 納入位置驗證或出口管制條文 → 出貨前審查成為法定義務，台廠合規成本上升；②輝達的只租不賣擴及大型雲端或東南亞以外地區 → 買方與付款條件變動，ODM 的出貨與應收風險重估（推論）；③Warner 的傳喚落實且出現新證據 → 風險升級；④沒有後續動作、法案未入 NDAA → 風險溢價回落。\n\n## 11. 怎麼驗證\n1. **FY2027 NDAA 兩院談判文本**：三項法案是否納入。\n2. **輝達 10-Q／8-K 與正式公告**：只租不賣的適用名單、生效時點、會計處理。\n3. **議員原話與 12/10 聲明全文**：Gottheimer 的 CNBC 訪談、Himes 與 Crawford 的完整說法。\n4. **2027 年 1 月參院情報委員會議程**。\n5. **台廠 Q4 財報與法說**：出貨放行時點、應收帳款與終端客戶審查。\n\n## 12. 舉一反三：和研究庫相鄰題材對照\n- **《供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫》**：12/10 聽證當天的書面聲明與五大重點求證。\n- **《供需事件：黃仁勳國會約談時程更新（12月1日眾議院三委員會閉門、12月3日參議院邀請；Podcast說法求證）》《供需事件：黃仁勳國會作證頻答「不記得、不知道」 美議員批對》**：12/1、12/3 場次與時程。\n- **《供需事件：「沒有國安風險？根據什麼？」》《供需事件：美國會換人掌權 輝達AI晶片出口將成審查焦點、對》**：『沒有國安風險』的出處與新國會。\n- **《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》《供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me》《供需事件：從未授權、也未僱用》**：規則、起訴與台灣端三條線。\n- **《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》**：12/11 大盤與只租不賣的出處。\n\n## 13. 傳聞與未證實\n- **『有議員稱他不該再當執行長』**：TVBS 與 The Outpost 標題，具體是誰沒查到。\n- **『Himes：反情報災難』**：NBC 標題；另一則摘要寫的是情報體系的『災難性失敗』，兩者不同，未核原文。\n- **『Crawford：講得比較好、不需逼供』與『Crawford：失望』**：兩個版本。\n- **『輝達限制 Vera Rubin 取用』**：只在一則摘要出現。\n- **『Alice Huang 涉嫌為中國從事間諜活動』**：CNBC 說法的轉述，不在本檔判斷範圍。\n\n## 14. 風險與矛盾\n- CNBC、NBC、The Hill、Axios 等全文與 12/10 聲明全文沒讀到；議員原話只到搜尋摘要；聽證不公開。\n- **口徑不同**：Crawford 兩個版本；Himes 兩種詮釋；輝達聲明的『限制取用』。\n- **與既有研究**：沒有衝突；庫內 12/10 聽證檔已補上『保留所有權』的出處（12/11 傍晚更正），本檔提供 Axios 與 Taipei Times 的補充來源。\n\n## 資料來源\n- [鉅亨網（佇列觸發原文）：「黃仁勳只在乎一件事」美議員轟：把賺錢擺在國安前面（僅標題與搜尋摘要）](https://news.cnyes.com/news/id/6691176)\n- [Yahoo 股市：「黃仁勳只在乎一件事」美議員轟：把賺錢擺在國安前面（僅標題與搜尋摘要）](https://tw.stock.yahoo.com/news/%E9%BB%83%E4%BB%81%E5%8B%B3%E5%8F%AA%E5%9C%A8%E4%B9%8E-%E4%BB%B6%E4%BA%8B-%E7%BE%8E%E8%AD%B0%E5%93%A1%E8%BD%9F-%E6%8A%8A%E8%B3%BA%E9%8C%A2%E6%93%BA%E5%9C%A8%E5%9C%8B%E5%AE%89%E5%89%8D%E9%9D%A2-163154773.html)\n- [CNBC（12/11）：Nvidia CEO 'Jensen Huang was focused on one thing: cash over country,' Rep. Gottheimer says（僅標題與搜尋摘要）](https://www.cnbc.com/2026/12/11/nvidia-jensen-huang-house-intelligence-gotteheimer-chips.html)\n- [Quartz：Lawmaker says Jensen Huang put 'cash over country' on AI chip exports（僅標題與搜尋摘要）](https://qz.com/gottheimer-jensen-huang-cash-over-country-chip-exports-121126)\n- [NBC News：Jensen Huang gets bipartisan criticism after his testimony as lawmakers describe ‘counterintelligence catastrophe’（僅標題與搜尋摘要）](https://www.nbcnews.com/politics/congress/lawmakers-not-satisfied-jensen-huangs-answers-closed-door-testimony-rcna614005)\n- [The Hill：House Intelligence members left unsatisfied as Nvidia CEO Jensen Huang changes tone（僅標題與搜尋摘要）](https://thehill.com/policy/technology/6273556-nvidia-ceo-house-intelligence-briefing/)\n- [UPI（12/10）：Jensen Huang doesn't impress lawmakers after closed-door hearing - UPI.com（僅標題與搜尋摘要）](https://www.upi.com/Top_News/US/2026/12/10/congress-jensen-huang-nvidia/1851796954155/)\n- [Breitbart（12/11）：Both Sides of the Aisle Blast Nvidia Boss Jensen Huang After House Intelligence Committee Hearing（僅標題與搜尋摘要）](https://www.breitbart.com/tech/2026/12/11/both-sides-of-the-aisle-blast-nvidia-boss-jensen-huang-after-house-intelligence-committee-hearing/)\n- [Gizmodo：Jensen Huang Continues Undefeated Tour of Making Congressional Committees Really Angry（僅標題與搜尋摘要）](https://gizmodo.com/jensen-huang-continues-undefeated-tour-of-making-congressional-committees-really-angry-2000851659)\n- [Axios（12/10）：Nvidia CEO Jensen Huang unveils new chip security measures in Congress（僅標題與搜尋摘要）](https://www.axios.com/2026/12/10/nvidia-jensen-huang-congress-chip-diversion)\n- [Yahoo News：US lawmakers blast Nvidia despite new move to fight chip smuggling（僅標題與搜尋摘要）](https://www.yahoo.com/news/politics/articles/us-lawmakers-grill-nvidia-ceo-110438733.html)\n- [Taipei Times（12/12）：Nvidia ownership plan targets smuggling to China - Taipei Times（僅標題與搜尋摘要）](https://www.taipeitimes.com/News/biz/archives/2026/12/12/2003869311)\n- [BigGo 財經：Nvidia to Rent, Not Sell, AI Systems to Overseas Cloud Operators in Bid to Halt China Diversion — BigGo Finance（僅標題與搜尋摘要）](https://finance.biggo.com/news/a87a56f6-a07b-4c83-8526-332ca5e97622)\n- [Political Wire（12/10）：Warner Wants Huang to Testify Before Senate Intelligence（僅標題與搜尋摘要）](https://politicalwire.com/2026/12/10/warner-wants-huang-to-testify-before-senate-intelligence/)\n- [聯合新聞網：10天3次尖銳質詢 黃仁勳再赴眾院閉門聽證會（僅標題與搜尋摘要）](https://money.udn.com/money/story/5599/9933407)\n- [TVBS 新聞：從笑容到疲態！黃仁勳3赴國會作證 議員飽和狂轟：反情報災難、該下台了（僅標題與搜尋摘要）](https://news.tvbs.com.tw/world/4063914)\n- [NOWnews：十天三赴國會 黃仁勳從推給客戶到認錯：輝達晶片確實流入中國（僅標題與搜尋摘要）](https://www.nownews.com/news/6900004)\n- [Yahoo News（12/1 場次、對照）：Jensen Huang was shockingly ‘naive’ about Chinese spy threat, House chair says: ‘A dangerous situation’（僅標題與搜尋摘要）](https://www.yahoo.com/news/politics/articles/jensen-huang-shockingly-naive-chinese-125146235.html)\n- [The Outpost：Lawmakers say Nvidia's Huang shouldn't be CEO（僅標題與搜尋摘要）](https://theoutpost.ai/news-story/lawmakers-say-nvidia-s-huang-should-not-be-ceo-after-classified-hearing-35022/)\n- [FX168（12/11 美股收盤）：道琼斯指数12月11日（周五）收盘下跌154.71点，跌幅0.31%，报48993.88点；标普500指数12月11日（周五）收盘上涨19.59点，涨幅0.28%，报7066.16点；纳斯达克综合指数12月11日（周五）收盘上涨253.62点，涨幅1.09%，报23587.96点。-FX168速递（僅標題與搜尋摘要）](https://www.fx168news.com/express/fastnews/1484870)\n- [動區動趨（12/10 美股）：美股潮向（12 月 11 日）：道指暴跌 1586 点，英伟达跌 5.46% 逼近年内低点，AI 数据中心融资危机发酵（僅標題與搜尋摘要）](https://techflowpost.com/article/36113/us-stocks-dec-11-dow-plunges-1586-nvidia-down-5-46-ai-data-center-funding-fears)\n",
+  "trigger": "2026-12-12 供需失衡（政策管制）：「黃仁勳只在乎一件事」美議員轟：把賺錢擺在國安前面\n美議員批黃仁勳把賺錢擺在國安前面，稱其閉門證詞「無法令人滿意」。&#10;黃仁勳周四赴眾院情報委員會作證，10 天內第 3 度赴國會，仍未化解議員疑慮。&#10;外界指輝達晶片疑經新加坡客戶 Megaspeed 轉運中國，國會質疑出口管制漏洞。\nhttps://news.cnyes.com/news/id/6691176"
+}
