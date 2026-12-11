@@ -822,3 +822,20 @@ def test_disabled_night_finishes_once_the_leftover_position_is_stopped_out(monke
     st = fd.load_state(sid, session="night")
     assert st["lots"] == 0 and st["finished"] is True and st["entries"] == 1
     assert any("停損全出" in t for t in sent) and any("夜盤計畫帳收盤" in t for t in sent)
+
+
+def test_last_fill_stop_only_kicks_in_from_lf_lots_and_mirrors_for_shorts():
+    long_st = {"dir": "long", "avg": 20000.0, "lots": 3, "last_fill": 20100.0, "stop_dist": None}
+    px, at_last = fd._stop_px(long_st, {**CFG, "lf_lots": 3})
+    assert (px, at_last) == (20100.0, True)                                       # 3 口起：停損上移到最後加碼價
+    assert fd._stop_px({**long_st, "lots": 2}, {**CFG, "lf_lots": 3}) == (20000.0 - 20000.0 * CFG["stop_pct"] / 100, False)   # 1～2 口照原本
+    assert fd._stop_px(long_st, {**CFG, "lf_lots": 0})[1] is False                  # 0＝關閉
+    short_st = {"dir": "short", "avg": 20000.0, "lots": 4, "last_fill": 19900.0, "stop_dist": None}
+    assert fd._stop_px(short_st, {**CFG, "lf_lots": 3}) == (19900.0, True)          # 做空：停損下移到最後加碼價
+    far = {**long_st, "last_fill": 19000.0}                                         # 最後成交價比原停損還遠時，取原本較近的停損
+    assert fd._stop_px(far, {**CFG, "lf_lots": 3})[1] is False
+
+
+def test_live_config_uses_the_combo_strategy():
+    cfg = fd.settings("day")
+    assert (cfg["lf_lots"], cfg["max_entries"], cfg["min_open_range_pct"]) == (3, 3, 1.0)

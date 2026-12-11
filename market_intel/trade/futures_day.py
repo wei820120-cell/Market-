@@ -39,6 +39,7 @@ DEFAULTS = {
     "bar_range_pct": 1.07,          # 斷頭日型：5 分 K 高低差 ≥ 此 %（原文 80 點）
     "tick_jump_pct": 0.27,          # 斷頭日型：相鄰兩筆報價跳動 ≥ 此 %（原文 20 點）
     "stop_pct": 0.15,               # 跌破平均成本多少 % 全出（原文只說依均價設停損，沒給數字：待交易明細校準）
+    "lf_lots": 0,                   # 加到這麼多口以上，停損改成「最後一次成交（進場／加碼）價」與原本停損取較近的那個（保住前面加碼的獲利）；0＝關閉，停損只看平均成本外 stop_pct。2026-12-11 使用者指定 3
     "stop_noise_mult": 0.0,         # 實驗功能、預設關閉（0）：停損距離不窄於「近期報價平均跳動點數」的幾倍。開了會讓計畫帳從那天起換成另一套規則，
                                     # 累計損益、勝率就不能和之前直接相加比較；要等累積幾天報價存檔（state/futures_ticks）離線重播比較後再決定要不要開
     "stop_noise_window": 60,        # 算報價雜訊用最近幾筆報價（約 20～40 分鐘）；不到 10 個間隔時不調整
@@ -72,7 +73,7 @@ NIGHT_START, NIGHT_END = "15:00", "05:00"
 STATE_KEY = {"day": "today", "night": "night"}
 
 # 會改變訊號或損益的參數：每一場計畫帳記錄當時用的值（futures_log），中途改了報表要標出來，免得累計損益默默跨越兩套規則
-RULE_KEYS = ("stop_pct", "stop_noise_mult", "stop_noise_window", "active_range_pct", "early_trend_pct", "ext_add_pct", "ext_add_gap_sec",
+RULE_KEYS = ("stop_pct", "lf_lots", "stop_noise_mult", "stop_noise_window", "active_range_pct", "early_trend_pct", "ext_add_pct", "ext_add_gap_sec",
              "bar_range_pct", "tick_jump_pct", "daily_loss_pct", "entry_start", "entry_until", "exit_times", "max_entries",
              "min_open_range_pct", "unit_lots", "max_lots", "contract_multiplier", "capital")
 
@@ -238,6 +239,18 @@ def _stop_dist(st: dict, cfg: dict) -> float:
     return st.get("stop_dist") or st["avg"] * cfg["stop_pct"] / 100
 
 
+def _stop_px(st: dict, cfg: dict) -> tuple[float, bool]:
+    """目前部位的停損價，以及是不是「最後加碼價」停損。lf_lots＞0 且口數已達時，停損取平均成本外 stop_pct 與最後一次成交價較近的那個。"""
+    sign = 1 if st["dir"] == "long" else -1
+    stop = st["avg"] - sign * _stop_dist(st, cfg)
+    n = int(cfg.get("lf_lots") or 0)
+    lf = st.get("last_fill")
+    if n > 0 and st["lots"] >= n and lf is not None:
+        near = max(stop, lf) if sign > 0 else min(stop, lf)
+        return near, near != stop
+    return stop, False
+
+
 def step(st: dict, now: datetime, price: float, cfg: dict, closes: list[float] | None = None,
          exch_high: float | None = None, exch_low: float | None = None) -> list[dict]:
     """餵一筆報價，回傳這一筆觸發的訊號（0 到多則）。st 會被就地更新（可存檔、換執行也能接續）。"""
@@ -275,7 +288,7 @@ def step(st: dict, now: datetime, price: float, cfg: dict, closes: list[float] |
 
     # ---- 持倉中：停損／虧損上限 → 斷頭日型 → 加碼 → 分批出場
     if st["lots"]:
-        stop_px = st["avg"] - sign * _stop_dist(st, cfg)
+        stop_px, at_last = _stop_px(st, cfg)
         loss_twd = -(st["realized_pts"] + _unreal(st, price)) * cfg["contract_multiplier"]
         cap = cfg["capital"] * cfg["daily_loss_pct"] / 100
         if (price - stop_px) * sign <= 0:
@@ -283,7 +296,7 @@ def step(st: dict, now: datetime, price: float, cfg: dict, closes: list[float] |
             slip_txt = (f"，比停損價多滑 {slip:,.0f} 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）"
                         if slip >= max(10.0, price * 0.03 / 100) else "")
             _flat(st, price, f"stop{st['entries']}", "停損", now, out,
-                  f"🛑 停損全出 {price:,.0f}：{'跌破' if sign > 0 else '突破'}平均成本 {st['avg']:,.1f} 的停損 {stop_px:,.1f}{slip_txt}。"
+                  f"🛑 停損全出 {price:,.0f}：{'跌破' if sign > 0 else '突破'}" + (f"最後一次成交價 {st['last_fill']:,.0f}（已加到 {st['lots']} 口，停損移到最後加碼價）" if at_last else f"平均成本 {st['avg']:,.1f} 的停損 {stop_px:,.1f}") + f"{slip_txt}。"
                   "寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。")
             return out
         if loss_twd >= cap:
