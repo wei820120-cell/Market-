@@ -1,5 +1,190 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：12/11 台股 −5.31%（36,814.39，史上第 6 大跌點）、12/10 美股三大指數約 −3%…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "3037",
+     "name": "欣興",
+     "fut": true
+    },
+    {
+     "code": "3189",
+     "name": "景碩",
+     "fut": true
+    },
+    {
+     "code": "8046",
+     "name": "南電",
+     "fut": true
+    }
+   ],
+   "more_hurt": 10,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 3,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不.md",
+   "added": "2026-12-11T18:18:12+08:00"
+  },
+  {
+   "topic": "供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：12/10（週四）黃仁勳出席眾議院情報委員會機密閉門聽證（CNBC 預告與會後報導；不開放媒體、預計不公布逐字稿）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2376",
+     "name": "技嘉",
+     "fut": true
+    },
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "fut": true
+    },
+    {
+     "code": "2357",
+     "name": "華碩",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫.md",
+   "added": "2026-12-11T18:18:16+08:00"
+  },
+  {
+   "topic": "定穎投控（3715）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：11 月營收 40.25 億元（月增 +6.28%、年增 +122.25%）、1～11 月 290.10 億元（年增 +65.44%）",
+   "gain": [
+    {
+     "code": "3715",
+     "name": "定穎投控",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2383",
+     "name": "台光電",
+     "fut": true
+    },
+    {
+     "code": "1802",
+     "name": "台玻",
+     "fut": true
+    },
+    {
+     "code": "3044",
+     "name": "健鼎",
+     "fut": true
+    },
+    {
+     "code": "2368",
+     "name": "金像電",
+     "fut": true
+    }
+   ],
+   "more_flat": 2,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-定穎投控（3715）題材與產業.md",
+   "added": "2026-12-11T18:18:17+08:00"
+  },
+  {
+   "topic": "磐儀（3594）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：11 月營收約 4.00 億元（月增 +24.5%、年增 +60.8%）創單月新高，與 2025 年 11 月基期 2.49 億元對得上",
+   "gain": [
+    {
+     "code": "3594",
+     "name": "磐儀",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "fut": true
+    },
+    {
+     "code": "3260",
+     "name": "威剛",
+     "fut": true
+    },
+    {
+     "code": "2395",
+     "name": "研華",
+     "fut": true
+    },
+    {
+     "code": "6166",
+     "name": "凌華",
+     "fut": false
+    }
+   ],
+   "more_flat": 4,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-磐儀（3594）題材與產業.md",
+   "added": "2026-12-11T18:18:19+08:00"
+  }
+ ],
  "cursor": "2026-12-11T17:10+08:00",
  "last_flush": "2026-12-11T12:11:42+08:00"
 }
