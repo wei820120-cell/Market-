@@ -82,6 +82,87 @@
    "added": "2026-12-11T08:16:40+08:00"
   },
   {
+   "topic": "供需事件：Nscale因融資暫停Anthropic西維吉尼亞資料中心工程（Threads說法求證）",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：Bloomberg 12/9 報導 Nscale 暫停西維吉尼亞 Monarch 園區（Anthropic 約 450 億美元合約）的工程…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-供需事件：Nscale因融資暫停Anthropic西維吉尼亞資料中心工程（Thr.md",
+   "added": "2026-12-11T10:11:20+08:00"
+  },
+  {
+   "topic": "供需事件：美國延長對中貿易休戰期，稀土管制和超高關稅暫緩、",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：12/10（週四）川普說美中貿易休戰（2027/1/10 到期）會延長，連到中國承諾多買美國大豆與其他商品",
+   "gain": [
+    {
+     "code": "2303",
+     "name": "聯電",
+     "fut": true
+    },
+    {
+     "code": "6770",
+     "name": "力積電",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "7610",
+     "name": "聯友金屬-創",
+     "fut": false
+    },
+    {
+     "code": "3311",
+     "name": "閎暉",
+     "fut": false
+    },
+    {
+     "code": "9955",
+     "name": "佳龍",
+     "fut": false
+    },
+    {
+     "code": "1785",
+     "name": "光洋科",
+     "fut": false
+    }
+   ],
+   "more_flat": 4,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-供需事件：美國延長對中貿易休戰期，稀土管制和超高關稅暫緩、.md",
+   "added": "2026-12-11T10:11:23+08:00"
+  },
+  {
    "topic": "供需事件：美股",
    "status": "混合",
    "horizon": "中期（3-12個月）",
@@ -125,7 +206,38 @@
    ],
    "more_flat": 1,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-供需事件：美股.md",
-   "added": "2026-12-11T08:16:41+08:00"
+   "added": "2026-12-11T10:11:25+08:00"
+  },
+  {
+   "topic": "供需事件：韓國DRAM出口1～9月重量只增5.6%、金額暴增389%（Podcast說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：韓國海關資料經 wccftech 等轉述，DRAM 每公斤單價 4 月年增 +497.4%、8 月 1～20 日年增 +401.0%、10 月約為去年同月 3.9 倍",
+   "gain": [
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "fut": true
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2337",
+     "name": "旺宏",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-供需事件：韓國DRAM出口1～9月重量只增5.6%、金額暴增389%（Podca.md",
+   "added": "2026-12-11T10:11:25+08:00"
   }
  ],
  "cursor": "2026-12-11T08:05+08:00",

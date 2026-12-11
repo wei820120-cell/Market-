@@ -1,0 +1,494 @@
+{
+ "topic": "供需事件：美國延長對中貿易休戰期，稀土管制和超高關稅暫緩、",
+ "one_line": "12/10（週四）川普說美中貿易休戰（原 2027/1/10 到期）『會延長』是真的（華郵、Korea Times、Yahoo、Bangkok Post 等標題一致），但不是已簽署的延長：沒有新的到期日、條款沒公布（美國貿易代表署與財政部沒回應詢問，搜尋摘要），川普把延長連到中國承諾多買美國大豆與其他商品，格里爾（USTR）先前說延長要看稀土供應，前美國貿易官員 Cutler 說這番話『問題多於答案』；預計 12/14～15 的 G20（佛州 Doral）場邊談正式化。『稀土管制與超高關稅暫緩』屬實但是延後不是取消：中方新的稀土出口管制延後、24% 加徵關稅與對美國相關船舶的特別港口費仍暫停，2025-04 起的中重稀土許可制仍在、重稀土出口仍比管制前低約 50%（庫內）；『晶片禁令仍推進』是立法與規則在走（三項晶片法案併入 FY2027 NDAA 協商文本、BIS 11/16 規則，眾議員另啟動輝達晶片走私調查），休戰延長沒有放寬這一塊。時間會堆在 1 月：1/5 301 意見截止、1/10 休戰與稀土暫停到期、1/25 301 聽證、1/27 鎵鍺銻對美禁令暫停到期。政策與外交事件，不是自然供需缺口；台股沒有訂單變動的證據：稀土回收與材料題材股（聯友金屬、閎暉、佳龍、光洋科、金益鼎）熱度隨管制鬆緊起伏、延長是降溫訊號，標中性；台積電、鴻海、廣達中性；聯電、力積電沿用晶片法案檔的受惠（條件式）。全是標題與搜尋摘要，華郵、Korea Times、白宮與商務部原文沒讀到。",
+ "status": "混合",
+ "horizon": "短期（3個月內）",
+ "keywords": [
+  "美中貿易休戰",
+  "休戰延長",
+  "稀土",
+  "出口管制",
+  "超高關稅",
+  "G20",
+  "鎵鍺銻",
+  "301調查",
+  "FY2027 NDAA",
+  "晶片禁令",
+  "金屬回收",
+  "2027-01-10"
+ ],
+ "catalysts": [
+  "G20（12/14～15，佛州 Doral）後的白宮與中國商務部聲明：新到期日、條件與文件",
+  "中國海關稀土與磁鐵出口月報（重稀土、對美分項）",
+  "FY2027 NDAA 兩院談判：三項晶片法案是否納入",
+  "301 意見截止（1/5）與聽證（1/25 起）；鎵鍺銻暫停到期（1/27）",
+  "休戰與稀土暫停 2027-01-10 到期前的最後談判"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；華郵、Korea Times、Yahoo 與富聯網全文沒讀到；沒有白宮與商務部文件",
+  "『延長』只是川普的意向，沒有新到期日與條款；G20 可能談不成",
+  "延後不是取消：稀土許可制仍在、重稀土出口仍低，中國可隨時調整許可速度",
+  "各家對『哪一次談定延長到 1/10』說法不同，時間線細節可能有誤",
+  "題材股熱度隨消息起伏，營收貢獻要看財報"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：標題逐項核對（『川普說會延長』有多家報導；『已延長』『條款』沒有文件）",
+   "columns": [
+    "說法（富聯網標題）",
+    "核對",
+    "結果",
+    "來源"
+   ],
+   "rows": [
+    [
+     "美國延長對中貿易休戰期",
+     "12/10（週四）川普說休戰（2027/1/10 到期）『會延長』，華郵、Korea Times、Yahoo、Bangkok Post、Free Malaysia Today 標題一致；搜尋摘要稱沒有宣布新的到期日、美國貿易代表署與財政部沒回應條款詢問，也還沒有書面協議；預計 12/14～15（G20，佛州 Doral）場邊談正式化。前美國貿易官員 Cutler 說這番話『問題多於答案』（搜尋摘要）。所以『川普說會延長』屬實，『已正式延長』沒有",
+     "部分（意向，不是文件）",
+     "華郵、Korea Times、Yahoo、Bangkok Post、Free Malaysia Today、Startup Fortune"
+    ],
+    [
+     "延長的條件",
+     "川普把延長連到中國承諾多買美國大豆與其他商品（搜尋摘要；Farm Progress 標題為農業面）；格里爾（美國貿易代表）先前在 Bloomberg TV 說延長要看能不能拿到稀土（Bloomberg Law、Newsquawk 標題；日期沒標，早於川普談話）；條款文件沒有",
+     "條件的說法有，文件沒有",
+     "Farm Progress、Bloomberg Law、Newsquawk"
+    ],
+    [
+     "稀土管制暫緩",
+     "中方新的稀土出口管制『延後』（postponed）、對美國商品加徵的 24% 關稅仍暫停、對美國相關船舶的特別港口費暫停（搜尋摘要）；2025-04 起的中重稀土許可制仍在，釔、鏑、鋱出口仍比管制前低約 50%（庫內《供需事件：美中稀土停火協議展延兩個月 美進口量驟降七成五曝》）；美方官員仍不滿中國稀土出口沒有快速恢復（搜尋摘要）",
+     "對（延後，不是取消）",
+     "搜尋摘要、庫內檔"
+    ],
+    [
+     "超高關稅暫緩",
+     "美方暫停原定對中國課徵的超高關稅（搜尋摘要，細節沒標）；美方履約有爭議（庫內：約三分之二的說法；『美方已兌現約一半』只有一則搜尋摘要提到，另一輪搜尋找不到，不採用）。301 結構性產能過剩調查是另一條線：台灣擬議 15% 不疊加，意見截止 2027-01-05、聽證 2027-01-25 起（庫內《供需事件：美國301調查結果出爐：14經濟體擬課關稅、台灣15%不疊加（Podcast轉述求證）》）",
+     "對（暫停，不是取消）",
+     "搜尋摘要、庫內檔"
+    ],
+    [
+     "晶片禁令仍推進",
+     "對，而且是立法與規則在走：三項晶片法案併入 FY2027 NDAA 協商文本（12/8 公布，尚待兩院表決與簽署；庫內《供需事件：美晶片禁令擴大輸中半導體設備、維修納管》）、BIS 11/16 規則（庫內《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》）；眾議員另啟動對輝達晶片走私的調查（搜尋摘要，見《供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫》）；Chip Dispatch 標題稱休戰延長讓晶片政策成為焦點。搜尋摘要另稱美方放寬晶片技術與乙烷出口限制，年份與出處沒標清楚，不採用",
+     "對（尚未生效）",
+     "Chip Dispatch、庫內檔、搜尋摘要"
+    ]
+   ],
+   "note": "富聯網標題的四個詞裡，『延長』是川普的意向、『暫緩』是延後而不是取消、『晶片禁令仍推進』是國會與商務部在走。沒有新到期日，風險集中在 1 月。"
+  },
+  {
+   "title": "表二：休戰與相關期限時間線（只列與本題直接相關的節點；日期以搜尋摘要與庫內檔為準）",
+   "columns": [
+    "時點",
+    "事件",
+    "核對與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "2025-10-30（釜山）",
+     "川習會後一年期休戰（原到 2026-11-10）；中方暫停新的稀土出口管制，美方暫停原定關稅與關聯企業規則",
+     "搜尋摘要；細節各家略有出入",
+     "搜尋摘要、庫內《供需事件：美中稀土停火協議展延兩個月 美進口量驟降七成五曝》"
+    ],
+    [
+     "2026-09",
+     "習近平訪華盛頓，休戰展延到 2027-01-10（華郵、Startup Fortune 說最近一次延長在 9 月；GazeWire 說 11/10 的期限在習訪美時改到 1 月）；Al Jazeera 分析稱有人認為只是形式",
+     "各家對『哪一次談定』說法不同；『稀土暫停再延兩個月』的中方公告在 11/9",
+     "Startup Fortune、GazeWire、The Next Web、Al Jazeera、roic.ai"
+    ],
+    [
+     "2026-11-09",
+     "中國商務部：稀土出口管制暫停再延兩個月（至 2027-01-10）；美方同步延後關聯企業規則與 301 豁免",
+     "庫內檔與兩則報導",
+     "The National、Thompson Hine、庫內《供需事件：美中稀土停火協議展延兩個月 美進口量驟降七成五曝》"
+    ],
+    [
+     "2026-11-19（深圳）",
+     "川習會談：晶片、稀土與關稅爭端未解，也未談妥延長（cnyes 轉述；庫內）；格里爾事後稱延長要看稀土",
+     "只有 cnyes 與庫內檔；官方聲明沒找到",
+     "庫內《供需事件：〈分析〉川習會未解晶片僵局 北京反制牌如何牽動貿》、Bloomberg Law"
+    ],
+    [
+     "2026-12-10（週四）",
+     "川普說會延長，連到中國多買大豆與其他商品；沒有新期限",
+     "談話；沒有文件",
+     "華郵、Korea Times、Yahoo"
+    ],
+    [
+     "2026-12-14～12-15",
+     "G20（佛州 Doral）：川習預計在場邊談正式化延長與相關承諾",
+     "搜尋摘要；是否見面、談成什麼都沒有結果",
+     "Startup Fortune、華郵"
+    ],
+    [
+     "2027-01-05",
+     "301 結構性產能過剩調查意見截止（台灣擬議 15% 不疊加）",
+     "庫內；擬議不是生效",
+     "庫內《供需事件：美國301調查結果出爐：14經濟體擬課關稅、台灣15%不疊加（Podcast轉述求證）》"
+    ],
+    [
+     "2027-01-10（週日）",
+     "休戰與稀土暫停到期；距 12/10 談話 31 天、距 G20 結束 26 天（推算）",
+     "沒有新期限就按此日",
+     "Trading Economics、庫內"
+    ],
+    [
+     "2027-01-25～",
+     "301 聽證起",
+     "庫內",
+     "庫內《供需事件：美國301調查結果出爐：14經濟體擬課關稅、台灣15%不疊加（Podcast轉述求證）》"
+    ],
+    [
+     "2027-01-27",
+     "鎵、鍺、銻對美禁令的暫停到期（原 11/27，延 61 天）",
+     "庫內；這是延後不是解禁",
+     "庫內《供需事件：中國商務部延長鎵鍺銻輸美禁令暫緩 管制豁免至20》"
+    ]
+   ],
+   "note": "1 月前後有四個期限（1/5、1/10、1/25、1/27）；『休戰延長』若只涵蓋 1/10 那一個，鎵鍺銻與 301 仍是各自的時鐘（推論）。"
+  },
+  {
+   "title": "表三：對台股的傳導與庫內對照（沒有訂單變動的證據；題材股熱度隨管制鬆緊起伏）",
+   "columns": [
+    "環節",
+    "傳導與核對",
+    "庫內對照",
+    "台股"
+   ],
+   "rows": [
+    [
+     "稀土回收與材料題材股",
+     "多為回收、靶材與貴金屬業務，不是稀土直接開採；題材熱度在管制升溫時被注意、停火延長時降溫；營收貢獻要看財報（庫內）。休戰延長若成真，是題材降溫訊號，不是營收訊號（推論）",
+     "《供需事件：美中稀土停火協議展延兩個月 美進口量驟降七成五曝》《佳龍（9955）題材與產業》《光洋科（1785）題材與產業》《金益鼎（8390）題材與產業》《聯友金屬-創（7610）題材與產業》《閎暉（3311）題材與產業》",
+     "聯友金屬-創、閎暉、佳龍、光洋科、金益鼎：中性（題材性）"
+    ],
+    [
+     "關稅",
+     "休戰延長不改變 301 的擬議關稅（台灣 15% 不疊加）；台灣出口商的關稅風險看 301 與 232，不看這個休戰",
+     "《供需事件：美國301調查結果出爐：14經濟體擬課關稅、台灣15%不疊加（Podcast轉述求證）》《供需事件：關稅與晶片出口管制》",
+     "台積電、鴻海、廣達：中性"
+    ],
+    [
+     "晶片禁令（NDAA 與 BIS）",
+     "休戰沒有放寬這一塊；三項法案尚待兩院表決與簽署，影響最快 2027 年（庫內推論）；MATCH 法案要荷蘭與日本 150 天內跟進（庫內）",
+     "《供需事件：美晶片禁令擴大輸中半導體設備、維修納管》《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》《供需事件：《國際產業》美半導體禁令2.0版加速中美脫鉤》",
+     "聯電、力積電：受惠（條件式，沿用另檔）；台積電中性"
+    ],
+    [
+     "鎵鍺銻",
+     "暫停到 2027-01-27，是延後不是解禁；中國占初級低純度鎵約 99%（USGS 2025 估計；庫內）",
+     "《供需事件：中國商務部延長鎵鍺銻輸美禁令暫緩 管制豁免至20》",
+     "穩懋、宏捷科、全新、聯亞、環球晶：中性（間接，庫內）"
+    ],
+    [
+     "輝達與走私調查",
+     "休戰延長不處理輝達晶片轉運；眾議員的調查與 12/10 聽證是另一條線",
+     "《供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫》《供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me》《供需事件：川習會談未提黃仁勳 重申輝達H200為晶片出口上》",
+     "技嘉、仁寶、華碩：受傷（條件式，沿用另檔）"
+    ]
+   ],
+   "note": "這是『期限與意向』的事件：它延後了稀土與關稅的懸崖，沒有改變晶片管制與走私調查；對台股是題材溫度的變化，不是訂單。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（政策與外交事件；實體端只補稀土與鎵鍺銻的供給側）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "中國稀土與磁鐵供應（沒有個別公司數字）",
+     "中重稀土（釔、鏑、鋱）出口許可與暫停期",
+     "出口仍比管制前低約 50%（庫內）；境外鏑價約為境內的 15～20 倍（庫內）",
+     "沒查到",
+     "沒查到",
+     "2025-04 許可制仍在；許可核發速度；暫停期只到 2027-01-10",
+     "媒體報導（庫內檔）"
+    ],
+    [
+     "中國以外的稀土分離與磁鐵（日本等）",
+     "中國以外產能與原料取得",
+     "沒查到；庫內：日本只收到前 12 個月進口鏑的 4%",
+     "沒查到",
+     "沒查到",
+     "原料仍依賴中國",
+     "媒體報導（庫內檔）"
+    ],
+    [
+     "鎵、鍺、銻（中國以外）",
+     "中國以外鎵 2026 年底可用產能約 20 噸（S&P，庫內）",
+     "沒查到",
+     "沒查到",
+     "沒查到",
+     "暫停到 2027-01-27；單一來源稱 2025-01 至 2026-10 對美銻出口每月為零",
+     "媒體報導（庫內檔）"
+    ],
+    [
+     "台灣金屬回收與材料廠（佳龍、光洋科、金益鼎、聯友金屬、閎暉）",
+     "貴稀金屬與靶材回收，不是稀土開採",
+     "沒查到",
+     "沒查到",
+     "沒查到",
+     "題材性；營收貢獻要看財報",
+     "媒體報導（庫內檔）"
+    ]
+   ],
+   "note": "逐列檢查：①稼動：稀土與鎵鍺銻的限制是許可而不是產能；②擴產：中國以外的分離與磁鐵產能沒有新數字；③單一客戶：不適用；④設計產能不等於可出貨：許可決定可出貨量（庫內）。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2025-10-30：釜山一年期休戰",
+   "composition": "中方暫停新的稀土出口管制；美方暫停原定關稅與關聯企業規則；期限到 2026-11-10",
+   "spec": "搜尋摘要；細節各家略有出入",
+   "application": "稀土與關稅的暫停框架"
+  },
+  {
+   "name": "2026-09～11：延到 2027-01-10",
+   "composition": "9 月習近平訪華盛頓（華郵、Startup Fortune）；11/9 中國商務部稀土暫停再延兩個月",
+   "spec": "各家對哪一次談定說法不同",
+   "application": "期限往後移兩個月"
+  },
+  {
+   "name": "2026-11-19：深圳會談",
+   "composition": "晶片、稀土與關稅爭端未解，也未談妥延長（cnyes 轉述）",
+   "spec": "只有 cnyes 與庫內檔",
+   "application": "背景"
+  },
+  {
+   "name": "2026-12-10：川普『會延長』",
+   "composition": "連到中國多買大豆與其他商品；沒有新期限；預計 G20 場邊談正式化",
+   "spec": "談話；沒有文件",
+   "application": "意向，等待 12/14～15"
+  },
+  {
+   "name": "2027-01：期限堆疊",
+   "composition": "1/5 301 意見截止、1/10 休戰到期、1/25 301 聽證、1/27 鎵鍺銻暫停到期",
+   "spec": "庫內",
+   "application": "各自的時鐘"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "美中談判的期限與意向 → 中國稀土與鎵鍺銻的許可與暫停期、美方關稅與關聯企業規則的暫停 → 中重稀土與釹鐵硼磁鐵的供給 → 馬達與磁材使用者（電動車、機器人、風電、航太）→ 終端成本與交期",
+    "瓶頸在最上游的許可，不在產能：重稀土出口仍比管制前低約 50%、境外鏑價是境內的 15～20 倍（庫內）；休戰延長讓限制不再惡化，沒有讓它消失",
+    "另一條獨立的線：美方晶片管制（NDAA、BIS）→ 中國 AI 晶片取得與成熟製程轉單；時鐘與稀土不同"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "稀土與鎵鍺銻：《供需事件：美中稀土停火協議展延兩個月 美進口量驟降七成五曝》《供需事件：中國商務部延長鎵鍺銻輸美禁令暫緩 管制豁免至20》",
+    "關稅：《供需事件：美國301調查結果出爐：14經濟體擬課關稅、台灣15%不疊加（Podcast轉述求證）》《供需事件：關稅與晶片出口管制》；晶片管制：《供需事件：美晶片禁令擴大輸中半導體設備、維修納管》《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》《供需事件：《國際產業》美半導體禁令2.0版加速中美脫鉤》",
+    "輝達與走私調查：《供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫》《供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me》；深圳會談背景：《供需事件：〈分析〉川習會未解晶片僵局 北京反制牌如何牽動貿》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：稀土與鎵鍺銻的缺口是人為的許可制，不是自然供需；休戰延長改變的是懸崖的位置，不是缺口的大小",
+    "慣性：把意向當文件、把延後當取消、把休戰當晶片放行、把題材熱度當營收、把一個期限當全部",
+    "痛點與解法：看 G20 後的聲明與文件；看海關月報；看 NDAA 兩院談判；看 301 聽證",
+    "限制：全是標題與搜尋摘要；沒有官方文件；延長多久沒有數字"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "中性（題材性）：聯友金屬-創（7610）、閎暉（3311）、佳龍（9955）、光洋科（1785）、金益鼎（8390）；中性：台積電（2330）、鴻海（2317）、廣達（2382）；受惠（條件式，沿用另檔）：聯電（2303）、力積電（6770）；受傷：沒有證據",
+    "條件式反轉：G20 談不成、1/10 無延長 → 稀土新管制與超高關稅恢復，題材升溫；延長附帶放寬晶片管制 → 轉單敘事減弱；中國稀土出口改善 → 題材降溫更快"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "G20（12/14～15）後的白宮與中國商務部聲明與文件",
+    "中國海關稀土與磁鐵出口月報；FY2027 NDAA 兩院談判文本",
+    "301 意見截止（1/5）與聽證（1/25 起）；鎵鍺銻 1/27 到期前的公告"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：12/10（週四）川普說美中貿易休戰（2027/1/10 到期）會延長，連到中國承諾多買美國大豆與其他商品；沒有新到期日與文件，預計 12/14～15 G20 場邊談正式化；稀土新管制延後、24% 加徵關稅與特別港口費仍暫停；晶片禁令在 NDAA 與 BIS 那條線繼續推進。",
+  "要分開：『已延長』沒有文件；『暫緩』是延後不是取消（2025-04 稀土許可制仍在、重稀土出口仍比管制前低約 50%）；休戰沒有放寬晶片管制；1 月有四個不同的期限（1/5、1/10、1/25、1/27）；『美方已兌現約一半關稅減讓』與『放寬乙烷出口』沒有可靠出處，不採用。",
+  "台股：政策與外交事件，不是自然供需缺口；沒有訂單變動的證據；稀土回收與材料題材股中性（延長是降溫訊號）、台積電、鴻海、廣達中性、聯電與力積電沿用條件式受惠。要補：G20 後的文件、海關月報、NDAA 談判、301 聽證。"
+ ],
+ "sources": [
+  {
+   "title": "富聯網（Google News 連結）：國際財經：美國延長對中貿易休戰期，稀土管制和超高關稅暫緩、晶片禁令仍推進（佇列觸發；只有標題與連結，全文沒讀到）",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPWHV0dGk5RzR5UHZ0ejU2UnNlblFrTzJiZnlwY0xza2QyOTQtd3FFbWVJUHBLT25rME9DOUNzYXlYZnVUaUY0dlZ3MFpMZEpQQTVOUDRjU1I4U3U0V1FoMm1YSGFNUS16N0VUazJGTFBPQU9KWDU5U1dyNUNQR0NOb2I2d3FHOGc1?oc=5"
+  },
+  {
+   "title": "華盛頓郵報（12/10）：U.S., China to extend trade truce set to expire next month, Trump says - The Washington Post（僅標題與搜尋摘要）",
+   "url": "https://www.washingtonpost.com/business/2026/12/10/us-china-extend-trade-truce-set-expire-next-month-trump-says/"
+  },
+  {
+   "title": "華盛頓郵報（12/10）：Tracking Trump: U.S., China to extend trade truce; Trump remakes war memorial; inflation remains high; and more - The Washington Post（僅標題與搜尋摘要）",
+   "url": "https://washingtonpost.com/the-seven-trump/2026/12/10/tracking-trump-us-china-extend-trade-truce-trump-remakes-war-memorial-inflation-remains-high-more"
+  },
+  {
+   "title": "The Korea Times（12/11）：Trump says US, China will extend trade truce ahead of Xi meeting - The Korea Times（僅標題與搜尋摘要）",
+   "url": "https://www.koreatimes.co.kr/world/20261211/trump-says-us-china-will-extend-trade-truce-ahead-of-xi-meeting"
+  },
+  {
+   "title": "Yahoo Finance：Trump says will extend China trade truce（僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/economy/policy/articles/trump-says-extend-china-trade-153025983.html"
+  },
+  {
+   "title": "Bangkok Post：Bangkok Post - Trump says will extend China trade truce（僅標題與搜尋摘要）",
+   "url": "https://bangkokpost.com/business/general/3370051/trump-says-will-extend-china-trade-truce"
+  },
+  {
+   "title": "Free Malaysia Today（12/11）：Trump says will extend China trade truce（僅標題與搜尋摘要）",
+   "url": "https://www.freemalaysiatoday.com/category/business/2026/12/11/trump-says-will-extend-china-trade-truce"
+  },
+  {
+   "title": "Startup Fortune：Trump says the US-China trade truce will be extended before Xi talks in Florida - Startup Fortune（僅標題與搜尋摘要）",
+   "url": "https://startupfortune.com/trump-says-the-us-china-trade-truce-will-be-extended-before-xi-talks-in-florida/"
+  },
+  {
+   "title": "GazeWire：Trump extends US-China trade truce past January — GazeWire（僅標題與搜尋摘要）",
+   "url": "https://gazewire.com/economy/trade-and-supply-chains/trump-says-us-china-trade-truce-will-run-past-january-cut-off"
+  },
+  {
+   "title": "Farm Progress：Trump says U.S. will extend its trade truce with China（僅標題與搜尋摘要）",
+   "url": "https://www.farmprogress.com/farm-policy/trump-says-u-s-will-extend-its-trade-truce-with-china"
+  },
+  {
+   "title": "Chip Dispatch：US-China Tariff Truce Extension Puts Chip Policy in Focus — Chip Dispatch（僅標題與搜尋摘要）",
+   "url": "https://chipdispatch.com/articles/us-china-tariff-truce-to-be-extended-trump-says-ahead-of-xi-meeting"
+  },
+  {
+   "title": "Bloomberg Law：US-China Truce Extension Not Sought, Hinges on Rare Earths: USTR（僅標題與搜尋摘要；格里爾的說法，日期沒標）",
+   "url": "https://news.bloomberglaw.com/international-trade/us-china-truce-extension-not-sought-hinges-on-rare-earths-ustr"
+  },
+  {
+   "title": "Newsquawk：USTR Greer says US President Trump and Chinese President Xi sought to maintain bilateral relations and discussed rare earths during their meeting, Bloomberg TV interview; no deal yet on China trade truce extension（僅標題）",
+   "url": "https://www.newsquawk.com/headlines/ustr-greer-says-us-president-trump-and-chinese-president-xi-sought-to-maintain-bilateral-relations-and-discussed-rare-earths-during-their-meeting-bloomberg-tv-interview"
+  },
+  {
+   "title": "The National（11/9）：China extends pause on rare earth export curbs for two months（僅網址 slug；搜尋結果標題顯示為圖說）",
+   "url": "https://www.thenationalnews.com/news/us/2026/11/09/china-extends-pause-on-rare-earth-export-curbs-for-two-months/"
+  },
+  {
+   "title": "Thompson Hine（2026/11）：china extends suspension of rare earth export controls（僅標題與搜尋摘要）",
+   "url": "https://www.thompsonhinesmartrade.com/2026/11/china-extends-suspension-of-rare-earth-export-controls/"
+  },
+  {
+   "title": "Trading Economics：U.S.–China Trade Truce Extended to January 10（僅標題與搜尋摘要）",
+   "url": "https://tradingeconomics.com/united-states/balance-of-trade/news/586352"
+  },
+  {
+   "title": "Al Jazeera（2026/9/24）：‘Hostile, but hooked’: What’s behind the US-China trade truce extension?（僅標題與搜尋摘要）",
+   "url": "https://www.aljazeera.com/news/2026/9/24/hostile-but-hooked-whats-behind-the-us-china-trade-truce-extension"
+  },
+  {
+   "title": "The Next Web：Xi ends Washington visit with trade truce extended to January（僅標題與搜尋摘要）",
+   "url": "https://thenextweb.com/news/xi-washington-visit-trade-truce-ai-talks"
+  },
+  {
+   "title": "roic.ai（2026/9/25）：trump sets november apec and december g20 meetings with xi as trade truce faces january deadline 09 25 2026（僅標題與搜尋摘要）",
+   "url": "https://www.roic.ai/news/trump-sets-november-apec-and-december-g20-meetings-with-xi-as-trade-truce-faces-january-deadline-09-25-2026"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "外交與期限：美中貿易休戰（2027-01-10 到期）與 12/10 川普『會延長』的意向",
+   "description": "川普 12/10 說會延長，連到中國多買大豆與其他商品；沒有新到期日與文件，預計 12/14～15 G20 場邊談正式化；格里爾先前說延長要看稀土；中方新的稀土出口管制延後、24% 加徵關稅與特別港口費仍暫停（搜尋摘要）。",
+   "global_players": [
+    "美國政府",
+    "中國政府"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "稀土、磁鐵與鎵鍺銻供給：瓶頸在許可，不在產能",
+   "description": "2025-04 起的中重稀土許可制仍在、出口仍比管制前低約 50%、境外鏑價是境內的 15～20 倍（庫內）；鎵鍺銻對美禁令暫停到 2027-01-27；休戰延長只是讓限制不再惡化，不是恢復供給。",
+   "global_players": [
+    "中國商務部",
+    "日本磁鐵廠",
+    "終端磁材使用者"
+   ],
+   "tw_stocks": [
+    {
+     "code": "7610",
+     "name": "聯友金屬-創",
+     "role": "硬質合金廢料回收還原鎢、鈷；稀土題材性受關注，熱度隨管制鬆緊起伏（沿用《聯友金屬-創（7610）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "3311",
+     "name": "閎暉",
+     "role": "持有日本 FDK 45% 股權，FDK 在中國有稀土冶煉加工公司（報導）；題材性（沿用《閎暉（3311）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "9955",
+     "name": "佳龍",
+     "role": "貴稀金屬回收；題材性，營收貢獻要看財報（沿用《佳龍（9955）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "1785",
+     "name": "光洋科",
+     "role": "靶材與貴金屬回收；題材性（沿用《光洋科（1785）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "8390",
+     "name": "金益鼎",
+     "role": "貴金屬回收；題材性，個人分析文章未驗證（沿用《金益鼎（8390）題材與產業》）",
+     "impact": "中性"
+    }
+   ]
+  },
+  {
+   "layer": "晶片管制與關稅：晶片禁令仍推進（NDAA、BIS）、301 擬議關稅",
+   "description": "三項晶片法案併入 FY2027 NDAA 協商文本，尚待兩院表決與簽署；BIS 11/16 規則；301 台灣擬議 15% 不疊加，意見截止 2027-01-05；休戰延長沒有放寬這些（庫內）。",
+   "global_players": [
+    "美國國會",
+    "商務部 BIS",
+    "ASML"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2303",
+     "name": "聯電",
+     "role": "成熟製程晶圓代工；轉單題材是業界推論、最快 2027 年；沿用《供需事件：美晶片禁令擴大輸中半導體設備、維修納管》（條件式）",
+     "impact": "受惠"
+    },
+    {
+     "code": "6770",
+     "name": "力積電",
+     "role": "成熟製程與 3D AI Foundry；轉單題材是業界推論；沿用《供需事件：美晶片禁令擴大輸中半導體設備、維修納管》（條件式）",
+     "impact": "受惠"
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "先進製程；關稅看 301 與 232，不看休戰（《台積電（2330）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器代工；關稅看 301 與 232（《鴻海（2317）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "AI 伺服器代工；關稅看 301 與 232（《廣達（2382）題材與產業》）",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}

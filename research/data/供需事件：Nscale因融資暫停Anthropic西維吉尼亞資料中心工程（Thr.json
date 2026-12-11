@@ -1,0 +1,477 @@
+{
+ "topic": "供需事件：Nscale因融資暫停Anthropic西維吉尼亞資料中心工程（Threads說法求證）",
+ "one_line": "Threads 說法屬實，但範圍要限定：Bloomberg 12/9 報導（Business Standard 12/10、Yahoo、Futunn 跟進）Nscale 暫停西維吉尼亞 Monarch 園區（Anthropic 約 450 億美元、六年、約 460MW 合約的主要場址）的工程，公司稱 managed ramp-down、等專案融資完成（預計 2027 年第一季）後復工。背景：Bloomberg 稱 Nscale 在與 Nvidia 談一項關鍵信用擔保上延遲、IPO 延到 2027、停止多項徵才、延遲付款、不再進行擬議的 16.5 億美元 Anyscale 收購；S-1/A 揭露債務從 6 月底的 1.374 億美元升到 9/30 的 55 億美元（約 40 倍，推算）。要分開：停工範圍是 Monarch 一座園區、不是 Nscale 全公司（德州、葡萄牙、第二座挪威案 10～11 月的報導仍視為按進度，12/9 之後沒查到）；金額口徑不一（Anthropic 約 450 億美元、Business Standard 寫 690 億美元專案、Yahoo 標題 339 億英鎊）；Nvidia 信用擔保等細節只見 Bloomberg 摘要；系統標籤『新興（2605）』是『新興雲端』的字面誤配，與 Nscale 無關。這補上庫內《供需事件：美股》先前『Nscale 停工沒找到 12 月事件』的缺口（該檔已更正）。對台股：沒有台廠被點名，Monarch 的伺服器供應商沒查到（Nscale 首批 Vera Rubin NVL72 機櫃用 Dell 系統）；影響是 2027 年算力交付時點的推論，不是需求消失；廣達、緯創、緯穎、鴻海中性。全是標題與搜尋摘要，Bloomberg 與 SEC 原文沒讀到。",
+ "status": "已證實",
+ "horizon": "中期（3-12個月）",
+ "keywords": [
+  "Nscale",
+  "Anthropic",
+  "Monarch園區",
+  "西維吉尼亞",
+  "新雲端",
+  "融資",
+  "信用擔保",
+  "資料中心",
+  "managed ramp-down",
+  "Vera Rubin",
+  "Dell",
+  "IPO延後"
+ ],
+ "catalysts": [
+  "Bloomberg 12/9 原文與 Nscale 公告：暫停範圍、復工條件與時點",
+  "Nvidia 是否提供信用擔保（輝達 8-K、Nscale S-1 後續修正）",
+  "Nscale 2027 Q1 專案融資與 IPO（3 月）進度",
+  "Nscale 其他案場（德州、葡萄牙、挪威）12/9 之後的狀況",
+  "Anthropic 與其他雲端的算力公告；廣達、緯創等法說對新雲端客戶的說法"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；Bloomberg、Business Standard、Yahoo 與 SEC 文件全文沒讀到",
+  "Nvidia 信用擔保、延遲付款與不再進行 Anyscale 收購只見 Bloomberg 摘要",
+  "金額口徑不一（450 億、690 億美元、339 億英鎊），可能把第二棟的談判算進去",
+  "12/9 之後各案場狀況沒查到；復工時點取決於 2027 Q1 融資是否如期",
+  "新雲端融資環境惡化可能擴散到其他業者（推論）"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：Threads 說法逐項核對（核心說法有 Bloomberg 與多家跟進；範圍與細節要限定）",
+   "columns": [
+    "說法（Threads 摘要）",
+    "核對",
+    "結果",
+    "來源"
+   ],
+   "rows": [
+    [
+     "蓋 AI 資料中心很燒錢，現在錢開始不好借了",
+     "背景屬實：Nscale 債務 9/30 為 55 億美元，6 月底只有 1.374 億美元（S-1/A，Bloomberg Law 摘要；約 40 倍、增加約 53.6 億美元，推算）；IPO 延到 2027（Bloomberg 12/3，3 月最可能）；11 月停止徵才；路透報導微軟拒絕擴大德州租用的選項（搜尋摘要沒標是哪一頁）；另有一筆 14 億美元以 GPU 為擔保的貸款；其他新雲端的融資成本也在升高（庫內《供需事件：新興雲端Nebius、CoreWeave重挫-資料中心延遲與融資成本升高》）",
+     "對（背景）",
+     "Bloomberg Law、Let's Data Science、Resultsense、City AM、庫內檔"
+    ],
+    [
+     "Nscale 表示要先拿到資金才能推進資料中心園區",
+     "對：搜尋摘要引述 Nscale 稱『beginning a managed ramp-down of work at the Monarch Compute Campus』，工程暫停到專案融資解決，預計 2027 年第一季完成融資後復工（Yahoo 標題為『managed ramp-down』；Bloomberg 12/9 標題為暫停 Anthropic 資料中心工程、現金吃緊）",
+     "對",
+     "Bloomberg、Yahoo、Business Standard、Futunn"
+    ],
+    [
+     "所以暫時停工",
+     "對，但範圍是 Monarch 一座園區（西維吉尼亞 Mason County，約 2,250 英畝，Anthropic 合約的主要場址），不是 Nscale 全公司：德州、葡萄牙與第二座挪威案 10～11 月的報導仍視為按進度（搜尋摘要），12/9 之後各案場狀況沒查到；正式說法是 managed ramp-down，不是撤案",
+     "對（範圍要限定）",
+     "Bloomberg、Business Standard、WV Public、AAP"
+    ],
+    [
+     "代表缺錢已經直接影響到工程",
+     "對，且比貼文更具體：Bloomberg 摘要稱 Nscale 在與 Nvidia 談一項關鍵信用擔保上延遲、IPO 延後、停止多項徵才、延遲付款，並不再進行擬議 16.5 億美元的 Anyscale 收購。這些細節只見 Bloomberg 摘要，原文沒讀到",
+     "對（細節單一來源）",
+     "Bloomberg（搜尋摘要）"
+    ],
+    [
+     "金額",
+     "口徑不一：Anthropic 合約約 450 億美元、六年、約 460MW、使用 Nvidia 次世代晶片、服務約 2027 年底起（ITPro、DCD、WV Public、The Next Web）；Business Standard 寫 690 億美元的西維吉尼亞專案（可能把第二棟的談判算進去：Baxtel 與 AI Weekly 稱另有約 450 億美元的第二筆在談，沒有證實；推論）；Yahoo 標題寫 339 億英鎊",
+     "口徑不一",
+     "ITPro、DCD、Business Standard、Yahoo、Baxtel、AI Weekly"
+    ],
+    [
+     "系統標籤『新興（2605）』",
+     "『新興雲端』的字面誤配：2605 新興是台股上市公司，與 Nscale 無關；本檔不採用",
+     "誤配",
+     "待檢視清單"
+    ]
+   ],
+   "note": "貼文的四句話都有出處，但『停工』是 Monarch 一座園區的 managed ramp-down，等融資完成（預計 2027 Q1）復工；Nvidia 信用擔保、Anyscale 與延遲付款只見 Bloomberg 摘要。"
+  },
+  {
+   "title": "表二：Nscale 的時間線（只列與融資、工程與合約直接相關的節點）",
+   "columns": [
+    "時點",
+    "事件",
+    "核對與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "2026-03（約 3/16～17）",
+     "Nscale 收購 AIPCorp 與 Monarch 園區（約 2,250 英畝）；微軟曾簽意向書最多 1.35GW、約 43 萬顆 Vera Rubin GPU，後來沒成案（意向書不是訂單）",
+     "搜尋摘要",
+     "AAP、The Next Web"
+    ],
+    [
+     "2026 年（日期沒查到）",
+     "Anthropic 簽六年約 450 億美元的算力合約（約 460MW）；Semafor 8/28 稱 Google 與微軟曾洽談這筆算力，最後給了 Anthropic",
+     "各報導日期不同",
+     "ITPro、DCD、Semafor"
+    ],
+    [
+     "2026-09-18／11-12",
+     "SEC：S-1 與 S-1/A（日期取自檔名）；S-1/A 揭露 9/30 債務 55 億美元、對 Nvidia 的依賴比先前披露更高",
+     "全文沒讀到",
+     "SEC、Bloomberg Law"
+    ],
+    [
+     "2026-10-18",
+     "微軟退出倫敦 Loughton 案，電網 2030 年代才能供電，IPO 計畫受影響",
+     "庫內《供需事件：美股》已有",
+     "SiliconANGLE"
+    ],
+    [
+     "2026-11-10～11",
+     "Telegraph 報導 Nscale 考慮把約 350 億美元估值的美國 IPO 延到 2027",
+     "二手轉述",
+     "WSAU、TechNews"
+    ],
+    [
+     "2026-11-13",
+     "Bloomberg：S-1/A 揭露債務 55 億美元",
+     "搜尋摘要",
+     "Bloomberg Law"
+    ],
+    [
+     "2026-11-23",
+     "Nscale 停止徵才（IPO 前）",
+     "標題",
+     "Resultsense"
+    ],
+    [
+     "2026-12-03（週四）",
+     "Bloomberg：IPO 推到 2027，3 月最可能；增加履行 Anthropic 與微軟合約的融資壓力",
+     "搜尋摘要",
+     "Bloomberg Law、Let's Data Science"
+    ],
+    [
+     "2026-12-09（週三）",
+     "Bloomberg：Nscale 暫停 Monarch 園區工程（managed ramp-down），融資預計 2027 Q1 完成後復工；距 12/3 IPO 延後 6 天、距 11/13 債務揭露 26 天（推算）",
+     "搜尋摘要；原文沒讀到",
+     "Bloomberg、Yahoo"
+    ],
+    [
+     "2026-12-10",
+     "Business Standard、Yahoo、Futunn 跟進；工商時報標題『Nscale 資料中心停工』（庫內《供需事件：美股》）",
+     "標題",
+     "Business Standard、Futunn、庫內檔"
+    ],
+    [
+     "2026-12-11 09:34（台北）",
+     "Threads（@ai.podcast.summarist）摘要轉述：Nscale 要先拿到資金才能推進園區、暫時停工",
+     "AI 摘要轉述；節目未標明",
+     "Threads"
+    ]
+   ],
+   "note": "從 11 月中到 12 月初，債務、IPO 與徵才三個訊號依序出現，12/9 的暫停是第四個；Bloomberg 稱的 Nvidia 信用擔保延遲，是這串事件裡最關鍵、也最缺細節的一環。"
+  },
+  {
+   "title": "表三：對台股的傳導與庫內對照（沒有台廠被點名；影響是 2027 年交付時點，推論）",
+   "columns": [
+    "環節",
+    "傳導與核對",
+    "庫內對照",
+    "台股"
+   ],
+   "rows": [
+    [
+     "伺服器與機櫃",
+     "Nscale 首批 Vera Rubin NVL72 機櫃用 Dell 系統（DCD）；Monarch 的伺服器供應商沒查到；園區暫停使 2027 年的機櫃交付時點後移（推論），沒有台廠被點名",
+     "《供需事件：新興雲端Nebius、CoreWeave重挫-資料中心延遲與融資成本升高》：廣達 11/11 法說稱沒看到客戶改單、出貨高峰在 2027 Q1；緯創偏中小型新雲端客戶、風險相對較高的說法日期未核對（推論）",
+     "廣達、緯創、緯穎、鴻海：中性"
+    ],
+    [
+     "輝達信用擔保與循環融資",
+     "Bloomberg 稱與 Nvidia 談關鍵信用擔保延遲；輝達既有保證分項與租約保底是新雲端融資的支撐，擔保遲遲沒到則建設受阻（推論）",
+     "《供需事件：輝達循環融資規模（股權投資、租約保底、信用擔保）》《供需事件：明年市場回調 輝達融資比資料中心禁令更令人擔憂》",
+     "輝達沒有直接台股標的"
+    ],
+    [
+     "許可與電力",
+     "另一座 Monarch 棟的談判有電力可用性延遲的說法（AI Weekly 摘要）；美國各地的許可與在地反對在收緊",
+     "《供需事件：德州暫停資料中心許可與美國資料中心審查趨緊》《供需事件：AI資料中心踢到鐵板！美國38地通過禁令喊卡擴建》",
+     "沒有台廠被點名"
+    ],
+    [
+     "Anthropic 算力供給",
+     "Monarch 原預計 2027 年底起服務；暫停使這部分時程不確定；Anthropic 的其他算力來源本輪沒查",
+     "《供需事件：SpaceX算力降價與Anthropic不續租說法（M觀點 EP358 23:49求證）》《供需事件：AI算力價格與供過於求風險（Ken Griffin：GPU像航空座位）》",
+     "沒有台廠被點名"
+    ]
+   ],
+   "note": "這是『需求（簽約）已在、可交付算力卡在融資』的事件：它延後 2027 年的交付，不代表 AI 算力需求消失；對台廠是時點風險，不是訂單取消。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（新雲端園區；多為媒體與庫內檔，沒有稼動數字）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "Nscale Monarch 園區（西維吉尼亞）",
+     "專案融資與 Nvidia 信用擔保（不是電力或設備）",
+     "工程縮減中（managed ramp-down）；沒有稼動率",
+     "Anthropic 合約約 450 億美元、約 460MW；其他資本支出沒查到",
+     "原預計 2027 年底起服務（ITPro）；融資預計 2027 Q1 完成後復工",
+     "融資未完成、IPO 延到 2027、債務 55 億美元",
+     "媒體報導（Bloomberg 摘要）"
+    ],
+    [
+     "Nscale 其他案場（德州、葡萄牙、挪威、英國 Loughton）",
+     "電力並網、錨定租戶與融資",
+     "挪威 Glomfjord 已投產 6.4MW／規劃 30MW（約 21%，庫內）；Loughton 微軟退出",
+     "S-1 合約總值約 1,030 億美元僅約 26 億美元在運作（庫內）",
+     "Loughton 電網 2030 年代；Glomfjord 落後約 6 個月（庫內）",
+     "12/9 之後各案場狀況沒查到",
+     "媒體報導（庫內檔）"
+    ],
+    [
+     "Dell 與台灣伺服器 ODM",
+     "機櫃與伺服器的交付時點",
+     "沒查到",
+     "沒查到",
+     "沒查到；Monarch 的供應商沒查到",
+     "客戶端融資延後；沒有台廠被點名",
+     "媒體報導"
+    ]
+   ],
+   "note": "逐列檢查：①稼動：園區在縮減、沒有稼動率；②擴產：合約金額大但資金未到位；③單一客戶：S-1 稱微軟與 Anthropic 約占合約價值 85%（搜尋摘要）；④設計產能不等於可交付：沒有融資就沒有 GPU 與機櫃。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2026-03：Monarch 園區與微軟意向書",
+   "composition": "Nscale 收購 AIPCorp 與 Monarch 園區（約 2,250 英畝）；微軟意向書最多 1.35GW 後沒成案",
+   "spec": "搜尋摘要",
+   "application": "園區的錨定租戶來源"
+  },
+  {
+   "name": "2026 年中：Anthropic 簽約",
+   "composition": "六年約 450 億美元、約 460MW、Nvidia 次世代晶片、服務約 2027 年底起",
+   "spec": "各報導日期不同",
+   "application": "Monarch 的主要需求"
+  },
+  {
+   "name": "2026-10～11：融資與租戶壓力",
+   "composition": "10/18 微軟退出 Loughton；11/13 S-1/A 債務 55 億美元；11 月停止徵才；IPO 考慮延到 2027",
+   "spec": "搜尋摘要與庫內檔",
+   "application": "融資壓力累積"
+  },
+  {
+   "name": "2026-12-03～12-09：IPO 延後與暫停工程",
+   "composition": "12/3 IPO 推到 2027；12/9 Bloomberg：暫停 Monarch 園區工程（managed ramp-down），融資預計 2027 Q1 完成後復工",
+   "spec": "Bloomberg 搜尋摘要",
+   "application": "容量交付後移"
+  },
+  {
+   "name": "2026-12-10～11：跟進報導與 Threads",
+   "composition": "Business Standard、Yahoo、Futunn；Threads 摘要轉述",
+   "spec": "AI 摘要轉述",
+   "application": "觀察復工條件與 Nvidia 擔保"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "AI 模型業者算力承諾 → 新雲端業者以專案融資與信用擔保取得資金 → 建設園區（電力、廠房、冷卻）→ 採購 Nvidia 機櫃與伺服器 → 交付算力；卡點在融資與信用擔保",
+    "Nvidia 既是 GPU 供應商也是投資人與擔保談判對象：庫內的循環融資結構的一次現實壓力測試",
+    "上游機櫃與伺服器的訂單時點隨園區暫停後移（推論），沒有台廠被點名"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "同類壓力：《供需事件：新興雲端Nebius、CoreWeave重挫-資料中心延遲與融資成本升高》《供需事件：Token價格崩跌引爆連鎖風險 新雲端業者承壓、》；輝達融資：《供需事件：輝達循環融資規模（股權投資、租約保底、信用擔保）》《供需事件：明年市場回調 輝達融資比資料中心禁令更令人擔憂》",
+    "許可與電力：《供需事件：德州暫停資料中心許可與美國資料中心審查趨緊》《供需事件：AI資料中心踢到鐵板！美國38地通過禁令喊卡擴建》《供需事件：AI基建融資浮現裂痕！5億美元資料中心貸款遭打包》",
+    "Anthropic 算力與價格：《供需事件：SpaceX算力降價與Anthropic不續租說法（M觀點 EP358 23:49求證）》《供需事件：AI算力價格與供過於求風險（Ken Griffin：GPU像航空座位）》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：簽約的算力需求不等於可交付的算力，缺口在融資而不是需求；Nvidia 擔保與 IPO 窗口是兩個閥門，兩個都沒開，園區就停",
+    "慣性：把停工當需求消失、把一座園區當全公司、把一句話當完整事件、把 Nscale 外推到所有新雲端、把標籤當事實",
+    "痛點與解法：看 Bloomberg 原文與 Nscale 公告；看 Nvidia 擔保；看 2027 Q1 融資；看 Anthropic 是否轉移算力",
+    "限制：全是標題與搜尋摘要；SEC 與 Bloomberg 原文沒讀到；12/9 之後各案場狀況沒查到"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "受傷：Nscale、Anthropic 2027 年 Monarch 容量（推論）、新雲端融資環境；中性：廣達（2382）、緯創（3231）、緯穎（6669）、鴻海（2317）；受惠：沒有證據",
+    "條件式反轉：Nvidia 提供擔保且 2027 Q1 融資完成 → 復工；融資延到 2027 下半年或 IPO 失敗 → 容量延後更久；Anthropic 轉移算力 → 訂單轉向有融資的客戶"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "Bloomberg 12/9 原文與 Nscale 公告；輝達 8-K 與 Nscale S-1 後續修正",
+    "Nscale 2027 Q1 專案融資與 IPO（3 月）；其他案場 12/9 之後的狀況",
+    "Anthropic 與其他雲端公告；廣達、緯創等法說對新雲端客戶的說法"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：Bloomberg 12/9 報導 Nscale 暫停西維吉尼亞 Monarch 園區（Anthropic 約 450 億美元合約）的工程，公司稱 managed ramp-down、待專案融資完成（預計 2027 Q1）後復工；Business Standard 12/10、Yahoo、Futunn 跟進；S-1/A 債務 9/30 為 55 億美元（6 月底 1.374 億美元）、IPO 延到 2027、11 月停止徵才。",
+  "要分開：範圍是一座園區、不是全公司；Nvidia 信用擔保延遲、延遲付款、不再進行擬議的 16.5 億美元 Anyscale 收購只見 Bloomberg 摘要；金額口徑不一（450 億、690 億美元、339 億英鎊）；系統標籤『新興（2605）』是誤配；庫內《供需事件：美股》先前『Nscale 停工沒找到 12 月事件』已更正。",
+  "台股：沒有台廠被點名，Monarch 的伺服器供應商沒查到；影響是 2027 年交付時點（推論），不是需求消失；廣達、緯創、緯穎、鴻海中性。要補：Bloomberg 原文、Nvidia 擔保、2027 Q1 融資、其他案場狀況。"
+ ],
+ "sources": [
+  {
+   "title": "Threads：@ai.podcast.summarist 2026-12-11 09:34（台北；AI 摘要轉述，節目未標明；本檔核對的說法，未證實）",
+   "url": "https://www.threads.com/@ai.podcast.summarist/post/Dgyj00rEmxS"
+  },
+  {
+   "title": "Threads：@ai.podcast.summarist 2026-12-11 09:34（台北；標明為游庭皓的財經皓角 12/11 早晨節目的另一則摘要，疑似同一集）",
+   "url": "https://www.threads.com/@ai.podcast.summarist/post/DgyjzxkkscE"
+  },
+  {
+   "title": "Bloomberg（2026-12-09）：Nscale Pauses Work on Data Center for Anthropic Amid Cash Crunch - Bloomberg（僅標題與搜尋摘要；原文沒讀到）",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-09/nscale-pauses-construction-of-a-major-data-center-for-anthropic"
+  },
+  {
+   "title": "Business Standard（12/10）：Nvidia-backed Nscale halts Anthropic data centre work over funding crunch（僅標題與搜尋摘要）",
+   "url": "https://www.business-standard.com/world-news/nvidia-backed-nscale-halts-anthropic-data-centre-work-over-funding-crunch-126121001551_1.html"
+  },
+  {
+   "title": "Yahoo Finance：Nscale halts construction of £33.9bn Anthropic data centre amid financing woes（僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/technology/ai/articles/nscale-halts-construction-33-9bn-142121695.html"
+  },
+  {
+   "title": "Yahoo Finance：Nscale begins 'managed ramp-down' at data center Anthropic promised $45B toward（僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/technology/article/nscale-begins-managed-ramp-down-at-data-center-anthropic-promised-45b-toward-160310846.html"
+  },
+  {
+   "title": "Futunn：$45 Billion AI Computing Partnership Under Cloud! NVIDIA-Backed Nscale Halts Construction of Major Data Center（僅標題與搜尋摘要）",
+   "url": "https://news.futunn.com/en/post/1007047144/45-billion-ai-computing-partnership-under-cloud-nvidia-backed-nscale"
+  },
+  {
+   "title": "ITPro：Reports: Anthropic signs $45bn cloud computing deal with Nscale（僅標題與搜尋摘要）",
+   "url": "https://www.itpro.com/uk/infrastructure/reports-anthropic-signs-usd45bn-cloud-computing-deal-with-nscale"
+  },
+  {
+   "title": "DCD：anthropic signs 45bn compute capacity agreement with nscale report（僅標題與搜尋摘要）",
+   "url": "https://www.datacenterdynamics.com/en/news/anthropic-signs-45bn-compute-capacity-agreement-with-nscale-report/"
+  },
+  {
+   "title": "West Virginia Public Broadcasting：Mason County data center reportedly nets multi-billion dollar client（僅網址 slug 與搜尋摘要；搜尋結果標題顯示為作者署名）",
+   "url": "https://wvpublic.org/story/energy-environment/mason-county-data-center-reportedly-nets-muli-billion-dollar-client/"
+  },
+  {
+   "title": "AAP（2026-03-16 新聞稿）：Nscale 收購 AIPCorp 與 Monarch 園區（僅網址與搜尋摘要；標題沒顯示）",
+   "url": "https://www.aap.com.au/aapreleases/cision20260316ae11294"
+  },
+  {
+   "title": "The Next Web：Anthropic signs $45B compute deal with Britain’s Nscale（僅標題與搜尋摘要）",
+   "url": "https://thenextweb.com/news/anthropic-nscale-45b-compute-deal-london-ipo"
+  },
+  {
+   "title": "Baxtel：anthropic nscale in talks for second 45b deal at west virginia campus（僅標題與搜尋摘要）",
+   "url": "https://baxtel.com/posts/anthropic-nscale-in-talks-for-second-45b-deal-at-west-virginia-campus"
+  },
+  {
+   "title": "AI Weekly：Nscale, Anthropic in Talks for Second $45B West Virginia Deal（僅標題與搜尋摘要）",
+   "url": "https://aiweekly.co/alerts/nscale-in-talks-for-second-anthropic-deal-worth-45b-460mw-of-vera-rubin-at-west"
+  },
+  {
+   "title": "Bloomberg Law：Nscale Discloses $5.5 Billion Debt, New Nvidia Ties Before IPO（僅標題與搜尋摘要）",
+   "url": "https://news.bgov.com/financial-accounting/nscale-discloses-5-5-billion-debt-new-nvidia-ties-before-ipo"
+  },
+  {
+   "title": "Bloomberg Law：Nscale Pushes IPO Plans to 2027, Piling Pressure on Finances (1)（僅標題與搜尋摘要）",
+   "url": "https://news.bgov.com/artificial-intelligence/nscale-pushes-planned-ipo-to-2027-piling-pressure-on-finances"
+  },
+  {
+   "title": "Let's Data Science：Nscale reportedly pushes planned IPO to 2027 amid financing pressure（僅標題與搜尋摘要）",
+   "url": "https://letsdatascience.com/news/nscale-reportedly-pushes-planned-ipo-to-2027-amid-financing-0014cb06"
+  },
+  {
+   "title": "City AM：Nscale bags $1.4bn loan as AI infrastructure shifts to private credit（僅標題與搜尋摘要）",
+   "url": "https://www.cityam.com/?p=2399608"
+  },
+  {
+   "title": "Resultsense（2026-11-23）：2026 11 23 nscale pauses hiring before float（僅標題與搜尋摘要）",
+   "url": "https://www.resultsense.com/news/2026-11-23-nscale-pauses-hiring-before-float/"
+  },
+  {
+   "title": "WSAU（轉載 Telegraph 報導，2026-11-10）：ai cloud firm nscale considers delaying 35 billion listing the telegraph reports（僅標題與搜尋摘要）",
+   "url": "https://wsau.com/2026/11/10/ai-cloud-firm-nscale-considers-delaying-35-billion-listing-the-telegraph-reports/"
+  },
+  {
+   "title": "TechNews（2026-11-11）：nscale ipo in the us reportedly delayed until 2027（僅標題與搜尋摘要）",
+   "url": "https://finance.technews.tw/2026/11/11/nscale-ipo-in-the-us-reportedly-delayed-until-2027/"
+  },
+  {
+   "title": "DCD：nscale brings nvidia vera rubin nvl72 rack online（僅標題與搜尋摘要）",
+   "url": "https://www.datacenterdynamics.com/en/news/nscale-brings-nvidia-vera-rubin-nvl72-rack-online/"
+  },
+  {
+   "title": "SiliconANGLE（2026-10-18）：neocloud operator nscales ipo plans could be at risk after microsoft pulls the plug on u k data center project（僅標題與搜尋摘要）",
+   "url": "https://siliconangle.com/2026/10/18/neocloud-operator-nscales-ipo-plans-could-be-at-risk-after-microsoft-pulls-the-plug-on-u-k-data-center-project"
+  },
+  {
+   "title": "Semafor（2026-08-28）：Exclusive / Google and Microsoft were in talks for Nscale compute deal that went to Anthropic（僅標題與搜尋摘要）",
+   "url": "https://semafor.com/article/08/28/2026/google-and-microsoft-were-in-talks-for-nscale-compute-deal-that-went-to-anthropic"
+  },
+  {
+   "title": "SEC：Nscale plc - Form S-1/A - FY2026（僅搜尋結果標題；Nscale S-1/A，檔名日期 2026-11-12；全文沒讀到）",
+   "url": "https://www.sec.gov/Archives/edgar/data/0002110365/000119312526458722/ck0002110365-20261112.htm"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "需求端：Anthropic 與微軟等錨定租戶（Monarch 園區：Anthropic 約 450 億美元、六年、約 460MW）",
+   "description": "Anthropic 簽六年約 450 億美元算力合約（ITPro、DCD、WV Public、The Next Web），使用 Nvidia 次世代晶片、服務約 2027 年底起；微軟曾簽意向書最多 1.35GW 但沒成案；S-1 稱微軟與 Anthropic 約占 Nscale 合約價值 85%（搜尋摘要）。",
+   "global_players": [
+    "Nscale",
+    "Anthropic",
+    "微軟"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "融資與信用擔保：Nscale 的債務、IPO 與 Nvidia 擔保（卡點在這一層）",
+   "description": "債務 9/30 為 55 億美元（6 月底 1.374 億美元，約 40 倍，推算）；IPO 延到 2027；停止徵才；Bloomberg 稱與 Nvidia 的信用擔保延遲、延遲付款、不再進行擬議的 16.5 億美元 Anyscale 收購；12/9 暫停 Monarch 工程，融資預計 2027 Q1 完成後復工。",
+   "global_players": [
+    "Nscale",
+    "Nvidia"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "建設與設備：Monarch 園區工程、Nvidia 機櫃與伺服器（Dell 為 Nscale 首批 Vera Rubin NVL72 系統供應商；Monarch 的供應商沒查到）",
+   "description": "園區工程 managed ramp-down；Nscale 其他案場 10～11 月的報導仍視為按進度（德州、葡萄牙、第二座挪威案），挪威 Glomfjord 落後約 6 個月、Loughton 微軟退出（庫內）；機櫃與伺服器的交付時點後移是推論。",
+   "global_players": [
+    "Dell",
+    "Nvidia"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "AI 伺服器代工；沒有被點名，曝險沒查到（沿用《廣達（2382）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "AI 伺服器代工；庫內稱偏中小型新雲端客戶、風險相對較高，說法日期未核對（推論；沿用《緯創（3231）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "雲端伺服器；沒有被點名（沿用《緯穎（6669）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器代工；沒有被點名（沿用《鴻海（2317）題材與產業》）",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}
