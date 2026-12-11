@@ -183,6 +183,102 @@
    "more_flat": 4,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-磐儀（3594）題材與產業.md",
    "added": "2026-12-11T18:18:19+08:00"
+  },
+  {
+   "topic": "大城地產（6171）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：11 月營收 5.42 億元（去年同期 3.3 萬元）來自大城知丘交屋認列",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6171",
+     "name": "大城地產",
+     "fut": false
+    },
+    {
+     "code": "2537",
+     "name": "聯上發",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-大城地產（6171）題材與產業.md",
+   "added": "2026-12-11T22:07:06+08:00"
+  },
+  {
+   "topic": "晉泰（6221）題材與產業",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：12/11 約 10:10 漲停 41.45 元（前收 37.70 元，+9.95%）、當時成交 8,848 張，加權 −5.31%",
+   "gain": [
+    {
+     "code": "6221",
+     "name": "晉泰",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6614",
+     "name": "資拓宏宇",
+     "fut": false
+    },
+    {
+     "code": "7765",
+     "name": "中華資安",
+     "fut": false
+    },
+    {
+     "code": "7767",
+     "name": "仁大資訊",
+     "fut": false
+    },
+    {
+     "code": "6590",
+     "name": "普鴻",
+     "fut": false
+    }
+   ],
+   "more_flat": 3,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-晉泰（6221）題材與產業.md",
+   "added": "2026-12-11T22:07:07+08:00"
+  },
+  {
+   "topic": "聯上（4113）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：11 月營收 3.13 億元（去年同期 82 仟元）來自聯上康橋交屋認列、連續第二個月月減",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "4113",
+     "name": "聯上",
+     "fut": false
+    },
+    {
+     "code": "6171",
+     "name": "大城地產",
+     "fut": false
+    },
+    {
+     "code": "2537",
+     "name": "聯上發",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-11-聯上（4113）題材與產業.md",
+   "added": "2026-12-11T22:07:10+08:00"
   }
  ],
  "cursor": "2026-12-11T17:10+08:00",
