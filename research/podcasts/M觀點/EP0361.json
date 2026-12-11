@@ -1,0 +1,34 @@
+{
+ "show": "M觀點",
+ "ep": 361,
+ "title": "EP361. OpenAI 卡關危機、特斯拉 SPCX 談崩了、微軟的 AI 戰略、Muse 終於來台  | M觀點",
+ "published": "2026-12-10T16:28:36+00:00",
+ "key": "ffd9b8f7c539",
+ "duration_min": 66,
+ "paras": 28,
+ "ad_paras": 2,
+ "chars": 20008,
+ "market_start": "",
+ "qa_start": "",
+ "tags": {
+  "OpenAI": 15,
+  "微軟": 10,
+  "特斯拉": 6,
+  "谷歌": 6,
+  "Meta": 3,
+  "大成（1210）": 1
+ },
+ "terms": {
+  "部位": 1,
+  "估值": 4,
+  "漲價": 2,
+  "財報": 6,
+  "趨勢": 1,
+  "產業": 7,
+  "供應鏈": 2,
+  "毛利": 4
+ },
+ "model": "medium",
+ "transcribed_at": "2026-12-11T06:18:48+00:00",
+ "archive_key": "a245ba719986"
+}
