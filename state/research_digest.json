@@ -70,6 +70,76 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-華友聯（1436）題材與產業.md",
    "added": "2026-12-12T13:02:04+08:00"
+  },
+  {
+   "topic": "供需事件：中國生產全球約8成電池！美國對進口電池與儲能系統",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：商務部 12/11（週五）依 232 條款對進口電池、高性能儲能系統與相關零組件展開國安調查（路透、中央社與多家轉載）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2308",
+     "name": "台達電",
+     "fut": true
+    },
+    {
+     "code": "6121",
+     "name": "新普",
+     "fut": true
+    },
+    {
+     "code": "5227",
+     "name": "立凱-KY",
+     "fut": false
+    },
+    {
+     "code": "1301",
+     "name": "台塑",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-供需事件：中國生產全球約8成電池！美國對進口電池與儲能系統.md",
+   "added": "2026-12-12T14:00:56+08:00"
+  },
+  {
+   "topic": "供需事件：中國電池市占高達8成成箭靶！美國啟動232調查 ",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：美國商務部 12/11（週五）依 232 條款啟動對進口電池、高性能儲能系統與相關零組件的國安調查（路透及多家轉載）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2308",
+     "name": "台達電",
+     "fut": true
+    },
+    {
+     "code": "6121",
+     "name": "新普",
+     "fut": true
+    },
+    {
+     "code": "5227",
+     "name": "立凱-KY",
+     "fut": false
+    },
+    {
+     "code": "1301",
+     "name": "台塑",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-供需事件：中國電池市占高達8成成箭靶！美國啟動232調查.md",
+   "added": "2026-12-12T14:00:59+08:00"
   }
  ],
  "cursor": "2026-12-12T12:10+08:00",
