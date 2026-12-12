@@ -165,6 +165,92 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-華建（2530）題材與產業.md",
    "added": "2026-12-12T10:10:44+08:00"
+  },
+  {
+   "topic": "亞泥（1102）題材與產業",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：亞泥前三季稅後純益 95.13 億元（年增 17.66%）、EPS 2.86 元，營業利益 39.18 億元（年減約 41%）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "1102",
+     "name": "亞泥",
+     "fut": true
+    },
+    {
+     "code": "1402",
+     "name": "遠東新",
+     "fut": true
+    },
+    {
+     "code": "2606",
+     "name": "裕民",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-亞泥（1102）題材與產業.md",
+   "added": "2026-12-12T11:03:18+08:00"
+  },
+  {
+   "topic": "台泥（1101）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：台泥前三季 EPS 0.63 元、Q3 0.24 元",
+   "gain": [
+    {
+     "code": "1101",
+     "name": "台泥",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "1102",
+     "name": "亞泥",
+     "fut": true
+    },
+    {
+     "code": "1103",
+     "name": "嘉泥",
+     "fut": false
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-台泥（1101）題材與產業.md",
+   "added": "2026-12-12T11:03:21+08:00"
+  },
+  {
+   "topic": "嘉泥（1103）題材與產業",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：嘉泥前三季稅後淨利 5.99 億元（年增約 25%）、EPS 0.88 元",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "1103",
+     "name": "嘉泥",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-嘉泥（1103）題材與產業.md",
+   "added": "2026-12-12T11:03:22+08:00"
   }
  ],
  "cursor": "2026-12-12T08:05+08:00",
