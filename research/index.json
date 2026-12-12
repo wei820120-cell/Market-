@@ -18891,5 +18891,33 @@
   "usd": 0.0,
   "auto": false,
   "evidence": "媒體報導"
+ },
+ "供需事件：世芯-KYAWS掉單或遭淘汰（傳聞求證）": {
+  "file": "2026-12-12-供需事件：世芯-KYAWS掉單或遭淘汰（傳聞求證）.md",
+  "date": "2026-12-12",
+  "keywords": [
+   "世芯-KY",
+   "3661",
+   "AWS",
+   "Trainium 4",
+   "Trainium 3",
+   "2奈米",
+   "Marvell",
+   "Qualcomm",
+   "AI代理設計晶片",
+   "Turnkey",
+   "客戶集中",
+   "傳聞求證"
+  ],
+  "codes": [
+   "3661",
+   "3443",
+   "3035",
+   "2330"
+  ],
+  "status": "傳聞",
+  "usd": 0.0,
+  "auto": false,
+  "evidence": "媒體報導"
  }
 }

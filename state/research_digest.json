@@ -1,5 +1,41 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：世芯-KYAWS掉單或遭淘汰（傳聞求證）",
+   "status": "傳聞",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：經濟日報 12/12 標題是反問、內文結論是世芯不會被取代",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3661",
+     "name": "世芯-KY",
+     "fut": true
+    },
+    {
+     "code": "3443",
+     "name": "創意",
+     "fut": true
+    },
+    {
+     "code": "3035",
+     "name": "智原",
+     "fut": true
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-供需事件：世芯-KYAWS掉單或遭淘汰（傳聞求證）.md",
+   "added": "2026-12-12T17:58:47+08:00"
+  }
+ ],
  "cursor": "2026-12-12T17:10+08:00",
  "last_flush": "2026-12-12T17:10:08+08:00"
 }
