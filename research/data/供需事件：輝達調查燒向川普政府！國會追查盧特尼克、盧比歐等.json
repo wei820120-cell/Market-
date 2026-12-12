@@ -1,0 +1,595 @@
+{
+ "topic": "供需事件：輝達調查燒向川普政府！國會追查盧特尼克、盧比歐等",
+ "one_line": "國會的追問從輝達延伸到川普政府：參院銀行委員會 12/17（週四）要商務部長盧特尼克就 Megaspeed 作證——史考特稱官員 3 月就被提醒要把 Megaspeed 列入實體清單但商務部沒行動，商務部 11 月才列；形式各報不一（華盛頓時報、彭博、CBS 稱閉門逐字紀錄約談；The Hill、Benzinga、WSET 稱同意公開宣誓作證）。『議員擬追查盧比歐、貝森特、范斯』是彙整說法：Coons 稱若盧比歐不自願作證『願意傳喚』（沒有傳票；盧比歐稱是公司事務）、Kennedy 稱國會可把出口管制權移到財政部或國務院、一則報導稱范斯的說詞與輝達 10-Q 的調查對照；沒有正式程序。川普的角色：發文支持黃仁勳復職、兩度來電（黃仁勳參院證詞）、投資帳戶 2025/1～2026/9 交易輝達 106 筆（白宮稱第三方顧問操作；二手整理）、Waters 12/11 致函 SEC 質疑揭露；黃仁勳否認交換條件，沒有認定。輝達股價接近年內低點、較 10 月高點 −47%。沒有新規則、制裁或罰則生效；12/17 是下一個硬節點；2027 年 1 月新國會展開調查。政策與治理事件，不是供給缺口：技嘉、仁寶、華碩沿用受傷（條件式），台積電、鴻海、廣達、緯創、緯穎中性。全是標題與搜尋摘要。",
+ "status": "混合",
+ "horizon": "短期（3個月內）",
+ "keywords": [
+  "盧特尼克",
+  "輝達",
+  "Megaspeed",
+  "參院銀行委員會",
+  "12月17日",
+  "盧比歐",
+  "貝森特",
+  "范斯",
+  "川普",
+  "出口管制",
+  "Waters",
+  "SEC",
+  "Cantor Fitzgerald"
+ ],
+ "catalysts": [
+  "12/17 參院銀行委員會：盧特尼克的形式、逐字稿與對 Megaspeed 時間線的說法",
+  "SEC 對 Waters 信函的回應；輝達 8-K、10-Q 與委託書的揭露",
+  "FY2027 NDAA 兩院談判：晶片出口條文是否納入",
+  "2027 年 1 月新國會：Garcia、Warner、Coons 與 Warren 的聽證與傳喚",
+  "台廠 Q4 財報與法說：出貨放行時點、應收帳款與終端客戶審查"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；CNBC、華盛頓時報、Forbes、委員會聲明與信函全文沒讀到",
+  "盧特尼克 12/17 的形式（公開或閉門）各報不一；Coons 與 Warren 的協調、盧特尼克指貝森特單一來源",
+  "106 筆交易是二手整理申報、3,850 萬美元單一來源；沒有交換條件的證據",
+  "『擬追查盧比歐、貝森特、范斯』是彙整說法，沒有正式程序",
+  "沒有新規則生效；輝達 12/11 收盤沒查到；台廠曝險沒查到"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：佇列說法逐項核對（來源：鉅亨網 12/12 12:42；CNBC、華盛頓時報、Forbes 等）",
+   "columns": [
+    "佇列說法",
+    "查到什麼",
+    "判斷",
+    "來源"
+   ],
+   "rows": [
+    [
+     "國會擴大調查輝達晶片疑流入中國，追查川普政府高層是否干預出口管制、延後處理 Megaspeed",
+     "參院銀行委員會主席史考特（共和黨）稱官員今年 3 月就被提醒要把 Megaspeed 列入實體清單、但商務部沒行動；民主黨議員（含 Van Hollen）致函盧特尼克要求交代，質疑商務部是否容許與川普政府有財務與私人關係的大企業介入執法；Van Hollen 稱部門『直到被列黑名單前什麼都沒做』；商務部 11 月把 Megaspeed 列入實體清單；眾院民主黨另查 Cantor Fitzgerald（盧特尼克前東家、現由其兒子經營）的利益是否影響決策",
+     "有出處，但是議員的問題與指控、不是調查結論；商務部與司法部聯合聲明稱自 2024 年起調查 Megaspeed",
+     "CNBC、聯合新聞網、中央社、BigGo（搜尋摘要）"
+    ],
+    [
+     "商務部長盧特尼克 12/17 出席參院聽證",
+     "日期（12/17，週四）、地點（參院銀行委員會）、宣誓作證一致；形式各報不一：華盛頓時報、彭博、CBS（12/2）稱閉門、逐字紀錄的約談；The Hill、Benzinga、WSET、Latin Times 稱他同意公開作證；世界日報標題稱議員不滿『公開作證改閉門訪談』",
+     "『出席』屬實；公開或閉門沒有定論（見表二）",
+     "CNBC、華盛頓時報、彭博、CBS、The Hill、WSET、世界日報"
+    ],
+    [
+     "議員也擬追查盧比歐、貝森特、范斯",
+     "盧比歐：Coons 稱若盧比歐不自願作證『願意傳喚』（是說法、不是已發傳票）；盧比歐稱這是『公司事務』、與他的國安顧問與國務卿角色無關；紐約時報稱他主導了警告政府關於黃仁勳的備忘錄並向川普簡報。貝森特：Kennedy 稱國會可把出口管制權移到財政部（貝森特）或國務院（盧比歐）；一則報導稱盧特尼克要共和黨參議員去查貝森特（單一來源）。范斯：一則報導稱他 11 月說獲告知黃仁勳不是司法部調查對象，但輝達 10-Q 顯示司法部在調查公司（含黃仁勳的行為）",
+     "三人的處境不同：盧比歐有傳喚說法、貝森特是『權限轉移』與互相指責的說法、范斯是說詞與 10-Q 的對照；『擬追查』是彙整說法，沒有正式程序",
+     "The Hill、Whatfinger、Forbes、IBTimes、CNBC、庫內"
+    ],
+    [
+     "川普介入黃仁勳復職及其持有輝達股票，引發國安與利益衝突質疑",
+     "川普在 Truth Social 寫『希望輝達董事會重新聘請黃仁勳』；黃仁勳在參院作證稱川普兩度來電表達支持、他不知道川普或盧特尼克家族持有輝達、否認任何交換條件；川普的財產申報顯示其投資帳戶 2025 年 1 月到 2026 年 9 月交易輝達 106 次（白宮稱由第三方顧問操作；Substack 二手整理）；Waters 12/11 致函 SEC，質疑輝達對復職過程的揭露『有些矛盾』",
+     "有出處；106 筆交易來自二手整理、『最多 3,850 萬美元』只有單一來源；『利益衝突』是議員的質疑、不是認定",
+     "CNBC、華盛頓郵報、Tech Policy Press、Substack"
+    ],
+    [
+     "或影響 AI 晶片出口政策",
+     "Kennedy：若盧特尼克解釋不了，國會可能把出口管制權移走；Van Hollen：不排除扣留商務部預算；Latin Times：盧特尼克稱商務部是『出口管制的 FBI』、將有更多起訴；沒有新規則或法案生效",
+     "是政治壓力與可能的權限調整，不是已生效的政策變動",
+     "Forbes、BigGo、Latin Times"
+    ]
+   ],
+   "note": "五句佇列說法都有出處，但全是議員的質疑與計畫；沒有調查結論、新規則或制裁。『追查盧比歐、貝森特、范斯』在不同來源的意思不同，不能當成同一件事。"
+  },
+  {
+   "title": "表二：盧特尼克 12/17 的形式與時間線（各報不一；沒有委員會聲明原文）",
+   "columns": [
+    "時間與來源",
+    "說法",
+    "核對與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "12/2（華盛頓時報、彭博、CBS）",
+     "參院銀行委員會排定 12/17 約談盧特尼克：閉門、宣誓、逐字紀錄，和眾院委員會約談黃仁勳與輝達法務長相同的形式",
+     "彭博說委員會聲明沒說是否公開",
+     "華盛頓時報、彭博、CBS"
+    ],
+    [
+     "12/2～12/4（CNBC、世界日報）",
+     "主席史考特稱盧特尼克在先前排定的公開日期後退出；Kennedy 稱他『不再願意』作證，若拒絕他會投票傳喚；民主黨首席議員 Warren 批評私下談話；史考特稱最初拒絕『令人憂心且可能說明問題』",
+     "CNBC 標題寫『面對 12/17 參院聽證』；世界日報標題寫『公開作證改閉門訪談』",
+     "CNBC、世界日報"
+    ],
+    [
+     "稍後（The Hill、Benzinga、WSET、Latin Times）",
+     "盧特尼克稱『沒有什麼好隱瞞』，同意 12/17 公開宣誓作證，題目為出口管制監督、上午 9 點",
+     "沒有核對到委員會聲明；時間點在 12/2 之後",
+     "The Hill、Benzinga、WSET、Latin Times"
+    ],
+    [
+     "12/12（鉅亨網）",
+     "『將於 12/17 出席參院聽證』",
+     "沿用『聽證』一詞，沒有說公開或閉門",
+     "鉅亨網"
+    ]
+   ],
+   "note": "共同點：12/17、參院銀行委員會、宣誓；分歧：公開聽證或閉門逐字紀錄約談。以委員會 12/17 當天的安排為準。"
+  },
+  {
+   "title": "表三：各方說法與動作一覽（多為搜尋摘要，未逐句對照原文）",
+   "columns": [
+    "人物",
+    "說法或動作",
+    "性質",
+    "來源"
+   ],
+   "rows": [
+    [
+     "盧特尼克（商務部長）",
+     "稱『沒有什麼好隱瞞』；稱商務部出口管制單位是『出口管制的 FBI』並預告更多起訴；商務部 11 月將 Megaspeed 列入實體清單",
+     "本人說法",
+     "The Hill、Latin Times、BigGo"
+    ],
+    [
+     "史考特（參院銀行委員會主席，共和黨）",
+     "稱官員 3 月就被提醒要列 Megaspeed 但商務部沒行動；命令商務部保存輝達與 Megaspeed 紀錄；表示可強制出席",
+     "主席說法與行動",
+     "華盛頓時報、CNBC（搜尋摘要）"
+    ],
+    [
+     "Kennedy（共和黨參議員）",
+     "稱盧特尼克『有些事要解釋』，解釋不了國會可能把出口管制權移到財政部或國務院；若拒絕自願作證會投票傳喚",
+     "說法（假設句）",
+     "Forbes、CNBC"
+    ],
+    [
+     "Van Hollen（民主黨參議員）",
+     "稱盧特尼克『知道所有警訊』、部門『直到被列黑名單前什麼都沒做』；不排除扣留商務部預算",
+     "說法",
+     "BigGo、搜尋摘要"
+    ],
+    [
+     "Coons（民主黨參議員）",
+     "稱若盧比歐不自願作證『願意傳喚』；說正與即將接任銀行委員會主席的 Warren 協調明年 1 月的監督聽證（單一報導）",
+     "說法，沒有傳票",
+     "Whatfinger、The Hill"
+    ],
+    [
+     "盧比歐（國務卿）",
+     "稱這是『公司事務』，與他的國安顧問與國務卿角色無關；紐約時報稱他主導警告備忘錄並向川普簡報",
+     "本人說法與媒體報導",
+     "The Hill"
+    ],
+    [
+     "貝森特（財政部長）",
+     "盧特尼克與貝森特互相指責 Megaspeed 沒列清單的責任；一則報導稱盧特尼克要共和黨參議員去查貝森特",
+     "單一來源，未證實",
+     "IBTimes、庫內《供需事件：輝達客戶Megaspeed為何未列黑名單？貝森特》"
+    ],
+    [
+     "范斯（副總統）",
+     "11 月說獲告知黃仁勳不是司法部調查對象；12/7 記者會再度稱『從來沒有』；輝達 10-Q 顯示司法部在調查公司（含黃仁勳的行為）",
+     "說詞與文件的對照（一則報導）",
+     "CNBC、庫內《供需事件：范斯為黃仁勳復職辯護！稱輝達執行長「從未遭聯邦調》"
+    ],
+    [
+     "眾院民主黨",
+     "致函川普，要求黃仁勳 11/12 辭職到 11/23 復職之間與董事會的通訊；另查 Cantor Fitzgerald；明年 1 月取得多數後展開調查（Garcia 預計主持監督委員會）",
+     "計畫",
+     "眾院民主黨新聞稿、Yahoo、CNBC"
+    ],
+    [
+     "Waters（眾院金融服務委員會首席民主黨議員）",
+     "12/11 致函 SEC，質疑輝達對復職過程的揭露；稱公開說法『有些矛盾』；輝達延後的 10-Q 重燃關注",
+     "信函",
+     "CNBC"
+    ]
+   ],
+   "note": "上表沒有任何一項是『調查結論』；多數是說法、假設句或計畫。『傳喚』『擬追查』都不等於已發傳票或已開啟正式調查。"
+  },
+  {
+   "title": "表四：川普、復職與持股——證據層級",
+   "columns": [
+    "項目",
+    "內容",
+    "證據層級與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "復職過程",
+     "黃仁勳 11/12 辭職、11/23 復職（相隔 11 天，推算）；川普發文『希望輝達董事會重新聘請』；川普告訴 CNBC 他參與了董事會討論（稱自己被『代表』）",
+     "媒體報導；輝達 8-K 與委託書沒讀到",
+     "CNBC、華盛頓郵報、庫內《供需事件：輝達董事會恢復黃仁勳總裁、執行長與董事職務（公司公告；盤前大漲）》"
+    ],
+    [
+     "黃仁勳證詞（12/3）",
+     "川普兩度來電表達支持復職；他不知道川普或盧特尼克家族持有輝達；Warner 問他是否被要求交換條件，答『一次也沒有』",
+     "逐字稿（Tech Policy Press）與媒體摘要",
+     "Tech Policy Press、富途牛牛"
+    ],
+    [
+     "川普持股",
+     "財產申報顯示其投資帳戶 2025 年 1 月到 2026 年 9 月交易輝達 106 次；白宮稱由第三方顧問操作；復職當天持股價值可能增加最多 3,850 萬美元（單一來源）",
+     "106 筆是二手整理申報；3,850 萬美元單一來源；沒有申報原文",
+     "Substack（二手）、CNBC"
+    ],
+    [
+     "SEC 與揭露",
+     "Waters 12/11 致函 SEC；輝達 10-Q 延後；『公開說法有些矛盾』",
+     "信函內容為媒體轉述",
+     "CNBC"
+    ],
+    [
+     "市場",
+     "輝達股價接近 2026 年低點、較 10 月高點下跌 47%（CNBC 12/11）",
+     "搜尋摘要；12/11 收盤沒查到",
+     "CNBC"
+    ]
+   ],
+   "note": "『持有輝達股票』指的是川普投資帳戶的交易與家族持股的質疑；是否有交換條件沒有證據，黃仁勳否認。"
+  },
+  {
+   "title": "表五：後續時程",
+   "columns": [
+    "日期",
+    "事件",
+    "狀態",
+    "來源"
+   ],
+   "rows": [
+    [
+     "12/14（週一）",
+     "台股首個反應日（12/12 週六休市；12/11 崩跌見庫內）",
+     "待觀察",
+     "庫內《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》"
+    ],
+    [
+     "12/17（週四）",
+     "盧特尼克在參院銀行委員會出席（公開聽證或閉門約談未定）",
+     "尚未發生",
+     "CNBC、華盛頓時報、The Hill"
+    ],
+    [
+     "12 月",
+     "FY2027 NDAA 談判（庫內：三項晶片出口法案）；SEC 對 Waters 信函的回應",
+     "待觀察",
+     "庫內《供需事件：黃仁勳國會作證頻答「不記得、不知道」 美議員批對》《供需事件：把賺錢擺在國安前面》"
+    ],
+    [
+     "2027 年 1 月",
+     "新國會就任；民主黨預計展開調查（Garcia、Warner 擬傳喚；Coons 稱與 Warren 協調 1 月聽證）",
+     "計畫",
+     "Yahoo、庫內《供需事件：美國會換人掌權 輝達AI晶片出口將成審查焦點、對》"
+    ]
+   ],
+   "note": "12/17 是下一個硬節點；之前沒有已排定的新規則或制裁。"
+  },
+  {
+   "title": "表六：擴產與稼動檢核（政策與治理事件，不適用於產能）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "輝達（出貨與合規）",
+     "出貨放行與終端客戶審查",
+     "沒有數字",
+     "沒有數字；股價接近年內低點、較 10 月高點 −47%",
+     "—",
+     "DOJ 調查、SEC 與國會；只租不賣的適用範圍（庫內）",
+     "媒體報導"
+    ],
+    [
+     "伺服器 ODM（技嘉、仁寶、華碩等）",
+     "終端客戶審查與出貨放行",
+     "沒有稼動率",
+     "沒有資料",
+     "—",
+     "庫內：條件式受傷；本題沒有新增佐證",
+     "庫內（媒體報導）"
+    ],
+    [
+     "台積電與 AI 伺服器代工（鴻海、廣達、緯創、緯穎）",
+     "晶片出貨與客戶審查",
+     "沒有稼動率",
+     "沒有資料",
+     "—",
+     "沒有被點名；曝險沒查到",
+     "庫內（媒體報導）"
+    ]
+   ],
+   "note": "逐列檢查：本題是政治與合規事件，沒有供給缺口；稼動、擴產與資本支出沒有新資料；風險在審查時間與出口規則的不確定。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "11/12～11/23：辭職與復職",
+   "composition": "黃仁勳 11/12 辭職、11/23 復職；川普發文與介入；眾院民主黨 11/12 啟動調查信函",
+   "spec": "華盛頓郵報、TechCrunch、眾院民主黨新聞稿",
+   "application": "背景"
+  },
+  {
+   "name": "12/1～12/3：黃仁勳三場國會",
+   "composition": "眾院訪談、法務長受詢、參院公開作證（川普兩度來電、否認交換條件）",
+   "spec": "庫內、Tech Policy Press",
+   "application": "輝達本身的調查"
+  },
+  {
+   "name": "12/2～12/6：盧特尼克與權限爭議",
+   "composition": "參院銀行委員會排定 12/17；形式爭議；Kennedy 稱可移轉出口管制權；Coons 稱願傳喚盧比歐",
+   "spec": "CNBC、華盛頓時報、Forbes、Whatfinger",
+   "application": "調查轉向"
+  },
+  {
+   "name": "12/10～12/12：SEC 信函與鉅亨網彙整",
+   "composition": "Waters 12/11 致函 SEC；10-Q 延後；輝達股價近年內低點；鉅亨網 12/12 彙整追查名單",
+   "spec": "CNBC、鉅亨網",
+   "application": "擴大說法"
+  },
+  {
+   "name": "12/17、2027 年 1 月",
+   "composition": "盧特尼克到參院銀行委員會；新國會就任後展開調查",
+   "spec": "待驗證",
+   "application": "待驗證"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "Megaspeed 轉運指控與司法部調查 → 國會追問商務部與行政高層 → 出口管制權責與規則的政治壓力（權限移轉、預算、NDAA）→ 輝達與客戶的出貨放行時間差與合規成本 → 台灣 AI 伺服器 ODM 的終端客戶審查",
+    "這條鏈沒有任何一段落成規則；12/17 是下一個硬節點",
+    "瓶頸在許可與合規，不在產能"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "行政與立法：12/17 盧特尼克、NDAA、新國會 1 月；司法與監管：司法部、SEC、商務部實體清單",
+    "輝達自身：只租不賣、10-Q 延後；庫內：《供需事件：把賺錢擺在國安前面》《供需事件：輝達客戶Megaspeed為何未列黑名單？貝森特》《供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me》《供需事件：范斯為黃仁勳復職辯護！稱輝達執行長「從未遭聯邦調》《供需事件：美國會換人掌權 輝達AI晶片出口將成審查焦點、對》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：政策與治理事件沒有供給缺口；缺口是出貨放行的時間差與合規成本",
+    "慣性：把追問當調查、把 12/17 當公開聽證、把投資帳戶交易當利益輸送、把單一來源數字當事實、把政治風險當訂單風險",
+    "痛點與解法：看 12/17 安排與逐字稿、SEC 回應、NDAA 文本、台廠 Q4 曝險",
+    "限制：全是標題與搜尋摘要；多項說法單一來源"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "受傷（沿用庫內，條件式）：技嘉、仁寶、華碩；中性：台積電、鴻海、廣達、緯創、緯穎；受惠：沒有證據",
+    "條件式反轉：12/17 揭露具體介入證據 → 出口規則可能重寫、審查加嚴；出口管制權移轉 → 不確定性延長；調查平息且商務部提出新盡職調查規則 → 風險溢價回落"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "12/17 委員會安排與逐字稿；SEC 回應與輝達 8-K、10-Q；NDAA 兩院談判文本",
+    "2027 年 1 月新國會議程；台廠 Q4 財報與法說"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：參院銀行委員會排定 12/17（週四）要盧特尼克就 Megaspeed 作證；史考特稱官員 3 月就被提醒要列 Megaspeed、商務部 11 月才列；黃仁勳參院作證稱川普兩度來電支持復職、否認交換條件；Waters 12/11 致函 SEC；沒有新規則、制裁或罰則生效。",
+  "要分開：12/17 公開或閉門各報不一；『擬追查盧比歐、貝森特、范斯』是彙整說法（Coons 願傳喚盧比歐、Kennedy 的權限轉移說、范斯說詞與 10-Q 的對照），沒有正式程序；106 筆交易是二手整理、3,850 萬美元單一來源；利益衝突是議員質疑、不是認定；盧特尼克指貝森特單一來源。",
+  "台股：政策與治理事件，不是供需缺口；技嘉、仁寶、華碩沿用受傷（條件式），台積電、鴻海、廣達、緯創、緯穎中性。要補：12/17 逐字稿、SEC 回應、NDAA 文本、2027 年 1 月議程。"
+ ],
+ "sources": [
+  {
+   "title": "鉅亨網（佇列觸發原文）：輝達調查燒向川普政府！國會追查盧特尼克、盧比歐等高層（僅標題與搜尋摘要）",
+   "url": "https://news.cnyes.com/news/id/6691604"
+  },
+  {
+   "title": "CNBC（12/2）：Lutnick to face Senate hearing Dec. 17 over Nvidia chips（僅標題與搜尋摘要）",
+   "url": "https://www.cnbc.com/2026/12/02/howard-lutnick-nvidia-china-senate-banking.html"
+  },
+  {
+   "title": "華盛頓時報（12/2）：Senate banking panel to interview Lutnick behind closed doors on Dec. 17（僅標題與搜尋摘要）",
+   "url": "https://www.washingtontimes.com/news/2026/dec/2/senate-banking-panel-interview-howard-lutnick-behind-closed-doors-dec/"
+  },
+  {
+   "title": "彭博（12/2）：Senate Banking Committee Schedules Lutnick Interview on Nvidia for Dec. 17 - Bloomberg（僅標題與搜尋摘要）",
+   "url": "https://www.bloomberg.com/news/articles/2026-12-02/lutnick-to-be-interviewed-on-nvidia-by-senate-panel-on-dec-17"
+  },
+  {
+   "title": "CBS News：Howard Lutnick to testify about Nvidia before Senate committee, White House official says - CBS News（僅標題與搜尋摘要）",
+   "url": "https://www.cbsnews.com/news/howard-lutnick-testify-senate-banking-nvidia-jensen-huang/"
+  },
+  {
+   "title": "The Hill：Lutnick says he ‘has nothing to hide’, agrees to public hearing（僅標題與搜尋摘要）",
+   "url": "https://thehill.com/policy/technology/6255549-lutnick-scheduled-nvidia-hearing/"
+  },
+  {
+   "title": "Benzinga：‘I Have Nothing to Hide’: Trump Commerce Secretary Howard Lutnick Caves to Pressure Over Nvidia China Chi - Benzinga（僅標題與搜尋摘要）",
+   "url": "https://www.benzinga.com/news/politics/26/12/63819740/trump-howard-lutnick-agrees-senate-hearing-republicans-subpoena-nvidia-chip-scandal"
+  },
+  {
+   "title": "WSET：'LFG!': Secy. Howard Lutnick agrees to testify in public before Senate committee（僅標題與搜尋摘要）",
+   "url": "https://wset.com/news/nation-world/howard-lutnick-to-sit-for-closed-door-sworn-senate-banking-interview-on-nvidia-oversight-department-of-commerce-chairman-tim-scott-megaspeed-jensen-huang-congress-republicans-democrats-subpoena"
+  },
+  {
+   "title": "The Next Web：Lutnick will face senators under oath on Nvidia on 17 December（僅標題與搜尋摘要）",
+   "url": "https://thenextweb.com/news/lutnick-nvidia-senate-banking-17-december-sworn-interview"
+  },
+  {
+   "title": "世界日報：盧特尼克17日到參院銀行委員會 議員不滿公開作證改閉門訪談（僅標題與搜尋摘要）",
+   "url": "https://www.worldjournal.com/wj/story/121172/9918031"
+  },
+  {
+   "title": "Forbes（12/6）：Sen. John Kennedy Says Congress Could Axe Lutnick’s Authority Over Export Controls After Nvidia Scandal（僅標題與搜尋摘要）",
+   "url": "https://www.forbes.com/sites/zacharyfolk/2026/12/06/sen-john-kennedy-says-congress-could-axe-lutnicks-authority-over-export-controls-after-nvidia-scandal/"
+  },
+  {
+   "title": "國際財經時報（IBTimes UK）：Trump Cabinet Officials Are Turning on Each Other as Lutnick Tells GOP Senators To Look at Bessent Over NVIDIA（僅標題與搜尋摘要）",
+   "url": "https://www.ibtimes.co.uk/trump-officials-clash-nvidia-chip-exports-china-1838217"
+  },
+  {
+   "title": "Latin Times：Lutnick Calls Commerce Unit 'FBI of Export Controls,' Vows More Indictments in China Chip Crackdown（僅標題與搜尋摘要）",
+   "url": "https://www.latintimes.com/lutnick-more-indictments-diverted-nvidia-chips-602577"
+  },
+  {
+   "title": "BigGo 財經：Nvidia's China Diversion Fallout: U.S. Senate to Press Commerce Secretary Lutnick; Transfer of Export-Control Authority Also on the Table — BigGo Finance（僅標題與搜尋摘要）",
+   "url": "https://finance.biggo.com/news/8c9e996d-02cb-4d10-bdec-e44ac01372b7"
+  },
+  {
+   "title": "聯合新聞網（Megaspeed 列黑名單）：Megaspeed美商務部列黑名單 國會劍指輝達（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/125066/9899784"
+  },
+  {
+   "title": "聯合新聞網（商務部與司法部聯合聲明）：美商務部司法部聯合聲明 自2024年起調查Megaspeed（僅標題與搜尋摘要）",
+   "url": "https://money.udn.com/money/story/5599/9884619"
+  },
+  {
+   "title": "中央社（11/19 Cantor Fitzgerald）：美商務部長遭疑助兒子公司避輝達風波 民主黨議員喊查（僅標題與搜尋摘要）",
+   "url": "https://www.cna.com.tw/news/aopl/202611190100.aspx"
+  },
+  {
+   "title": "鉅亨網（議員追查輝達是否介入調查）：黃仁勳風波延燒！美議員追查輝達有無介入晶片調查（僅標題與搜尋摘要）",
+   "url": "https://news.cnyes.com/news/id/6669346"
+  },
+  {
+   "title": "NOWnews：黃仁勳聽證會只是開始！美國國會恐擴大追查輝達、川普政府（僅標題與搜尋摘要）",
+   "url": "https://www.nownews.com/news/6898064"
+  },
+  {
+   "title": "CNBC（12/11）：Trump’s role in Huang return draws increased scrutiny as Nvidia crisis deepens（僅標題與搜尋摘要）",
+   "url": "https://www.cnbc.com/2026/12/11/nvidia-10-q-jensen-huang-reinstatement-trump-sec.html"
+  },
+  {
+   "title": "華盛頓郵報（12/4）：Trump says Jensen Huang’s future should largely be determined by lawmakers - The Washington Post（僅標題與搜尋摘要）",
+   "url": "https://www.washingtonpost.com/politics/2026/12/04/trump-says-jensen-huangs-future-should-largely-be-determined-by-lawmakers/"
+  },
+  {
+   "title": "華盛頓郵報（11/24）：Jensen Huang’s return to Nvidia puts Trump under new congressional scrutiny - The Washington Post（僅標題與搜尋摘要）",
+   "url": "https://www.washingtonpost.com/technology/2026/11/24/jensen-huangs-return-nvidia-puts-trump-under-new-congressional-scrutiny/"
+  },
+  {
+   "title": "Yahoo（民主黨誓言調查）：Democrats Vow Nvidia Probe as They Prepare to Take Power（僅標題與搜尋摘要）",
+   "url": "https://www.yahoo.com/news/politics/articles/democrats-vow-nvidia-probe-prepare-200840417.html"
+  },
+  {
+   "title": "TechCrunch（11/12）：Democrats launch Nvidia investigation, write scathing letter on Huang's 'scheme' with Trump（僅標題與搜尋摘要）",
+   "url": "https://techcrunch.com/2026/11/12/democrats-launch-nvidia-investigation-write-scathing-letter-on-huangs-scheme-with-trump/"
+  },
+  {
+   "title": "眾院能源與商務委員會民主黨（新聞稿）：http://democrats-energycommerce.house.gov/media/press-releases/house-democrats-demand-answers-trump-nvidia（僅標題與搜尋摘要）",
+   "url": "https://democrats-energycommerce.house.gov/media/press-releases/house-democrats-demand-answers-trump-nvidia"
+  },
+  {
+   "title": "MS NOW：As scrutiny over Huang intensifies, Trump says lawmakers should keep investigating（僅標題與搜尋摘要）",
+   "url": "https://www.ms.now/news/trump-huang-nvidia-china-spy-chips-semiconductor-manufacturer-groundbreaking"
+  },
+  {
+   "title": "富途牛牛（調查轉向川普政府）：U.S. Congressional Investigation into NVIDIA Shifts Focus to Trump Administration: Democratic Leaders Pledge Thorough Probe of Commerce Secretary’s Role, Urge SEC to Investigate Jensen Huang’s Reinstatement（僅標題與搜尋摘要）",
+   "url": "https://news.futunn.com/en/post/1007196982/us-congressional-investigation-into-nvidia-shifts-focus-to-trump-administration"
+  },
+  {
+   "title": "富途牛牛（黃仁勳證詞）：During his congressional testimony, Jensen Huang stated that he was unaware of investments in NVIDIA by Trump and other senior officials, and revealed that Trump had called him twice to express support for his reinstatement.（僅標題與搜尋摘要）",
+   "url": "https://news.futunn.com/en/post/1006417685/during-his-congressional-testimony-jensen-huang-stated-that-he-was"
+  },
+  {
+   "title": "The Hill（盧比歐與對中鷹派）：Rubio quietly aligns with China hawks as Nvidia scandal splits Trump World（僅標題與搜尋摘要）",
+   "url": "https://thehill.com/homenews/administration/6260680-rubio-quietly-aligns-with-china-hawks-as-nvidia-scandal-splits-trump-world/"
+  },
+  {
+   "title": "Whatfinger（Coons 談傳喚盧比歐）：Sen. Coons: We're 'willing to SUBPOENA’ Marco Rubio in expanding Nvidia probe - Whatfinger 'Main Stream' Vids（僅標題與搜尋摘要）",
+   "url": "https://mainstream.whatfinger.com/2026/12/04/sen-coons-were-willing-to-subpoena-marco-rubio-in-expanding-nvidia-probe/"
+  },
+  {
+   "title": "Tech Policy Press（黃仁勳參院證詞逐字稿）：Transcript of Nvidia CEO Jensen Huang's Testimony Before the Senate Banking Committee（僅標題與搜尋摘要）",
+   "url": "https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee/"
+  },
+  {
+   "title": "Substack（川普輝達交易 106 筆，二手整理）：Huang just testified to the Senate. Here's what Trump's 106 Nvidia trades actually show（僅標題與搜尋摘要）",
+   "url": "https://theblockchainli.substack.com/p/huang-just-testified-to-the-senate"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "國會與行政部門：盧特尼克 12/17、Megaspeed 的清單時間線、權限調整與預算壓力",
+   "description": "參院銀行委員會 12/17 要盧特尼克就 Megaspeed 作證（公開或閉門未定）；商務部 11 月才列實體清單，史考特稱 3 月就被提醒；Kennedy 稱國會可能移走出口管制權；Van Hollen 不排除扣留預算；沒有新規則生效。",
+   "global_players": [
+    "美國參議院銀行委員會",
+    "美國商務部",
+    "美國財政部",
+    "美國國務院"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "白宮、復職與持股：川普的角色與利益衝突質疑",
+   "description": "川普發文支持黃仁勳復職、兩度來電；其投資帳戶交易輝達 106 筆（白宮稱第三方顧問操作）；Waters 12/11 致函 SEC；黃仁勳否認交換條件；沒有認定。",
+   "global_players": [
+    "輝達董事會",
+    "美國證券交易委員會",
+    "眾院民主黨"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "伺服器 ODM 與台灣供應鏈（終端客戶審查風險；瓶頸在許可與合規）",
+   "description": "本題沒有新增台廠佐證；沿用庫內：技嘉、仁寶、華碩條件式受傷；台積電、鴻海、廣達、緯創、緯穎中性。",
+   "global_players": [
+    "伺服器 ODM"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2376",
+     "name": "技嘉",
+     "role": "彭博 11/27 序號報導（沿用《技嘉（2376）題材與產業》）；本輪沒有新增佐證",
+     "impact": "受傷"
+    },
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "role": "日經 12/2～12/3 二手報導、12/6 重訊否認（沿用《仁寶（2324）題材與產業》）",
+     "impact": "受傷"
+    },
+    {
+     "code": "2357",
+     "name": "華碩",
+     "role": "同上（沿用《華碩（2357）題材與產業》）",
+     "impact": "受傷"
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "聽證與調查談的是成品晶片與伺服器流向，不是晶圓代工；沒有證據顯示受影響（沿用《台積電（2330）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器代工；曝險沒查到、沒被點名（沿用《鴻海（2317）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "AI 伺服器代工；沿用《廣達（2382）題材與產業》",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "AI 伺服器代工；沿用《緯創（3231）題材與產業》",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "雲端伺服器；沿用《緯穎（6669）題材與產業》",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}
