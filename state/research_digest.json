@@ -69,6 +69,102 @@
    "more_flat": 1,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-供需事件：輝達與中國的Mellanox非公開協議（M觀點-大題解剖EP2-說法求.md",
    "added": "2026-12-12T08:32:39+08:00"
+  },
+  {
+   "topic": "供需事件：中國電池市占高達8成成箭靶！美國啟動232調查 ",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：美國商務部 12/11（週五）依 232 條款啟動對進口電池、高性能儲能系統與相關零組件的國安調查（路透及多家轉載）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2308",
+     "name": "台達電",
+     "fut": true
+    },
+    {
+     "code": "6121",
+     "name": "新普",
+     "fut": true
+    },
+    {
+     "code": "5227",
+     "name": "立凱-KY",
+     "fut": false
+    },
+    {
+     "code": "1301",
+     "name": "台塑",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-供需事件：中國電池市占高達8成成箭靶！美國啟動232調查.md",
+   "added": "2026-12-12T10:10:40+08:00"
+  },
+  {
+   "topic": "供需事件：台泥拿下台積電訂單或認證（傳聞求證）",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：台泥 12/8 公開說明今年第 2 季起以北、中、南 10 座預拌廠供應台積電建廠工程 IL 型低碳混凝土（較 I 型減碳約 35%，環境部核定的產品碳足跡標籤）",
+   "gain": [
+    {
+     "code": "1101",
+     "name": "台泥",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "1102",
+     "name": "亞泥",
+     "fut": true
+    },
+    {
+     "code": "1103",
+     "name": "嘉泥",
+     "fut": false
+    },
+    {
+     "code": "1104",
+     "name": "環泥",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-供需事件：台泥拿下台積電訂單或認證（傳聞求證）.md",
+   "added": "2026-12-12T10:10:42+08:00"
+  },
+  {
+   "topic": "華建（2530）題材與產業",
+   "status": "已證實",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：華建 11 月營收 43.84 億元（年增 +21,143.85%，去年同月基期約 2,064 萬元）、10 月 15.52 億元…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2530",
+     "name": "華建",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-華建（2530）題材與產業.md",
+   "added": "2026-12-12T10:10:44+08:00"
   }
  ],
  "cursor": "2026-12-12T08:05+08:00",
