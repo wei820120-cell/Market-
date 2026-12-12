@@ -251,6 +251,72 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-嘉泥（1103）題材與產業.md",
    "added": "2026-12-12T11:03:22+08:00"
+  },
+  {
+   "topic": "新普（6121）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：新普 10 月營收 56.06 億元（年減 28.82%）、11 月 56.81 億元（年減 29.05%）、1～11 月 705.79 億元（年減 4.98%）",
+   "gain": [
+    {
+     "code": "6781",
+     "name": "AES-KY",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6121",
+     "name": "新普",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-新普（6121）題材與產業.md",
+   "added": "2026-12-12T12:02:38+08:00"
+  },
+  {
+   "topic": "新美齊（2442）題材與產業",
+   "status": "已證實",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：新美齊 11 月營收 14.47 億元（年增 +5,667.74%，去年同月 2,508.6 萬元）、10 月 15.69 億元…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2442",
+     "name": "新美齊",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-新美齊（2442）題材與產業.md",
+   "added": "2026-12-12T12:02:40+08:00"
+  },
+  {
+   "topic": "立凱-KY（5227）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：立凱-KY 1～11 月營收 7,781.4 萬元（年減 79.13%）、前三季稅後淨損 3.22 億元（EPS −4.27 元）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5227",
+     "name": "立凱-KY",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-立凱-KY（5227）題材與產業.md",
+   "added": "2026-12-12T12:02:40+08:00"
   }
  ],
  "cursor": "2026-12-12T08:05+08:00",
