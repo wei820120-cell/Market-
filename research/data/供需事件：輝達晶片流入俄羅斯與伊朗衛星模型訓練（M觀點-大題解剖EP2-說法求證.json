@@ -1,0 +1,483 @@
+{
+ "topic": "供需事件：輝達晶片流入俄羅斯與伊朗衛星模型訓練（M觀點 大題解剖EP2 說法求證）",
+ "one_line": "主持人把兩條指控稱為『很瞎』，但兩條都有報導支持，只是各自的『所以輝達有問題』要拆開看。①流入俄羅斯：芬蘭 Yle 的 MOT 調查（12/6～12/9 多家轉載）稱 2022 年 2 月以來逾 1 億歐元（約 1.08 億美元）的輝達產品經 300 多家中間商流入俄羅斯、近 80 家在美歐制裁名單；烏克蘭軍方情報稱在俄 S-71M 巡弋飛彈殘骸發現 Jetson Orin 模組，另有 V2U、Shahed-136、Lancet 等；InformNapalm 公布 Sarov 核武研究中心九個月三度詢價 Jetson Orin NX 的報價（只是詢價）；調查沒有發現輝達直接出口，輝達發言人稱若發現經銷商違反出口管制會斷貨、沒有回應 Yle。主持人說『是端點的 Jetson／Orin、不是 AI 晶片』對（被發現的是邊緣模組），但『美國根本沒有管制』沒有出處、與報導的『規避制裁』不符。②伊朗衛星：報導稱長光衛星（吉林一號）研究者用 16 顆輝達 A800 訓練影像分析模型 CGEarthEye（arXiv 2025-07-01），該衛星賣給伊朗革命衛隊，《金融時報》稱它在 3 月伊朗攻擊美軍基地時辨識目標，美國國務院 5/8 制裁長光衛星；12/3 參院銀行委員會 Banks 質詢，黃仁勳稱『令人震驚、我不知道怎麼發生的』；主持人說『合法的 A800』未證實（晶片取得時點仍不清楚）、『不是那些衛星』沒有出處。對台股：沒有台廠被點名；可能的傳導是 Jetson 通路與出貨前審查收緊（推論），邊緣 AI 台廠研華、凌華、新漢與 AI 伺服器代工、台積電中性。全是標題與搜尋摘要，Yle、FT 與論文原文沒讀到。",
+ "status": "混合",
+ "horizon": "中期（3-12個月）",
+ "keywords": [
+  "輝達",
+  "Jetson Orin",
+  "俄羅斯",
+  "規避制裁",
+  "Yle",
+  "A800",
+  "長光衛星",
+  "伊朗革命衛隊",
+  "Banks",
+  "出口管制",
+  "經銷商",
+  "邊緣AI"
+ ],
+ "catalysts": [
+  "輝達對 Jetson 經銷商的實際處置（斷貨、公告、國會函件）",
+  "BIS 規則與 FY2027 NDAA 是否納入經銷商責任與邊緣模組",
+  "美歐官方對俄羅斯中間商的制裁或起訴；對輝達是否調查",
+  "FT／CNBC 後續與 arXiv 論文：A800 的取得時點與模型用途",
+  "2027 年 1 月新國會的聽證（庫內《供需事件：把賺錢擺在國安前面》）"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；Yle、FT 與論文原文沒讀到；主持人說法是語音轉文字",
+  "金額（歐元對美元）與組成（資料中心 GPU 對邊緣模組）口徑不同；烏克蘭方面的說法未經獨立驗證",
+  "A800 取得時點、衛星是否為決定性情報、輝達是否調查經銷商都沒查到",
+  "NYT 確認與司法部排除刑責是單一或聚合轉述",
+  "沒有台廠被點名；Jetson 通路收緊對台廠的影響是推論"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：主持人說法逐項核對（M觀點 大題解剖 EP2，t=48:36～53:04；判斷標準＝有沒有查到對應報導）",
+   "columns": [
+    "主持人說法",
+    "查到什麼",
+    "判斷",
+    "來源"
+   ],
+   "rows": [
+    [
+     "有人說俄羅斯攻擊烏克蘭的武器裡有輝達晶片、所以輝達有問題（主持人說『很瞎』）",
+     "芬蘭公共廣播 Yle 的 MOT 調查：2022 年 2 月俄烏戰爭後，逾 1 億歐元（約 1.08 億美元）的輝達產品經 300 多家中間商流入俄羅斯，近 80 家在美歐制裁名單；烏克蘭軍方情報稱在俄 S-71M『Monochrome』巡弋飛彈殘骸發現 Jetson Orin 模組，另有 Orin 套件在 V2U 無人機、Orin Nano 在 Shahed-136、TX2 在 Lancet（媒體彙整）",
+     "事實有出處（調查與烏克蘭方面說法）；『所以輝達有問題』是推論——調查沒有發現輝達直接出口或參與規避制裁",
+     "Novaya Gazeta Europe、TechSpot、IBTimes UK、鉅亨網、Militarnyi"
+    ],
+    [
+     "那不是 AI 晶片，是端點的 Jetson／Orin 系列，用在自駕車與掃地機器人",
+     "被發現的是 Jetson 邊緣運算模組（Orin、Orin NX、Orin Nano、TX2），不是資料中心 GPU；但多家媒體把總額寫成『Nvidia GPUs／hardware』，金額中資料中心 GPU 與邊緣模組各占多少沒查到",
+     "邊緣模組部分對；『全是端點小晶片』沒有出處（總額的組成沒公布）",
+     "TechSpot、Tom's Hardware、Militarnyi"
+    ],
+    [
+     "美國根本沒有管制這類晶片",
+     "報導標題與內文是『despite sanctions』（規避制裁）、近 80 家中間商在美歐制裁名單；Jetson 的出口分類與是否須許可本輪沒查到",
+     "沒有出處，且與報導『規避制裁』的描述不符；本檔不判斷法規分類",
+     "Novaya Gazeta Europe、IBTimes UK、Yahoo News"
+    ],
+    [
+     "輝達賣這種晶片不可能去追",
+     "輝達發言人：若發現 Jetson 經銷商違反出口管制，將斷其供貨；輝達沒有回應 Yle 的採訪請求；調查未發現輝達直接向俄羅斯出口",
+     "部分對：輝達不是直接賣家，但自稱對經銷商有斷貨權；沒有查到實際斷貨或調查",
+     "IBTimes UK、鉅亨網（搜尋摘要）"
+    ],
+    [
+     "輝達晶片被拿來訓練衛星影像辨識、讓伊朗攻擊美軍（很瞎）",
+     "報導：長光衛星（Chang Guang，吉林一號）研究者用 16 顆輝達 A800 訓練衛星影像模型 CGEarthEye（arXiv 2025-07-01 提交）；該衛星賣給伊朗革命衛隊（IRGC）；《金融時報》稱它監視美軍設施、並在伊朗 3 月攻擊美軍基地時辨識目標；美國國務院 5/8 制裁長光衛星；12/3 參院銀行委員會 Banks 質詢，黃仁勳稱『令人震驚（horrifying／terrible）』、『我不知道怎麼發生的、會調查後回覆』",
+     "指控有出處（不是無中生有）；『輝達晶片→模型→衛星→攻擊』的因果鏈只到報導與文件，輝達稱自己相信已遵守出口管制",
+     "Outlook India、Gulf News、SupplyChainBrain、Android Headlines、Political.org"
+    ],
+    [
+     "那是拜登時代合法賣的 A800",
+     "報導稱『研究者何時取得這些晶片仍不清楚』",
+     "未證實（A800 曾是對中合法銷售的規格，本檔沒查到這批晶片的取得時點）",
+     "Outlook India（搜尋摘要）"
+    ],
+    [
+     "模型只是標準的民用衛星影像辨識；中國支援伊朗的情報衛星不是那些衛星",
+     "模型是 CGEarthEye 影像分析，用於長光衛星的吉林一號星座；報導稱該衛星賣給 IRGC 並用於攻擊；主持人的『不是那些衛星』沒有出處",
+     "『民用模型』對得上論文性質；『不是那些衛星』與報導相反、沒有出處",
+     "Outlook India、Gulf News、SupplyChainBrain"
+    ]
+   ],
+   "note": "七句裡：兩句有出處（流入俄羅斯、模型被訓練）、兩句部分對（邊緣模組、輝達不是直接賣家）、兩句沒有出處或與報導相反（美國沒有管制、不是那些衛星）、一句未證實（合法取得）。"
+  },
+  {
+   "title": "表二：流入俄羅斯的調查事實（Yle MOT，12/6～12/9 多家轉載；多為搜尋摘要）",
+   "columns": [
+    "項目",
+    "數字與內容",
+    "核對與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "規模與家數",
+     "2022 年 2 月以來逾 1 億歐元（約 1.08 億美元；ETtoday 寫逾 36 億元新台幣）；300 多家海外企業；近 80 家在美歐制裁名單；許多中間商一生只做過一筆交易",
+     "歐元與美元口徑不同（匯率約 1.08，推算）；多數數字出自海關資料的轉述，原始調查沒讀到",
+     "Novaya Gazeta Europe、IBTimes UK、ETtoday、鉅亨網"
+    ],
+    [
+     "發現的產品",
+     "Jetson Orin 模組（S-71M 飛彈，烏克蘭情報稱零件約 2025 年 3 月）、Orin 套件（V2U）、Orin Nano（Shahed-136）、TX2（Lancet）；NYT 轉述稱輝達確認照片中的元件屬 Jetson Orin 家族（單一轉述）",
+     "烏克蘭方面的說法；輝達確認一句只有一則摘要",
+     "TechSpot、Militarnyi、IBTimes UK"
+    ],
+    [
+     "Sarov 核武研究中心",
+     "烏克蘭 InformNapalm 公布三份報價文件：俄羅斯聯邦核子中心（RFNC-VNIIEF，Sarov）九個月內向兩家供應商三度詢價 Jetson Orin NX 模組與無人系統零組件（2025～2026 年）",
+     "報價單只能證明詢價，不能證明已下單或交貨，也沒有證據顯示輝達直接參與",
+     "Euromaidan Press、自由時報、世界日報"
+    ],
+    [
+     "輝達回應",
+     "發言人：『若發現任何 Jetson 經銷商違反美國出口管制，我們會切斷其供貨』；輝達沒有回應 Yle 的採訪請求",
+     "實際查處沒查到；有聚合站稱司法部已排除輝達的刑責，無法對照一手來源，不採用",
+     "IBTimes UK、鉅亨網"
+    ],
+    [
+     "官方處置",
+     "美歐官方的正式調查或制裁結果沒查到",
+     "報導多指向中間商轉售的管制漏洞，不是輝達直接違規",
+     "鉅亨網（搜尋摘要）"
+    ]
+   ],
+   "note": "俄羅斯這條線是『經銷商與中間商轉售』的管制漏洞，和中國轉運案（Megaspeed）是兩回事；金額是輝達整體產品，不是只有邊緣模組。"
+  },
+  {
+   "title": "表三：伊朗衛星事件與時間線（多為搜尋摘要）",
+   "columns": [
+    "時點",
+    "事件",
+    "核對與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "2025-07-01",
+     "長光衛星研究者在 arXiv 提交衛星影像分析模型 CGEarthEye 的論文；用 16 顆輝達 A800 訓練",
+     "A800 的取得時點仍不清楚；論文性質是影像分析",
+     "Outlook India、SupplyChainBrain"
+    ],
+    [
+     "2026 年 3 月",
+     "伊朗攻擊美軍在沙烏地與約旦的基地；《金融時報》稱長光衛星（賣給 IRGC）監視關鍵美軍設施並辨識目標",
+     "FT 的說法經多家轉述，原文沒讀到；衛星影像是否為決定性情報沒查到",
+     "Gulf News、Siasat"
+    ],
+    [
+     "2026-05-08",
+     "美國國務院制裁長光衛星（支援伊朗軍事行動的影像）",
+     "制裁對象是長光衛星，不是輝達",
+     "Outlook India、Android Headlines"
+    ],
+    [
+     "2026-12-03（週四）",
+     "參院銀行委員會聽證，Banks 問黃仁勳看到輝達晶片被用來訓練攻擊美軍的衛星 AI 有何感受；黃仁勳稱『令人震驚』、『我不知道怎麼發生的，我們會調查、再向你回覆』；輝達立場是相信已遵守出口管制與國安法規",
+     "引述字句各家不同（horrifying、terrible）；聽證逐字稿沒讀到；庫內另有《供需事件：Banks聽證追問輝達500萬美元遊說反對GAIN AI法案》",
+     "Outlook India、Political.org、Herald Corp、庫內"
+    ],
+    [
+     "2026-12-09",
+     "M觀點 大題解剖 EP2 把這條稱為『很瞎』的指控之一",
+     "節目是意見；本檔核對事實",
+     "M觀點"
+    ]
+   ],
+   "note": "從 A800 訓練模型到衛星被用於攻擊之間，報導給出文件與 FT 的說法，沒有公開證據說明『這批晶片如何到長光衛星』。"
+  },
+  {
+   "title": "表四：對台股與邊緣 AI 的傳導（推論多；沒有台廠被點名）",
+   "columns": [
+    "對象",
+    "傳導或曝險",
+    "核對與限制",
+    "台股與庫內"
+   ],
+   "rows": [
+    [
+     "Jetson 經銷商與出貨審查",
+     "輝達稱會切斷違規 Jetson 經銷商；若出貨前審查或終端使用者揭露擴及邊緣模組，邊緣 AI 台廠的取得流程與時間可能變長（推論）",
+     "沒有報導說輝達已調整 Jetson 通路；沒有台廠被點名",
+     "邊緣 AI 與工業電腦台廠：研華、凌華、新漢（庫內，標中性）：《研華（2395）題材與產業》《凌華（6166）題材與產業》《新漢（8234）題材與產業》"
+    ],
+    [
+     "國會與出口管制",
+     "俄羅斯與伊朗兩條線為議員提供『輝達管制不夠』的證據（Banks 12/3 質詢），可能推動 NDAA 三項法案與經銷商責任條文（推論）",
+     "立法結果未定（庫內《供需事件：「沒有國安風險？根據什麼？」》）",
+     "《供需事件：把賺錢擺在國安前面》《供需事件：「沒有國安風險？根據什麼？」》《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》"
+    ],
+    [
+     "AI 伺服器代工與台積電",
+     "兩條線都不涉及資料中心 GPU 的代工出貨；沒有證據顯示直接影響",
+     "曝險沒公布",
+     "鴻海、廣達、緯創、緯穎、台積電中性：《鴻海（2317）題材與產業》《廣達（2382）題材與產業》《緯創（3231）題材與產業》《緯穎（6669）題材與產業》《台積電（2330）題材與產業》"
+    ]
+   ],
+   "note": "這是第三方流入與濫用的指控，不是台灣供應鏈的訂單事件；對台股的傳導是『管制與通路責任可能收緊』，沒有數字。"
+  },
+  {
+   "title": "表五：擴產與稼動檢核（政策與治理事件，不適用於產能）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "輝達（Jetson 邊緣模組通路）",
+     "經銷商與中間商的轉售管控（不是產能）",
+     "不適用",
+     "不適用",
+     "不適用",
+     "沒有查到已調整的通路政策；斷貨權是發言人說法",
+     "媒體報導（搜尋摘要）"
+    ],
+    [
+     "台灣邊緣 AI 與工業電腦廠（研華、凌華、新漢）",
+     "Jetson 模組的取得與出貨前審查",
+     "沒查到",
+     "沒查到",
+     "沒查到",
+     "沒有被點名；若審查收緊影響是時間而不是需求（推論）",
+     "庫內（媒體報導）"
+    ]
+   ],
+   "note": "逐列檢查：①稼動滿載卻沒擴廠：不適用；②擴產但上游材料沒擴：不適用；③產能被單一客戶專供：不適用；④設計產能不等於可出貨：不適用——這是通路與管制事件。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2025-07：CGEarthEye 論文",
+   "composition": "長光衛星研究者用 16 顆 A800 訓練衛星影像分析模型，arXiv 2025-07-01",
+   "spec": "Outlook India、SupplyChainBrain 摘要",
+   "application": "指控的起點"
+  },
+  {
+   "name": "2026-03～05：伊朗攻擊與制裁",
+   "composition": "3 月伊朗攻擊美軍基地，FT 稱長光衛星辨識目標；5/8 美國國務院制裁長光衛星",
+   "spec": "Gulf News、Siasat、Outlook India",
+   "application": "事實鏈延伸"
+  },
+  {
+   "name": "2026-12-03：參院銀行委員會",
+   "composition": "Banks 質詢伊朗衛星事件；黃仁勳稱『令人震驚』並承諾調查後回覆",
+   "spec": "Political.org、Herald Corp",
+   "application": "議員問責"
+  },
+  {
+   "name": "2026-12-06～12-09：俄羅斯調查",
+   "composition": "Yle MOT 調查與 Novaya Gazeta Europe、台灣媒體轉載；12/9 InformNapalm 的 Sarov 報價",
+   "spec": "Novaya Gazeta Europe、Euromaidan Press、鉅亨網",
+   "application": "第二條線"
+  },
+  {
+   "name": "2026-12-09：M觀點節目",
+   "composition": "主持人稱兩條指控『很瞎』",
+   "spec": "M觀點逐字稿",
+   "application": "意見"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "輝達產品（資料中心 GPU 與 Jetson 邊緣模組）→ 經銷商與中間商 → 第三方終端（俄羅斯軍工與核武研究機構、中國衛星公司）→ 被指控的軍事用途 → 國會的管制不夠敘事與出口管制立法 → 輝達通路責任與出貨前審查成本 → 台灣邊緣 AI 與 AI 伺服器供應鏈（推論）",
+    "瓶頸在轉售鏈的可見度：輝達對經銷商的斷貨權與對終端的追蹤（Fleet Intelligence、只租不賣）都是在補這個缺口"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "國會調查：《供需事件：Banks聽證追問輝達500萬美元遊說反對GAIN AI法案》《供需事件：把賺錢擺在國安前面》；同集另一條線：《供需事件：輝達與中國的Mellanox非公開協議（M觀點 大題解剖EP2 說法求證）》",
+    "中國轉運案（Megaspeed）：《供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me》；立法與規則：《供需事件：「沒有國安風險？根據什麼？」》《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：政策與治理事件沒有供給缺口；缺口是轉售鏈上的資訊缺口，Jetson 這類通用、低單價、量大的邊緣模組尤其難追",
+    "慣性：把被發現當輝達違規、把邊緣模組當不重要、把沒有證據當沒有管制、把合法 A800 當已證實、把每一環有報導當因果已證實",
+    "痛點與解法：看輝達對經銷商的實際處置、BIS 與 NDAA 條文、Yle 與 FT 與論文原文",
+    "限制：全是標題與搜尋摘要；金額組成與取得時點沒查到"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "中性：研華、凌華、新漢、鴻海、廣達、緯創、緯穎、台積電；受惠、受傷：沒有證據；輝達的聲譽與管制風險是對輝達本身",
+    "條件式反轉：Jetson 通路收緊 → 邊緣 AI 台廠取得流程變長；NDAA 納入經銷商責任 → 通路合規成本上升；官方處罰或調查 → 風險升級；沒有後續動作 → 風險溢價回落"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "Yle MOT 調查原文與海關資料（金額組成、家數、制裁名單）；輝達對 Jetson 經銷商的處置",
+    "FT／CNBC 原文與 arXiv 論文（A800 取得時點、模型用途）；BIS 規則與 NDAA 條文；美歐官方處置"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：Yle MOT 調查稱逾 1 億歐元輝達產品經 300 多家中間商流入俄羅斯、近 80 家在制裁名單；烏克蘭方面稱在俄 S-71M 飛彈等發現 Jetson Orin；長光衛星研究者用 16 顆 A800 訓練 CGEarthEye（arXiv 2025-07-01）、該衛星賣給伊朗革命衛隊、國務院 5/8 制裁；12/3 Banks 質詢、黃仁勳稱『令人震驚』並承諾調查。",
+  "要分開：調查沒有發現輝達直接出口；『美國根本沒有管制』沒有出處、與報導的規避制裁不符；『全是端點小晶片』金額組成沒公布；『合法的 A800』取得時點仍不清楚；『不是那些衛星』沒有出處；NYT 確認與司法部排除刑責是單一或聚合轉述；沒有台廠被點名。",
+  "台股：政策與治理事件，不是供需缺口；研華、凌華、新漢、鴻海、廣達、緯創、緯穎、台積電中性。要補：Yle 與 FT 與論文原文、輝達對 Jetson 經銷商的處置、BIS 與 NDAA 條文。"
+ ],
+ "sources": [
+  {
+   "title": "M觀點：激辯黃仁勳！到底 Jensen 聽證會表現如何？參議員真的是胡搞一通嗎？Feat. 美中台戰情室趙君朔｜大題解剖 EP2（2026-12-09；逐字稿 t=48:36～53:04；語音轉文字，可能有同音錯字）",
+   "url": "https://player.soundon.fm/p/b8f5a471-f4f7-4763-9678-65887beda63a/episodes/86230e5d-81ef-48b6-914b-3cf2f0b128fa"
+  },
+  {
+   "title": "TechSpot：At least $108 million in Nvidia hardware has reached Russia, with chips found in drones and missiles - TechSpot（僅標題與搜尋摘要）",
+   "url": "https://www.techspot.com/news/114847-least-108-million-nvidia-hardware-has-reached-russia.html"
+  },
+  {
+   "title": "Tom's Hardware：At least 300 companies routed $108 million in Nvidia GPUs to Russia despite sanctions — chips later found in AI drones and cruise missiles, Jetson chips discovered in wreckage（僅標題與搜尋摘要）",
+   "url": "https://www.tomshardware.com/tech-industry/policy/at-least-300-companies-routed-usd108-million-in-nvidia-gpus-to-russia-despite-sanctions-chips-later-found-in-ai-drones-and-cruise-missiles-jetson-chips-discovered-in-wreckage"
+  },
+  {
+   "title": "Novaya Gazeta Europe（12/7）：Nvidia components worth over €100 million reached Russia despite sanctions, investigation finds — Novaya Gazeta Europe（僅標題與搜尋摘要）",
+   "url": "https://novayagazeta.eu/en/articles/2026/12/07/nvidia-components-worth-over-eur100-million-reached-russia-despite-sanctions-investigation-finds-en-news"
+  },
+  {
+   "title": "Yahoo News：Over 300 Companies Found Shipping Nvidia GPUs to Russia, Evading Sanctions（僅標題與搜尋摘要）",
+   "url": "https://www.yahoo.com/news/politics/articles/over-300-companies-found-shipping-151953527.html"
+  },
+  {
+   "title": "Android Headlines：Over 300 Companies Quietly Shipped $108 Million in Nvidia Hardware to Russia Despite Sanctions（僅標題與搜尋摘要）",
+   "url": "https://www.androidheadlines.com/2026/12/300-companies-shipped-nvidia-chips-russia.html"
+  },
+  {
+   "title": "IBTimes UK：At Least 300 Companies Used Single Shipments To Smuggle $108M in NVIDIA Chips Into Russian Weapons（僅標題與搜尋摘要）",
+   "url": "https://www.ibtimes.co.uk/nvidia-products-reached-russia-despite-sanctions-1837175"
+  },
+  {
+   "title": "Militarnyi：NVIDIA Modules Used in Multiple Types of Russian AI-Powered Drones and Missiles（僅標題與搜尋摘要）",
+   "url": "https://militarnyi.com/en/news/nvidia-modules-used-in-multiple-types-of-russian-ai-powered-drones-and-missiles/"
+  },
+  {
+   "title": "National Review：Where Nvidia Chips Have Turned Up and Who Knew（僅標題與搜尋摘要）",
+   "url": "https://www.nationalreview.com/the-morning-jolt/all-the-places-nvidia-chips-have-turned-up-where-they-don-t-belong"
+  },
+  {
+   "title": "Euromaidan Press（12/9）：Russia’s sanctioned Sarov nuclear weapons lab keeps asking for US Nvidia AI modules, leaked quotes InformNapalm published show. All three bundle them with drone parts（僅標題與搜尋摘要）",
+   "url": "https://euromaidanpress.com/2026/12/09/russias-sanctioned-sarov-nuclear-weapons-lab-keeps-asking-for-us-nvidia-ai-modules-leaked-quotes-informnapalm-published-show-all-three-bundle-them-with-drone-parts"
+  },
+  {
+   "title": "鉅亨網：輝達零件驚現俄軍飛彈！芬媒揭逾1億歐元輝達產品流入俄國（僅標題與搜尋摘要）",
+   "url": "https://news.cnyes.com/news/id/6683628"
+  },
+  {
+   "title": "ETtoday（12/7）：麻煩又來？外媒：俄繞過制裁 採購逾1億歐元「輝達零組件」（僅標題與搜尋摘要）",
+   "url": "https://www.ettoday.net/news/20261207/3284709.htm"
+  },
+  {
+   "title": "ETtoday（12/8）：輝達零件現蹤俄軍飛彈！ 逾36億元產品流入俄國（僅標題與搜尋摘要）",
+   "url": "https://www.ettoday.net/news/20261208/3285009.htm"
+  },
+  {
+   "title": "自由時報：驚見輝達AI晶片報價！俄羅斯核武研究中心3份文件曝光 - 國際 - 自由時報電子報（僅標題與搜尋摘要）",
+   "url": "https://news.ltn.com.tw/news/world/breakingnews/5669156"
+  },
+  {
+   "title": "世界日報：黃仁勳麻煩+1？傳普亭突破制裁 取得逾1億歐元Nvidia零組件（僅標題與搜尋摘要）",
+   "url": "https://www.worldjournal.com/wj/story/121257/9924875"
+  },
+  {
+   "title": "Outlook India：Nvidia Chips Behind Chinese Satellite Iran Used Against US Forces: Report（僅標題與搜尋摘要）",
+   "url": "https://www.outlookindia.com/international/nvidia-chips-behind-chinese-satellite-iran-used-against-us-forces-report"
+  },
+  {
+   "title": "Gulf News：American chips, Iranian strikes: How Nvidia’s AI technology was linked to attacks on US bases（僅標題與搜尋摘要）",
+   "url": "https://gulfnews.com/1.500770686"
+  },
+  {
+   "title": "SupplyChainBrain：Nvidia Chips Reportedly Used to Train AI for Iranian Military Satellite | SupplyChainBrain（僅標題與搜尋摘要）",
+   "url": "https://www.supplychainbrain.com/general-scm/sc-security-risk-mgmt/article/16579889/nvidia-chips-reportedly-used-to-train-ai-for-iranian-military-satellite"
+  },
+  {
+   "title": "Siasat：Nvidia chips helped Chinese satellite track US bases for Iran（僅標題與搜尋摘要）",
+   "url": "https://www.siasat.com/nvidia-chips-helped-chinese-satellite-track-us-bases-for-iran-3594126/"
+  },
+  {
+   "title": "Android Headlines（伊朗）：nvidia chips trained chinese satellite iran ai（僅標題與搜尋摘要）",
+   "url": "https://www.androidheadlines.com/2026/12/nvidia-chips-trained-chinese-satellite-iran-ai.html"
+  },
+  {
+   "title": "Political.org（12/3）：nvidia chips helped train ai on a chinese built satellite that irans revolutionary guard later used against u s bases documents show（僅標題與搜尋摘要）",
+   "url": "https://political.org/2026/12/03/nvidia-chips-helped-train-ai-on-a-chinese-built-satellite-that-irans-revolutionary-guard-later-used-against-u-s-bases-documents-show/"
+  },
+  {
+   "title": "Herald Corp：CNBC report（僅標題與搜尋摘要）",
+   "url": "https://biz.heraldcorp.com/article/10958912"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "輝達產品與經銷鏈：資料中心 GPU 與 Jetson 邊緣模組（瓶頸在轉售鏈的可見度）",
+   "description": "Yle MOT：逾 1 億歐元輝達產品經 300 多家中間商流入俄羅斯、近 80 家在美歐制裁名單；發現的是 Jetson Orin 系列與 TX2；輝達稱會斷違規經銷商供貨；調查沒有發現輝達直接出口。",
+   "global_players": [
+    "輝達",
+    "Jetson 經銷商與中間商"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "第三方終端與被指控的軍事用途：俄羅斯軍工與核武研究機構、伊朗革命衛隊與長光衛星",
+   "description": "S-71M 巡弋飛彈、V2U 與 Shahed 無人機、Sarov 詢價；長光衛星用 16 顆 A800 訓練 CGEarthEye、賣給 IRGC、FT 稱監視美軍設施；美國國務院 5/8 制裁長光衛星。",
+   "global_players": [
+    "俄羅斯軍工",
+    "長光衛星",
+    "伊朗革命衛隊"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "台灣邊緣 AI 與 AI 伺服器鏈（沒有被點名）",
+   "description": "Jetson 生態系的台灣邊緣 AI 廠（研華、凌華、新漢）與 AI 伺服器代工、台積電；沒有證據顯示直接影響，Jetson 通路與出貨前審查收緊是推論風險。",
+   "global_players": [
+    "邊緣 AI 與工業電腦廠",
+    "伺服器 ODM"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2395",
+     "name": "研華",
+     "role": "邊緣 AI 與工業電腦龍頭；Jetson 生態系，沒被點名（沿用《研華（2395）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "6166",
+     "name": "凌華",
+     "role": "邊緣 AI 與自動化 IPC，產品綁 Jetson；沒被點名（沿用《凌華（6166）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "8234",
+     "name": "新漢",
+     "role": "工業電腦與網通；沒被點名（沿用《新漢（8234）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "沒有證據顯示受影響（沿用《台積電（2330）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器代工；沿用《鴻海（2317）題材與產業》",
+     "impact": "中性"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "AI 伺服器代工；沿用《廣達（2382）題材與產業》",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "AI 伺服器代工；沿用《緯創（3231）題材與產業》",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "雲端伺服器；沿用《緯穎（6669）題材與產業》",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,76 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：輝達晶片流入俄羅斯與伊朗衛星模型訓練（M觀點 大題解剖EP2 說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：Yle MOT 調查稱逾 1 億歐元輝達產品經 300 多家中間商流入俄羅斯、近 80 家在制裁名單",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2395",
+     "name": "研華",
+     "fut": true
+    },
+    {
+     "code": "6166",
+     "name": "凌華",
+     "fut": false
+    },
+    {
+     "code": "8234",
+     "name": "新漢",
+     "fut": false
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 4,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-供需事件：輝達晶片流入俄羅斯與伊朗衛星模型訓練（M觀點-大題解剖EP2-說法求證.md",
+   "added": "2026-12-12T08:32:36+08:00"
+  },
+  {
+   "topic": "供需事件：輝達與中國的Mellanox非公開協議（M觀點 大題解剖EP2 說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：SAMR 2020-04-16 附條件批准輝達併購 Mellanox（七項條件，五項公開、兩項保密）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-12-供需事件：輝達與中國的Mellanox非公開協議（M觀點-大題解剖EP2-說法求.md",
+   "added": "2026-12-12T08:32:39+08:00"
+  }
+ ],
  "cursor": "2026-12-12T08:05+08:00",
  "last_flush": "2026-12-12T08:09:47+08:00"
 }

@@ -1,0 +1,404 @@
+{
+ "topic": "供需事件：輝達與中國的Mellanox非公開協議（M觀點 大題解剖EP2 說法求證）",
+ "one_line": "主持人說『秘密協議』是誤傳、其實是『公開協議、只是不公開內容』，這個區分大致站得住：中國市場監管總局（SAMR）2020-04-16 附條件批准輝達以約 69 億美元併購以色列 Mellanox，共七項條件，CBS 轉述 SAMR 當年公布了義務、保留最後兩項不公開；黃仁勳 12/3 在參院銀行委員會對 Banks 也稱『非公開協議、不是秘密』。但兩項條件的內容仍未公開：輝達法務長 Teter 12/2 閉門受訪逐字稿（12/7 公布）稱輝達同意 Mellanox 的工程團隊與員工留在以色列、不遷往美國，並須向 SAMR 提交稽核報告（對得上主持人說的『研發中心不要從以色列搬到美國』）；『關鍵技術不移美』是媒體用語，『中國擔心技術變成美國技術』只是 Teter 的推論；公開條件是須以公平合理條件持續向中國客戶供貨、不得搭售。主持人另說『併購條件本來就有很多不公開』沒有查到出處；『用秘密協議陷他入罪』是意見——貿易專家稱協議存在不等於違反美國出口法，沒有證據顯示違法，議員的疑點是對中承諾與國安的衝突、以及 Teter 答不出輝達遵守出口管制的情況；SAMR 另有 2024 年 12 月立案、2025 年 9 月初步認定違反反壟斷法的單一來源說法。政策與治理事件，不是供給缺口：沒有台廠被點名，台積電、鴻海、廣達、緯創、緯穎中性。全是標題與搜尋摘要，SAMR 決定與逐字稿全文沒讀到。",
+ "status": "混合",
+ "horizon": "中期（3-12個月）",
+ "keywords": [
+  "輝達",
+  "Mellanox",
+  "邁倫科技",
+  "SAMR",
+  "非公開協議",
+  "秘密協議",
+  "Teter",
+  "以色列",
+  "Moolenaar",
+  "出口管制",
+  "反壟斷",
+  "黃仁勳聽證"
+ ],
+ "catalysts": [
+  "兩項保密條件的原文是否被提供給國會或公布",
+  "SAMR 對輝達反壟斷案的後續處理（2025 年 9 月初步認定之後）",
+  "輝達 10-K／10-Q 對中承諾是否仍有效的揭露",
+  "議員後續函件與 NDAA 條文是否納入對外承諾審查",
+  "2027 年 1 月新國會的調查（庫內《供需事件：把賺錢擺在國安前面》）"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；SAMR 決定與 Teter 逐字稿全文沒讀到；主持人說法是語音轉文字",
+  "兩項保密條件的原文沒公布，另一項的內容沒查到；承諾是否仍有效沒查到",
+  "各報導對 Teter 能說多少、日期（12/2 或 12/3）與『關鍵技術』用語不一致",
+  "SAMR 2024／2025 年的調查與初步認定是單一來源",
+  "沒有證據顯示違反美國出口法；也沒有台廠被點名，曝險沒查到"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：主持人說法逐項核對（M觀點 大題解剖 EP2，t=46:12～48:36；判斷標準＝有沒有查到對應報導）",
+   "columns": [
+    "主持人說法",
+    "查到什麼",
+    "判斷",
+    "來源"
+   ],
+   "rows": [
+    [
+     "網路把它傳成『秘密協議』很瞎，這是『公開協議、只是不公開內容』",
+     "中國市場監管總局（SAMR）2020-04-16 附條件批准輝達併購 Mellanox，共七項條件；CBS 報導稱 SAMR 2020 年公布了義務、但把最後兩項保密。眾院美中戰略競爭委員會主席 Moolenaar 稱它『秘密協議』；黃仁勳 12/3 在參院銀行委員會對 Banks 說這是『非公開協議（non-public）』、不是『秘密（secret）』",
+     "部分對：條件的存在與其中五項是公開的，兩項內容沒公開；『秘密』與『非公開』是措辭之爭，內容未公布是事實",
+     "Beinsure、Neoteo、Newsgram、知新聞、Fast Company"
+    ],
+    [
+     "任何併購都有各國監管機關的條件，本來就有很多不公開",
+     "沒查到統計或其他案例；這案的『七項中兩項不公開』是事實（CBS 轉述）",
+     "主持人的一般性說法，沒有出處；這案的數字有出處",
+     "CASRAI（CBS 摘要）、Beinsure"
+    ],
+    [
+     "條件是『研發中心不要從以色列搬到美國』",
+     "輝達法務長 Teter 12/2 閉門受訪逐字稿（12/7 公布）：輝達同意讓 Mellanox 的工程團隊與員工留在以色列、不遷往美國，並須向 SAMR 提交稽核報告證明沒有解僱以色列工程師或把他們移到美國；『中國希望 Mellanox 的技術不會突然變成美國技術』是 Teter 對監管考量的推論，不是 SAMR 的說明；媒體標題寫成『關鍵技術不移美』",
+     "對得上（以色列留駐）；『關鍵技術』是媒體用語、技術範圍沒公布；另一項保密條件的內容沒查到",
+     "XFastest、知新聞、Haaretz、Fast Company、中央社、ETtoday"
+    ],
+    [
+     "2020 年、在晶片管制之前，而且當時是通訊晶片不是 AI 算力",
+     "批准日 2020-04-16；標的是以色列網通公司 Mellanox（網路設備與晶片）；併購金額約 69 億美元（台灣媒體寫 2,274 億元新台幣）",
+     "時間與標的對得上；現在網通與 AI 算力整合進同一套機櫃（主持人自己也這樣說）；本檔沒有逐條核對近年出口管制的生效日",
+     "Beinsure、三立新聞網、Fast Company"
+    ],
+    [
+     "用『秘密協議』批評是要陷他入罪",
+     "貿易專家稱協議存在不等於輝達違反美國出口法（知新聞摘要）；Moolenaar 批評的是 Teter 無法清楚回答輝達遵守出口管制的情況；Moolenaar 沒有說明協議涵蓋哪些技術、須留在哪裡、承諾是否仍有效",
+     "意見；國會的疑點是『對中承諾是否與國安衝突』，目前沒有證據顯示違法",
+     "知新聞、Daily Caller、中央社"
+    ]
+   ],
+   "note": "五句裡：兩句有出處且大致對（非公開條件、以色列留駐）、一句時間對得上、一句沒有出處（併購條件通常不公開）、一句是意見。"
+  },
+  {
+   "title": "表二：條件與時間線（多為搜尋摘要；兩項保密條件的原文沒公布）",
+   "columns": [
+    "項目",
+    "內容",
+    "核對與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "SAMR 的七項條件",
+     "五項公開、兩項保密；公開條件含：輝達須以『公平、合理』條件持續向中國客戶供應輝達 GPU 加速器與 Mellanox 網通設備、不得強迫買方把輝達晶片與 Mellanox 設備搭售；保密條件之一：不將 Mellanox 的技術與資源移往美國（工程團隊留以色列）",
+     "其餘公開條件與另一項保密條件的內容沒查到；finexus 稱有『十年本地優先智財條款』，其他來源沒有，不採用",
+     "Fast Company、Yahoo News、Beinsure、Neoteo"
+    ],
+    [
+     "監管審查與批准",
+     "SAMR 審查約 13 個月，2020-04-16 附條件批准",
+     "13 個月出自知新聞摘要；批准日出自 Beinsure 摘要",
+     "知新聞、Beinsure"
+    ],
+    [
+     "之後的中國反壟斷調查",
+     "SAMR 2024 年 12 月對輝達立案調查；2025 年 9 月稱初步調查認定輝達違反反壟斷法與 2020 年決定（單一來源摘要）",
+     "單一來源，原始公告沒讀到；義務在 SAMR 解除前持續有效（Neoteo 摘要）",
+     "Neoteo、Beinsure"
+    ],
+    [
+     "12/2 Teter 閉門受訪",
+     "法務長 Tim Teter 受訪逐字稿（庫內《供需事件：「不知道他在想什麼」》提到 183 頁、12/7 公布）；被問到兩項保密條件時說他無法指出（一說他願意透過律師提供給議員）",
+     "各報導對 Teter 能說多少不一致（搜尋摘要）",
+     "Neoteo、庫內《供需事件：「不知道他在想什麼」》"
+    ],
+    [
+     "12/3 參院銀行委員會",
+     "Banks 質詢；黃仁勳稱『不是秘密、是非公開協議』",
+     "質詢內容與黃仁勳原話只到搜尋摘要；庫內另有《供需事件：Banks聽證追問輝達500萬美元遊說反對GAIN AI法案》",
+     "Newsgram、Neoteo、庫內"
+    ],
+    [
+     "12/7～12/8 見報與股價",
+     "CBS、Daily Caller（12/7）與 Haaretz、台灣媒體（12/8）報導；鉅亨網標題稱股價再跌近 6%（庫內：12/7 美股輝達 −5.72%）",
+     "股價同時受 12/7 逐字稿與 10-Q 延後等多項消息影響，無法拆分",
+     "Daily Caller、Haaretz、中央社、鉅亨網、庫內《供需事件：「不知道他在想什麼」》"
+    ]
+   ],
+   "note": "能確認的是：條件存在、至少一項保密條件與『以色列留駐』有關、輝達法務長在國會逐字稿裡承認；不能確認的是：另一項保密條件、承諾是否仍有效、與美國出口法的關係。"
+  },
+  {
+   "title": "表三：對美國、中國與台股的意義（推論多；沒有台廠被點名）",
+   "columns": [
+    "面向",
+    "意義",
+    "核對與限制",
+    "台股與庫內"
+   ],
+   "rows": [
+    [
+     "國安與出口管制（美國）",
+     "議員的疑點是輝達曾對中國承諾『技術不移美』，與國安優先是否衝突；這補強了議員對輝達『把賺錢擺在國安前面』的敘事（庫內《供需事件：把賺錢擺在國安前面》）",
+     "沒有證據顯示違反美國出口法；承諾是否仍有效沒查到",
+     "《供需事件：把賺錢擺在國安前面》《供需事件：「沒有國安風險？根據什麼？」》"
+    ],
+    [
+     "反壟斷與供貨義務（中國）",
+     "公開條件要求持續向中國客戶供貨；與美國出口管制的限制可能形成雙重約束（推論）；SAMR 已有調查與初步認定（單一來源）",
+     "雙重約束是推論；SAMR 後續處罰沒查到",
+     "沒有直接台股標的"
+    ],
+    [
+     "網通產品線（Mellanox）",
+     "輝達的 InfiniBand 與乙太網路產品來自 Mellanox，現與 GPU 整合進機櫃；若『留以色列』仍有效，美國在地化的選項受限（推論）",
+     "產品線與營收占比沒查到",
+     "AI 伺服器代工（鴻海、廣達、緯創、緯穎）中性：《鴻海（2317）題材與產業》《廣達（2382）題材與產業》《緯創（3231）題材與產業》《緯穎（6669）題材與產業》"
+    ],
+    [
+     "台積電",
+     "與 Mellanox 協議沒有直接關係",
+     "沒有證據",
+     "《台積電（2330）題材與產業》中性"
+    ]
+   ],
+   "note": "這是治理與政策事件，不是供需缺口；沒有訂單取消、客戶名單或出貨比重的數字。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（政策與治理事件，不適用於產能）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "輝達（網通與 Mellanox 以色列營運）",
+     "對中供貨義務與美國出口管制的雙重約束；以色列工程團隊留駐",
+     "不適用",
+     "不適用",
+     "不適用",
+     "兩項保密條件的原文沒公布；承諾是否仍有效沒查到",
+     "媒體報導（搜尋摘要）"
+    ],
+    [
+     "台灣 AI 伺服器代工與台積電",
+     "沒有被點名；出貨前審查是另一條線（庫內《供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫》）",
+     "沒查到",
+     "沒查到",
+     "沒查到",
+     "曝險比例沒公布",
+     "庫內"
+    ]
+   ],
+   "note": "逐列檢查：①稼動滿載卻沒擴廠：不適用；②擴產但上游材料沒擴：不適用；③產能被單一客戶專供：不適用；④設計產能不等於可出貨：不適用——這是協議與監管事件。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2020-04：SAMR 附條件批准",
+   "composition": "七項條件，五項公開、兩項保密；公開條件含持續供貨與不搭售",
+   "spec": "Beinsure、Fast Company、CBS 轉述",
+   "application": "義務成立"
+  },
+  {
+   "name": "2024-12～2025-09：中國反壟斷調查",
+   "composition": "SAMR 立案調查；2025 年 9 月初步認定違反反壟斷法與 2020 年決定（單一來源）",
+   "spec": "Neoteo、Beinsure 摘要",
+   "application": "義務被追究"
+  },
+  {
+   "name": "2026-12-02～12-03：國會",
+   "composition": "12/2 Teter 閉門受訪（12/7 公布逐字稿）；12/3 Banks 質詢、黃仁勳稱非公開協議",
+   "spec": "庫內、Newsgram",
+   "application": "保密條件之一曝光"
+  },
+  {
+   "name": "2026-12-07～12-09：見報與辯論",
+   "composition": "CBS、Daily Caller（12/7）、Haaretz 與台灣媒體（12/8）報導；M觀點 12/9 節目替『非公開』辯護",
+   "spec": "Daily Caller、中央社、M觀點",
+   "application": "措辭之爭"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "併購審查（各國監管機關都有否決權）→ SAMR 附條件批准（公開條件加保密條件）→ 輝達的義務（對中供貨、不搭售、以色列留駐與稽核報告）→ 與美國出口管制與國安要求的衝突 → 輝達的治理與政策風險 → AI 伺服器供應鏈（沒有被點名）",
+    "這條鏈沒有供給缺口：瓶頸在兩個監管機關的義務相容性（對中供貨與留駐對國安優先與防轉運）"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "國會調查：《供需事件：「不知道他在想什麼」》《供需事件：誰在說謊？輝達法務長與黃仁勳證詞相互矛盾》《供需事件：把賺錢擺在國安前面》；Banks 質詢：《供需事件：Banks聽證追問輝達500萬美元遊說反對GAIN AI法案》",
+    "出口管制與國安：《供需事件：「沒有國安風險？根據什麼？」》；大盤與股價：《供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：政策與治理事件沒有供給缺口；缺口是兩個監管機關對輝達的要求可能互相衝突，以及保密條件造成的資訊缺口",
+    "慣性：把非公開當非法、把不公開當不重要、把主持人的一般性說法當事實、把標題當逐字稿、把同日股價當因果",
+    "痛點與解法：看兩項保密條件原文、承諾是否仍有效、SAMR 後續處理",
+    "限制：全是標題與搜尋摘要；主持人說法是語音轉文字"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "中性：台積電、鴻海、廣達、緯創、緯穎；受惠、受傷：沒有證據；輝達的治理風險是對輝達本身",
+    "條件式反轉：保密條件被公布且與出口管制直接衝突 → 治理風險升級；SAMR 公布處罰或要求撤銷承諾 → 對中供貨義務改變；國會要求改變研發地點 → 供應鏈重估（推論）"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "兩項保密條件的原文與 Teter 逐字稿全文；SAMR 公告（2020 年決定、2024 年立案、2025 年初步認定）",
+    "輝達 10-K／10-Q 的承諾與風險因素；議員後續函件與 NDAA 條文"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：SAMR 2020-04-16 附條件批准輝達併購 Mellanox（七項條件，五項公開、兩項保密）；公開條件含持續供貨與不搭售；保密條件之一對應 Mellanox 工程團隊留在以色列、輝達須向 SAMR 提交稽核報告（Teter 12/2 逐字稿，12/7 公布）；黃仁勳 12/3 稱『非公開協議、不是秘密』；沒有證據顯示違反美國出口法。",
+  "要分開：『併購條件本來就有很多不公開』沒有出處；『關鍵技術不移美』是媒體用語、『中國擔心技術變成美國技術』是 Teter 的推論；另一項保密條件與承諾是否仍有效沒查到；SAMR 2024／2025 年的調查是單一來源；12/7 輝達 −5.72% 無法歸因；沒有台廠被點名。",
+  "台股：政策與治理事件，不是供需缺口；台積電、鴻海、廣達、緯創、緯穎中性。要補：兩項保密條件原文、SAMR 後續處理、輝達 10-K／10-Q 的揭露。"
+ ],
+ "sources": [
+  {
+   "title": "M觀點：激辯黃仁勳！到底 Jensen 聽證會表現如何？參議員真的是胡搞一通嗎？Feat. 美中台戰情室趙君朔｜大題解剖 EP2（2026-12-09；逐字稿 t=46:12～48:36；語音轉文字，可能有同音錯字）",
+   "url": "https://player.soundon.fm/p/b8f5a471-f4f7-4763-9678-65887beda63a/episodes/86230e5d-81ef-48b6-914b-3cf2f0b128fa"
+  },
+  {
+   "title": "Beinsure：Nvidia's \"secret\" 2020 agreement with China over $6.9 bn Mellanox deal under scrutiny（僅標題與搜尋摘要）",
+   "url": "https://beinsure.com/news/nvidias-secret-agreement-with-china/"
+  },
+  {
+   "title": "Neoteo：Nvidia China Mellanox Deal: What Teter Testified（僅標題與搜尋摘要）",
+   "url": "https://www.neoteo.com/en/nvidia-china-mellanox-deal-what-tim-teters-house-testimony-says-about-the-confidential-terms"
+  },
+  {
+   "title": "The Brief：NVIDIA's Mellanox Deal With China Went Further Than Huang Told Congress（僅標題與搜尋摘要）",
+   "url": "https://www.thebrief.news/en/standard/article/51271/nvidias-mellanox-deal-with-china-went-further-than-huang-told-congress"
+  },
+  {
+   "title": "Newsgram（12/8）：What is Nvidia’s secret China deal? Company’s legal counsel admits agreeing to China’s “non-public” conditions for a $6.9-billion acquisition（僅標題與搜尋摘要）",
+   "url": "https://www.newsgram.com/america/2026/12/08/nvidia-secret-deal-china-tim-teter-jensen-huang"
+  },
+  {
+   "title": "Fast Company：The little-known Israeli company caught up in the Nvidia scandal - Fast Company（僅標題與搜尋摘要）",
+   "url": "https://www.fastcompany.com/91655199/mellanox-nvidia-china-scandal"
+  },
+  {
+   "title": "Yahoo News：Inside Nvidia's \"secret agreement\" with Beijing（僅標題與搜尋摘要）",
+   "url": "https://www.yahoo.com/news/politics/articles/inside-nvidias-secret-agreement-beijing-162219448.html"
+  },
+  {
+   "title": "Daily Caller（12/7）：Nvidia Struck Hush-Hush Deal With Beijing As China Used Israeli Tech To Dodge US Chip Curbs（僅標題與搜尋摘要）",
+   "url": "https://dailycaller.com/2026/12/07/nvidia-china-israel-mellanox-tim-teter/"
+  },
+  {
+   "title": "Haaretz（12/8）：Report: Nvidia Agreed to Keep Israeli-Developed Chip Technology Out of U.S. in Secret China Deal - Tech News（僅標題與搜尋摘要）",
+   "url": "https://www.haaretz.com/israel-news/tech-news/2026-12-08/ty-article/how-an-israeli-firm-became-a-bargaining-chip-in-nvidias-secret-deal-with-china/000001a2-54e9-d2a3-a5b6-55f946060000"
+  },
+  {
+   "title": "CASRAI：Nvidia's secret China clause on Mellanox tech — CASRAI（僅標題與搜尋摘要）",
+   "url": "https://casrai.org/news/nvidia-mellanox-2020-china-agreement-onshoring-clause-cbs-report-2026"
+  },
+  {
+   "title": "XFastest：NVIDIA 收購 Mellanox 條件見國會逐字稿：工程團隊續留以色列 - XFastest News（僅標題與搜尋摘要）",
+   "url": "https://news.xfastest.com/171240/nvidia-%E6%94%B6%E8%B3%BC-mellanox-%E6%A2%9D%E4%BB%B6%E8%A6%8B%E5%9C%8B%E6%9C%83%E9%80%90%E5%AD%97%E7%A8%BF%EF%BC%9A%E5%B7%A5%E7%A8%8B%E5%9C%98%E9%9A%8A%E7%BA%8C%E7%95%99%E4%BB%A5%E8%89%B2%E5%88%97/"
+  },
+  {
+   "title": "知新聞：黃仁勳認與中國「非公開協議」挨轟 輝達收購以色列Mellanox為何要北京同意｜知新聞（僅標題與搜尋摘要）",
+   "url": "https://www.knews.com.tw/news/6AAFC7E6A15E56ECE42FD96505742C30"
+  },
+  {
+   "title": "今周刊：輝達收購Mellanox與中國簽保密協議：不將關鍵技術移到美國！股價跌逾4成股東慘賠，開告董事會求償 - 今周刊（僅標題與搜尋摘要）",
+   "url": "https://www.businesstoday.com.tw/article/category/183025/post/202612080007/"
+  },
+  {
+   "title": "中央社：輝達收購邁倫科技牽出對中秘密協議 美國安疑慮升高（僅標題與搜尋摘要）",
+   "url": "https://www.cna.com.tw/news/aopl/202612080134.aspx"
+  },
+  {
+   "title": "ETtoday：輝達法務長認與中國有「秘密協議」 承諾技術不移往美國（僅標題與搜尋摘要）",
+   "url": "https://www.ettoday.net/news/20261208/3285059.htm"
+  },
+  {
+   "title": "三立新聞網：2274億併購藏秘密條款？輝達認了對中承諾「關鍵技術不移美國」（僅標題與搜尋摘要）",
+   "url": "https://setn.com/news/1951767"
+  },
+  {
+   "title": "自由時報財經：輝達與中國簽秘密協議 換放行併購 - 自由財經（僅標題與搜尋摘要）",
+   "url": "https://ec.ltn.com.tw/article/paper/1781521"
+  },
+  {
+   "title": "鉅亨網：輝達與中國「秘密協議」條款曝光 股價再跌近6%（僅標題與搜尋摘要）",
+   "url": "https://news.cnyes.com/news/id/6683760"
+  },
+  {
+   "title": "Yahoo 財經香港：國會證詞披露輝達併購案未公開條件 曾向中國承諾不將資源轉至美國（僅標題與搜尋摘要）",
+   "url": "https://hk.finance.yahoo.com/news/%E8%BC%9D%E9%81%94%E7%82%BA%E7%8D%B2%E4%B8%AD%E5%9C%8B%E6%89%B9%E5%87%86%E6%94%B6%E8%B3%BC%E4%BB%A5%E8%89%B2%E5%88%97%E4%BC%81%E6%A5%AD-%E6%89%BF%E8%AB%BE%E4%B8%8D%E5%B0%87%E8%B3%87%E6%BA%90%E8%BD%89%E7%A7%BB%E8%87%B3%E7%BE%8E%E5%9C%8B-010006770.html"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "中國監管與併購條件：SAMR 對輝達併購 Mellanox 的七項條件（五項公開、兩項保密）",
+   "description": "SAMR 2020-04-16 附條件批准；公開條件含對中國客戶以公平合理條件持續供貨與不搭售；保密條件之一與 Mellanox 工程團隊留以色列有關；2024 年 12 月立案、2025 年 9 月初步認定（單一來源）。",
+   "global_players": [
+    "中國 SAMR",
+    "輝達",
+    "Mellanox（以色列）"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "美國國會與國安：Teter 逐字稿、Banks 質詢、Moolenaar『秘密協議』",
+   "description": "12/2 Teter 閉門受訪（12/7 公布逐字稿）；12/3 黃仁勳稱『非公開協議』；Moolenaar 稱『秘密協議』並批評 Teter；沒有證據顯示違反美國出口法。",
+   "global_players": [
+    "眾議院美中戰略競爭委員會",
+    "參議院銀行委員會"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "台灣 AI 伺服器鏈（沒有被點名）",
+   "description": "網通產品線（Mellanox）與 GPU 整合進機櫃；本輪沒有查到對台廠的直接影響或曝險比例。",
+   "global_players": [
+    "伺服器 ODM"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "與 Mellanox 協議沒有直接關係（沿用《台積電（2330）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器代工；沒被點名（沿用《鴻海（2317）題材與產業》）",
+     "impact": "中性"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "AI 伺服器代工；沿用《廣達（2382）題材與產業》",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "AI 伺服器代工；沿用《緯創（3231）題材與產業》",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "雲端伺服器；沿用《緯穎（6669）題材與產業》",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}
