@@ -1,0 +1,464 @@
+{
+ "topic": "供需事件：微軟AI執行長蘇萊曼稱自家模型刻意落後前沿約2～3個月（M觀點 EP361 說法求證）",
+ "one_line": "說法大致屬實，但出處要更正：微軟 AI 執行長蘇萊曼 12/7（週一）在舊金山的 Fortune Brainstorm AI 研討會（不是節目說的 Bloomberg 研討會；沒查到 Bloomberg 版本）表示，微軟 AI 自家模型刻意落後最前沿約 2～3 個月，理由是在最前沿運作成本很高，且客戶本來就能經 Azure 與 Foundry 取用 OpenAI 與 Anthropic 的前沿模型；『2～3 個月』是他自己的估計、沒有基準測試。節目說『故意不做最前沿模型』比原話絕對——同場他也說微軟將訓練算力比現在大 1,000 倍的模型（單一來源，沒有時間表）。這是模型路線，不是算力需求下修：微軟 10/28 公布 FY27 Q1 資本支出 452 億美元（含融資租賃，比 StreetAccount 預估約 506.7 億低約 10.8%）、Azure +48%，Q2 資本支出指引逾 500 億（單一來源）；彭博 9/10 稱微軟計畫 2032 年前把資料中心容量從約 12GW 擴到逾 38GW。真正的敏感點是 OpenAI：12/4 WSJ 報導 OpenAI 年化營收停滯後微軟股價約 −2.9%～−3.7%，2,500 億美元 Azure 承諾是購買承諾、不是已實現營收。台股：鴻海、廣達是微軟 GB NVL72 機櫃主要供應商（媒體說法）、緯穎能見度到 2027 年，沒有查到微軟砍單或改單的證據，鴻海、廣達、緯穎、緯創、台積電中性。全是標題與搜尋摘要，Fortune 原文與微軟財報全文沒讀到；財務數字口徑互相矛盾。",
+ "status": "混合",
+ "horizon": "中期（3-12個月）",
+ "keywords": [
+  "微軟",
+  "Microsoft AI",
+  "蘇萊曼",
+  "Suleyman",
+  "前沿模型",
+  "Azure",
+  "Foundry",
+  "OpenAI",
+  "Anthropic",
+  "資本支出",
+  "AI伺服器",
+  "鴻海",
+  "廣達",
+  "緯穎"
+ ],
+ "catalysts": [
+  "Fortune 原文與蘇萊曼談話全文（『2～3 個月』的語境、1,000 倍算力的時間表）",
+  "微軟 FY27 Q2 法說（2027 年 1 月底，日期未公布）：資本支出是否逾 500 億、容量計畫是否被證實、OpenAI 占 RPO 比重",
+  "OpenAI 後續：融資、營收回升與模型發布（庫內《供需事件：OpenAI年化營收停滯500億美元、低於內部目標近兩成（WSJ 12月4日）》）",
+  "台廠 12 月營收（2027 年 1 月上旬）與法說的微軟比重說明",
+  "彭博 9/10 容量計畫是否被微軟證實"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；Fortune 原文、微軟 10-Q 與法說逐字稿全文沒讀到；節目該段在『3 個月前的模』處截斷",
+  "『2～3 個月』沒有基準測試；『1,000 倍算力』與 Q2 指引逾 500 億都只有單一來源摘要",
+  "財務數字口徑互相矛盾：資本支出 452 億 vs 現金 394 億＋融資租賃 74 億（468 ≠ 452）；全年指引 1,700／1,750／1,900 億；OpenAI 占積壓 45%（2025 年底）vs Jefferies 30%～40%",
+  "台廠與微軟的比重、訂單金額沒查到；供應商對應是媒體與法人說法",
+  "OpenAI 履約能力與融資是主要不確定性（推論）"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：節目說法逐項核對（M觀點 EP361，t=47:20；判斷標準＝有沒有查到對應報導）",
+   "columns": [
+    "節目說法",
+    "查到什麼",
+    "判斷",
+    "來源"
+   ],
+   "rows": [
+    [
+     "蘇萊曼『這個禮拜一』去參加『Bloomberg 的研討會』",
+     "《Fortune》網址日期與多家轉述一致：2026-12-07（週一）在舊金山的 Fortune Brainstorm AI 研討會；部分轉載標 12/8；沒有查到 Bloomberg 版本（彭博另有 9/10 微軟資料中心容量的報導，是另一件事）",
+     "星期對、主辦單位不對（節目口誤或語音轉文字錯誤，推論）",
+     "Fortune、LetsDataScience、Wisevoter、JournalArta、Longbridge"
+    ],
+    [
+     "微軟是『故意不做最前沿模型』",
+     "原話是自家模型『刻意』落後最前沿約 2～3 個月（一說『也許三個月』），理由是在最前沿運作成本很高；同場另稱微軟將訓練算力比現在大 1,000 倍的模型（單一來源摘要，沒有時間表）",
+     "方向對，但『不做』比原話絕對——他說的是『落後』與『成本』；1,000 倍與落後策略並存，方向不明確",
+     "Digit、Longbridge、LetsDataScience、Fortune"
+    ],
+    [
+     "微軟最聰明的模型大概是 OpenAI 或 Anthropic 3 個月前的模型",
+     "對得上：自家模型落後 OpenAI 與 Anthropic 約 2～3 個月；報導強調『2～3 個月』是他自己的估計、沒有給基準測試",
+     "對，但屬估計值，沒有量化依據",
+     "LetsDataScience、Digit、BiGGo、TechFlow"
+    ],
+    [
+     "（節目該段在『3 個月前的模』處截斷）為何這樣做、客戶用什麼",
+     "客戶可經 Azure 與 Foundry 取用 OpenAI 與 Anthropic 的前沿模型（搜尋摘要稱微軟與 OpenAI 的合約到 2032 年）；Nadella 11 月 DealBook 稱落後 3～6 個月是『很好的位置』（算力效率），各報導措辭不一",
+     "查到；節目那一段沒讀到，不代表主持人這樣說",
+     "LetsDataScience、Khanlist、Wisevoter"
+    ]
+   ],
+   "note": "四列裡：一列星期對但主辦單位錯、兩列大致對（含一個估計值）、一列是補查；『Bloomberg』出處沒有查到。"
+  },
+  {
+   "title": "表二：微軟的資本支出、Azure 與 OpenAI 曝險（全是二手轉述；微軟 10-Q 與法說逐字稿全文沒讀到）",
+   "columns": [
+    "項目",
+    "數字或說法",
+    "核對或算術",
+    "來源與限制"
+   ],
+   "rows": [
+    [
+     "FY27 Q1（截至 9/30，10/28 公布）",
+     "Azure +48% 至約 332 億美元；Microsoft Cloud +30% 至約 639 億美元；商業剩餘履約義務（RPO）約 6,770 億美元、+73%；自由現金流約 186 億美元",
+     "—",
+     "DataStudios、Converge Digest、TradersAgency、BiGGo；營業利潤各來源 459 億與 462 億不一"
+    ],
+    [
+     "資本支出",
+     "452 億美元（含融資租賃）；同一來源另列現金購置不動產與設備約 394 億、融資租賃約 74 億",
+     "394 + 74 = 468 ≠ 452（口徑不同、不能相加，來源沒說明差異）；452 低於 StreetAccount 預估約 506.7 億（CNBC 轉述）：差 54.7 億、約 −10.8%（算術）；一說是 GPU 交付延後",
+     "Converge Digest、TradersAgency、DataStudios；預估值來自二手轉述 CNBC"
+    ],
+    [
+     "指引",
+     "FY27 Q2 資本支出逾 500 億美元（單一來源）；全年：有來源稱下修到約 1,700 億，另一來源說 1,700 億是日曆年口徑、不是下修；另有來源引述 7 月的日曆年 2026 指引約 1,750 億，ValueAddVC 標題則稱 2026 年約 1,900 億（口徑可能不同）",
+     "Q2 指引逾 500 億，比 Q1 的 452 億高至少約 10.6%（算術）",
+     "TradersAgency、BiGGo、ValueAddVC；口徑互相矛盾"
+    ],
+    [
+     "OpenAI 對微軟的貢獻與持股",
+     "9 月季度 OpenAI 約貢獻 100 億美元營收、約占微軟總營收 11%；微軟持股約 24%（as-converted）或約 27%（稀釋後、約 1,350 億美元）；OpenAI 依 2025 年 10 月條款同意增購 2,500 億美元 Azure 服務",
+     "100 億 ÷ 11% ≈ 910 億美元，是反推的季度總營收（算術）；2,500 億是購買承諾、不是已實現營收（分析師說法）",
+     "HNGN、Yahoo Finance；持股比例兩種口徑"
+    ],
+    [
+     "OpenAI 占積壓的比重",
+     "OpenAI 約占微軟 6,250 億美元商業積壓的 45%（2025 年底數字）；現在 RPO 6,770 億美元（+73%）沒有拆出 OpenAI",
+     "2025 年底的比例不能當現況；庫內《供需事件：Token價格崩跌引爆連鎖風險 新雲端業者承壓、》引 Jefferies：OpenAI 與 Anthropic 合計約占微軟積壓 30%～40%——口徑與時點不同",
+     "Yahoo Finance；庫內"
+    ],
+    [
+     "12/4 市場反應",
+     "WSJ 報導 OpenAI 年化營收停滯後，微軟 12/4（週五）早盤 −2.9% 至 453.55 美元（Yahoo）；另有 −3.66%（Chip Dispatch）、−3.7%（FinanceFeeds）",
+     "時點不同；同日還有費半 −6.4% 等（庫內《供需事件：OpenAI年化營收停滯500億美元、低於內部目標近兩成（WSJ 12月4日）》），無法歸因給單一原因",
+     "Yahoo Finance、Chip Dispatch、FinanceFeeds"
+    ],
+    [
+     "反方看法",
+     "有分析師認為微軟曝險沒有標題那麼大：Stifel 估計停滯可能讓 12 月季 Azure 成長少約 5 億美元、最多約 2 個百分點；微軟雲 FY26 營收近 9 成來自前沿實驗室以外的客戶",
+     "分析師估計；搜尋摘要彙整，沒有對應到單一篇文章",
+     "Yahoo Finance（OpenAI 倒數計時一文）；單篇對應不明"
+    ]
+   ],
+   "note": "全是標題與搜尋摘要；口徑矛盾處（資本支出、全年指引、OpenAI 占比、持股比例）本檔並列、不選邊。"
+  },
+  {
+   "title": "表三：對台灣供應鏈的意義（推論多；沒有微軟訂單金額或比重的資料）",
+   "columns": [
+    "面向",
+    "意義",
+    "核對與限制",
+    "台股與庫內"
+   ],
+   "rows": [
+    [
+     "容量計畫（需求的長期方向）",
+     "彭博 9/10：微軟計畫 2032 年前把全球資料中心容量由約 12GW 增到逾 38GW（增加約 26GW、約 3.2 倍，算術）；目前約 2GW 以 AI 專用晶片為核心，2032 年約占三分之一（約 12.7GW，算術）；不含向 CoreWeave 等新興雲端租用的算力；微軟拒絕評論",
+     "媒體依內部計畫報導，不是微軟公告；日期約 9/10（搜尋摘要推定）",
+     "AI 伺服器代工中性：《鴻海（2317）題材與產業》《廣達（2382）題材與產業》《緯穎（6669）題材與產業》《緯創（3231）題材與產業》"
+    ],
+    [
+     "客戶與供應商對應",
+     "聯合新聞網：鴻海是兩大雲端服務商的主力 AI 伺服器供應商、受惠最大；另有報導稱鴻海與廣達是微軟 GB NVL72 機櫃的主要供應商；廣達出貨主力是 GB300、訂單能見度直達 2027 年；緯穎下半年資本支出 9.42 億美元、能見度也到 2027 年",
+     "媒體與法人說法；沒有微軟占各家營收的比重，也沒有訂單金額",
+     "鴻海、廣達、緯穎中性（沒有訂單變動證據）"
+    ],
+    [
+     "蘇萊曼說法本身",
+     "『落後前沿』指自家模型的訓練路線：自家前沿訓練叢集的需求可能較小（推論），但 Azure 轉售 OpenAI 與 Anthropic 的容量與推論需求不受此影響；同場又稱要訓練算力大 1,000 倍的模型（單一來源）",
+     "推論；沒有微軟下修自家訓練叢集或改單的證據",
+     "中性；方向不明確"
+    ],
+    [
+     "OpenAI 曝險（真正的敏感點）",
+     "OpenAI 營收停滯（12/4）牽動微軟：2,500 億美元 Azure 承諾是購買承諾而非已實現營收；實體端 Q2 資本支出指引逾 500 億（單一來源）、Q1 452 億",
+     "沒有訂單取消證據；風險在承諾的履約能力與融資（推論）",
+     "庫內《供需事件：OpenAI年化營收停滯500億美元、低於內部目標近兩成（WSJ 12月4日）》：台積電受傷（價格反應）、其餘中性；《供需事件：CSP資本支出見頂時點（Threads說法求證）》《供需事件：新興雲端Nebius、CoreWeave重挫-資料中心延遲與融資成本升高》"
+    ]
+   ],
+   "note": "蘇萊曼的談話是模型路線，不是資本支出指引；對台廠的訊號要看微軟的資本支出與 OpenAI 履約，不是這句話。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（微軟與其台灣代工；多為媒體說法，沒有稼動率數字）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "微軟（雲端客戶）",
+     "算力與資料中心容量；彭博稱算力短缺曾使微軟拒接部分業務",
+     "供不應求（聯合報摘要）；沒有稼動率數字",
+     "FY27 Q1 資本支出 452 億美元；Q2 指引逾 500 億（單一來源）；容量計畫 2032 年前由約 12GW 增到逾 38GW",
+     "2032（目標）；AI 專用約 12.7GW（算術）",
+     "GPU 交付延後（一說）、電力與機房（庫內《供需事件：新興雲端Nebius、CoreWeave重挫-資料中心延遲與融資成本升高》：微軟維蘭站因電力延到 2027 Q2）、OpenAI 履約能力",
+     "媒體報導（二手）"
+    ],
+    [
+     "鴻海（2317）",
+     "GB NVL72／GB300 機櫃組裝與供應鏈調度",
+     "沒查到",
+     "與廣達、緯創為擴產籌資合計逾新台幣 1,700 億元（工商時報 9/27，僅標題）",
+     "沒查到",
+     "微軟占比未公布；毛利率薄、零組件價格高（報導說法）",
+     "媒體報導（標題與摘要）"
+    ],
+    [
+     "廣達（2382）",
+     "GB300 機櫃出貨",
+     "沒查到",
+     "沒查到（本輪）",
+     "訂單能見度直達 2027 年（媒體引述公司說法）",
+     "客戶分工與微軟比重未公布",
+     "媒體報導（摘要）"
+    ],
+    [
+     "緯穎（6669）",
+     "雲端伺服器與水冷散熱",
+     "沒查到",
+     "下半年資本支出 9.42 億美元擴產（媒體引述）",
+     "訂單能見度延伸到 2027 年",
+     "客戶集中度與微軟比重沒查到",
+     "媒體報導（摘要）"
+    ]
+   ],
+   "note": "逐列檢查：①稼動滿載卻沒擴廠：沒有證據（微軟端擴產、台廠端也在擴）；②擴產但上游材料沒擴：本輪沒查到；③產能被單一客戶專供：微軟比重未公布；④設計產能不等於可出貨：微軟 Q1 資本支出低於預估被說成 GPU 交付延後（一說）。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2025-10",
+   "composition": "OpenAI 重組後同意增購 2,500 億美元 Azure 服務",
+   "spec": "分析師說法（Yahoo Finance 轉述）；是購買承諾、不是已實現營收",
+   "application": "微軟積壓與 OpenAI 綁定"
+  },
+  {
+   "name": "2026-09-10",
+   "composition": "彭博：微軟計畫 2032 年前把資料中心容量由約 12GW 增到逾 38GW（AI 專用約 1/3）",
+   "spec": "媒體依內部計畫報導；微軟拒絕評論（聯合報、經濟日報轉述）",
+   "application": "容量擴張敘事；台廠受惠說法"
+  },
+  {
+   "name": "2026-10-28",
+   "composition": "FY27 Q1：Azure +48%、資本支出 452 億美元、RPO 約 6,770 億美元",
+   "spec": "二手轉述；資本支出低於預估約 10.8%（一說 GPU 交付延後）",
+   "application": "需求強、交付受限"
+  },
+  {
+   "name": "2026-12-04",
+   "composition": "WSJ 報導 OpenAI 年化營收停滯，微軟約 −2.9%～−3.7%",
+   "spec": "Yahoo Finance、Chip Dispatch、FinanceFeeds",
+   "application": "OpenAI 曝險被重新定價"
+  },
+  {
+   "name": "2026-12-07",
+   "composition": "蘇萊曼在 Fortune Brainstorm AI 稱自家模型刻意落後前沿約 2～3 個月",
+   "spec": "Fortune 與多家轉述；2～3 個月是估計值",
+   "application": "模型路線說明；不是資本支出指引"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "前沿模型研發成本 → 微軟選擇自家模型落後 2～3 個月 → 前沿能力靠 Azure 與 Foundry 轉售 OpenAI 與 Anthropic → 微軟算力需求兩塊：自家模型訓練與推論、託管容量 → 資本支出 → 鴻海、廣達、緯穎、緯創 → 台積電",
+    "蘇萊曼的說法只動到自家前沿訓練那一塊（且他同場稱要訓練 1,000 倍算力的模型，單一來源）；真正決定台廠訂單的是託管容量與 OpenAI 的履約能力（推論）",
+    "瓶頸在容量（電力與機房）與 GPU 交付，不在需求"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "OpenAI 營收停滯：《供需事件：OpenAI年化營收停滯500億美元、低於內部目標近兩成（WSJ 12月4日）》；CSP 資本支出：《供需事件：CSP資本支出見頂時點（Threads說法求證）》",
+    "客戶集中度與信用：《供需事件：Token價格崩跌引爆連鎖風險 新雲端業者承壓、》；新興雲端延遲：《供需事件：新興雲端Nebius、CoreWeave重挫-資料中心延遲與融資成本升高》",
+    "光互連遊說：《供需事件：AI晶片買了卻可能用不了！微軟遊說川普 別禁中國》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "供需缺口怎麼來的：算力供不應求與前沿模型太貴並存；微軟把前沿訓練成本交給夥伴、把資本支出放在容量與推論",
+    "慣性：把落後 2～3 個月當成減少 AI 投資、把不做前沿當原話、把 Bloomberg 當出處、把 OpenAI 營收停滯等同微軟訂單縮水、把 1,000 倍算力當成已排程的支出",
+    "痛點與解法：看微軟對 OpenAI 的曝險（10-Q、FY27 Q2 法說）、Q2 資本支出是否逾 500 億、台廠微軟比重（12 月營收與法說）",
+    "限制：全是標題與搜尋摘要；財務數字口徑矛盾；台廠比重沒查到"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "中性：鴻海、廣達、緯穎、緯創、台積電——沒有查到微軟砍單或改單；沿用庫內",
+    "受惠、受傷：沒有證據；蘇萊曼說法本身不改變台廠訂單",
+    "條件式反轉：FY27 Q2 資本支出低於指引並與 OpenAI 履約有關 → 偏負面；微軟公布自家前沿訓練叢集擴大 → 偏正面；OpenAI 融資或承諾調整 → 偏負面（皆推論）"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "Fortune 原文與談話全文；微軟 10-Q 與法說逐字稿（資本支出口徑、RPO 構成、全年指引口徑）",
+    "FY27 Q2 法說（2027 年 1 月底）的資本支出與容量；台廠 12 月營收與法說的微軟比重"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：蘇萊曼 12/7（週一）在舊金山的 Fortune Brainstorm AI 研討會說微軟 AI 自家模型刻意落後最前沿約 2～3 個月（成本考量；客戶經 Azure 與 Foundry 取用 OpenAI 與 Anthropic 的前沿模型），多家一致；微軟 FY27 Q1 資本支出 452 億美元、Azure +48%（二手轉述）。",
+  "要分開：節目說的『Bloomberg 研討會』沒查到（出處是 Fortune）；『故意不做前沿』比原話絕對；『2～3 個月』是估計值；『1,000 倍算力』與『Q2 指引逾 500 億』只有單一來源；資本支出、全年指引、OpenAI 占比、持股比例口徑互相矛盾；2,500 億美元是購買承諾；蘇萊曼的談話是模型路線，不是資本支出指引。",
+  "台股：沒有微軟砍單或改單的證據，鴻海、廣達、緯穎、緯創、台積電中性。要補：Fortune 原文、微軟 10-Q 與 FY27 Q2 法說（2027 年 1 月底）、台廠 12 月營收與微軟比重。"
+ ],
+ "sources": [
+  {
+   "title": "M觀點：EP361. OpenAI 卡關危機、特斯拉 SPCX 談崩了、微軟的 AI 戰略、Muse 終於來台（2026-12-10；逐字稿 t=47:20；語音轉文字，可能有同音錯字）",
+   "url": "https://player.soundon.fm/p/b8f5a471-f4f7-4763-9678-65887beda63a/episodes/b6fa7137-ff19-429c-b83c-9e0096c220d6"
+  },
+  {
+   "title": "Fortune（2026-12-07）：Microsoft AI 執行長蘇萊曼在 Brainstorm AI 的談話（網址標題；僅標題與搜尋摘要，原文沒讀到）",
+   "url": "https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suffer-consciousness-human-level-performance-2028-brainstorm-ai/"
+  },
+  {
+   "title": "LetsDataScience：Microsoft AI CEO Says Lagging the Frontier Is Deliberate（僅標題與搜尋摘要）",
+   "url": "https://letsdatascience.com/news/microsoft-ai-ceo-says-lagging-the-frontier-is-deliberate-b4a7b7c3"
+  },
+  {
+   "title": "TechFlow：Microsoft AI CEO Suleyman: We deliberately lag behind frontier models by two to three months.（僅標題與搜尋摘要）",
+   "url": "https://www.techflowpost.com/en-US/newsletter/148854/microsoft-ai-ceo-deliberately-behind-frontier"
+  },
+  {
+   "title": "Longbridge：Microsoft AI CEO: We Are Intentionally Lagging Behind OpenAI…（僅標題與搜尋摘要）",
+   "url": "https://longbridge.com/en/news/308043276"
+  },
+  {
+   "title": "Digit：Microsoft AI chief says staying behind OpenAI and Anthropic is deliberate move, explains why（僅標題與搜尋摘要）",
+   "url": "https://www.digit.in/news/general/microsoft-ai-chief-says-staying-behind-openai-and-anthropic-is-deliberate-move-explains-why.html"
+  },
+  {
+   "title": "Wisevoter（12/8）：Microsoft Deliberately Stays 2 to 3 Months Behind AI Frontier（僅標題與搜尋摘要）",
+   "url": "https://wisevoter.com/world/2026/12/08/microsoft-deliberately-trails-ai-frontier"
+  },
+  {
+   "title": "Khanlist：Microsoft's AI CEO says its models lag OpenAI and Anthropic's frontier ones by design（僅標題與搜尋摘要）",
+   "url": "https://khanlist.com/story/microsofts-ai-ceo-says-its-models-lag-openai-and-anthropics-f543f261"
+  },
+  {
+   "title": "JournalArta（12/8）：Microsoft AI Chief Suleyman Says Lagging OpenAI Is Deliberate — JournalArta（僅標題與搜尋摘要）",
+   "url": "https://journalarta.com/en/2026/12/08/suleyman-microsoft-ai-lagging-frontier-deliberate/"
+  },
+  {
+   "title": "BiGGo Finance：Microsoft AI Chief Says Trailing OpenAI and Anthropic by Two to Three Months Is Intentional — BigGo Finance（僅標題與搜尋摘要）",
+   "url": "https://finance.biggo.com/news/a4865259-0eb3-474b-8bb2-743863c26c63"
+  },
+  {
+   "title": "聯合報／經濟日報（彭博轉述容量計畫）：微軟擬擴充資料中心容量 2032年前增至3倍達38GW（僅標題與搜尋摘要）",
+   "url": "https://money.udn.com/money/story/123398/9748774"
+  },
+  {
+   "title": "聯合新聞網（台廠受惠）：微軟算力大擴張！資料中心容量將增逾兩倍 台廠喜訊（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/7240/9749599"
+  },
+  {
+   "title": "聯合新聞網（算力不足）：算力不足被迫拒接業務後 微軟出手了 資料中心容量要增至三倍（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/6811/9748466"
+  },
+  {
+   "title": "DataStudios：Microsoft Q1 FY27 earnings: Azure +48% to $33.2B, capex $45.2B, $677B backlog（僅標題與搜尋摘要）",
+   "url": "https://www.datastudios.org/post/microsoft-q1-fy27-results-azure-48-percent-33-2-billion-capex-45-2-billion"
+  },
+  {
+   "title": "Converge Digest：Microsoft AI Infrastructure CapEx Surges to $45.2 Billion - Converge Digest（僅標題與搜尋摘要）",
+   "url": "https://convergedigest.com/microsoft-ai-infrastructure-capex-45-billion-azure-q1-2027/"
+  },
+  {
+   "title": "TradersAgency：Microsoft Beats Estimates as Azure Grows 48%; Capex Trails Projections（僅標題與搜尋摘要）",
+   "url": "https://tradersagency.com/blog/microsoft-beats-estimates-as-azure-grows-48percent-capex-trails-projections"
+  },
+  {
+   "title": "BiGGo Finance（10/28 法說）：[Microsoft Q1 2027 Earnings Call] Microsoft Cloud Tops $63 Billion as Azure Jumps 48%, Guidance Calls for 49-50% Growth Despite $170 Billion CapEx Plan — BigGo Finance（僅標題與搜尋摘要）",
+   "url": "https://finance.biggo.com/news/US_MSFT_2026-10-28"
+  },
+  {
+   "title": "ValueAddVC：How Much Is Microsoft Spending on AI? $190B in 2026（僅標題與搜尋摘要）",
+   "url": "https://valueaddvc.com/blog/microsoft-190b-ai-capex-in-2026-azures-37b-run-rate-and-the-250b-openai-deal"
+  },
+  {
+   "title": "HNGN（10/29）：Microsoft Books $10 Billion From OpenAI as Azure Grows 48%（僅標題與搜尋摘要）",
+   "url": "https://www.hngn.com/articles/273618/20261029/microsoft-books-10-billion-openai-azure-grows-48.htm"
+  },
+  {
+   "title": "Yahoo Finance（12/4）：Microsoft Stocks Fall 2.9% as OpenAI Revenue Report Clouds Its 27% Stake（僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/microsoft-stocks-fall-2-9-192519013.html"
+  },
+  {
+   "title": "Yahoo Finance：OpenAI’s “Shot Clock” Is Winding Down as Its Annualized Revenue Stalls at $50 Billion. That’s a Big Problem for Microsoft（僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/technology/ai/articles/openai-shot-clock-winding-down-113334052.html"
+  },
+  {
+   "title": "Chip Dispatch：Microsoft Stock Falls as OpenAI Revenue Stalls — Chip Dispatch（僅標題與搜尋摘要）",
+   "url": "https://chipdispatch.com/articles/microsoft-falls-3-66-as-openai-revenue-holds-near-50-billion"
+  },
+  {
+   "title": "FinanceFeeds：MSFT Stock Falls 3.7% as OpenAI Revenue Stalls at $50B（僅標題與搜尋摘要）",
+   "url": "https://financefeeds.com/msft-stock-falls-3-7-as-openai-revenue-report-raises-questions-over-microsofts-24-stake/"
+  },
+  {
+   "title": "工商時報（9/27；僅標題）：AI伺服器擴產仍不夠！滿手訂單接不完 鴻海、廣達、緯創籌逾1,700億元銀彈拚產能 - 日報 - 工商時報",
+   "url": "https://www.ctee.com.tw/news/20260927700036-430502"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "微軟自家模型路線：落後最前沿約 2～3 個月（蘇萊曼 12/7；Nadella 11 月稱 3～6 個月是『很好的位置』）",
+   "description": "Fortune Brainstorm AI（12/7）：自家模型刻意落後前沿約 2～3 個月（估計值）、理由是成本；客戶經 Azure 與 Foundry 取用 OpenAI 與 Anthropic 模型；另稱將訓練算力大 1,000 倍的模型（單一來源）。節目說的『Bloomberg 研討會』沒查到。",
+   "global_players": [
+    "微軟 AI",
+    "OpenAI",
+    "Anthropic"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "雲端算力承接與 OpenAI 曝險：資本支出、積壓訂單與購買承諾",
+   "description": "FY27 Q1 資本支出 452 億美元（含融資租賃，低於預估約 10.8%）、Azure +48%、RPO 約 6,770 億美元；OpenAI 約貢獻營收 11%、2,500 億美元 Azure 承諾（購買承諾）；彭博 9/10：容量由約 12GW 增到逾 38GW（2032）。",
+   "global_players": [
+    "微軟",
+    "OpenAI",
+    "Oracle",
+    "CoreWeave"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "AI 伺服器與機櫃代工（微軟端客戶）：沒有訂單變動證據",
+   "description": "媒體說法：鴻海是兩大雲端服務商的主力 AI 伺服器供應商，鴻海與廣達是微軟 GB NVL72 機櫃主要供應商；廣達與緯穎訂單能見度到 2027 年；微軟占各家比重沒查到。",
+   "global_players": [
+    "伺服器 ODM"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "role": "AI 伺服器與機櫃代工，微軟 GB NVL72 主要供應商之一（媒體說法）；沿用《鴻海（2317）題材與產業》",
+     "impact": "中性"
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "role": "AI 伺服器代工，出貨主力 GB300、能見度到 2027 年（媒體說法）；沿用《廣達（2382）題材與產業》",
+     "impact": "中性"
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "role": "雲端伺服器，下半年資本支出 9.42 億美元（媒體說法）；沿用《緯穎（6669）題材與產業》",
+     "impact": "中性"
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "role": "AI 伺服器代工；與微軟的比重沒查到；沿用《緯創（3231）題材與產業》",
+     "impact": "中性"
+    }
+   ]
+  },
+  {
+   "layer": "晶圓代工",
+   "description": "微軟資本支出的最終上游；沒有證據顯示因蘇萊曼說法而改變；OpenAI 事件的價格反應見庫內。",
+   "global_players": [
+    "台積電"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "AI 晶片代工；沿用《台積電（2330）題材與產業》，本題沒有新證據",
+     "impact": "中性"
+    }
+   ]
+  }
+ ]
+}
