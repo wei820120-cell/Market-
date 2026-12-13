@@ -7,8 +7,8 @@
  "duration_min": 51,
  "paras": 26,
  "ad_paras": 1,
- "chars": 19763,
- "market_start": "35:47",
+ "chars": 19790,
+ "market_start": "35:37",
  "qa_start": "",
  "tags": {
   "全家（5903）": 4,
@@ -45,6 +45,6 @@
   "毛利": 4
  },
  "model": "medium",
- "transcribed_at": "2026-12-12T15:07:35+00:00",
+ "transcribed_at": "2026-12-13T06:19:00+00:00",
  "archive_key": "a245ba719986"
 }
