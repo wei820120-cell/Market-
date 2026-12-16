@@ -211,6 +211,20 @@
    "source": "Google新聞[SpaceX OR 星鏈 台股]",
    "text": "群創 FOPLP 據傳打入 SpaceX 供應鏈，具體貢獻何... - 股市爆料同學會 - CMoney\n群創 FOPLP 據傳打入 SpaceX 供應鏈，具體貢獻何... - 股市爆料同學會&nbsp;&nbsp;CMoney",
    "topic": "供需事件：群創拿下訂單或認證（傳聞求證）"
+  },
+  "8de4e0afb9e5": {
+   "date": "2026-12-17",
+   "c": [
+    "博通"
+   ],
+   "w": [
+    "8923"
+   ],
+   "l": [],
+   "d": false,
+   "source": "Google新聞[SpaceX OR 星鏈 台股]",
+   "text": "SpaceX傳攜手博通開發自研AI晶片！交由台積代工最快2028年量產- 國際 - 工商時報\nSpaceX傳攜手博通開發自研AI晶片！交由台積代工最快2028年量產- 國際&nbsp;&nbsp;工商時報",
+   "topic": "供需事件：時報拿下博通訂單或認證（傳聞求證）"
   }
  },
  "counts": {
@@ -271,17 +285,11 @@
    "queue": 2
   },
   "2026-12-17": {
-   "push": 1,
-   "queue": 1
+   "push": 2,
+   "queue": 2
   }
  },
  "items": [
-  "aa4ffeeac833",
-  "4be812def978",
-  "91b8584dd75b",
-  "91f386c95237",
-  "a5fbe9cddfa7",
-  "27ae201e61d0",
   "92d7f54dd3ce",
   "6f956c011593",
   "bfb305e7b54c",
@@ -3275,8 +3283,14 @@
   "8f9d5c7718bd",
   "3c40d1d4db96",
   "e13ed392d48a",
-  "c7163ccc1a3f"
+  "c7163ccc1a3f",
+  "b966562c0bc7",
+  "5a169013c6d5",
+  "27d9f2abd430",
+  "05158c15c03c",
+  "34736ea88040",
+  "f4d43b0a74e0"
  ],
  "last_run": "2026-12-17T06:53:55+08:00",
- "threads_last_run": "2026-12-17T06:55:59+08:00"
+ "threads_last_run": "2026-12-17T07:05:33+08:00"
 }
