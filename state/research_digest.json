@@ -181,6 +181,124 @@
    "more_flat": 7,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-16-樺漢（6414）題材與產業.md",
    "added": "2026-12-16T21:34:40+08:00"
+  },
+  {
+   "topic": "大甲（2221）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：大甲是半導體廠務的超純氣體與特殊化學品管件、閥件供應商",
+   "gain": [
+    {
+     "code": "2221",
+     "name": "大甲",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "fut": false
+    },
+    {
+     "code": "6139",
+     "name": "亞翔",
+     "fut": true
+    },
+    {
+     "code": "2404",
+     "name": "漢唐",
+     "fut": true
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-16-大甲（2221）題材與產業.md",
+   "added": "2026-12-16T22:06:07+08:00"
+  },
+  {
+   "topic": "大綜（3147）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：大綜是系統整合與資訊服務商（AI 伺服器、數據中心與基礎建設、軟體與資安）",
+   "gain": [
+    {
+     "code": "3147",
+     "name": "大綜",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3029",
+     "name": "零壹",
+     "fut": false
+    },
+    {
+     "code": "2453",
+     "name": "凌群",
+     "fut": false
+    },
+    {
+     "code": "2468",
+     "name": "華經",
+     "fut": false
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-16-大綜（3147）題材與產業.md",
+   "added": "2026-12-16T22:06:10+08:00"
+  },
+  {
+   "topic": "新興（2605）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：新興是新興航運（VLCC 與 Capesize／VLOC），與輝達無關",
+   "gain": [
+    {
+     "code": "2605",
+     "name": "新興",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2609",
+     "name": "陽明",
+     "fut": true
+    },
+    {
+     "code": "2603",
+     "name": "長榮",
+     "fut": true
+    },
+    {
+     "code": "2615",
+     "name": "萬海",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-16-新興（2605）題材與產業.md",
+   "added": "2026-12-16T22:06:12+08:00"
   }
  ],
  "cursor": "2026-12-16T17:10+08:00",
