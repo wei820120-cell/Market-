@@ -1,4 +1,4 @@
-"""股票期貨波段策略回測（只做多）。
+"""股票期貨波段策略回測（預設只做多；Params.shorts 打開可以多空都做，見檔尾說明）。
 
 規則（和進出場機器人用同一套）：
 - 大盤濾網：加權指數收盤 > 60 日均線，且 20 日均線 > 60 日均線 → 多頭，才開新倉；否則「空頭／盤整，先不要下單」
@@ -11,6 +11,13 @@
 - 資金：每筆風險 2% 權益；最多同時 3 檔；口數 ＝ 風險金額 ÷（停損距離 × 每口股數）；
   每口準備 3 倍原始保證金，所有持倉的準備金合計不得超過權益（口數會再依此往下調）
 - 成本：手續費每口單邊 50 元、期交稅 十萬分之二（單邊）、滑價 0.1%（單邊）
+
+做空（Params.shorts=True，預設關閉；使用者 2026-12-17 要求多空都做，上線前先回測，目前只有回測用、沒有接進實際流程）是上面規則的鏡像：
+- 大盤濾網：加權收盤 < 60 日均線，且 20 日均線 < 60 日均線 → 空頭，才開新的空單（和多頭濾網不可能同時成立）
+- 進場型態：跌破（收盤跌破前 20 日低、量比 ≥ 1.5、收盤 < 60 日線）／反彈（20 日線 < 60 日線且向下，近 10 日內跌破過前低，今日最高碰到 20 日線下 1% 內、收在均線下）
+- 停損：進場價 + 1.5 × ATR(14)；跌到 +2R 先回補一半、停損移到成本；收盤站回 20 日線或 10 天沒到 +1R → 隔天開盤回補
+- 漲停鎖死（日 K 近似：開＝高＝低且漲 ≥ 9.4%）回補不到、順延；跌停鎖死放不到空（Params.short_lock 關閉＝樂觀對照）
+- 目前不支援和加減碼（pyramid）、盤中突破（intraday）一起用
 
 注意：用股票價格代替期貨價格（忽略正逆價差、轉倉）；股期標的用目前清單（有存活者偏差）。結果只是參考。
 """
@@ -37,6 +44,7 @@ def label(name: str, mult: int) -> str:
     return f"小型{name}" if mult == MINI and not name.startswith("小型") else name
 FEE, TAX, SLIP = 50.0, 0.00002, 0.001
 BASE_SETUPS = ("突破", "拉回", "盤中突破")  # 現行進場型態；其他（領先、補漲…）都算「額外訊號」
+SHORT_SETUPS = ("跌破", "反彈")             # 空方進場型態（突破／拉回的鏡像）；Params.shorts 打開才會有
 
 
 @dataclass
@@ -68,6 +76,10 @@ class Params:
     intraday_min_rs: float = 0.0  # 盤中進場只做前一天近 120 日漲幅排名 ≥ 此百分位的股票（0＝不限）；盤中看不到全天量，用這個代替量能確認
     extra_first: bool = False    # 額外訊號（領先、補漲…）排在現行突破／拉回前面；預設排後面，只補空位
     extra_slots: int = 0         # 額外訊號專用的持倉數（另外加在 max_pos 之外，彼此不佔位）；0＝和突破／拉回共用 max_pos
+    shorts: bool = False         # 做空：大盤空頭（收盤 < 60 日線且 20 日線 < 60 日線）時，用鏡像的「跌破／反彈」訊號放空；預設只做多
+    longs: bool = True           # 做多；False＝只做空（回測比較用）
+    short_slots: int = 0         # 空方專用的持倉數（另外加在 max_pos 之外，彼此不佔位）；0＝空方和多方共用 max_pos
+    short_lock: bool = True      # 空方遇到漲停鎖死（日 K 近似：開＝高＝低且漲 ≥ 9.4%）回補不到：當天不動作、順延；跌停鎖死放空不進。False＝樂觀假設（對照用）
 
 
 @dataclass
@@ -97,6 +109,8 @@ class Trade:
     reduced: bool = False    # 已減碼一半
     reduce_next: bool = False
     feat: dict = field(default_factory=dict)  # 進場前一天的品質條件（只用來事後分析，不影響進出場）
+    side: int = 1            # 1＝做多、-1＝做空（空方：停損在進場價上方、賺的是跌價）
+    locked_days: int = 0     # 空方被漲停鎖死、延後回補的天數
 
 
 FACTORS = {
@@ -133,6 +147,13 @@ def prepare(df: pd.DataFrame, p: Params) -> pd.DataFrame:
     recent_high = new_high.rolling(10).max().fillna(0).astype(bool)
     d["sig_b"] = ((d["ma20"] > d["ma60"]) & (d["ma20"] > d["ma20"].shift(5)) & recent_high
                   & (d["low"] <= d["ma20"] * 1.01) & (d["close"] > d["ma20"]) & ~new_high)
+    # 空方訊號（上面兩個的鏡像）：跌破前 20 日低＋放量＋在 60 日線下；反彈到 20 日線附近收不過去
+    d["ll"] = d["low"].shift(1).rolling(p.breakout_n).min()
+    new_low = d["close"] < d["ll"]
+    d["sig_a_s"] = new_low & (d["vr"] >= p.vol_ratio) & (d["close"] < d["ma60"])
+    recent_low = new_low.rolling(10).max().fillna(0).astype(bool)
+    d["sig_b_s"] = ((d["ma20"] < d["ma60"]) & (d["ma20"] < d["ma20"].shift(5)) & recent_low
+                    & (d["high"] >= d["ma20"] * 0.99) & (d["close"] < d["ma20"]) & ~new_low)
     return d
 
 
@@ -141,14 +162,43 @@ def market_ok(index_df: pd.DataFrame) -> pd.Series:
     return (c > sma(c, 60)) & (sma(c, 20) > sma(c, 60))
 
 
+def market_ok_short(index_df: pd.DataFrame) -> pd.Series:
+    """大盤空頭（多頭濾網的鏡像）：加權收盤 < 60 日均線，且 20 日均線 < 60 日均線 → 才開新的空單。"""
+    c = index_df["close"]
+    return (c < sma(c, 60)) & (sma(c, 20) < sma(c, 60))
+
+
+def _flat_bar(row, prev_close: float, sign: int) -> bool:
+    """日 K 近似的『一字鎖死』：開＝高＝低（沒有成交空間）而且相對前一天收盤漲／跌 ≥ 9.4%。sign＝1 漲停、-1 跌停。"""
+    try:
+        hi, lo = float(row["high"]), float(row["low"])
+        pc = float(prev_close)
+    except (TypeError, ValueError):
+        return False
+    if not pc or math.isnan(pc) or math.isnan(hi) or math.isnan(lo) or hi - lo > 1e-9 * max(hi, 1.0):
+        return False
+    return sign * (hi / pc - 1) >= 0.094
+
+
+def locked_up(row, prev_close: float) -> bool:
+    """漲停鎖死：放空的人這天回補不到。"""
+    return _flat_bar(row, prev_close, 1)
+
+
+def locked_down(row, prev_close: float) -> bool:
+    """跌停鎖死：這天放不到空。"""
+    return _flat_bar(row, prev_close, -1)
+
+
 def size(equity: float, entry: float, stop: float, info: dict, p: Params, rate: float | None = None,
-         reserved: float = 0.0) -> tuple[str, int, int]:
+         reserved: float = 0.0, side: int = 1) -> tuple[str, int, int]:
     """回傳（契約, 每口股數, 口數）。先試小型股期，再試一般股期；算不出 1 口就不做。
 
     口數同時受兩個限制：風險（停損虧損 ≤ 權益 2%）、準備金（每口 3 倍原始保證金，加上已持倉的準備金 ≤ 權益）。
+    side＝-1（放空）：停損在進場價上方，每股風險＝停損 − 進場價。
     """
     risk = equity * p.risk_pct
-    dist = entry - stop
+    dist = (entry - stop) * side
     rate = p.margin_rate if rate is None else rate
     room = equity - reserved
     for key, mult in (("mini", MINI), ("std", STD)):
@@ -175,6 +225,58 @@ def cost(price: float, mult: int, qty: int) -> float:
     return qty * (FEE + price * mult * (TAX + SLIP))
 
 
+def slots_full(open_t: list[Trade], setup: str, p: Params) -> bool:
+    """這個訊號現在有沒有位置（True＝沒位置，不進）。
+    空方有專用名額（short_slots）就只和空方比，不佔也不被多方占；否則所有持倉共用 max_pos（空方有專用名額時，多方只算多單）。
+    額外訊號（領先、補漲…）有專用名額（extra_slots）時，額外訊號和突破／拉回／跌破／反彈各算各的。"""
+    base_setups = BASE_SETUPS + SHORT_SETUPS
+    n_short = sum(t.side < 0 for t in open_t)
+    if setup in SHORT_SETUPS and p.short_slots:
+        return n_short >= p.short_slots
+    n_pool = len(open_t) - (n_short if p.short_slots else 0)
+    if p.extra_slots:
+        n_extra = sum(t.setup not in base_setups for t in open_t)
+        return (n_extra >= p.extra_slots) if setup not in base_setups else (n_pool - n_extra >= p.max_pos)
+    return n_pool >= p.max_pos
+
+
+def _short_day(t: Trade, row, p: Params, prev_close: float) -> tuple[float | None, str]:
+    """空方一天的出場判斷（多方 run() 裡那一段的鏡像），回傳（出場價, 原因）；沒出場回（None, ""）。
+
+    順序：漲停鎖死（回補不到）→ 開盤回補前一天收盤觸發的出場 → 盤中停損（跳空漲過停損價就用開盤價）
+    → 跌到 +2R 先回補一半、停損移到成本 → 收盤站回均線／時間停損（隔天開盤回補）。
+    漲停鎖死那天整天成交不了：已排好的出場順延；鎖死價碰到停損價，停損單排著、等下一個能成交的開盤補（用開盤價，不管開在停損價上下）；
+    收盤的判斷（站回均線、時間停損）照做，一樣下一個能成交的開盤補。
+    """
+    if p.short_lock and locked_up(row, prev_close):
+        t.locked_days += 1
+        if not t.exit_next:
+            if row["high"] >= t.stop:
+                t.exit_next = "保本出場" if t.half_done else "停損"
+            elif t.days >= p.ma_exit_from and row["close"] > row[p.exit_ma]:
+                t.exit_next = "站回均線"
+            elif t.days >= p.time_stop and not t.half_done and row["close"] > t.entry - t.r0:
+                t.exit_next = "時間停損"
+        return None, ""
+    if t.exit_next:
+        return float(row["open"]), t.exit_next
+    if row["high"] >= t.stop:
+        return max(float(row["open"]), t.stop), ("保本出場" if t.half_done else "停損")
+    goal = t.entry - p.take_r * t.r0
+    if not t.half_done and row["low"] <= goal:
+        target = min(float(row["open"]), goal)
+        half = t.qty // 2
+        if half >= 1:
+            t.realized += (t.entry - target) * t.mult * half - cost(target, t.mult, half)
+            t.qty -= half
+        t.half_done, t.stop = True, t.entry
+    if t.days >= p.ma_exit_from and row["close"] > row[p.exit_ma]:
+        t.exit_next = "站回均線"
+    elif t.days >= p.time_stop and not t.half_done and row["close"] > t.entry - t.r0:
+        t.exit_next = "時間停損"
+    return None, ""
+
+
 def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.DataFrame,
         p: Params | None = None, rates: dict[str, float] | None = None,
         extra: dict | None = None) -> dict:
@@ -182,8 +284,12 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
     p = p or Params()
     rates = rates or {}
     extra = extra or {}
+    if p.shorts and (p.pyramid or p.intraday):
+        raise ValueError("做空目前只支援收盤訊號、隔天開盤進場的一般模式（不支援加減碼 pyramid、盤中突破 intraday）")
     prepped = {c: prepare(df, p) for c, df in data.items() if len(df) > 80}
     mkt = market_ok(index_df)
+    mkt_s = market_ok_short(index_df) if p.shorts else None
+    prevc = {c: d["close"].shift(1) for c, d in prepped.items()} if p.shorts else {}   # 漲停鎖死判斷要前一天收盤
     ic = index_df["close"]
     mkt_strong = (ic > sma(ic, 20)) & (sma(ic, 20) > sma(ic, 20).shift(10))
     rs_rank = pd.DataFrame({c: d["ret120"] for c, d in prepped.items()}).rank(axis=1, pct=True)
@@ -218,11 +324,8 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
             code, setup, *fill = item
             if any(t.code == code for t in open_t):
                 continue
-            n_extra = sum(t.setup not in BASE_SETUPS for t in open_t)
-            if p.extra_slots:  # 額外訊號有自己的名額，不和突破／拉回搶位
-                if (n_extra >= p.extra_slots) if setup not in BASE_SETUPS else (len(open_t) - n_extra >= p.max_pos):
-                    continue
-            elif len(open_t) >= p.max_pos:
+            side = -1 if setup in SHORT_SETUPS else 1
+            if slots_full(open_t, setup, p):
                 continue
             d = prepped[code]
             if day not in d.index:
@@ -232,7 +335,9 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
             a = float(d["atr"].shift(1).get(day, np.nan))
             if not entry or math.isnan(a):
                 continue
-            stop = entry - p.atr_mult * a
+            if side < 0 and p.short_lock and locked_down(row, prevc[code].get(day, np.nan)):
+                continue  # 一開盤就跌停鎖死，放不到空
+            stop = entry - side * p.atr_mult * a
             used = sum(reserve(t.entry, t.mult, t.qty, rates.get(t.code, p.margin_rate), p) for t in open_t)
             prev = d.shift(1).loc[day]
             feat = {k: bool(prev[k]) for k in ("f_hi", "f_200", "f_vcp", "f_vol2", "f_tight")}
@@ -248,12 +353,13 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
                 ok = sum(feat[k] for k in QUALITY) >= p.one_lot_min_score
                 pp = Params(**{**pp.__dict__, "one_lot_risk": p.one_lot_risk if ok else 0.0})
             contract, mult, qty = size(equity, entry, stop, futures.get(code, {}), pp,
-                                       rates.get(code, p.margin_rate), used)
+                                       rates.get(code, p.margin_rate), used, side)
             if not qty:
                 continue
             entry_cost = cost(entry, mult, qty)  # 記在這筆的損益裡，出場時一起結算
             open_t.append(Trade(code, setup, contract, mult, qty, str(day.date()), entry, stop,
-                                realized=-entry_cost, r0=entry - stop, qty0=qty, unit=qty, base=entry, feat=feat))
+                                realized=-entry_cost, r0=(entry - stop) * side, qty0=qty, unit=qty, base=entry, feat=feat,
+                                side=side))
         pending = []
         # 2) 出場：開盤執行前一天收盤觸發的出場 → 盤中停損 → +2R 先出一半 → 收盤檢查均線、時間停損
         for t in list(open_t):
@@ -265,6 +371,8 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
             px, reason = None, ""
             if p.pyramid:
                 px, reason = _pyramid_day(t, row, p, rates, open_t, equity)
+            elif t.side < 0:
+                px, reason = _short_day(t, row, p, prevc[t.code].get(day, np.nan))
             elif t.exit_next:
                 px, reason = float(row["open"]), t.exit_next
             elif row["low"] <= t.stop:
@@ -282,24 +390,32 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
                 elif t.days >= p.time_stop and not t.half_done and row["close"] < t.entry + t.r0:
                     t.exit_next = "時間停損"
             if px is not None:
-                t.pnl = t.realized + (px - t.entry) * t.mult * t.qty - cost(px, t.mult, t.qty)
+                t.pnl = t.realized + t.side * (px - t.entry) * t.mult * t.qty - cost(px, t.mult, t.qty)
                 t.r = t.pnl / (t.r0 * t.mult * t.qty0) if t.r0 > 0 else 0
                 t.exit, t.reason, t.exit_date = px, reason, str(day.date())
                 equity += t.pnl
                 open_t.remove(t)
                 closed.append(t)
-        # 3) 收盤找訊號（大盤多頭才開新倉）
-        if bool(mkt.get(day, False)):
+        # 3) 收盤找訊號（大盤多頭才開新的多單；大盤空頭且開了做空才開新的空單）
+        long_ok = p.longs and bool(mkt.get(day, False))
+        short_ok = p.shorts and bool(mkt_s.get(day, False))
+        if long_ok or short_ok:
             cands = []
             for code, d in prepped.items():
                 if day in d.index:
                     row = d.loc[day]
-                    if row["sig_a"] and "突破" in p.setups and (not p.trend_filter or row["ma20"] > row["ma60"]):
-                        cands.append((float(row["vr"]), code, "突破"))
-                    elif row["sig_b"] and "拉回" in p.setups:
-                        cands.append((float(row["vr"]) * 0.5, code, "拉回"))
+                    if long_ok:
+                        if row["sig_a"] and "突破" in p.setups and (not p.trend_filter or row["ma20"] > row["ma60"]):
+                            cands.append((float(row["vr"]), code, "突破"))
+                        elif row["sig_b"] and "拉回" in p.setups:
+                            cands.append((float(row["vr"]) * 0.5, code, "拉回"))
+                    if short_ok:
+                        if row["sig_a_s"] and "突破" in p.setups:
+                            cands.append((float(row["vr"]), code, "跌破"))
+                        elif row["sig_b_s"] and "拉回" in p.setups:
+                            cands.append((float(row["vr"]) * 0.5, code, "反彈"))
             base = [(c, s) for _, c, s in sorted(cands, reverse=True)]
-            more = [(c, s) for _, c, s in sorted((x for x in extra.get(day, []) if x[1] in prepped), reverse=True)]
+            more = [(c, s) for _, c, s in sorted((x for x in extra.get(day, []) if x[1] in prepped), reverse=True)] if long_ok else []
             if p.extra_slots:  # 兩邊各自取前幾名（同一檔以突破／拉回為主）
                 base = base[:p.max_pos * 2]
                 taken = {c for c, _ in base}
@@ -315,10 +431,10 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
                     pending.append((c, s))
             if not p.extra_slots:
                 pending = pending[:p.max_pos * 2]
-        mtm = sum((float(prepped[t.code]["close"].get(day, t.entry)) - t.entry) * t.mult * t.qty + t.realized
+        mtm = sum(t.side * (float(prepped[t.code]["close"].get(day, t.entry)) - t.entry) * t.mult * t.qty + t.realized
                   for t in open_t)
         curve.append((day, equity + mtm))
-    return summarize(closed, curve, p, mkt)
+    return summarize(closed, curve, p, mkt, mkt_s)
 
 
 def run_daytrade(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.DataFrame,
@@ -440,7 +556,7 @@ def _pyramid_day(t: Trade, row, p: Params, rates: dict, open_t: list, equity: fl
     return None, ""
 
 
-def summarize(closed: list[Trade], curve: list, p: Params, mkt: pd.Series) -> dict:
+def summarize(closed: list[Trade], curve: list, p: Params, mkt: pd.Series, mkt_s: pd.Series | None = None) -> dict:
     eq = pd.Series([v for _, v in curve], index=[d for d, _ in curve])
     dd = (eq / eq.cummax() - 1).min() if len(eq) else 0
     wins = [t for t in closed if t.pnl > 0]
@@ -464,6 +580,8 @@ def summarize(closed: list[Trade], curve: list, p: Params, mkt: pd.Series) -> di
         "平均持有天數": round(float(np.mean([t.days for t in closed])), 1) if closed else 0,
         "翻倍日期": str(double.date()) if double is not None else "未翻倍",
         "大盤多頭天數比例%": round(float(mkt.reindex(eq.index).fillna(False).mean()) * 100, 1) if len(eq) else 0,
+        **({"大盤空頭天數比例%": round(float(mkt_s.reindex(eq.index).fillna(False).mean()) * 100, 1) if len(eq) else 0}
+           if mkt_s is not None else {}),
         "各型態": by_setup,
         "出場原因": pd.Series([t.reason for t in closed]).value_counts().to_dict() if closed else {},
         "trades": [t.__dict__ for t in closed],

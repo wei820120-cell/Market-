@@ -3508,6 +3508,27 @@ def _backtest_picksgroup(data, range_: str) -> None:
     print(f"\n已寫入 {p}")
 
 
+def _backtest_longshort(data, futures, index_df, rates, range_: str) -> None:
+    """多空都做回測（trade/ls_backtest.py；使用者 2026-12-17 要求「多空都做、保證金提高到 50 萬」，上線前先回測）。
+    同一批標的、同一段期間，比較：現行只做多 10 萬、只做多 50 萬、只做空、多空合計 3 檔、多空各 3 檔、多空合計 5 檔、10 萬多空、不處理漲停鎖死的樂觀對照。
+    寫到 research/longshort_backtest_<資料範圍>.md 與 research/backtest/longshort_<資料範圍>.json（例如 5y、2y 各一份，互不覆蓋）；
+    只是報告，不接進模擬帳、盤前計劃、盤中提醒、實單、AI 判斷。"""
+    import re
+    from .trade import ls_backtest
+    tag = re.sub(r"[^0-9A-Za-z]+", "", range_) or "all"
+    res = ls_backtest.run_scenarios(data, futures, index_df, rates)
+    print(pd.DataFrame(res["table"]).to_string(index=False))
+    md = ls_backtest.markdown(res, range_, f"{now_tw():%Y-%m-%d %H:%M}", _md_table)
+    out = research.RESEARCH_DIR / "backtest"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"longshort_{tag}.json").write_text(json.dumps(ls_backtest.jsonable(res), ensure_ascii=False, indent=1, default=str),
+                                               encoding="utf-8")
+    p = research.ROOT / "research" / f"longshort_backtest_{tag}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(md, encoding="utf-8")
+    print(f"\n已寫入 {p}")
+
+
 def _md_table(df: pd.DataFrame) -> str:
     """DataFrame → Markdown 表格（不依賴 tabulate）。"""
     cols = [str(c) for c in df.columns]
@@ -3796,6 +3817,9 @@ def cmd_backtest(args) -> None:
         return
     if getattr(args, "picksgroup", False):
         _backtest_picksgroup(data, args.range)
+        return
+    if getattr(args, "longshort", False):
+        _backtest_longshort(data, futures, index_df, rates, args.range)
         return
     if args.launch:
         _backtest_launch(data, futures, index_df, rates, args.capital, args.range)
@@ -4524,6 +4548,7 @@ def main(argv: list[str] | None = None) -> None:
     bk.add_argument("--early2", action="store_true", help="提前進場第二輪：專用名額、強度濾網、盤中突破強度門檻")
     bk.add_argument("--eventgroup", action="store_true", help="事件族群進場規則：族群同日 ≥3 檔漲 ≥5% 後的補漲／追價，訊號品質、組合回測、低軌衛星個案")
     bk.add_argument("--picksgroup", action="store_true", help="選股族群加權（A＋B）：加權前後的前 5／前 10 名，被加進來／被換掉的股票隔天開盤買進後的報酬")
+    bk.add_argument("--longshort", action="store_true", help="多空都做（使用者 2026-12-17）：只做多 10 萬／50 萬、只做空、多空合計 3 檔、多空各 3 檔等情境比較；寫到 research/longshort_backtest_<範圍>.md，不接進實際流程")
     bk.add_argument("--speed", action="store_true", help="翻倍速度：不同風險／持倉數、不同起點，多久翻倍與回撤")
     bk.set_defaults(func=cmd_backtest)
     xqp = sub.add_parser("xq", help="XQ 自選股匯入檔（盤前版：最近一份盤後報告的強勢標的）")
