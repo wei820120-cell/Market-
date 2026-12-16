@@ -70,6 +70,117 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-16-供需事件：輝達『只租不賣』影響多少營收？叔叔估4%～6%、分析師估約4%～5%（.md",
    "added": "2026-12-16T21:17:28+08:00"
+  },
+  {
+   "topic": "供需事件：新興輝達掉單或遭淘汰（傳聞求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：美銀 12/14 把輝達目標價從 280 降到 180 美元（−36%、維持買進）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-16-供需事件：新興輝達掉單或遭淘汰（傳聞求證）.md",
+   "added": "2026-12-16T21:34:36+08:00"
+  },
+  {
+   "topic": "供需事件：輝達Vera Rubin鑽石銅複合散熱與Diamond Foundry鑽石晶圓說法（Threads說法求證）",
+   "status": "傳聞",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：鑽石散熱是真的產業題材——Diamond Foundry 宣布 200 毫米單晶鑽石晶圓（樣品）、單晶熱導率約銅的 5 倍、Akash 與 Frore 有展示或交付",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3653",
+     "name": "健策",
+     "fut": true
+    },
+    {
+     "code": "3017",
+     "name": "奇鋐",
+     "fut": true
+    },
+    {
+     "code": "3324",
+     "name": "雙鴻",
+     "fut": true
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-16-供需事件：輝達Vera-Rubin鑽石銅複合散熱與Diamond-Foundry.md",
+   "added": "2026-12-16T21:34:38+08:00"
+  },
+  {
+   "topic": "樺漢（6414）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：11 月營收 160.9 億元（月減 0.8%、年增 21.7%）、前 11 月 1,672.5 億元（年增 31%）",
+   "gain": [
+    {
+     "code": "6414",
+     "name": "樺漢",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "fut": true
+    },
+    {
+     "code": "3260",
+     "name": "威剛",
+     "fut": true
+    },
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "fut": false
+    },
+    {
+     "code": "2395",
+     "name": "研華",
+     "fut": true
+    }
+   ],
+   "more_flat": 7,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-16-樺漢（6414）題材與產業.md",
+   "added": "2026-12-16T21:34:40+08:00"
   }
  ],
  "cursor": "2026-12-16T17:10+08:00",
