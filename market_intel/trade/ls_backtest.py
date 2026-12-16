@@ -4,7 +4,7 @@
 大盤空頭（收盤 < 60 日線且 20 日線 < 60 日線）才開新空單；跌破前 20 日低＋放量＋在 60 日線下，或反彈到 20 日線附近收不過去，隔天開盤放空；
 停損＝進場價＋1.5ATR；跌到 +2R 先回補一半、停損移到成本；收盤站回 20 日線、或 10 天沒到 +1R 就隔天開盤回補；漲停鎖死回補不到。
 
-只做報告：結果寫到 research/longshort_backtest.md 與 research/backtest/longshort.json，不接進任何實際流程
+只做報告：結果寫到 research/longshort_backtest_<資料範圍>.md 與 research/backtest/longshort_<資料範圍>.json，不接進任何實際流程
 （模擬帳、盤前計劃、盤中提醒、實單、AI 判斷都還只做多）。
 """
 from __future__ import annotations
@@ -15,18 +15,19 @@ import pandas as pd
 from . import backtest as bt
 
 SMALL, BIG = 100_000, 500_000     # 現行本金／使用者要的本金（保證金帳戶資金）
+MAIN = "D 多空合計最多 3 檔、50 萬"   # 季度明細、最差空單看這一組
+SHORT_ONLY = "C 只做空、50 萬"        # 空單不和多單搶位、不受多單影響的那一組：型態與出場原因拆解也看它
 
 SCENARIOS: dict[str, dict] = {
     "A 現行：只做多、10 萬": {"capital": SMALL},
     "B 只做多、50 萬": {"capital": BIG},
-    "C 只做空、50 萬": {"capital": BIG, "longs": False, "shorts": True},
+    SHORT_ONLY: {"capital": BIG, "longs": False, "shorts": True},
     "D 多空合計最多 3 檔、50 萬": {"capital": BIG, "shorts": True},
     "E 多空各最多 3 檔（空方專用名額）、50 萬": {"capital": BIG, "shorts": True, "short_slots": 3},
     "F 多空合計最多 5 檔、50 萬": {"capital": BIG, "shorts": True, "max_pos": 5},
     "G 多空合計最多 3 檔、10 萬": {"capital": SMALL, "shorts": True},
     "H 同 D，但不處理漲停鎖死（樂觀對照）": {"capital": BIG, "shorts": True, "short_lock": False},
 }
-MAIN = "D 多空合計最多 3 檔、50 萬"   # 季度明細、最差空單看這一組
 
 
 def side_stats(trades: list[dict], side: int) -> dict | None:
@@ -41,9 +42,11 @@ def side_stats(trades: list[dict], side: int) -> dict | None:
         streak = streak + 1 if t["pnl"] <= 0 else 0
         best = max(best, streak)
     worst = min(ts, key=lambda x: x["r"])
+    rs = [t["r"] for t in ts]
     return {
         "筆數": len(ts), "勝率%": round(len(wins) / len(ts) * 100, 1),
-        "平均R": round(float(np.mean([t["r"] for t in ts])), 2),
+        "平均R": round(float(np.mean(rs)), 2),
+        "平均R標準誤": round(float(np.std(rs, ddof=1) / np.sqrt(len(rs))), 2) if len(rs) > 1 else None,   # 平均R ± 2 個標準誤以內，和 0 分不出來
         "平均賺R": round(float(np.mean([t["r"] for t in wins])), 2) if wins else 0.0,
         "平均賠R": round(float(np.mean([t["r"] for t in loss])), 2) if loss else 0.0,
         "總損益": round(sum(t["pnl"] for t in ts)),
@@ -91,6 +94,18 @@ def worst_shorts(trades: list[dict], n: int = 5) -> pd.DataFrame:
                          for t in ts])
 
 
+def breakdown(trades: list[dict], key: str, label: str) -> pd.DataFrame:
+    """依型態（setup）或出場原因（reason）分組，空單、多單分開：筆數、勝率、平均R、總損益（筆數多的排前面）。"""
+    rows = []
+    for side, name in ((-1, "空單"), (1, "多單")):
+        ts = [t for t in trades if int(t.get("side", 1)) == side]
+        for k in sorted({t[key] for t in ts}, key=lambda k: (-sum(1 for t in ts if t[key] == k), str(k))):
+            g = [t for t in ts if t[key] == k]
+            rows.append({"方向": name, label: k, "筆數": len(g), "勝率%": round(sum(t["pnl"] > 0 for t in g) / len(g) * 100, 1),
+                         "平均R": round(float(np.mean([t["r"] for t in g])), 2), "總損益": round(sum(t["pnl"] for t in g))})
+    return pd.DataFrame(rows)
+
+
 def run_scenarios(data: dict, futures: dict, index_df: pd.DataFrame, rates: dict | None = None,
                   scenarios: dict[str, dict] | None = None) -> dict:
     """逐個情境回測。回傳 {"table": [...], "sides": {情境: {1: {...}, -1: {...}}}, "trades": {情境: [...]}, "regime": {...}}。"""
@@ -125,6 +140,9 @@ NOTES = [
     "股價用未還原的日 K 代替期貨價：除息日股價跳降，在回測裡會讓空單多賺一小段（實際股票期貨會調整契約）；多單則相反。持有 10 天左右的單子跨到除息日的機率不高，但這個偏差是偏向空方的。",
     "沒有算到的風險：個股連續漲停鎖死好幾天的軋空（日 K 近似只抓得到一部分）、期貨流動性不足造成的滑價、處置股／全額交割股限制、轉倉。",
     "樣本期間只有近幾年，空頭行情的次數很少（看上面的『大盤空頭天數比例』），空方成績主要來自少數幾段下跌，樣本量小，不能當成穩定的優勢。",
+    "『報酬%』受複利路徑影響很大：前面空單賺賠不同、帳戶資金就不同，後面每筆的口數和能做的標的跟著不同，同樣是多單，最後的損益可以差好幾倍"
+    "（看『多單、空單各自的成績』的總損益，不要拿合計報酬直接說空單有沒有貢獻）。比較有沒有優勢，看『平均R』和它的標準誤：平均R 落在 ±2 個標準誤以內，就和 0 分不出來。",
+    "10 萬本金的結果特別不穩：1 口算得出來的標的有限，帳戶資金一變動，能做的標的就跟著變，結果像抽籤，不能直接拿來和 50 萬比。",
 ]
 
 
@@ -152,6 +170,12 @@ def markdown(res: dict, range_: str, stamp: str, md_table) -> str:
         lines += [f"## 依季度損益：{MAIN}", "", md_table(q) if not q.empty else "沒有交易。", ""]
         w = worst_shorts(main)
         lines += [f"## 最差的 5 筆空單：{MAIN}", "", md_table(w) if not w.empty else "沒有空單。", ""]
+    for name in (SHORT_ONLY, MAIN):      # 型態、出場原因拆開看（事後分組，只用來看哪裡賺賠，不能拿來挑參數）
+        ts = res["trades"].get(name)
+        if ts:
+            for key, label in (("setup", "型態"), ("reason", "出場原因")):
+                b = breakdown(ts, key, label)
+                lines += [f"## 依{label}：{name}", "", md_table(b) if not b.empty else "沒有交易。", ""]
     return "\n".join(lines)
 
 

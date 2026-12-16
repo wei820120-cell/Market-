@@ -494,6 +494,7 @@ def test_side_stats_counts_each_direction_separately():
     s = ls.side_stats(sample_trades(), -1)
     assert s["筆數"] == 4 and s["勝率%"] == 50.0 and s["總損益"] == -5500
     assert s["平均R"] == round((2.0 - 3.2 - 0.5 + 0.2) / 4, 2)
+    assert s["平均R標準誤"] == round(float(np.std([2.0, -3.2, -0.5, 0.2], ddof=1) / 2), 2) == 1.08   # 樣本標準差 ÷ √筆數
     assert s["平均賺R"] == 1.1 and s["平均賠R"] == -1.85
     assert s["最差一筆R"] == -3.2 and "1104" in s["最差一筆"] and "-9,000" in s["最差一筆"]
     assert s["最大連虧"] == 2 and s["漲停鎖死延後"] == 1 and s["平均持有天數"] == 3.8
@@ -502,6 +503,24 @@ def test_side_stats_counts_each_direction_separately():
     assert ls.side_stats([], -1) is None and ls.side_stats(sample_trades()[:2], -1) is None
     trades = sample_trades()
     assert ls.side_stats([trades[i] for i in (4, 2, 5, 3, 0, 1)], -1)["最大連虧"] == 2   # 順序亂的也依出場日排好再算連虧
+
+
+def test_one_trade_has_no_standard_error():
+    only = [t for t in sample_trades() if t["code"] == "1104"]
+    assert ls.side_stats(only, -1)["平均R標準誤"] is None
+
+
+def test_breakdown_groups_each_side_by_setup_or_exit_reason():
+    b = ls.breakdown(sample_trades(), "reason", "出場原因")
+    short = b[b["方向"] == "空單"].set_index("出場原因")
+    assert list(short.index) == ["站回均線", "停損", "時間停損"]            # 筆數多的排前面，同筆數依名稱
+    assert short.loc["站回均線", "筆數"] == 2 and short.loc["站回均線", "勝率%"] == 100.0
+    assert short.loc["站回均線", "平均R"] == 1.1 and short.loc["站回均線", "總損益"] == 4500
+    assert short.loc["停損", "總損益"] == -9000 and short.loc["時間停損", "平均R"] == -0.5
+    assert list(b["方向"]) == ["空單"] * 3 + ["多單"] * 2 and b[b["方向"] == "多單"]["筆數"].sum() == 2
+    s = ls.breakdown(sample_trades(), "setup", "型態")
+    assert set(s["型態"]) == {"突破", "跌破"} and s[s["型態"] == "跌破"]["筆數"].iloc[0] == 4
+    assert ls.breakdown([], "setup", "型態").empty
 
 
 def test_quarterly_and_worst_shorts_tables():
@@ -566,7 +585,8 @@ def test_markdown_report_has_every_section_and_survives_a_scenario_without_trade
     res = ls.run_scenarios(data, fut, index_df, None)
     md = ls.markdown(res, "5y", "2026-12-17 09:00", cli._md_table)
     for needle in ("# 多空都做回測（2026-12-17 09:00，資料範圍 5y）", "規則與限制", "## 情境比較", "## 多單、空單各自的成績",
-                   f"## 依季度損益：{ls.MAIN}", f"## 最差的 5 筆空單：{ls.MAIN}", "大盤空頭", "存活者偏差", "漲停鎖死", "沒有接進任何實際流程"):
+                   f"## 依季度損益：{ls.MAIN}", f"## 最差的 5 筆空單：{ls.MAIN}", f"## 依型態：{ls.SHORT_ONLY}", f"## 依出場原因：{ls.SHORT_ONLY}",
+                   f"## 依型態：{ls.MAIN}", f"## 依出場原因：{ls.MAIN}", "『平均R』和它的標準誤", "大盤空頭", "存活者偏差", "漲停鎖死", "沒有接進任何實際流程"):
         assert needle in md
     for name in ls.SCENARIOS:
         assert name in md
