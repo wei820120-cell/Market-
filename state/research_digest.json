@@ -1,5 +1,77 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：11月輝達NVL72機櫃出貨約8,800櫃、月增21%（韭菜畢業班 EP283 引用大摩；Threads說法求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：大摩估 11 月 NVL72 等效機櫃產量約 8,800 櫃、月增 21%（鴻海約 3,000、廣達約 1,900、緯創約 3,000 含 L10 等效）",
+   "gain": [
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-16-供需事件：11月輝達NVL72機櫃出貨約8,800櫃、月增21%（韭菜畢業班-E.md",
+   "added": "2026-12-16T21:17:24+08:00"
+  },
+  {
+   "topic": "供需事件：輝達『只租不賣』影響多少營收？叔叔估4%～6%、分析師估約4%～5%（韭菜畢業班 EP283；Threads說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：輝達 12/10 書面聲明對區域型雲端改成只租不賣（使用年限內保留所有權、查核最終使用者與位置），大型雲端預期不受影響",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-16-供需事件：輝達『只租不賣』影響多少營收？叔叔估4%～6%、分析師估約4%～5%（.md",
+   "added": "2026-12-16T21:17:28+08:00"
+  }
+ ],
  "cursor": "2026-12-16T17:10+08:00",
  "last_flush": "2026-12-13T17:12:13+08:00"
 }
