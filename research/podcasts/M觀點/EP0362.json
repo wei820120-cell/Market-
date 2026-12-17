@@ -7,7 +7,7 @@
  "duration_min": 72,
  "paras": 32,
  "ad_paras": 1,
- "chars": 24246,
+ "chars": 24364,
  "market_start": "",
  "qa_start": "",
  "tags": {
@@ -24,7 +24,7 @@
  },
  "terms": {
   "部位": 4,
-  "融資": 3,
+  "融資": 4,
   "財報": 1,
   "反彈": 1,
   "風險": 6,
@@ -35,6 +35,6 @@
   "毛利": 4
  },
  "model": "medium",
- "transcribed_at": "2026-12-16T17:38:21+00:00",
+ "transcribed_at": "2026-12-17T06:40:37+00:00",
  "archive_key": "a245ba719986"
 }
