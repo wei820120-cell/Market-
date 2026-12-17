@@ -816,6 +816,10 @@ def test_theme_alias_pushes_candidates_once(tmp_path, monkeypatch):
     monkeypatch.setattr(theme_card, "SENT_PATH", tmp_path / "sent.json")
     research.save_index({"光學鏡頭": {"file": "x.md", "date": "2026-10-12", "keywords": [], "codes": ["3008", "3406", "3441"],
                                     "status": "混合", "usd": 0, "auto": False}})
+    (tmp_path / "research" / "data").mkdir(parents=True)  # 研究存檔裡的標示：進出場的可卡位標的只用「受惠」，3441 標中性不進名單
+    (tmp_path / "research" / "data" / "光學鏡頭.json").write_text(json.dumps({"topic": "光學鏡頭", "status": "混合", "layers": [{"layer": "鏡頭", "tw_stocks": [
+        {"code": "3008", "name": "大立光", "role": "r", "impact": "受惠"}, {"code": "3406", "name": "玉晶光", "role": "r", "impact": "受惠"},
+        {"code": "3441", "name": "聯一光", "role": "r", "impact": "中性"}]}]}), encoding="utf-8")
     monkeypatch.setattr(cli.config, "themes", lambda: {"tw": {"光學鏡頭": ["3008", "3406"], "研究:光學鏡頭": ["3008", "3406", "3441"],
                                                            "航運": ["2603"]}})
     trade, cards = [], []
@@ -829,6 +833,7 @@ def test_theme_alias_pushes_candidates_once(tmp_path, monkeypatch):
     cli.push_theme_cards(flow, None, {}, "盤後", top=3)
     assert [t[0] for t in trade] == ["光學鏡頭", "航運"]  # 別名只算一個，航運照推
     assert len(set(trade[0][1])) == len(trade[0][1])      # 代號不重複
+    assert trade[0][1] == ["3008", "3406"]                # 研究標中性的 3441 不併進可卡位標的
     assert cards.count("光學鏡頭（研究:光學鏡頭）") + cards.count("光學鏡頭") == 1
     n = len(trade)
     cli.push_theme_cards(flow, None, {}, "盤後", top=3)  # 同一天再跑一次也不重推
@@ -839,6 +844,7 @@ def test_theme_alias_pushes_candidates_once(tmp_path, monkeypatch):
     cli._send_card_for_topic("光學鏡頭", {}, "research", "🔬 研究完成")
     cli._send_card_for_topic("光學鏡頭", {}, "research", "🔬 研究完成")
     assert len(trade) == 1
+    assert trade[0] == ("光學鏡頭（研究完成）", ["3008", "3406"])  # 只送受惠股；中性的 3441 不送
     cli.push_theme_cards(flow[flow["族群"] == "光學鏡頭"], None, {}, "盤後", top=3)  # 研究剛完成推過 → 資金流入不再推可卡位標的
     assert len(trade) == 1
 

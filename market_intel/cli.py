@@ -2500,21 +2500,35 @@ def _auto_due() -> bool:
     return True
 
 
-def _send_card_for_topic(topic: str, listings: dict, push: str, context: str) -> None:
+def _send_card_for_topic(topic: str, listings: dict, push: str, context: str,
+                         layers: list[dict] | None = None, status: str | None = None) -> None:
     try:
         theme_card.send(theme_card.build(theme_card.from_research(topic), listings, context=context), channel=push)
     except Exception as e:  # noqa: BLE001
         log.warning("題材卡 %s 產生失敗：%s", topic, e)
-    _push_done_candidates(topic, listings)
+    _push_done_candidates(topic, listings, layers, status)
 
 
-def _push_done_candidates(topic: str, listings: dict) -> None:
-    """研究完成的可卡位標的 → 進出場機器人；同一個題材一天只推一次。"""
-    codes = (research.load_index().get(topic) or {}).get("codes", [])
+def _push_done_candidates(topic: str, listings: dict, layers: list[dict] | None = None, status: str | None = None) -> None:
+    """研究完成的可卡位標的 → 進出場機器人；同一個題材一天只推一次。
+    只列研究標為「受惠」的標的（2026-12-17 使用者：研究完成後給進出場操作的名單只送受惠股）：中性、受傷的不當候選
+    （進出場機器人只做多，把研究裡沒有利多的股票列成「可卡位」會誤導）；整份研究沒有受惠股就不推。
+    layers、status＝剛存好的研究（_announce_study 帶進來）；沒帶（重送圖卡、「題材 XXX」指令）就讀 research/data 的存檔，
+    讀不到標示的代號一律不當受惠。"""
     done_key = f"trade:研究完成:{topic}"
     if theme_card.already_sent(done_key):
         return
-    push_trade_candidates(f"{topic}（研究完成）", codes, listings, "🔬 研究完成，以下是研究裡有股期的標的")
+    if layers is None:
+        study = research.load_study(topic) or {}
+        layers, status = study.get("layers"), study.get("status")
+    codes = research.impact_codes(layers, "受惠")
+    if codes:
+        context = "🔬 研究完成，以下是研究標為「受惠」且有股期的標的"
+        if status == "傳聞":
+            context += "｜⚠️ 研究狀態：傳聞（未證實，受惠待驗證）"
+        push_trade_candidates(f"{topic}（研究完成）", codes, listings, context)
+    else:
+        log.info("研究 %s 沒有標為受惠的標的，不推進出場機器人", topic)
     theme_card.mark_sent(done_key)
 
 
@@ -2524,18 +2538,19 @@ MANUAL_TRIGGERS = ("手動指定", "Telegram 指令")      # 使用者自己要�
 def _announce_study(out: dict, listings: dict, push: str, context: str, immediate: bool = False) -> None:
     """研究完成的推播。研究日報開著（settings research.digest.enabled）：只記進日報、到彙整時間合併成一則，
     研究組不再每份推「文字摘要＋資訊圖相簿＋題材卡文字」（一天十幾份就是上百則）；想看圖卡回覆「題材 名稱」。
-    關掉、或 immediate（使用者用「研究 XXX」自己要的）就維持舊做法，馬上推。進出場機器人的可卡位標的兩種模式都照舊推。"""
+    關掉、或 immediate（使用者用「研究 XXX」自己要的）就維持舊做法，馬上推。進出場機器人的可卡位標的兩種模式都照舊推（只列受惠股）。"""
     topic = out["data"]["topic"]
+    layers, status = out.get("layers") or [], out["data"].get("status")
     if research_digest.enabled() and not immediate:
         try:
             research_digest.add(out)
         except Exception as e:  # noqa: BLE001  日報記不進去就退回舊做法，研究不能因此沒人知道
             log.warning("研究日報記錄失敗，改用個別推播：%s", e)
         else:
-            _push_done_candidates(topic, listings)
+            _push_done_candidates(topic, listings, layers, status)
             return
     notify.send(out["message"], channel=push)
-    _send_card_for_topic(topic, listings, push, context)
+    _send_card_for_topic(topic, listings, push, context, layers, status)
 
 
 def _done_note(default: str) -> str:
@@ -2988,7 +3003,9 @@ def push_theme_cards(flow: pd.DataFrame, picks_df: pd.DataFrame | None, listings
             # 研究剛完成時已經推過同一份可卡位標的，就不重複推
             if not theme_card.already_sent(key_trade) and not (topic and theme_card.already_sent(f"trade:研究完成:{topic}")):
                 # 一條龍第一步：不等研究，先推可卡位標的
-                pool = list(dict.fromkeys(codes + list((research.load_index().get(topic) or {}).get("codes", []))))
+                # 研究裡併進來的只有標為受惠的代號（中性、受傷不當可卡位標的；2026-12-17 使用者：只送受惠股）
+                gain = research.impact_codes((research.load_study(topic) or {}).get("layers")) if topic else []
+                pool = list(dict.fromkeys(codes + gain))
                 push_trade_candidates(f"{name}", pool, listings, context + ("" if topic else "｜研究中"), futures)
                 theme_card.mark_sent(key_trade)
             if not topic:

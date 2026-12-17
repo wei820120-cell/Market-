@@ -234,10 +234,59 @@ def test_announce_study_in_digest_mode_sends_nothing_to_the_research_group(wired
     assert [e["topic"] for e in rd.load()["pending"]] == ["題材A"]
 
 
+def test_announce_study_sends_only_gain_stocks_to_the_trade_bot(wired, monkeypatch):
+    """2026-12-17 使用者：研究完成後給進出場的名單只送受惠股（中性、受傷不送）。"""
+    got = []
+    monkeypatch.setattr(cli, "push_trade_candidates", lambda title, codes, listings, context="", futures=None: got.append((title, list(codes), context)))
+    out = study("題材B", stocks=[stock("2330", "台積電"), stock("2317", "鴻海", "中性"), stock("2303", "聯電", "受傷"), stock("3711", "日月光")])
+    cli._announce_study(out, {}, "research", "🔬 研究完成")
+    assert got == [("題材B（研究完成）", ["2330", "3711"], "🔬 研究完成，以下是研究標為「受惠」且有股期的標的")]
+
+
+def test_announce_study_without_gain_stocks_pushes_nothing_to_the_trade_bot(wired):
+    _, _, trade = wired
+    cli._announce_study(study("題材C", stocks=[stock("2317", "鴻海", "中性"), stock("2303", "聯電", "受傷")]), {}, "research", "🔬 研究完成")
+    cli._announce_study(study("題材D"), {}, "research", "🔬 研究完成")        # 事件類研究沒有台股名單
+    assert trade == []
+    assert theme_card.already_sent("trade:研究完成:題材C")                      # 仍記一筆，同一天不重判
+
+
+def test_announce_study_flags_rumor_status_for_the_trade_bot(wired, monkeypatch):
+    got = []
+    monkeypatch.setattr(cli, "push_trade_candidates", lambda title, codes, listings, context="", futures=None: got.append(context))
+    cli._announce_study(study("題材E", status="傳聞", stocks=[stock("2330", "台積電")]), {}, "research", "🔬 研究完成")
+    assert len(got) == 1 and "傳聞" in got[0] and "受惠" in got[0]
+
+
+def test_done_candidates_read_saved_study_when_layers_not_given(wired, monkeypatch, tmp_path):
+    """重送圖卡、「題材 XXX」指令沒有剛存好的分層，就讀 research/data 的存檔；檔不在或題材名稱對不上（slug 只取前 40 字）不當受惠。"""
+    got = []
+    monkeypatch.setattr(cli, "push_trade_candidates", lambda title, codes, listings, context="", futures=None: got.append((title, list(codes))))
+    data = tmp_path / "research" / "data"
+    data.mkdir(parents=True)
+    saved = {"topic": "題材F", "status": "混合", "layers": [{"layer": "層", "tw_stocks": [
+        {"code": "2330", "name": "台積電", "role": "r", "impact": "受惠"}, {"code": "2317", "name": "鴻海", "role": "r", "impact": "中性"}]}]}
+    (data / "題材F.json").write_text(json.dumps(saved), encoding="utf-8")
+    cli._push_done_candidates("題材F", {})
+    assert got == [("題材F（研究完成）", ["2330"])]
+    (data / "題材G.json").write_text(json.dumps({**saved, "topic": "別的題材"}), encoding="utf-8")   # 檔名相同但是別的題材
+    cli._push_done_candidates("題材G", {})
+    cli._push_done_candidates("沒有存檔的題材", {})
+    assert len(got) == 1
+
+
+def test_impact_codes_keeps_order_and_dedupes():
+    layers = [{"tw_stocks": [{"code": "2330", "impact": "受惠"}, {"code": "2317", "impact": "中性"}]},
+              {"tw_stocks": [{"code": "3711", "impact": "受惠"}, {"code": "2330", "impact": "受惠"}, {"code": "2303", "impact": "受傷"}]}]
+    assert research.impact_codes(layers) == ["2330", "3711"]
+    assert research.impact_codes(layers, "受傷") == ["2303"]
+    assert research.impact_codes(None) == [] and research.impact_codes([{}]) == []
+
+
 def test_announce_study_old_behaviour_when_digest_is_off(wired, monkeypatch):
     sent, cards, trade = wired
     monkeypatch.setattr(rd, "settings", lambda: {**rd.DEFAULTS, "enabled": False})
-    cli._announce_study(study("題材A"), {}, "research", "🔬 研究完成")
+    cli._announce_study(study("題材A", stocks=[stock("2330", "台積電")]), {}, "research", "🔬 研究完成")
     assert sent == [("research", "🔬 題材研究：題材A")] and cards == [("research", "題材A")] and trade == ["題材A（研究完成）"]
     assert rd.load()["pending"] == []
 
