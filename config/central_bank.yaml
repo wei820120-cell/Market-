@@ -1,0 +1,6 @@
+# 央行官方公告監看（market_intel/central_bank.py，2026-12-17 加；每輪監看先讀這兩個官網，出現新決議就推新聞機器人）
+# 聯準會 FOMC 聲明：RSS 裡標題為 "Federal Reserve issues FOMC statement" 的項目；台灣央行理監事會決議：列表頁裡標題含「決議新聞稿」的項目。
+# 要暫停整個官方公告監看（標題那條路照舊），把 enabled 改成 false。
+enabled: true
+fed_feed: https://www.federalreserve.gov/feeds/press_monetary.xml
+cbc_list: https://www.cbc.gov.tw/tw/lp-357-1.html

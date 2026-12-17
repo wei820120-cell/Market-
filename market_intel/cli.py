@@ -21,7 +21,7 @@ from datetime import datetime, time as dtime, timedelta
 
 import pandas as pd
 
-from . import ai, config, net, notify, overnight, prefetch, research, research_digest, signals, theme_card, verify, xq
+from . import ai, central_bank, config, net, notify, overnight, prefetch, research, research_digest, signals, theme_card, verify, xq
 from .analysis import group_surge, index_levels, news_signals, outperform, picks, sector_flow, target_price
 from .fetchers import macro, news, podcast, ptt, stock_futures, taifex, telegram_channel, threads, tw_daily, tw_realtime, txf, yahoo
 from .report import md_table, news_table
@@ -1595,6 +1595,10 @@ def push_news(listings: dict, min_score: float) -> None:
 
     已推過的記錄存在 state/seen_news.json（會存回 GitHub，換一輪監看也不會重複推）；第一次只記錄不推。
     """
+    try:  # 央行官方公告優先（每輪第一件事）：升息、降息一出來就推，不等新聞標題（market_intel/central_bank.py）
+        central_bank_watch(listings)
+    except Exception as e:  # noqa: BLE001
+        log.warning("央行官方公告監看失敗：%s", e)
     news.SEEN_PATH = research.ROOT / "state" / "seen_news.json"
     first = not news.SEEN_PATH.exists()
     news.SEEN_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -1728,15 +1732,19 @@ def supply_shocks(items: list, listings: dict, futures: dict) -> list[str]:
 MAJOR_PATH = research.ROOT / "state" / "major_events.json"
 
 
-def major_events(items: list, listings: dict, macro_rows: list | None = None) -> list[str]:
+def major_events(items: list, listings: dict, macro_rows: list | None = None, forced: dict | None = None) -> list[str]:
     """重大總經／地緣事件（config/major_events.yaml）：同一事件一天推一次到新聞機器人，並排入研究佇列。
 
     只推清單上的事件；族群的方向是初步推論，研究完成才算數。
     macro_rows：國際行情快照（預設讀 state/macro_snapshot.json，太舊就不附），事件相關資產的即時漲跌附在訊息與研究觸發裡。
+    forced：{事件名: [NewsItem]}——官方公告（market_intel/central_bank.py）直接指定事件與內容，不比對標題樣式，只處理這幾個事件。
+    事件設定的選用開關：show_summary（標題下面列出內文摘要）、research: false（只推快訊，不排 AI 研究）、
+    official_dedupe（最近剛用官方公告推過的那家央行，標題不再重複推）。
     """
     events = config.major_events().get("events") or {}
     if not events or not items:
         return []
+    official = central_bank.recent_banks(now_tw()) if any(sp.get("official_dedupe") for sp in events.values()) else set()
     today = f"{now_tw():%Y-%m-%d}"
     cutoff = f"{now_tw() - timedelta(days=7):%Y-%m-%d}"
     st = json.loads(MAJOR_PATH.read_text(encoding="utf-8")) if MAJOR_PATH.exists() else {}
@@ -1745,22 +1753,30 @@ def major_events(items: list, listings: dict, macro_rows: list | None = None) ->
     macro_rows = macro.fresh() if macro_rows is None else macro_rows
     sent = []
     for name, spec in events.items():
+        if forced is not None and name not in forced:
+            continue
         key = f"{name}|{today}"
         used = int(st.get(key) or 0)
         if used >= int(spec.get("max_per_day", 1)):       # 預設同一事件一天一次；會一再反轉的事件（龍頭復職）可在 yaml 設 max_per_day
             continue
-        pats = [re.compile(p, flags=re.I) for p in spec.get("patterns", [])]
-        excl = re.compile("|".join(spec["exclude"]), flags=re.I) if spec.get("exclude") else None     # 標題含這些字（呼籲、傳聞、機率…）＝還沒發生，不算
-        title_only = bool(spec.get("title_only"))        # 只看標題：摘要裡提到別的事不會誤觸發
-        hits = [it for it in items if any(p.search(it.title if title_only else f"{it.title} {it.summary}") for p in pats)
-                and not (excl and excl.search(it.title))]
+        if forced is not None:
+            hits = list(forced[name])
+        else:
+            pats = [re.compile(p, flags=re.I) for p in spec.get("patterns", [])]
+            excl = re.compile("|".join(spec["exclude"]), flags=re.I) if spec.get("exclude") else None     # 標題含這些字（呼籲、傳聞、機率…）＝還沒發生，不算
+            title_only = bool(spec.get("title_only"))        # 只看標題：摘要裡提到別的事不會誤觸發
+            hits = [it for it in items if any(p.search(it.title if title_only else f"{it.title} {it.summary}") for p in pats)
+                    and not (excl and excl.search(it.title))]
+        if spec.get("official_dedupe") and official:        # 這家央行剛用官方公告推過了：後面的新聞標題是同一次決議，不重複推
+            hits = [it for it in hits if central_bank.bank_of(it.title) not in official]
         if not hits:
             continue
         st[key] = used + 1
         sent.append(name)
         lines = [f"🌐 重大事件｜{name}"]
         for it in hits[:3]:
-            lines.append(f"・{it.title[:90]}" + (f"\n  {it.url}" if it.url and "mops" not in it.url else ""))
+            summary = "".join(f"\n  {x}" for x in it.summary.splitlines() if x.strip()) if spec.get("show_summary") else ""
+            lines.append(f"・{it.title[:90]}" + summary + (f"\n  {it.url}" if it.url and "mops" not in it.url else ""))
         vline = ""
         if spec.get("verify_queries"):      # 先判斷真偽（Google 新聞中英文，數獨立媒體與第一手）；查不到網路時不放、不擋推播
             try:
@@ -1796,15 +1812,28 @@ def major_events(items: list, listings: dict, macro_rows: list | None = None) ->
         market = macro.line(macro_rows, spec.get("watch") or [])
         if market:
             lines += ["", f"📊 國際行情：{market}"]
-        topic = f"供需事件：{spec.get('topic') or name}"
-        context = f"\n國際行情快照（Yahoo，延遲報價）：\n{macro.table_text(macro_rows)}" if macro_rows else ""
-        queued = research.queue_research(topic, f"{today} 重大事件：{hits[0].title}\n{hits[0].summary[:300]}\n{hits[0].url}"
-                                         + (f"\n{vline}" if vline else "") + context, dedupe=False)
-        lines.append(f"\n→ {'已排入研究' if queued else '近期研究過或已在佇列'}：{topic}")
+        if spec.get("research", True):                       # research: false＝只推快訊（央行維持利率不變這類），不排 AI 研究、不佔額度
+            topic = f"供需事件：{spec.get('topic') or name}"
+            context = f"\n國際行情快照（Yahoo，延遲報價）：\n{macro.table_text(macro_rows)}" if macro_rows else ""
+            queued = research.queue_research(topic, f"{today} 重大事件：{hits[0].title}\n{hits[0].summary[:300]}\n{hits[0].url}"
+                                             + (f"\n{vline}" if vline else "") + context, dedupe=False)
+            lines.append(f"\n→ {'已排入研究' if queued else '近期研究過或已在佇列'}：{topic}")
         notify.send("\n".join(lines), channel="news")
     if sent:
         MAJOR_PATH.parent.mkdir(parents=True, exist_ok=True)
         MAJOR_PATH.write_text(json.dumps(st, ensure_ascii=False), encoding="utf-8")
+    return sent
+
+
+def central_bank_watch(listings: dict) -> list[str]:
+    """央行官方公告（聯準會 FOMC 聲明、台灣央行理監事會決議新聞稿）：一出來就判讀、推新聞機器人，不等新聞標題。
+
+    讀官網、去重、第一次只記錄都在 central_bank.check()；這裡只負責把新決議送進 major_events（族群推論、行情、研究的格式沿用）。
+    """
+    sent: list[str] = []
+    for d in central_bank.check():
+        it = central_bank.to_item(d)
+        sent += major_events([it], listings, forced={central_bank.event_name(d): [it]})
     return sent
 
 
