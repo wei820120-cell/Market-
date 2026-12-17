@@ -237,6 +237,28 @@ def slug(topic: str) -> str:
     return s[:40] or "topic"
 
 
+def load_study(topic: str) -> dict | None:
+    """這份研究存檔的結構化資料（research/data/<slug>.json，研究存檔時寫入）。
+    檔案不在、讀不出來，或檔裡的 topic 和要找的對不上（slug 只取前 40 字，兩個長題材名稱可能共用同一個檔名）就回 None。"""
+    try:
+        d = json.loads((data_dir() / f"{slug(topic)}.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    return d if isinstance(d, dict) and d.get("topic") == topic else None
+
+
+def impact_codes(layers: list[dict] | None, impact: str = "受惠") -> list[str]:
+    """分層資料裡標成 impact（受惠／受傷／中性）的代號，依出現順序、不重複。
+    研究索引 index.json 的 codes 是全部代號（含中性、受傷），要依標示挑代號時用這支。"""
+    out: list[str] = []
+    for layer in layers or []:
+        for s in layer.get("tw_stocks") or []:
+            code = str(s.get("code") or "")
+            if code and s.get("impact") == impact and code not in out:
+                out.append(code)
+    return out
+
+
 def recently_researched(topic: str, index: dict, days: int = 14) -> bool:
     key = topic.strip().lower()
     cutoff = (now_tw() - timedelta(days=days)).strftime("%Y-%m-%d")
