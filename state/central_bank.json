@@ -1,0 +1,56 @@
+{
+ "聯準會": {
+  "checked": "12-18 01:24",
+  "seen": [
+   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm",
+   "https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm"
+  ],
+  "tries": {},
+  "latest": {
+   "bank": "聯準會",
+   "action": "升息",
+   "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "uid": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm",
+   "released": "12/10 03:00",
+   "step": "1碼",
+   "short": "FOMC升息1碼，聯邦基金利率目標區間 4%–4.25%",
+   "lines": [
+    "聯準會官網 12/10 03:00 發布（FOMC 聲明）",
+    "決議升息 0.25 個百分點（1碼），聯邦基金利率目標區間 4%–4.25% ← 原 3.75%–4%",
+    "表決 12–0（全票通過）"
+   ]
+  },
+  "ok": "12-18 01:24",
+  "error": "",
+  "errors": 0
+ },
+ "台灣央行": {
+  "checked": "12-18 01:24",
+  "seen": [
+   "197347",
+   "192864",
+   "192416",
+   "190951"
+  ],
+  "tries": {},
+  "latest": {
+   "bank": "台灣央行",
+   "action": "升息",
+   "url": "https://www.cbc.gov.tw/tw/cp-357-197347-b0c83-1.html",
+   "uid": "197347",
+   "released": "12/17",
+   "step": "半碼",
+   "short": "理監事會升息半碼，重貼現率 2% → 2.125%",
+   "lines": [
+    "央行官網新聞稿 12/17：本行理事一致同意調升政策利率0.125個百分點",
+    "重貼現率 2% → 2.125%｜擔保放款融通利率 2.375% → 2.5%｜短期融通利率 4.25% → 4.375%｜12/18 起實施",
+    "另：本行理事一致同意調整選擇性信用管制措施"
+   ]
+  },
+  "ok": "12-18 01:24",
+  "error": "",
+  "errors": 0
+ }
+}
