@@ -171,8 +171,14 @@ def reserve(entry: float, mult: int, qty: int, rate: float, p: Params) -> float:
     return entry * mult * qty * rate * p.margin_mult
 
 
-def cost(price: float, mult: int, qty: int) -> float:
-    return qty * (FEE + price * mult * (TAX + SLIP))
+def cost(price: float, mult: int, qty: int, fee: float | None = None, tax: float | None = None,
+         slip: float | None = None) -> float:
+    """一次成交（進場或出場各算一次）的交易成本：每口手續費 ＋ 契約價值 ×（期交稅 ＋ 滑價）。
+    fee／tax／slip 不給就用上面的回測預設（FEE、TAX、SLIP）；模擬帳（trade/paper.py）帶自己的設定。"""
+    f = FEE if fee is None else fee
+    t = TAX if tax is None else tax
+    s = SLIP if slip is None else slip
+    return qty * (f + price * mult * (t + s))
 
 
 def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.DataFrame,
