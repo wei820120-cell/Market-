@@ -1,0 +1,53 @@
+# 讓獲利奔跑回測（market_intel/trade/winners.py；使用者 2026-12-17 問「賺錢的話為什麼不加碼」，上線前先回測）。
+# 同一批標的、同一段期間比較：現行（+2R 賣一半）、A +2R 不賣、B +3R 才賣一半、C 賣一半後再創 20 日新高加回（鎖定獲利為上限）、C2 同 C 但不設上限。
+# 預設跑三組：50 萬 3 年、50 萬 5 年（含 2022 年大盤空頭）、10 萬 3 年（和先前 research/backtest/variants.json 的 10 萬 3 年加碼回測對照）。
+# Yahoo 日 K、期交所保證金在雲端沙盒抓不到，所以在 GitHub 上跑，結果 commit 回去（research/winners_backtest_*.md、research/backtest/winners_*.json，也印在日誌裡）。
+# 只是回測：不接進模擬帳、盤前計劃、盤中提醒、實單、AI 判斷，也不動任何推播或既有排程。
+# 手動執行（workflow_dispatch，只在預設分支）；開發分支改這個檔時也會跑一次（push 觸發，方便檢查）。
+name: winners-backtest
+on:
+  workflow_dispatch:
+    inputs:
+      runs:
+        description: "要跑的組合：資料範圍:本金，用空格隔開（例如 3y:500000 5y:500000 3y:100000）"
+        default: "3y:500000 5y:500000 3y:100000"
+  push:
+    branches: [claude/trade-winners-backtest]
+    paths: [".github/workflows/winners-backtest.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: winners-backtest
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 回測
+        env:
+          RUNS: ${{ inputs.runs || '3y:500000 5y:500000 3y:100000' }}
+        run: |
+          set -o pipefail
+          for x in $RUNS; do
+            python -m market_intel backtest --winners --range "${x%%:*}" --capital "${x##*:}" 2>&1 | tee "winners_backtest_${x//:/_}.log" || echo "::warning::$x 這組失敗，繼續下一組"
+          done
+      - name: 存檔
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/winners_backtest_*.md research/backtest/winners_*.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "讓獲利奔跑回測 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true; sleep 5
+          done
+          echo "存檔衝突，放棄這次記錄"

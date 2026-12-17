@@ -68,6 +68,9 @@ class Params:
     intraday_min_rs: float = 0.0  # 盤中進場只做前一天近 120 日漲幅排名 ≥ 此百分位的股票（0＝不限）；盤中看不到全天量，用這個代替量能確認
     extra_first: bool = False    # 額外訊號（領先、補漲…）排在現行突破／拉回前面；預設排後面，只補空位
     extra_slots: int = 0         # 額外訊號專用的持倉數（另外加在 max_pos 之外，彼此不佔位）；0＝和突破／拉回共用 max_pos
+    take_frac: float = 0.5       # 漲到 take_r 先出的比例（0.5＝現行：出一半；0＝不賣，只把停損移到成本）
+    addback: bool = False        # 出一半之後，收盤再創 20 日新高 → 隔天開盤把賣掉的口數加回一部分（每筆只加一次；加減碼模式 pyramid 不適用）
+    addback_lock: bool = True    # True：加回口數的上限＝最壞情況（停損價成交）也不超過已鎖定的獲利；False：只受已賣口數與保證金限制
 
 
 @dataclass
@@ -96,6 +99,8 @@ class Trade:
     base: float = 0.0        # 試單進場價（算加碼價位用）
     reduced: bool = False    # 已減碼一半
     reduce_next: bool = False
+    sold: int = 0            # 漲到 take_r 先出的口數（加回口數的上限）
+    add_next: bool = False   # 收盤再創 20 日新高，隔天開盤要加回
     feat: dict = field(default_factory=dict)  # 進場前一天的品質條件（只用來事後分析，不影響進出場）
 
 
@@ -263,6 +268,10 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
             row = d.loc[day]
             t.days += 1
             px, reason = None, ""
+            if t.add_next:  # 昨天收盤再創 20 日新高：今天開盤加回（先加，再看今天的停損）；昨天同時標了出場就不加
+                t.add_next = False
+                if not t.exit_next:
+                    _addback(t, row, p, rates, open_t, equity)
             if p.pyramid:
                 px, reason = _pyramid_day(t, row, p, rates, open_t, equity)
             elif t.exit_next:
@@ -272,15 +281,18 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
             else:
                 if not t.half_done and row["high"] >= t.entry + p.take_r * t.r0:
                     target = max(float(row["open"]), t.entry + p.take_r * t.r0)
-                    half = t.qty // 2
+                    half = int(t.qty * p.take_frac)  # take_frac 0.5（現行）＝ qty // 2
                     if half >= 1:
                         t.realized += (target - t.entry) * t.mult * half - cost(target, t.mult, half)
                         t.qty -= half
+                        t.sold = half
                     t.half_done, t.stop = True, t.entry
                 if t.days >= p.ma_exit_from and row["close"] < row[p.exit_ma]:
                     t.exit_next = "跌破均線"
                 elif t.days >= p.time_stop and not t.half_done and row["close"] < t.entry + t.r0:
                     t.exit_next = "時間停損"
+                elif p.addback and t.sold and not t.adds and row["close"] > row["hh"]:
+                    t.add_next = True
             if px is not None:
                 t.pnl = t.realized + (px - t.entry) * t.mult * t.qty - cost(px, t.mult, t.qty)
                 t.r = t.pnl / (t.r0 * t.mult * t.qty0) if t.r0 > 0 else 0
@@ -399,6 +411,36 @@ def run_daytrade(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_
         mtm = sum((float(prepped[t.code]["close"].get(day, t.entry)) - t.entry) * t.mult * t.qty + t.realized for t in held)
         curve.append((day, equity + mtm))
     return summarize(closed, curve, p, market_ok(index_df))
+
+
+def _addback(t: Trade, row, p: Params, rates: dict, open_t: list, equity: float) -> int:
+    """先出一半之後，再創 20 日新高的隔天開盤，把賣掉的口數加回一部分（每筆只加一次；算出來不到 1 口就當沒發生，等下一次新高）。
+
+    口數取三者最小：
+      ① 已賣出的口數（最多買回原本賣掉的那些）
+      ② addback_lock 時：最壞情況——整筆部位在停損價（＝成本）出場——這筆單的總損益仍 ≥ 0。
+         已鎖定的獲利（t.realized，已扣進場與出場一半的成本）扣掉原部位在停損價出場的成本後，要付得起每口加回部位的最壞虧損：
+         （成交價 − 停損價）× 每口股數 ＋ 加回的進場成本 ＋ 在停損價出場的成本。不計跳空跌破停損的額外虧損。
+      ③ 保證金空間：權益 − 所有持倉的準備金，可再準備幾口（每口 3 倍原始保證金）。
+    加回之後停損不動（還在成本），進場價改成平均成本；損益、成本的結算和其他單一樣。回傳加回的口數。"""
+    fill = float(row["open"])
+    if t.adds or not t.sold or fill <= t.stop:  # 開盤就在停損以下：加回馬上被停損，不做
+        return 0
+    cap = t.sold
+    if p.addback_lock:
+        per_lot = (fill - t.stop) * t.mult + cost(fill, t.mult, 1) + cost(t.stop, t.mult, 1)
+        budget = t.realized - cost(t.stop, t.mult, t.qty)
+        cap = min(cap, int(budget // per_lot) if budget > 0 and per_lot > 0 else 0)
+    rate = rates.get(t.code, p.margin_rate)
+    used = sum(reserve(x.entry, x.mult, x.qty, rates.get(x.code, p.margin_rate), p) for x in open_t)
+    cap = min(cap, int((equity - used) // max(1e-9, fill * t.mult * rate * p.margin_mult)))
+    if cap < 1:
+        return 0
+    t.entry = (t.entry * t.qty + fill * cap) / (t.qty + cap)
+    t.qty += cap
+    t.realized -= cost(fill, t.mult, cap)
+    t.adds = 1
+    return cap
 
 
 def _pyramid_day(t: Trade, row, p: Params, rates: dict, open_t: list, equity: float) -> tuple:

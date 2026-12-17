@@ -3103,6 +3103,22 @@ def _backtest_maexit(data, futures, index_df, rates, capital: float) -> None:
     (out / "maexit.json").write_text(table.to_json(orient="records", force_ascii=False, indent=1), encoding="utf-8")
 
 
+def _backtest_winners(data, futures, index_df, rates, capital: float, range_: str) -> None:
+    """讓獲利奔跑：現行（+2R 賣一半）vs A 不賣 vs B +3R 才賣一半 vs C／C2 賣一半後新高加回（規則見 trade/winners.py）。
+    結果印出來，並存 research/winners_backtest_<範圍>_<本金萬>w.md 與 research/backtest/winners_<範圍>_<本金萬>w.json。"""
+    from .trade import winners
+    rows = winners.compare(data, futures, index_df, rates, capital)
+    meta = {"範圍": range_, "本金": capital, "標的數": len(data)}
+    text = winners.to_markdown(rows, meta)
+    print(text)
+    tag = f"{range_}_{int(capital // 10_000)}w"
+    out = research.RESEARCH_DIR / "backtest"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"winners_{tag}.json").write_text(json.dumps({"meta": meta, "rows": rows}, ensure_ascii=False, indent=1),
+                                             encoding="utf-8")
+    (research.RESEARCH_DIR / f"winners_backtest_{tag}.md").write_text(text + "\n", encoding="utf-8")
+
+
 def _backtest_highwin(data, futures, index_df, rates, capital: float) -> None:
     """高勝率版本：停損放寬、提早停利、只做拉回、品質分數門檻、縮短持有期，與現行 B 比。"""
     from .trade import backtest as bt
@@ -3764,6 +3780,9 @@ def cmd_backtest(args) -> None:
                 rates[str(r.get("UnderlyingSecurityCode"))] = float(rate) / 100
     except Exception as e:  # noqa: BLE001
         log.warning("保證金比例抓取失敗，用 20.25%% 估：%s", e)
+    if getattr(args, "winners", False):
+        _backtest_winners(data, futures, index_df, rates, args.capital, args.range)
+        return
     if args.highwin:
         _backtest_highwin(data, futures, index_df, rates, args.capital)
         return
@@ -4525,6 +4544,7 @@ def main(argv: list[str] | None = None) -> None:
     bk.add_argument("--eventgroup", action="store_true", help="事件族群進場規則：族群同日 ≥3 檔漲 ≥5% 後的補漲／追價，訊號品質、組合回測、低軌衛星個案")
     bk.add_argument("--picksgroup", action="store_true", help="選股族群加權（A＋B）：加權前後的前 5／前 10 名，被加進來／被換掉的股票隔天開盤買進後的報酬")
     bk.add_argument("--speed", action="store_true", help="翻倍速度：不同風險／持倉數、不同起點，多久翻倍與回撤")
+    bk.add_argument("--winners", action="store_true", help="讓獲利奔跑：+2R 賣一半（現行）vs 不賣 vs +3R 才賣一半 vs 賣一半後再創 20 日新高加回")
     bk.set_defaults(func=cmd_backtest)
     xqp = sub.add_parser("xq", help="XQ 自選股匯入檔（盤前版：最近一份盤後報告的強勢標的）")
     xqp.add_argument("--auto", action="store_true", help="常駐監看用：平日 07:30（xq_watchlist.premarket_time）到 09:15 之間推一次")
