@@ -1,5 +1,118 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：三星德州投資上調至最高1,330億美元、Anthropic洽談170億美元融資買輝達晶片、美光獲蘋果85億美元承諾（Threads說法求證）",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：三星 12/15 聲明德州投資最高 1,330 億美元（原約 370 億美元）、約 750 億美元新建三座 2 奈米以下晶圓廠、泰勒將有五座廠",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "fut": false
+    },
+    {
+     "code": "6139",
+     "name": "亞翔",
+     "fut": true
+    },
+    {
+     "code": "2404",
+     "name": "漢唐",
+     "fut": true
+    }
+   ],
+   "more_flat": 8,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-供需事件：三星德州投資上調至最高1,330億美元、Anthropic洽談170億.md",
+   "added": "2026-12-17T08:11:09+08:00"
+  },
+  {
+   "topic": "普萊德（6263）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：普萊德是網通品牌廠（2024 年工業網通 53.1%、PoE 20.6%、歐洲 49.3%）",
+   "gain": [
+    {
+     "code": "6263",
+     "name": "普萊德",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6245",
+     "name": "立端",
+     "fut": true
+    },
+    {
+     "code": "2345",
+     "name": "智邦",
+     "fut": true
+    },
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "fut": true
+    },
+    {
+     "code": "2471",
+     "name": "資通",
+     "fut": false
+    }
+   ],
+   "more_flat": 2,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-普萊德（6263）題材與產業.md",
+   "added": "2026-12-17T08:11:11+08:00"
+  },
+  {
+   "topic": "雷虎（8033）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：雷虎是台灣中大型無人機與遙控模型機廠",
+   "gain": [
+    {
+     "code": "8033",
+     "name": "雷虎",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2634",
+     "name": "漢翔",
+     "fut": true
+    },
+    {
+     "code": "5314",
+     "name": "世紀*",
+     "fut": false
+    },
+    {
+     "code": "6209",
+     "name": "今國光",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-雷虎（8033）題材與產業.md",
+   "added": "2026-12-17T08:11:12+08:00"
+  }
+ ],
  "cursor": "2026-12-17T08:05+08:00",
  "last_flush": "2026-12-17T08:08:22+08:00"
 }
