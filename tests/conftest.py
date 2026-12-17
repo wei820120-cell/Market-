@@ -21,3 +21,17 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(theme_card, "SENT_PATH", d / "cards_sent.json")                 # 「今天推過了」記錄（研究完成的可卡位標的、題材卡）同理
     from market_intel.fetchers import tw_daily
     monkeypatch.setattr(tw_daily, "load_alerts", lambda *a, **k: {})                    # 選股會標處置／注意股：測試不連網抓公告清單（要測的測試自己再覆蓋）
+
+
+@pytest.fixture(autouse=True)
+def _central_bank_offline(tmp_path_factory, monkeypatch):
+    """央行官方公告監看（market_intel/central_bank.py）：測試一律不連聯準會／央行官網、狀態檔寫到暫存資料夾。
+    push_news 每輪第一件事就是讀官網；沒有這層保護，跑 push_news 的測試會真的上網、還會改寫真的 state/central_bank.json。
+    要測它的測試自己再覆蓋 central_bank._get。"""
+    from market_intel import central_bank
+    d = tmp_path_factory.mktemp("central_bank_guard")
+    monkeypatch.setattr(central_bank, "STATE_PATH", d / "central_bank.json")
+
+    def _offline(url):
+        raise OSError(f"測試不連網：{url}")
+    monkeypatch.setattr(central_bank, "_get", _offline)
