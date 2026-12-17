@@ -35,3 +35,17 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(exit_watch, "STATE_PATH", t / "exit_alerts.json")
     monkeypatch.setattr(ai_judge, "REVIEW_PATH", t / "ai_review.json")                   # Claude 盤後寫的檢討
     monkeypatch.setattr(review, "LOG_PATH", t / "review_log.json")                       # 每日賺賠快照
+
+
+@pytest.fixture(autouse=True)
+def _central_bank_offline(tmp_path_factory, monkeypatch):
+    """央行官方公告監看（market_intel/central_bank.py）：測試一律不連聯準會／央行官網、狀態檔寫到暫存資料夾。
+    push_news 每輪第一件事就是讀官網；沒有這層保護，跑 push_news 的測試會真的上網、還會改寫真的 state/central_bank.json。
+    要測它的測試自己再覆蓋 central_bank._get。"""
+    from market_intel import central_bank
+    d = tmp_path_factory.mktemp("central_bank_guard")
+    monkeypatch.setattr(central_bank, "STATE_PATH", d / "central_bank.json")
+
+    def _offline(url):
+        raise OSError(f"測試不連網：{url}")
+    monkeypatch.setattr(central_bank, "_get", _offline)
