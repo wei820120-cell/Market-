@@ -1034,6 +1034,7 @@ def test_paper_trade_cycle(tmp_path, monkeypatch):
     import pandas as pd
     from market_intel.trade import paper
     monkeypatch.setattr(paper, "STATE", tmp_path / "paper.json")
+    monkeypatch.setattr(paper, "active_variants", lambda: paper.VARIANTS)  # 對照帳預設關閉（只留 B）；這個測試要驗對照帳的行為，所以全開
     idx = pd.date_range("2025-01-01", periods=200, freq="B", tz="UTC")
     close = pd.Series(np.linspace(100, 160, 200), index=idx)
     close.iloc[-1] = close.iloc[-2] * 1.04  # 最後一天突破
@@ -1496,10 +1497,15 @@ def test_early_live_lead_list_and_laggard_section(monkeypatch, tmp_path):
     monkeypatch.setattr(cli, "_margin_rates", lambda: {})
     monkeypatch.setattr(real, "load", lambda: {"equity": 100_000, "positions": []})
     monkeypatch.setattr(paper, "STATE", tmp_path / "paper.json")  # 模擬帳戶 L 的狀態檔寫到暫存資料夾
+    monkeypatch.setattr(paper, "active_variants", lambda: {"L": paper.VARIANTS["L"]})  # 對照帳預設關閉；先驗 L 打開時的行為
     monkeypatch.setattr(tw_daily, "load_alerts", lambda: {})
     text = cli.push_lead_list({"1111": {"name": "甲"}, "2222": {"name": "乙"}}, fut)
     assert sent and sent[0][0] == "trade" and "美光 MU +6.0%" in text and "1111 甲" in text and "2222" not in text
     assert "模擬帳戶 L" in text and [x["code"] for x in paper.load("L")["plan"]] == ["1111"]  # 領先名單同時排進 L 的開盤計劃
+    l_before = paper._path("L").read_bytes()
+    monkeypatch.setattr(paper, "active_variants", lambda: {})  # 預設（只留 B）：領先名單照推，但不排 L 的計劃、不動 L 的檔
+    text2 = cli.push_lead_list({"1111": {"name": "甲"}, "2222": {"name": "乙"}}, fut)
+    assert "美光 MU +6.0%" in text2 and "模擬帳戶" not in text2 and not text2.endswith("\n") and paper._path("L").read_bytes() == l_before
     monkeypatch.setattr(yahoo, "fetch_many", lambda syms, range_="3mo": {"NVDA": nv})  # 昨夜沒有達門檻的
     sent.clear()
     assert cli.push_lead_list({}, fut) is None and not sent  # 自動執行：沒有就不推

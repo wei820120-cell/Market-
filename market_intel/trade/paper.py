@@ -5,15 +5,15 @@
 - 15:30 盤後：用今天的日 K 結算：開盤成交昨天的計劃 → 停損／+2R 先出一半 → 收盤檢查 20 日線與時間停損
              → 產生明天的計劃 → 推「盤後報告」（成交、持倉、權益、離目標還差多少）
 
-並排模擬：另有 A（最多 4 檔）、T3（品質分級下注）、Q3（品質分數≥3 才做）、L（領先專用位）對照帳戶（state/trade/paper_A.json、paper_T3.json、paper_Q3.json、paper_L.json），
-同一天結算，盤後報告最後附比較。
+並排模擬（2026-12-17 起預設關閉，只留 B 一個 50 萬帳）：A（最多 4 檔）、T3（品質分級下注）、Q3（品質分數≥3 才做）、L（領先專用位）是對照帳戶
+（state/trade/paper_A.json、paper_T3.json、paper_Q3.json、paper_L.json），要開再把名字列進 config trade_paper.variants；開了就和 B 同一天結算，盤後報告最後附比較。
 
 規則與 trade/backtest.py 相同（只做多、大盤濾網、突破／拉回、1.5ATR 停損、+2R 出一半、跌破 20 日線出場、
 10 天時間停損、每筆風險 2%、最多 3 檔、小型股期優先、每口準備 3 倍原始保證金且合計不超過權益），另外排除處置股。
 帳戶記錄在 state/trade/paper.json。模擬用股價代替期貨價，實際成交以期貨價為準。
 
 本金與交易成本（2026-12-17 使用者：10 萬的模擬單改成 50 萬純模擬單，手續費單邊 20，期交稅一併計入）：
-B 與 A、T3、Q3、L 這五個純模擬帳用 config/settings.yaml 的 trade_paper（本金 50 萬、手續費單邊每口 20 元、
+純模擬帳（B；對照帳有開的話也算）用 config/settings.yaml 的 trade_paper（本金 50 萬、手續費單邊每口 20 元、
 期交稅十萬分之 2、滑價 0.1%）；實單帳（real.json）與 AI 模擬帳（paper_AI.json）不受影響，仍是 10 萬、回測預設成本。
 舊的 10 萬模擬帳第一次載入時轉成 50 萬新帳（convert_to_sim）：持倉與明天的計劃照舊，舊成績整份收進帳戶的 prior，新帳的勝率、報酬從 0 起算。
 """
@@ -73,6 +73,16 @@ def settings() -> dict:
 
 def is_sim(name: str = "B") -> bool:
     return name in SIM_NAMES
+
+
+def active_variants() -> dict:
+    """每天要跟著結算的對照帳：config trade_paper.variants 列的名字（A、T3、Q3、L 的子集）。
+    預設空＝只跑 B 一個 50 萬帳：對照帳不結算、不出現在報告、不排領先計劃，它們的舊檔留在原處不動（要再開，把名字列進去就接著跑）。"""
+    want = (config.settings().get("trade_paper") or {}).get("variants") or []
+    if not isinstance(want, (list, tuple, set)):
+        want = [want]
+    keep = {str(x).strip().upper() for x in want}
+    return {k: v for k, v in VARIANTS.items() if k.upper() in keep}
 
 
 def target_of(st: dict) -> float:
@@ -423,11 +433,15 @@ def _line(label: str, st: dict, day: pd.Timestamp, prepped: dict, tier: bool) ->
 def run_variants(base_st: dict, day: pd.Timestamp, data: dict, prepped: dict, index_df: pd.DataFrame,
                  futures: dict, names: dict, rates: dict, alerts: dict, today: str, themes: dict | None,
                  mkt: bool) -> str:
-    """並排模擬：A、T3、Q3、L 各自一個模擬帳戶，和 B 同一天結算。回傳比較區塊（純模擬，不下單）。"""
+    """並排模擬：config trade_paper.variants 有列的對照帳（A、T3、Q3、L）各自一個模擬帳戶，和 B 同一天結算。
+    回傳比較區塊（純模擬，不下單）；沒有開任何對照帳（預設）就回空字串，報告只有 B。"""
+    active = active_variants()
+    if not active:
+        return ""
     scores = quality_scores(day, prepped, index_df)
-    lines = ["📊 並排模擬（純模擬、不下單；B 是現行規則，A、T3、Q3、L 是對照組，累積實績後再決定要不要換）",
+    lines = [f"📊 並排模擬（純模擬、不下單；B 是現行規則，{'、'.join(active)} 是對照組，累積實績後再決定要不要換）",
              _line("B 現行：每筆 2%、最多 3 檔", base_st, day, prepped, False)]
-    for name, (label, p) in VARIANTS.items():
+    for name, (label, p) in active.items():
         try:
             vst = load(name)
             if vst.get("last_date") != today:

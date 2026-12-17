@@ -85,6 +85,7 @@ def test_repo_config_has_the_requested_sim_settings():
     c = paper.settings()
     assert c["capital"] == 500_000 and c["fee_per_side"] == 20 and c["tax_rate"] == pytest.approx(0.00002)
     assert c["slippage"] == pytest.approx(0.001)
+    assert paper.active_variants() == {}      # 使用者：直接 50 萬一個帳、不是 5 個 10 萬 → 對照帳預設全關
 
 
 def test_settings_fall_back_on_missing_or_bad_values(monkeypatch):
@@ -279,8 +280,8 @@ def test_blocked_text_names_the_ledgers_own_capital():
 
 # ---------------------------------------------------------------- 整條流程
 
-def test_run_post_converts_every_legacy_ledger_and_pushes_the_new_texts(cfg):
-    """盤後結算（watch 迴圈會跑的那條路）：舊的五個 10 萬檔第一次結算就轉成 50 萬、存回檔案；訊息換成新說法。"""
+def breakout_day():
+    """合成資料：200 個交易日緩升、最後一天放量突破 → 大盤多頭、有一檔突破訊號。回傳（日 K, 股期清單, 今天）。"""
     import numpy as np
     idx = pd.date_range("2025-01-01", periods=200, freq="B", tz="UTC")
     close = pd.Series(np.linspace(100, 160, 200), index=idx)
@@ -288,14 +289,24 @@ def test_run_post_converts_every_legacy_ledger_and_pushes_the_new_texts(cfg):
     vol = pd.Series(1e6, index=idx)
     vol.iloc[-1] = 3e6
     df = pd.DataFrame({"open": close * 0.995, "high": close * 1.01, "low": close * 0.99, "close": close, "volume": vol})
-    fut = {"8046": {"std": "LYF", "mini": "QSF"}}
-    today = f"{idx[-1]:%Y-%m-%d}"
+    return df, {"8046": {"std": "LYF", "mini": "QSF"}}, f"{idx[-1]:%Y-%m-%d}"
+
+
+def post(df, fut, today, rates=None):
+    return paper.run_post({"8046": df}, df, fut, {"8046": "南電"}, rates if rates is not None else {"8046": 0.216}, {}, today)
+
+
+def test_run_post_default_runs_only_b_and_leaves_the_old_comparison_files_alone(cfg):
+    """直接 50 萬、不是 5 個帳：預設只結算 B；A、T3、Q3、L 的舊檔一個位元都不動、報告沒有並排模擬、也沒有新建對照帳。"""
+    df, fut, today = breakout_day()
     for name in ("B", "A", "T3", "Q3", "L"):
         paper.save(legacy_state(last_date="2026-12-01"), name)
+    frozen = {n: paper._path(n).read_bytes() for n in ("A", "T3", "Q3", "L")}
+    assert paper.active_variants() == {}
 
-    msg = paper.run_post({"8046": df}, df, fut, {"8046": "南電"}, {"8046": 0.216}, {}, today)
+    msg = post(df, fut, today)
 
-    assert "純模擬、不下單" in msg and "實際下單照 B" not in msg
+    assert "並排模擬" not in msg and "對照組" not in msg and "實際下單照 B" not in msg
     assert "起始 500,000" in msg and "🧾 損益已扣：手續費單邊 20 元／口" in msg and "模擬本金 50 萬" in msg
     qty = paper.load()["plan"][0]["qty"]
     last = float(df["close"].iloc[-1])
@@ -303,12 +314,60 @@ def test_run_post_converts_every_legacy_ledger_and_pushes_the_new_texts(cfg):
     big = bt.size(500_000, last, stop, fut["8046"], paper.PARAMS, 0.216, 0)[2]
     small = bt.size(100_000, last, stop, fut["8046"], paper.PARAMS, 0.216, 0)[2]
     assert qty == big and big >= 4 * small >= 4           # 口數照 50 萬算（約 10 萬時的 5 倍），不是照 10 萬
+    saved = json.loads(paper._path("B").read_text(encoding="utf-8"))
+    assert saved["sim"] is True and saved["capital"] == 500_000 and saved["last_date"] == today
+    assert len(saved["prior"]) == 1 and saved["prior"][0]["capital"] == 100000 and saved["prior"][0]["closed"]
+    assert {n: paper._path(n).read_bytes() for n in frozen} == frozen                       # 對照帳舊檔原封不動
+    assert post(df, fut, today, {}) == ""                                                    # 同一天不重算，也不會再轉一次
+    assert len(paper.load()["prior"]) == 1
+
+
+def test_comparison_ledgers_can_be_turned_back_on_and_then_run_at_500k(cfg):
+    """trade_paper.variants 列進來的對照帳才跑（名字不分大小寫、不認得的忽略），跑的時候同樣是 50 萬、同樣的成本。"""
+    cfg["variants"] = ["a", "L", "ZZ"]
+    assert list(paper.active_variants()) == ["A", "L"]
+    df, fut, today = breakout_day()
     for name in ("B", "A", "T3", "Q3", "L"):
+        paper.save(legacy_state(last_date="2026-12-01"), name)
+    frozen = {n: paper._path(n).read_bytes() for n in ("T3", "Q3")}
+
+    msg = post(df, fut, today)
+
+    assert "並排模擬（純模擬、不下單；B 是現行規則，A、L 是對照組" in msg and "T3 品質分級" not in msg and "Q3 高勝率" not in msg
+    for name in ("B", "A", "L"):
         saved = json.loads(paper._path(name).read_text(encoding="utf-8"))
         assert saved["sim"] is True and saved["capital"] == 500_000 and saved["last_date"] == today, name
-        assert len(saved["prior"]) == 1 and saved["prior"][0]["capital"] == 100000 and saved["prior"][0]["closed"], name
-    assert paper.run_post({"8046": df}, df, fut, {"8046": "南電"}, {}, {}, today) == ""        # 同一天不重算，也不會再轉一次
-    assert all(len(paper.load(n)["prior"]) == 1 for n in ("B", "A", "T3", "Q3", "L"))
+        assert len(saved["prior"]) == 1 and saved["prior"][0]["capital"] == 100000, name
+    assert {n: paper._path(n).read_bytes() for n in frozen} == frozen                       # 沒列的 T3、Q3 不動
+
+
+def test_variants_setting_is_forgiving(monkeypatch):
+    """variants 填什麼都不能讓機器人壞掉：沒填、空、單一字串、大小寫不同、數字、重複、不認得的名字。"""
+    for value, expected in [(None, []), ([], []), ("A", ["A"]), (["t3", " Q3 "], ["T3", "Q3"]), (5, []), ([None, 7], []),
+                            (["A", "A"], ["A"]), (("L",), ["L"])]:
+        monkeypatch.setattr(paper.config, "settings", lambda value=value: {"trade_paper": {"variants": value}})
+        assert list(paper.active_variants()) == expected, value
+    monkeypatch.setattr(paper.config, "settings", lambda: {})
+    assert paper.active_variants() == {}
+    # 沒開任何對照帳：run_variants 什麼都不算、回空字串（B 的報告後面不會多一段）
+    assert paper.run_variants({}, pd.Timestamp("2026-12-18"), {}, {}, pd.DataFrame(), {}, {}, {}, {}, "2026-12-18", None, True) == ""
+
+
+def test_lead_plan_for_l_does_nothing_unless_l_is_turned_on(cfg):
+    from market_intel import cli
+    assert cli._lead_paper_plan([], {}, {}, {}, True) == "" and not paper._path("L").exists()
+
+
+def test_lead_plan_only_touches_ledgers_that_have_an_extra_slot(cfg, monkeypatch):
+    """A 打開了也不該被領先名單動到（它沒有領先專用位）；只有 L 會收到計劃，而且用 50 萬。"""
+    from market_intel import cli
+    cfg["variants"] = ["A", "L"]
+    seen = []
+    monkeypatch.setattr(cli, "_margin_rates", lambda: {})
+    monkeypatch.setattr(paper, "add_lead_plan", lambda st, *a, **k: seen.append(st["capital"]) or [])
+    text = cli._lead_paper_plan([], {}, {}, {}, True)
+    assert seen == [500_000] and "模擬帳戶 L" in text and "模擬帳戶 A" not in text
+    assert paper._path("L").exists() and not paper._path("A").exists()
 
 
 def test_run_pre_header_and_plan_use_the_sim_scale(cfg):
