@@ -174,6 +174,91 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-美利達（9914）題材與產業.md",
    "added": "2026-12-17T14:12:01+08:00"
+  },
+  {
+   "topic": "供需事件：美參議員追查輝達AI晶片是否流入中國軍方！台灣等",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：華倫 12/10 致函商務部要求許可例外與先進晶片許可紀錄（十個目的地含台灣）、12/14 公開",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-供需事件：美參議員追查輝達AI晶片是否流入中國軍方！台灣等.md",
+   "added": "2026-12-17T15:08:18+08:00"
+  },
+  {
+   "topic": "美律（2439）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/15 美律與致伸董事會通過股份交換，1 美律換 1.35 致伸，交易後美律持致伸約 10.00%、致伸持美律約 13.49%，基準日暫定 2027-01-29",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2439",
+     "name": "美律",
+     "fut": true
+    },
+    {
+     "code": "4915",
+     "name": "致伸",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-美律（2439）題材與產業.md",
+   "added": "2026-12-17T15:08:25+08:00"
+  },
+  {
+   "topic": "致伸（4915）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/15 美律與致伸董事會通過股份交換，1 美律換 1.35 致伸，交易後美律持致伸約 10.00%、致伸持美律約 13.49%，基準日暫定 2027-01-29",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2439",
+     "name": "美律",
+     "fut": true
+    },
+    {
+     "code": "4915",
+     "name": "致伸",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-致伸（4915）題材與產業.md",
+   "added": "2026-12-17T15:08:35+08:00"
   }
  ],
  "cursor": "2026-12-17T12:10+08:00",
