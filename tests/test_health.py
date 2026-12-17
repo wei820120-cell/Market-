@@ -124,7 +124,9 @@ def test_render_all_ok_and_problem_lists():
     assert only_warn.splitlines()[1] == "⚠️ 1 項注意、✅ 2 項正常"
 
 
-def test_collect_with_fake_runs_and_state_files(tmp_path):
+def test_collect_with_fake_runs_and_state_files(tmp_path, monkeypatch):
+    from market_intel import config
+    monkeypatch.setattr(config, "settings", lambda: {"futures_night": {"enabled": False}})     # 這個測試測的是夜盤停用時的行為，不看真正的設定
     (tmp_path / "state" / "research_queue").mkdir(parents=True)
     (tmp_path / "research").mkdir()
     (tmp_path / "state" / "market_stress.json").write_text(json.dumps({"days": [{"d": "2026-11-13"}]}), encoding="utf-8")

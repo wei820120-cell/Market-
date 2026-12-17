@@ -11,7 +11,7 @@ from market_intel.utils import TW_TZ
 
 @pytest.fixture(autouse=True)
 def _night_enabled_for_these_tests(monkeypatch):
-    """真的 config/settings.yaml 的夜盤已停用（enabled: false）；這個檔案的夜盤測試要測的是開著時的行為，停用的情形在最後面另外測。"""
+    """這個檔案的夜盤測試要測的是開著時的行為（不管 config/settings.yaml 現在開不開），停用的情形在最後面另外測。"""
     orig = fd.settings
     monkeypatch.setattr(fd, "settings", lambda session="day": {**orig(session), "enabled": True} if session == "night" else orig(session))
 
@@ -839,3 +839,9 @@ def test_last_fill_stop_only_kicks_in_from_lf_lots_and_mirrors_for_shorts():
 def test_live_config_uses_the_combo_strategy():
     cfg = fd.settings("day")
     assert (cfg["lf_lots"], cfg["max_entries"], cfg["min_open_range_pct"]) == (3, 3, 1.0)
+
+
+def test_live_night_config_signals_only_two_entries_with_last_fill_stop():
+    cfg = fd.settings("night")
+    assert (cfg["max_entries"], cfg["lf_lots"], cfg["active_range_pct"], cfg["min_open_range_pct"]) == (2, 3, 0.7, 0.2)
+    assert cfg["entry_start"] == "15:15" and cfg["entry_until"] == "03:30"
