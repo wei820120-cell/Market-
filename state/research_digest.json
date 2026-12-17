@@ -206,6 +206,107 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-供需事件：群創拿下訂單或認證（傳聞求證）.md",
    "added": "2026-12-17T08:40:19+08:00"
+  },
+  {
+   "topic": "久陽（5011）題材與產業",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：久陽是台鋼集團旗下的螺絲螺帽製造商",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5011",
+     "name": "久陽",
+     "fut": false
+    },
+    {
+     "code": "5007",
+     "name": "三星",
+     "fut": false
+    },
+    {
+     "code": "4903",
+     "name": "聯光通",
+     "fut": false
+    },
+    {
+     "code": "6241",
+     "name": "鑫永洋",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-久陽（5011）題材與產業.md",
+   "added": "2026-12-17T10:11:23+08:00"
+  },
+  {
+   "topic": "友訊（2332）題材與產業",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：友訊是台灣網通品牌",
+   "gain": [
+    {
+     "code": "2345",
+     "name": "智邦",
+     "fut": true
+    },
+    {
+     "code": "6442",
+     "name": "光聖",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5011",
+     "name": "久陽",
+     "fut": false
+    },
+    {
+     "code": "4903",
+     "name": "聯光通",
+     "fut": false
+    },
+    {
+     "code": "6241",
+     "name": "鑫永洋",
+     "fut": false
+    },
+    {
+     "code": "2332",
+     "name": "友訊",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-友訊（2332）題材與產業.md",
+   "added": "2026-12-17T10:11:24+08:00"
+  },
+  {
+   "topic": "時報（8923）題材與產業",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：8923 是時報文化出版企業（書刊雜誌出版、展覽服務；1999 年 12 月上櫃）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "8923",
+     "name": "時報",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-時報（8923）題材與產業.md",
+   "added": "2026-12-17T10:11:27+08:00"
   }
  ],
  "cursor": "2026-12-17T08:05+08:00",
