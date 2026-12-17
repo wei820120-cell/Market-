@@ -73,20 +73,36 @@ def has_supply_evidence(text: str, keywords: dict) -> bool:
 _CJK = re.compile(r"[\u3400-\u9fff]")           # 有中文字（含擴充 A 區）
 
 
+def has_exempt_word(item: NewsItem, keywords: dict) -> bool:
+    """標題有沒有 hardware_words（手機、相機、筆電…：漲價常是記憶體、零組件成本轉嫁的結果）或 stock_words（目標價、EPS…：個股評論文章）。
+    只在「中文漲價要有證據」這條規則用；只看標題。"""
+    cfg = keywords.get("consumer_hike") or {}
+    title = item.title
+    lower = title.lower()
+    return any(_hit(w, title, lower) for key in ("hardware_words", "stock_words") for w in cfg.get(key) or [])
+
+
 def is_consumer_hike(item: NewsItem, keywords: dict) -> bool:
     """跟供應鏈無關的漲價新聞（設定在 config/news_keywords.yaml 的 consumer_hike），回 True 就不計漲價分、不推播、不當選股／研究依據。要先有漲價說法，再看：
     1. 消費端：標題含 title_words（餐飲、飲料、連鎖品牌、民生規費…），而且標題＋摘要找不到供應鏈證據；
-    2. 外電：english_needs_evidence 開著時，標題沒有中文字、找不到供應鏈證據、也沒點名追蹤的個股（item.codes）——汽車、電費、串流訂閱這類外電漲價。
+    2. 沒有證據：標題沒點名追蹤的個股（item.codes）、不是公司自己的重大訊息、找不到供應鏈證據，而且——
+       外電（標題沒有中文字，english_needs_evidence）：汽車、電費、串流訂閱這類；
+       中文（chinese_needs_evidence，2026-12-18 使用者：漲價要有供應鏈證據）：拖救費、停車費、鱔魚意麵這類說不完的民生漲價，
+       除非標題有 hardware_words（手機、相機、筆電…）或 stock_words（目標價、EPS…）。
     沒有設定 consumer_hike 或 enabled: false 就一律回 False（舊行為）。"""
     cfg = keywords.get("consumer_hike") or {}
-    if not cfg.get("enabled", True) or not (cfg.get("title_words") or cfg.get("english_needs_evidence")):
+    if not cfg.get("enabled", True) or not (cfg.get("title_words") or cfg.get("english_needs_evidence") or cfg.get("chinese_needs_evidence")):
         return False
     if not has_hike_wording(item, keywords) or has_supply_evidence(f"{item.title} {item.summary}", keywords):
         return False
     title = item.title.lower()
     if any(str(w).lower() in title for w in cfg.get("title_words") or []):
         return True
-    return bool(cfg.get("english_needs_evidence")) and not _CJK.search(item.title) and not item.codes
+    if item.codes or item.source.startswith("MOPS"):         # 點名追蹤的個股、公司自己的公告：算有證據
+        return False
+    if _CJK.search(item.title):
+        return bool(cfg.get("chinese_needs_evidence")) and not has_exempt_word(item, keywords)
+    return bool(cfg.get("english_needs_evidence"))
 
 
 def detect_price_letter(item: NewsItem, spec: dict) -> tuple[str, float] | None:
