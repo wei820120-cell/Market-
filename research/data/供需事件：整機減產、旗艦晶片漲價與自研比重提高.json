@@ -1,0 +1,448 @@
+{
+ "topic": "供需事件：整機減產、旗艦晶片漲價與自研比重提高",
+ "one_line": "共識是『量降價升』，分歧在 2027 年量降多少：IDC（12/2）預估 2027 年全球手機出貨 −12.6% 至 9.53 億支（較 8 月預估再下修 7,200 萬支；Android −15.8%、iOS −2.8%），工商時報引述研調只減 3% 至 11.1 億支，Counterpoint 的 2027 年 SoC 出貨預估只減 3～5%（2026 年 −20%、Q3 −21%）。旗艦 SoC 漲價：高通與聯發科最新旗艦約 +20%（Counterpoint），高通 9/1 起全面雙位數漲價；DRAM 加 NAND 成本在數個價位段已超過 SoC，記憶體供給 2027 下半年才改善。自研比重：Q3 份額蘋果 17%→21%、Exynos 6%→8%（次級摘要），聯發科 34%→28%、高通 25%→22%；隱含出貨聯發科約 −35%（範圍 −37%～−33%，推算）。天璣 9700：供應鏈稱取消或沿用 Die，公司稱 2027 年仍照計畫推旗艦。對台股：聯發科、台積電中性。全是標題與搜尋摘要。",
+ "status": "混合",
+ "horizon": "中期（3-12個月）",
+ "keywords": [
+  "手機處理器",
+  "SoC",
+  "2027出貨",
+  "旗艦晶片漲價",
+  "自研晶片",
+  "聯發科",
+  "高通",
+  "2奈米",
+  "行動記憶體"
+ ],
+ "catalysts": [
+  "聯發科 Q4 法說（2027 年 1 月底）：手機業務指引與 2027 年旗艦份額",
+  "IDC、Counterpoint 下一輪更新：2027 年量降是否收斂到同一口徑",
+  "三星 Galaxy S27 發表：Exynos 搭載比例",
+  "行動 DRAM／NAND 合約價：2027 下半年是否轉向"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；TechNews 原文、Counterpoint 與 IDC 報告原文沒讀到",
+  "2027 年出貨預估差距大（−3% 到 −12.6%）；若 IDC 成真，SoC 與份額推算都要重算",
+  "份額為次級摘要的整數百分比，隱含出貨範圍寬；自研比重缺完整統計",
+  "天璣 9700 傳聞與否認並列；A20 成本與 2 奈米晶圓價是傳聞",
+  "記憶體供給改善若延後，2027 年出貨與 BOM 壓力延長"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：佇列標題逐項核對（TechNews 標題；其餘為搜尋摘要，原文沒找到）",
+   "columns": [
+    "標題說法",
+    "查到什麼",
+    "判斷",
+    "來源"
+   ],
+   "rows": [
+    [
+     "整機減產",
+     "IDC（12/2）：2027 年全球手機出貨 −12.6% 至 9.53 億支（2026 年 −14%）；聯發科 7/31 法說維持 2026 年出貨約 −15%；工商時報 11/30 引述研調：2027 年再減 3% 至 11.1 億支",
+     "方向一致、幅度差很大（−3% 對 −12.6%）；來源說的是『出貨下滑預估』，不是廠商宣布減產",
+     "IDC、南華早報、風傳媒、工商時報"
+    ],
+    [
+     "旗艦晶片漲價",
+     "Counterpoint：高通與聯發科最新旗艦 SoC 售價較前代約 +20%（晶圓成本、NPU／GPU、快取）；高通通知客戶 9/1 起出貨全面雙位數漲價；聯發科 Q3 起調高部分晶片報價",
+     "屬實；是 2026 年已發生的漲價，2027 年的幅度沒有數字",
+     "Counterpoint、TechNews、DIGITIMES"
+    ],
+    [
+     "自研比重提高",
+     "Counterpoint Q3：蘋果、三星是僅有份額上升的大廠（蘋果 17%→21%、Exynos 6%→8%，次級摘要）；小米玄戒、華為麒麟、Google Tensor 本輪沒查到",
+     "方向有（蘋果與三星）；『自研比重』的完整統計沒查到",
+     "Neoteo、9to5Mac"
+    ],
+    [
+     "2027 年 SoC 展望",
+     "Counterpoint：2027 年手機 SoC 出貨再減 3～4%（一則摘要）或 4～5%（經濟日報標題）；記憶體供給 2027 下半年改善、2028 年初接近正常",
+     "兩說並列",
+     "經濟日報、Counterpoint"
+    ],
+    [
+     "原文",
+     "TechNews 以此標題寫成的專題沒找到；上列為相關報導與研調",
+     "未核對原文",
+     "—"
+    ]
+   ],
+   "note": "核對結果：三個關鍵詞都有證據支持（出貨下滑、旗艦 SoC 約 +20%、蘋果與三星份額上升），但『自研比重』缺完整統計，2027 年出貨預估各家差距大。"
+  },
+  {
+   "title": "表二：出貨與價格預估（口徑並列，不合併）",
+   "columns": [
+    "項目",
+    "數字或說法",
+    "核對與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "Q3 2026 SoC 出貨",
+     "年減 21%；Counterpoint 預估 2026 全年年減 20%",
+     "成因：記憶體成本上升、換機週期拉長、OEM 控管庫存",
+     "Counterpoint、9to5Mac"
+    ],
+    [
+     "2027 年 SoC 出貨",
+     "再減 3～4%（一則摘要）或 4～5%（經濟日報標題）",
+     "2026＋2027 累計約 −23.6%（0.80×0.955，範圍 −22.4%～−24.0%，算術）",
+     "經濟日報、Counterpoint"
+    ],
+    [
+     "2027 年手機出貨（IDC）",
+     "−12.6% 至 9.53 億支（2026 年 −14%）；較 8 月預估再下修 7,200 萬支；Android −15.8%、iOS −2.8%（2.47 億支）；平均售價上升、營收 6,500 億美元（+1.9%）；南華早報：2012 年以來首次低於 10 億支",
+     "反推 2026 基期約 10.9 億支（953÷0.874，算術）；Android 2027 約 7.06 億支（953−247，算術）；8 月預估約 10.25 億支（953＋72，算術）；IDC 累計 2026＋2027 約 −24.8%（0.86×0.874，算術）",
+     "IDC、南華早報、Techloy"
+    ],
+    [
+     "工商時報引述的研調",
+     "2027 年出貨再減 3% 至 11.1 億支",
+     "比 IDC 的 9.53 億支多 1.57 億支（算術）；研調沒指名",
+     "工商時報"
+    ],
+    [
+     "兩組預估的差",
+     "IDC 2027 單年降幅是 Counterpoint SoC 預估（3～5%）的 2.5～4.2 倍（12.6÷5～12.6÷3，算術）",
+     "手機出貨與 SoC 出貨口徑不同；IDC 較新（12/2），若成真 SoC 預估會跟著下修（推論）",
+     "IDC、Counterpoint"
+    ],
+    [
+     "價格",
+     "旗艦 SoC 約 +20%（Q3 2026 對前代）；DRAM 加 NAND 成本在數個價位段已超過 SoC；高通 9/1 起雙位數漲價；A20（2 奈米）單顆成本傳聞 280 美元、較 A19 增加逾八成；台積電 2 奈米晶圓報價傳聞約 3 萬美元",
+     "多為傳聞與次級摘要；沒有官方價格",
+     "Counterpoint、TechNews、鉅亨網"
+    ]
+   ],
+   "note": "共識是『量降價升』；分歧在 2027 年量降多少（−3% 到 −12.6%）。"
+  },
+  {
+   "title": "表三：SoC 份額與隱含出貨變化（次級摘要的整數百分比，含誤差範圍；推算）",
+   "columns": [
+    "廠商",
+    "Q3 2025 → Q3 2026 份額",
+    "隱含出貨年變化（總量 −21%）",
+    "備註"
+   ],
+   "rows": [
+    [
+     "聯發科",
+     "34% → 28%",
+     "−35%（範圍 −37%～−33%）",
+     "7/31 法說：手機業務 Q2 營收年減 20%（風傳媒）"
+    ],
+    [
+     "高通",
+     "25% → 22%",
+     "−30%（範圍 −33%～−27%）",
+     "9/1 起漲價"
+    ],
+    [
+     "蘋果",
+     "17% → 21%",
+     "−2%（範圍 −7%～+3%）",
+     "IDC：iOS 2027 僅 −2.8%"
+    ],
+    [
+     "UNISOC",
+     "14% → 13%",
+     "−27%（範圍 −32%～−21%）",
+     "—"
+    ],
+    [
+     "三星 Exynos",
+     "6% → 8%",
+     "+5%（範圍 −9%～+22%）",
+     "Exynos 2700 2026 下半年量產、S27 搭載量目標約倍增（TechNews 2026-02，早期預測）"
+    ],
+    [
+     "合計與其他",
+     "蘋果＋三星 23% → 29%（+6 個百分點）；聯發科＋高通＋UNISOC 73% → 63%（−10 個百分點）；其他 4% → 8%",
+     "全為算術",
+     "『其他』含哪些廠商沒查到（可能含華為、小米、Google 等自研）"
+    ]
+   ],
+   "note": "份額數字來自 Neoteo 轉述 Counterpoint（原表付費牆內、未核對），且為整數百分比：隱含出貨的範圍很寬，只能看方向（聯發科與高通的出貨降幅大於整體，蘋果與三星接近持平）。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（手機 SoC、晶圓與記憶體）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "台積電（N2／N3）",
+     "2 奈米首年：蘋果 A20、高通、聯發科、Exynos 2600 同時導入（分析說法）",
+     "沒查到",
+     "N2 訂單排到 2026 年（鉅亨網）；晶圓報價傳聞約 3 萬美元",
+     "2026 下半年量產",
+     "先進製程因 AI 需求供不應求；報價是傳聞",
+     "媒體報導與傳聞"
+    ],
+    [
+     "聯發科",
+     "旗艦 SoC：9600 Pro 用 N2、9600M 用 N3",
+     "沒查到",
+     "9/15 發表天璣 9600 系列、首批機種最快 10 月上市；天璣 9700：供應鏈稱取消或沿用 9600 Pro 的 Die、公司稱 2027 年仍照計畫推旗艦",
+     "2027 年旗艦；2028 年瞄準 A14（工商時報）",
+     "傳聞與公司說法並列；公司尚未確認 9700 名稱與架構",
+     "公司說法與供應鏈傳聞"
+    ],
+    [
+     "三星 Exynos",
+     "SF2P 製程",
+     "沒查到",
+     "Exynos 2700 2026 下半年量產；S27 搭載量目標約倍增（韓國券商預測約 50%）",
+     "2026 下半年～2027 年",
+     "早期預測，未必反映最新進度",
+     "媒體報導（預測）"
+    ],
+    [
+     "記憶體（行動 DRAM／NAND）",
+     "AI 資料中心排擠行動記憶體供給",
+     "沒查到",
+     "供給 2027 下半年改善、2028 年初接近正常（Counterpoint）",
+     "2027 下半年",
+     "這是整機出貨下滑與 BOM 上升的主因",
+     "數據報告（付費牆摘要）"
+    ]
+   ],
+   "note": "逐列檢查：①稼動：沒有任何一家的稼動數字；②擴產：台積電與三星是製程世代而非產能數字；③單一客戶專供：2 奈米首年由旗艦 SoC 共同消化，是否被單一客戶包下沒資料；④設計產能不等於可出貨：N2 良率與報價沒有官方數字。"
+  },
+  {
+   "title": "表五：對台股的傳導與庫內對照",
+   "columns": [
+    "環節",
+    "傳導與核對",
+    "庫內對照",
+    "台股"
+   ],
+   "rows": [
+    [
+     "手機 SoC 設計（聯發科）",
+     "量降（Q3 份額 34%→28%、手機業務 Q2 營收年減 20%）、價升（旗艦約 +20%）、自研份額上升的風險；公司預期 2027 年旗艦份額提升（7/31 法說）；ASIC 另計（庫內：Q4 營收財測季增 25～32%）",
+     "《聯發科（2454）題材與產業》《供需事件：聯發科Q3法說、首款AI ASIC放量與第二家客戶》",
+     "聯發科中性（手機本業偏弱、ASIC 另計）"
+    ],
+    [
+     "晶圓代工（台積電）",
+     "2 奈米首年、晶圓報價傳聞約 3 萬美元；手機量降但單價升；AI 需求吸收先進製程（庫內：11 月營收年增 63.5%）",
+     "《供需事件：台積電11月營收5,619億元年增63.5%、Q4財測523～543億美元（Threads說法求證）》《晶圓代工供需》",
+     "台積電中性"
+    ],
+    [
+     "記憶體",
+     "手機 DRAM 與 NAND 成本在數個價位段已超過 SoC，推升整機價格並壓低出貨；記憶體廠漲價受惠與手機量降並存",
+     "《記憶體供需》《DRAM供需》",
+     "沿用庫內，本檔不另標"
+    ]
+   ],
+   "note": "本檔新增的是『2027 年手機出貨預估的分歧、旗艦 SoC +20%、份額與隱含出貨推算、聯發科 9700 的傳聞與否認』；沒有改變庫內的受惠名單。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2026 年：記憶體排擠與 2 奈米首年",
+   "composition": "AI 資料中心需求排擠行動記憶體；蘋果、高通、聯發科、三星同時導入 2 奈米",
+   "spec": "Counterpoint、TechNews",
+   "application": "BOM 上升"
+  },
+  {
+   "name": "2026-07-26：高通通知 9/1 起漲價",
+   "composition": "全面雙位數漲價；聯發科 Q3 起調高部分晶片報價",
+   "spec": "TechNews、DIGITIMES",
+   "application": "旗艦 SoC 漲價"
+  },
+  {
+   "name": "2026-09-15：天璣 9600 發表",
+   "composition": "9600 Pro 採台積電 2 奈米、9600M 採 3 奈米",
+   "spec": "聯發科新聞稿",
+   "application": "旗艦新品"
+  },
+  {
+   "name": "2026-11：Q3 SoC 出貨 −21%",
+   "composition": "Counterpoint：蘋果與三星份額上升",
+   "spec": "Counterpoint、9to5Mac",
+   "application": "份額轉移"
+  },
+  {
+   "name": "2026-12-02：IDC 下修 2027",
+   "composition": "出貨 −12.6% 至 9.53 億支，較 8 月再下修 7,200 萬支",
+   "spec": "IDC、南華早報",
+   "application": "量降預估"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "AI 搶 HBM 與伺服器 DRAM → 行動記憶體變緊變貴 → 手機 BOM 上升、漲價或降規 → 終端需求轉弱 → SoC 出貨 Q3 −21%；同時 2 奈米首年與更大 NPU／GPU／快取 → 旗艦 SoC 約 +20%",
+    "供需缺口怎麼來的：記憶體與先進製程都被 AI 需求排擠，手機需求被價格壓下去"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "記憶體：《記憶體供需》《DRAM供需》；先進製程：《晶圓代工供需》《供需事件：台積電11月營收5,619億元年增63.5%、Q4財測523～543億美元（Threads說法求證）》；聯發科 ASIC：《供需事件：聯發科Q3法說、首款AI ASIC放量與第二家客戶》"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "資金為什麼這樣看（推論）：『晶片漲價』容易被讀成利多，但在總量 −21% 的環境是成本轉嫁，且份額往自研陣營移動",
+    "慣性：把 2027 年量降當單一數字、把漲價當毛利改善、把自研比重當已有統計、把整數份額當精確值、把供應鏈傳聞當事實",
+    "痛點與解法：看聯發科 Q4 法說、IDC 與 Counterpoint 更新、三星 S27 的 Exynos 搭載",
+    "限制：全是標題與搜尋摘要；份額為次級摘要；自研比重沒有完整統計"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "受惠：蘋果、三星 Exynos（非台股）；中性：聯發科、台積電；受傷：Android 品牌與高通、聯發科、UNISOC 的手機 SoC 出貨",
+    "條件式反轉：記憶體改善；IDC 預估成真；天璣 9700 取消；三星 S27 的 Exynos 搭載大增"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "IDC 與 Counterpoint 原報告；聯發科與高通法說；三星 S27 發表；行動記憶體合約價"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：IDC（12/2）預估 2027 年全球手機出貨 −12.6% 至 9.53 億支；Counterpoint 預估 2027 年 SoC 再減 3～5%（2026 年 −20%、Q3 −21%）、旗艦 SoC 約 +20%；高通 9/1 起雙位數漲價；Q3 份額蘋果與三星上升（次級摘要）。",
+  "要分開：2027 年量降有三種口徑（IDC −12.6%、研調 −3%、SoC −3～5%）；份額與隱含出貨是整數百分比的推算；天璣 9700 取消說與公司否認並列；A20 成本與 2 奈米晶圓價是傳聞；『自研比重』缺完整統計；南華早報的『2012 年以來首次低於 10 億支』有一則摘要寫成 1995，未採用。",
+  "台股：聯發科、台積電中性。要補：TechNews 原文、聯發科 Q4 指引、行動記憶體合約價、小米與華為等自研晶片份額。"
+ ],
+ "sources": [
+  {
+   "title": "Counterpoint：smartphone oems shift focus to profitability as soc shipments fall 21 percent yoy（網頁標題；頁面內容為付費牆，僅搜尋摘要）",
+   "url": "https://counterpointresearch.com/cn/insights/smartphone-oems-shift-focus-to-profitability-as-soc-shipments-fall-21-percent-yoy"
+  },
+  {
+   "title": "9to5Mac：report apple and samsung outperform rivals as smartphone chip shipments tumble 21（僅標題與搜尋摘要）",
+   "url": "https://9to5mac.com/2026/11/04/report-apple-and-samsung-outperform-rivals-as-smartphone-chip-shipments-tumble-21/"
+  },
+  {
+   "title": "Neoteo：counterpoint estimates global smartphone chip shipments fell 21 in q3 2026（僅標題與搜尋摘要）",
+   "url": "https://www.neoteo.com/en/counterpoint-estimates-global-smartphone-chip-shipments-fell-21-in-q3-2026"
+  },
+  {
+   "title": "Counterpoint：why are smartphone soc prices rising in and will they last blog（網頁標題；頁面內容為付費牆，僅搜尋摘要）",
+   "url": "https://counterpointresearch.com/cn/insights/why-are-smartphone-soc-prices-rising-in-and-will-they-last-blog"
+  },
+  {
+   "title": "經濟日報：2026年全球智慧型手機 SoC 出貨量預估年減20% 明年再減4%-5%（僅標題與搜尋摘要）",
+   "url": "https://money.udn.com/money/story/5612/9939540"
+  },
+  {
+   "title": "南華早報：ais hunger memory chips making smartphones even pricier 2027（僅標題與搜尋摘要）",
+   "url": "https://scmp.com/tech/tech-trends/article/3376695/ais-hunger-memory-chips-making-smartphones-even-pricier-2027"
+  },
+  {
+   "title": "IDC（2026-12-02；搜尋結果標題為『Devices December 2, 2026』；網址標示：手機與 PC 2027 年出貨預計雙位數下滑）",
+   "url": "https://idc.com/resource-center/blog/smartphones-and-pcs-forecast-to-drop-by-double-digits-in-2027"
+  },
+  {
+   "title": "Techloy：IDC predicts smartphone shipments will fall below 1 billion in 2027（僅標題與搜尋摘要）",
+   "url": "https://www.techloy.com/brief/idc-predicts-smartphone-shipments-will-fall-below-1-billion-in-2027-1xkwinj/"
+  },
+  {
+   "title": "工商時報（2026-11-30；搜尋結果只顯示網域，內容為搜尋摘要轉述）",
+   "url": "https://ctee.com.tw/news/20261130700088-439901"
+  },
+  {
+   "title": "T客邦：135220 mediatek refutes dimensity rd suspension rumors（僅標題與搜尋摘要）",
+   "url": "https://www.techbang.com/posts/135220-mediatek-refutes-dimensity-rd-suspension-rumors"
+  },
+  {
+   "title": "風傳媒（2026-07-31 法說）：BOM成本漲、全球手機出貨估衰退15%!聯發科2奈米旗艦晶片Q3登場、2027旗艦市占看升（僅標題與搜尋摘要）",
+   "url": "https://www.storm.mg/article/11153225"
+  },
+  {
+   "title": "聯發科新聞稿：mediatek dimensity 9600 pro sets new standard for flagship smartphone chips（僅標題與搜尋摘要）",
+   "url": "https://www.mediatek.com/zh-tw/press-room/mediatek-dimensity-9600-pro-sets-new-standard-for-flagship-smartphone-chips"
+  },
+  {
+   "title": "TechNews：難敵 2 奈米與 DRAM 成本壓力！高通晶片 9 月起全面雙位數調漲（僅標題與搜尋摘要）",
+   "url": "https://technews.tw/2026/07/26/qualcomm-is-about-to-raise-prices/"
+  },
+  {
+   "title": "鉅亨號：高通晶片 9 月起全面雙位數調漲（僅標題與搜尋摘要）",
+   "url": "https://hao.cnyes.com/post/260920"
+  },
+  {
+   "title": "TechNews（2026-02）：exynos 2700 processor to enter mass production in the second half of the year（僅標題與搜尋摘要）",
+   "url": "https://technews.tw/2026/02/11/exynos-2700-processor-to-enter-mass-production-in-the-second-half-of-the-year/"
+  },
+  {
+   "title": "鉅亨網：台積電2奈米被瘋搶！訂單滿到2026年、蘋果A20成史上「最燒錢」手機晶片（僅標題與搜尋摘要）",
+   "url": "https://m.cnyes.com/news/id/6297321"
+  },
+  {
+   "title": "DIGITIMES：高通SoC全面漲價 老對手蘋果、聯發科因應態度受矚 智慧應用 影音（僅標題與搜尋摘要）",
+   "url": "https://www.digitimes.com.tw/tech/dt/n/shwnws.asp?id=763086"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "需求層：整機出貨（瓶頸：記憶體成本推升 BOM、換機週期拉長）",
+   "description": "IDC：2027 年全球手機出貨 −12.6% 至 9.53 億支（Android −15.8%、iOS −2.8%）；Counterpoint：SoC Q3 −21%、2026 −20%、2027 再減 3～5%；工商時報引述研調：2027 年只減 3%。",
+   "global_players": [
+    "蘋果",
+    "Android 品牌（IDC：−15.8%）"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "晶片設計層：手機 SoC（量降、價升、自研比重升）",
+   "description": "旗艦 SoC 約 +20%（Counterpoint）；高通 9/1 起雙位數漲價；Q3 份額聯發科 34%→28%、高通 25%→22%、蘋果 17%→21%、Exynos 6%→8%（次級摘要）；天璣 9700 取消傳聞與公司否認並列。",
+   "global_players": [
+    "高通",
+    "聯發科",
+    "蘋果",
+    "三星 Exynos",
+    "UNISOC"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "role": "手機本業：Q3 份額 34%→28%（次級摘要）、Q2 手機營收年減 20%、旗艦約 +20%、公司預期 2027 年旗艦份額提升；ASIC 另計（庫內 Q4 營收財測季增 25～32%）",
+     "impact": "中性"
+    }
+   ]
+  },
+  {
+   "layer": "晶圓代工層：2 奈米首年（瓶頸：先進製程產能）",
+   "description": "蘋果 A20、高通、聯發科 9600 Pro、Exynos 2600 同時進入 2 奈米；晶圓報價傳聞約 3 萬美元；N2 訂單排到 2026 年。",
+   "global_players": [
+    "台積電",
+    "三星晶圓代工"
+   ],
+   "tw_stocks": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "role": "2 奈米首年與報價上調；手機量降由 AI 需求吸收（庫內 11 月營收年增 63.5%）",
+     "impact": "中性"
+    }
+   ]
+  },
+  {
+   "layer": "記憶體層：行動 DRAM／NAND（AI 排擠，供給 2027 下半年改善）",
+   "description": "DRAM 加 NAND 成本在數個價位段已超過 SoC；供給 2027 下半年改善、2028 年初接近正常（Counterpoint）。",
+   "global_players": [],
+   "tw_stocks": []
+  }
+ ]
+}

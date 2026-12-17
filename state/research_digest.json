@@ -104,6 +104,76 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-被動元件供需.md",
    "added": "2026-12-17T13:15:18+08:00"
+  },
+  {
+   "topic": "供需事件：勒索軟體通報年增76% 南韓電池大廠預防性停工全",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：LGES 12/6 遭外部網路攻擊、預防性切斷網路，全球 15 座廠停工，12/9 晚上 10 點全部恢復（約 87 小時，一則摘要）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-供需事件：勒索軟體通報年增76%-南韓電池大廠預防性停工全.md",
+   "added": "2026-12-17T14:11:56+08:00"
+  },
+  {
+   "topic": "供需事件：整機減產、旗艦晶片漲價與自研比重提高",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：IDC（12/2）預估 2027 年全球手機出貨 −12.6% 至 9.53 億支",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "fut": true
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-供需事件：整機減產、旗艦晶片漲價與自研比重提高.md",
+   "added": "2026-12-17T14:11:56+08:00"
+  },
+  {
+   "topic": "美利達（9914）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：CBP 於美東 12/16 撤除對巨大台灣廠的暫扣令（2025/9/24 發布、448 天），台灣廠恢復輸美",
+   "gain": [
+    {
+     "code": "9921",
+     "name": "巨大",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "9914",
+     "name": "美利達",
+     "fut": true
+    },
+    {
+     "code": "6804",
+     "name": "明係",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-17-美利達（9914）題材與產業.md",
+   "added": "2026-12-17T14:12:01+08:00"
   }
  ],
  "cursor": "2026-12-17T12:10+08:00",
