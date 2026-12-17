@@ -32,7 +32,14 @@ CONSUMER = [
     "雀巢日本宣布美祿等5項產品漲價 漲幅最高約25%",
     "技術士技能檢定明年元旦起漲價 學術科平均漲幅16%",
     "星巴克 咖啡 全面調漲 每杯貴5元",
+    # 2026-12-17 使用者：蘇媽媽湯圓漲價（+3，剛好過推播門檻）被推播，這種食品民生漲價不需要抓
+    "蘇媽媽施家湯圓漲510元 南門湯圓老店元旦起喊漲",
+    "獨家原因曝光 雞蛋不缺卻漲價 春節前擬維持批發每台斤52元",
+    "月餅禮盒年年漲價 今年再貴一成",
+    "年菜預購開跑 價格調漲5%",
 ]
+
+FOOD_WORDS = ["湯圓", "元宵", "水餃", "粽子", "月餅", "年菜", "冬至", "食用油", "沙拉油", "豆漿", "雞蛋", "蛋價", "米價", "豬肉", "醬油", "麵粉"]
 
 SUPPLY_CHAIN = [
     ("富喬玻纖布喊漲三成", {"漲價信", "漲價"}),
@@ -51,6 +58,26 @@ def test_consumer_price_hikes_score_zero(title, kw):
     it = score(title, kw)
     assert ns.is_consumer_hike(news.NewsItem("Google新聞", title), kw)
     assert it.score == 0 and it.tags == [] and it.themes == []
+
+
+@pytest.mark.parametrize("word", FOOD_WORDS)
+def test_food_and_grocery_hikes_are_consumer(word, kw):
+    """食品民生品項（湯圓、年菜、食用油…）的漲價一律不計分；同一批字詞都要在設定檔裡。"""
+    assert word in kw["consumer_hike"]["title_words"]
+    title = f"{word}全面漲價 明年元旦起生效"
+    it = score(title, kw)
+    assert ns.is_consumer_hike(news.NewsItem("Google新聞", title), kw)
+    assert it.score == 0 and it.tags == [] and it.themes == []
+
+
+def test_su_mama_tangyuan_headline_no_longer_reaches_push_threshold(kw):
+    """12/17 17:39 真實標題：改前 +3（漲價(喊漲)）剛好過盤中推播門檻 3；改後 0 分，不會進推播。"""
+    title = "蘇媽媽施家湯圓漲510元 南門湯圓老店元旦起喊漲"
+    off = copy.deepcopy(kw)
+    off["consumer_hike"]["title_words"] = [w for w in kw["consumer_hike"]["title_words"] if w not in FOOD_WORDS]
+    before, after = score(title, off), score(title, kw)
+    assert before.score == 3 and [t.split("(")[0] for t in before.tags] == ["漲價"]
+    assert after.score == 0 and after.tags == []
 
 
 @pytest.mark.parametrize("title,tags", SUPPLY_CHAIN)
