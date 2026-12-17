@@ -71,8 +71,6 @@ NO_EVIDENCE_CHINESE = [
     "日本消費稅調降前掀漲價潮 專家估減稅效果有限",
     "水價明年調漲 水利署指示先檢討台水管理面",
     "安心亞被製作人求別漲價 她爽快答應打95折",
-    "通膨降不下來 Fed調查企業今年漲價6% 明年擬再漲4.4% 升息壓力未退",
-    "盡力保持操作一致性 早上做的SPX看漲價差策略 Credit Spread 入場是根據當前盤面走勢",      # 「看漲價差」是選擇權策略，不是漲價
 ]
 
 # 同一批資料裡「該留著」的：有供應鏈字、硬體字、個股評論字，或標題點名追蹤的個股（codes）
@@ -89,6 +87,18 @@ EVIDENCE_CHINESE = [
     ("大陸輪胎業掀集體漲價潮 業者不排除下月還有一波", []),
     ("聯茂營收翻倍創高還能旺多久 比起再漲價這項關鍵指標更值得關注", ["6213"]),       # 只點名公司（rank() 會先標好代號）
     ("億元操盤手3：昔日台積電工程師靠漲價股大賺 明年卻不看好 點名3大新題材", ["2330"]),
+]
+
+# 2026-12-18 使用者：金融商品相關的可以先留意——標題在講期貨、選擇權、ETF、保證金、手續費、利率、Fed、台股盤勢的漲價說法，不套「沒證據不計分」
+FINANCE_CHINESE = [
+    "通膨降不下來 Fed調查企業今年漲價6% 明年擬再漲4.4% 升息壓力未退",
+    "盡力保持操作一致性 早上做的SPX看漲價差策略 Credit Spread 入場是根據當前盤面走勢",      # 「看漲價差」是選擇權策略（不是漲價），也是金融商品
+    "量先價行成台股止跌指標 靜待補量消化賣壓 資金轉向六大漲價題材黑馬",
+    "達人理財：靠漲價股今年大賺160％ 前明星經理人揭3大操盤心法",
+    "期交所調漲台指期保證金 12月起生效",
+    "券商喊漲手續費 電子下單也調升",
+    "ETF管理費調漲 投信公告明年起實施",
+    "房貸利率調漲 銀行喊漲新貸利率",
 ]
 
 
@@ -186,7 +196,7 @@ def test_disabled_or_missing_config_keeps_old_behaviour(kw):
 def test_config_words_are_clean(kw):
     """空字串會讓每則新聞都被當成消費端漲價——設定檔裡不准有。"""
     cfg = kw["consumer_hike"]
-    for key in ("title_words", "keep_words", "hardware_words", "stock_words"):
+    for key in ("title_words", "keep_words", "hardware_words", "stock_words", "finance_words"):
         assert cfg[key] and all(isinstance(w, str) and w.strip() == w and len(w) >= 2 for w in cfg[key]), key
         assert len(set(map(str.lower, cfg[key]))) == len(cfg[key]), f"{key} 有重複的字詞"
     assert cfg["chinese_needs_evidence"] is True and cfg["english_needs_evidence"] is True
@@ -345,6 +355,7 @@ def test_exempt_words_do_not_rescue_consumer_brands(kw):
     """hardware_words、stock_words 只免除「沒證據」這條；標題有消費品牌（title_words）照樣當消費端。"""
     assert ns.is_consumer_hike(news.NewsItem("g", "麥當勞聯名手機殼漲價 目標價之外還有新品"), kw)
     assert ns.is_consumer_hike(news.NewsItem("g", "星巴克 咖啡 全面調漲 每杯貴5元 手機點餐再折"), kw)
+    assert ns.is_consumer_hike(news.NewsItem("g", "王品、瓦城接連漲價 台股餐飲族群 ETF 成分股受惠？"), kw)       # 金融字（台股、ETF）也一樣
 
 
 def test_company_announcements_count_without_product_words(kw):
@@ -389,3 +400,22 @@ def test_push_news_skips_both_eel_noodle_headlines_but_pushes_supply_chain(tmp_p
     cli.push_news(listings, 3)
     assert sent and all("鱔魚" not in t for t in sent)
     assert any("玻纖布" in t for t in sent)
+
+
+@pytest.mark.parametrize("title", FINANCE_CHINESE)
+def test_financial_product_price_hikes_are_kept(title, kw):
+    """金融商品相關（期貨保證金、券商手續費、ETF 管理費、房貸利率、Fed、台股盤勢、選擇權策略）的漲價說法照舊計分、照舊推播。"""
+    it = score(title, kw)
+    assert not ns.is_consumer_hike(news.NewsItem("Google新聞", title), kw)
+    assert it.score >= 3 and any(t.startswith("漲價") for t in it.tags)
+
+
+def test_finance_words_switch_off_with_the_whole_rule(kw):
+    """金融字詞只是「沒證據」這條規則的豁免：整條關掉（chinese_needs_evidence: false）就是舊行為；清掉 finance_words 就回到沒有這個豁免。"""
+    title = FINANCE_CHINESE[1]
+    no_finance = copy.deepcopy(kw)
+    no_finance["consumer_hike"]["finance_words"] = []
+    assert ns.is_consumer_hike(news.NewsItem("g", title), no_finance) and score(title, no_finance).score == 0
+    off = copy.deepcopy(kw)
+    off["consumer_hike"]["chinese_needs_evidence"] = False
+    assert not ns.is_consumer_hike(news.NewsItem("g", title), off) and score(title, off).score >= 3
