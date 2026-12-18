@@ -7,7 +7,7 @@
  "duration_min": 72,
  "paras": 32,
  "ad_paras": 1,
- "chars": 24276,
+ "chars": 24246,
  "market_start": "",
  "qa_start": "",
  "tags": {
@@ -35,6 +35,6 @@
   "毛利": 4
  },
  "model": "medium",
- "transcribed_at": "2026-12-18T01:20:41+00:00",
+ "transcribed_at": "2026-12-18T18:26:31+00:00",
  "archive_key": "a245ba719986"
 }
