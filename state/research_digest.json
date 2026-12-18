@@ -41,6 +41,46 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-供需事件：華倫先花380億美元買1%輝達股票吧！.md",
    "added": "2026-12-18T13:01:53+08:00"
+  },
+  {
+   "topic": "冠德（2520）題材與產業",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：12/18 冠德開盤漲停 32.7 元（前收 29.75 元、+9.92%）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2520",
+     "name": "冠德",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-冠德（2520）題材與產業.md",
+   "added": "2026-12-18T14:01:33+08:00"
+  },
+  {
+   "topic": "智易（3596）題材與產業",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：12/18 智易 +4.41%（成交 3.2 億元）、強於大盤 +1.55%",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3596",
+     "name": "智易",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-智易（3596）題材與產業.md",
+   "added": "2026-12-18T14:01:40+08:00"
   }
  ],
  "cursor": "2026-12-18T12:10+08:00",
