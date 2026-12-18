@@ -15,20 +15,6 @@
    "added": "2026-12-18T08:09:34+08:00"
   },
   {
-   "topic": "供需事件：盧特尼克甩鍋貝森特、葛里爾 稱他們為換稀土暫停擴",
-   "status": "混合",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：盧特尼克 12/17 在參議院銀行委員會稱 Megaspeed 晚列是貿易團隊（貝森特、葛里爾）的決定、關聯企業規則被他們在稀土談判中拿去交換",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-供需事件：盧特尼克甩鍋貝森特、葛里爾-稱他們為換稀土暫停擴.md",
-   "added": "2026-12-18T08:09:34+08:00"
-  },
-  {
    "topic": "供需事件：美參院要求輝達董事長等5人6周內公開作證 未自願",
    "status": "混合",
    "horizon": "短期（3個月內）",
@@ -96,6 +82,34 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-供需事件：美光FQ1財報：營收636億美元年增366%、毛利率87%、FQ2財測.md",
    "added": "2026-12-18T08:30:49+08:00"
+  },
+  {
+   "topic": "供需事件：如果美國不賣 中國很快就能造出好晶片",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：川普 12/14 轉述『不賣中國會自己造』並稱支持放鬆（導語）、12/15 川習 Doral 晚宴約 3 小時、12/16 對路透稱非頂尖晶片『非常樂意』賣",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-供需事件：如果美國不賣-中國很快就能造出好晶片.md",
+   "added": "2026-12-18T08:34:36+08:00"
+  },
+  {
+   "topic": "供需事件：盧特尼克甩鍋貝森特、葛里爾 稱他們為換稀土暫停擴",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：盧特尼克 12/17 在參議院銀行委員會稱 Megaspeed 晚列是貿易團隊（貝森特、葛里爾）的決定、關聯企業規則被他們在稀土談判中拿去交換",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-供需事件：盧特尼克甩鍋貝森特、葛里爾-稱他們為換稀土暫停擴.md",
+   "added": "2026-12-18T08:34:36+08:00"
   }
  ],
  "cursor": "2026-12-18T08:05+08:00",
