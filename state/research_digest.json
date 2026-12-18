@@ -55,6 +55,47 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-供需事件：黃仁勳風暴延燒商務部-盧特尼克聽證7大重點一次看.md",
    "added": "2026-12-18T08:09:34+08:00"
+  },
+  {
+   "topic": "供需事件：美光FQ1財報：營收636億美元年增366%、毛利率87%、FQ2財測680億美元、長約剩餘履約義務1,720億美元（Threads說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：美光 FQ1 營收 636.1 億美元（年增 366%）、非 GAAP 毛利率 87.0%、EPS 39.93 美元優於預期",
+   "gain": [
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "fut": true
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "8299",
+     "name": "群聯",
+     "fut": true
+    },
+    {
+     "code": "2337",
+     "name": "旺宏",
+     "fut": true
+    },
+    {
+     "code": "3260",
+     "name": "威剛",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-供需事件：美光FQ1財報：營收636億美元年增366%、毛利率87%、FQ2財測.md",
+   "added": "2026-12-18T08:30:49+08:00"
   }
  ],
  "cursor": "2026-12-18T08:05+08:00",
