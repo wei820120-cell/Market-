@@ -184,6 +184,54 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-系微（6231）題材與產業.md",
    "added": "2026-12-18T10:11:39+08:00"
+  },
+  {
+   "topic": "供需事件：美擬擴大晶片設備禁令 荷蘭首相將赴G20向川普交",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：荷蘭首相耶滕 12/16 稱已當面向川普反對、德法荷三大工商團體 12/16 聯合聲明反對",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-供需事件：美擬擴大晶片設備禁令-荷蘭首相將赴G20向川普交.md",
+   "added": "2026-12-18T11:03:47+08:00"
+  },
+  {
+   "topic": "供需事件：黃仁勳G20晚宴行程數度反轉　輝達面臨監理壓力引",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認（多家一致）：黃仁勳缺席 12/14 川普的 G20 官方晚宴、人在輝達總部，輝達不予置評",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-供需事件：黃仁勳G20晚宴行程數度反轉-輝達面臨監理壓力引.md",
+   "added": "2026-12-18T11:03:47+08:00"
+  },
+  {
+   "topic": "浩鼎（4174）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認（公告的媒體整理）：11/13 浩鼎與諾華簽 ADC 平台全球授權（簽約金 3,000 萬美元、潛在總額逾 20 億美元）",
+   "gain": [
+    {
+     "code": "4174",
+     "name": "浩鼎",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-浩鼎（4174）題材與產業.md",
+   "added": "2026-12-18T11:03:48+08:00"
   }
  ],
  "cursor": "2026-12-18T08:05+08:00",
