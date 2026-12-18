@@ -122,7 +122,7 @@ exclude_words: [基本工資, 最低工資, 工資, 薪資, 時薪, 月薪, 年�
 #     （2026-11 底的盤後報告裡，外電漲價新聞幾乎都是這類）。
 #  3. 中文也要有證據（chinese_needs_evidence: true，2026-12-18 使用者：漲價要有供應鏈證據）：鱔魚意麵、拖救費、停車費、好市多這類民生漲價說不完，
 #     一個一個加進 title_words 擋不完，所以反過來——中文漲價標題要有「供應鏈證據」才計分：標題點名追蹤的個股／公司自己的重訊（item.codes、MOPS），
-#     或標題＋摘要有供應鏈證據（同上 1），或標題有 hardware_words（手機、相機、筆電…）、stock_words（目標價、EPS…）。都沒有就不計漲價分。
+#     或標題＋摘要有供應鏈證據（同上 1），或標題有 hardware_words（手機、相機、筆電…）、stock_words（目標價、EPS、漲價股…）、finance_words（期貨、選擇權、保證金、Fed、台股…）。都沒有就不計漲價分。
 #     想擋更多：不用動；誤擋了供應鏈漲價：把它的產品／原料詞加進 keep_words（供應鏈證據）或 hardware_words（消費性硬體），或把 chinese_needs_evidence 關掉。
 # 手機、家電、相機的中文漲價沒放進 title_words：它們常是記憶體、零組件成本轉嫁的結果，仍當作供應鏈線索（hardware_words）。想多排除什麼，加進 title_words 即可；enabled: false 就整個關掉。
 consumer_hike:
@@ -138,7 +138,10 @@ consumer_hike:
   hardware_words: [手機, 智慧型手機, iPhone, iPad, 蘋果公司, Apple, 庫克, 筆電, 筆記型電腦, 平板, 電腦, PC, 顯卡, 顯示卡, 遊戲機, 任天堂, Switch, PS5, Xbox,
                    相機, 鏡頭, 理光, Ricoh, 佳能, Canon, 尼康, Nikon, 富士軟片, Fujifilm, 家電, 路由器, SSD, 記憶卡]
   #   ↑ 消費性硬體：標題有這些字的中文漲價不算「沒證據」（記憶體、零組件成本轉嫁的結果）。只有 chinese_needs_evidence 用到；不像 keep_words 會蓋過 title_words。電視不放：好市多示警電視沙發床墊漲價是民生新聞
-  stock_words: [目標價, EPS, 法說, 財報, 概念股, 受惠股]      # 個股評論文章（標題沒點名公司也算）：「漲價效應+訂單爆滿 這機器人大廠 EPS 估 34 元 目標價喊 510 元」。同樣只有 chinese_needs_evidence 用到
+  stock_words: [目標價, EPS, 法說, 財報, 概念股, 受惠股, 漲價股, 漲價題材, 漲價概念, 漲價族群]      # 個股評論與漲價題材文章（標題沒點名公司也算）：「漲價效應+訂單爆滿 這機器人大廠 EPS 估 34 元 目標價喊 510 元」。同樣只有 chinese_needs_evidence 用到
+  finance_words: [期貨, 選擇權, 權證, ETF, 保證金, 券商, 手續費, 融資, 融券, 債券, 基金, 外匯, 匯率, 利率, 殖利率, 升息, 降息, Fed, 聯準會,
+                  看漲價差, 看跌價差, 價差策略, 台股, 美股, 大盤]
+  #   ↑ 金融商品相關（2026-12-18 使用者：金融商品相關的可以先留意）：標題在講期貨、選擇權、ETF、保證金、手續費、利率、Fed、台股盤勢的漲價說法，不套「沒證據不計分」，照舊計分、照舊推播。同樣只有 chinese_needs_evidence 用到
   keep_words: [合約價, 現貨價, 零組件, 代工價,        # 供應鏈證據（product_themes、relevance_words 已經算；下面是外電常用的說法，用英文子字串比對，所以不放太短、太通用的字）
                server, GPU, memory, DRAM, NAND, wafer, foundry, "optical fiber", "fiber optic", transceiver, laser, "data center", "data centre",
                TSMC, Nvidia, Micron, Hynix, Kioxia, Broadcom, Qualcomm, ASML, Foxconn, "Super Micro",

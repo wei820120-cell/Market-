@@ -74,12 +74,12 @@ _CJK = re.compile(r"[\u3400-\u9fff]")           # 有中文字（含擴充 A 區
 
 
 def has_exempt_word(item: NewsItem, keywords: dict) -> bool:
-    """標題有沒有 hardware_words（手機、相機、筆電…：漲價常是記憶體、零組件成本轉嫁的結果）或 stock_words（目標價、EPS…：個股評論文章）。
-    只在「中文漲價要有證據」這條規則用；只看標題。"""
+    """標題有沒有 hardware_words（手機、相機、筆電…：漲價常是記憶體、零組件成本轉嫁的結果）、stock_words（目標價、EPS、漲價股…：個股評論與漲價題材文章）
+    或 finance_words（期貨、選擇權、保證金、Fed、台股…：金融商品相關，使用者要先留意）。只在「中文漲價要有證據」這條規則用；只看標題。"""
     cfg = keywords.get("consumer_hike") or {}
     title = item.title
     lower = title.lower()
-    return any(_hit(w, title, lower) for key in ("hardware_words", "stock_words") for w in cfg.get(key) or [])
+    return any(_hit(w, title, lower) for key in ("hardware_words", "stock_words", "finance_words") for w in cfg.get(key) or [])
 
 
 def is_consumer_hike(item: NewsItem, keywords: dict) -> bool:
@@ -88,7 +88,7 @@ def is_consumer_hike(item: NewsItem, keywords: dict) -> bool:
     2. 沒有證據：標題沒點名追蹤的個股（item.codes）、不是公司自己的重大訊息、找不到供應鏈證據，而且——
        外電（標題沒有中文字，english_needs_evidence）：汽車、電費、串流訂閱這類；
        中文（chinese_needs_evidence，2026-12-18 使用者：漲價要有供應鏈證據）：拖救費、停車費、鱔魚意麵這類說不完的民生漲價，
-       除非標題有 hardware_words（手機、相機、筆電…）或 stock_words（目標價、EPS…）。
+       除非標題有 hardware_words（手機、相機、筆電…）、stock_words（目標價、EPS、漲價股…）或 finance_words（期貨、選擇權、保證金、Fed、台股…）。
     沒有設定 consumer_hike 或 enabled: false 就一律回 False（舊行為）。"""
     cfg = keywords.get("consumer_hike") or {}
     if not cfg.get("enabled", True) or not (cfg.get("title_words") or cfg.get("english_needs_evidence") or cfg.get("chinese_needs_evidence")):
