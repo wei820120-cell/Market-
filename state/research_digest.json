@@ -130,6 +130,60 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-可寧衛-（8422）題材與產業.md",
    "added": "2026-12-18T08:39:24+08:00"
+  },
+  {
+   "topic": "供需事件：輝達讓亞馬遜最長364天付款（金融時報報導、M觀點EP363說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認（二手一致）：輝達讓亞馬遜在收到最先進 AI 晶片後最長 364 天付款（Meta 90 天），金額數十億美元級",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-供需事件：輝達讓亞馬遜最長364天付款（金融時報報導、M觀點EP363說法求證）.md",
+   "added": "2026-12-18T10:11:34+08:00"
+  },
+  {
+   "topic": "牧德（3563）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：牧德 2026 Q3 營收 10.92 億元、單季 EPS 5.12 元，前三季 EPS 14.92 元、稅後純益 9.54 億元（年增 23.59%）…",
+   "gain": [
+    {
+     "code": "3563",
+     "name": "牧德",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-牧德（3563）題材與產業.md",
+   "added": "2026-12-18T10:11:34+08:00"
+  },
+  {
+   "topic": "系微（6231）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：系微 2026 Q3 營收 4.86 億元（年增 14.08%、單季新高）、營業利益率 24.77%",
+   "gain": [
+    {
+     "code": "6231",
+     "name": "系微",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-18-系微（6231）題材與產業.md",
+   "added": "2026-12-18T10:11:39+08:00"
   }
  ],
  "cursor": "2026-12-18T08:05+08:00",
