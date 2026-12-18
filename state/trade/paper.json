@@ -1,0 +1,12 @@
+{
+ "start": "2026-12-18",
+ "capital": 500000.0,
+ "equity": 500000.0,
+ "positions": [],
+ "closed": [],
+ "plan": [],
+ "last_date": "2026-12-18",
+ "regime": "空頭／盤整",
+ "sim": true,
+ "blocked": []
+}
