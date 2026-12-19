@@ -1,0 +1,349 @@
+{
+ "topic": "供需事件：德州州長宣布半導體創新基金補助特斯拉4,000萬美元、Giga Texas研究晶圓廠投資80億美元（Threads說法求證）",
+ "one_line": "德州州長辦公室 12/18 宣布，德州半導體創新基金（TSIF）撥 4,000 萬美元補助特斯拉在 Austin Giga Texas 的『半導體研究與晶圓製造學習設施』，搜尋摘要轉述的聲明是約 80 億美元資本投資、擴建 200 萬平方英尺、約 500 個新工作，內容含晶片設計、試作、製程開發與測試驗證；特斯拉發言人稱這是『新的研究晶圓廠』。Threads 的數字都對得上，但把它寫成先進半導體製造設施偏大：這是研究與學習性質，且和庫內《Terafab》檔的特斯拉研究廠金額（馬斯克 4 月說約 30 億美元、月產數千片）差 50 億美元（2.67 倍，算術），80 億美元包含什麼沒有資料；補助只占投資 0.5%（算術）。結論：沒有任何台廠訂單證據，不標個股；官方新聞稿全文沒讀到，全是標題與搜尋摘要。",
+ "status": "混合",
+ "horizon": "中期（3-12個月）",
+ "keywords": [
+  "特斯拉",
+  "Giga Texas",
+  "德州半導體創新基金",
+  "TSIF",
+  "研究晶圓廠",
+  "Terafab",
+  "80億美元",
+  "晶圓廠補助"
+ ],
+ "catalysts": [
+  "德州州長辦公室新聞稿全文與補助協議：80 億美元組成與撥款條件",
+  "特斯拉季報與電話會議：研究廠資本支出與設備進駐時程",
+  "台廠（帆宣、漢唐等）重大訊息：是否取得德州研究廠訂單",
+  "2027 年 5～6 月試產說法是否兌現（馬斯克說法）"
+ ],
+ "risks": [
+  "全是標題與搜尋摘要；官方新聞稿全文沒讀到",
+  "研究廠金額 30 億美元（馬斯克 4 月）與 80 億美元（州長聲明）範圍沒有對齊",
+  "Terafab 大廠金額 550 億、168 億、200 億美元三種說法，與特斯拉研究廠是不同專案",
+  "沒有任何台廠訂單證據，台廠受惠只是媒體點名（庫內檔）"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：說法逐項核對（@n__nchang 特斯拉段；個人帳號說法，未證實）",
+   "columns": [
+    "項目",
+    "說法或查到什麼",
+    "判斷與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "補助與對象",
+     "Threads：德州州長艾波特透過德州半導體創新基金（TSIF），向 Giga Texas『先進半導體製造設施（晶圓廠）』提供 4,000 萬美元補助。查到：州長辦公室 12/18 發布『Governor Abbott Announces Texas Semiconductor Innovation Fund Grant To Tesla』；多家轉述稱補助給特斯拉在 Austin Giga Texas 的『半導體研究與晶圓製造學習設施（research and fabrication learning facility）』",
+     "金額、對象與日期屬實；設施性質是『研究（research）與學習（learning）』，不是量產晶圓廠，Threads 寫成『先進半導體製造設施』偏大",
+     "州長辦公室、Crypto Briefing、TipRanks、StreetInsider、KXXV"
+    ],
+    [
+     "投資、面積與工作",
+     "Threads：總計 80 億美元資本投資、擴建 200 萬平方英尺、500 個新工作。查到：搜尋摘要轉述州長聲明為約 80 億美元資本投資、約 500 個新工作，並提到 200 萬平方英尺擴建",
+     "屬實（多家轉述一致；州長新聞稿全文沒讀到）。算術：80 億美元÷200 萬平方英尺＝每平方英尺 4,000 美元，應含設備與廠務而非只有建築（推論）；補助占投資 0.5%（算術）；每個新工作約 8 萬美元補助（算術）",
+     "州長辦公室、TeslAnt、GSM Global News、Particle"
+    ],
+    [
+     "計畫內容",
+     "Threads：涵蓋晶片設計、原型製作、製程開發到測試。查到：搜尋摘要轉述為晶片設計、試作（prototyping）、製程開發、測試與驗證",
+     "屬實（轉述一致）；補助依據是德州 CHIPS 法案（2023 年簽署）所設基金",
+     "Texas Border Business、TXK Today、搜尋摘要"
+    ],
+    [
+     "特斯拉回應",
+     "搜尋摘要引述特斯拉發言人：感謝德州半導體創新基金支持『我們在 Giga Texas 的新研究晶圓廠（research fab）』",
+     "公司自己也稱 research fab",
+     "搜尋摘要"
+    ],
+    [
+     "Threads 其餘內容",
+     "拉斯維加斯首座 Tesla Semi 超充站（美國 6 州共 10 座）、某券商把目標價從 475 美元調到 483 美元、特斯拉收漲 4.60%",
+     "本檔沒有核對（與供需無關）",
+     "—"
+    ]
+   ],
+   "note": "核對結果：補助 4,000 萬美元、投資約 80 億美元、約 500 個工作與計畫內容屬實；但設施是研究與學習性質，和庫內《Terafab》檔的研發廠金額（約 30 億美元）差 50 億美元，80 億美元包含什麼沒有資料。"
+  },
+  {
+   "title": "表二：金額與規模並列（說法不一，不拼湊）",
+   "columns": [
+    "項目",
+    "說法",
+    "核對與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "特斯拉研究晶圓廠（Giga Texas）",
+     "州長辦公室 12/18：資本投資約 80 億美元、擴建 200 萬平方英尺、約 500 個新工作",
+     "官方說法的搜尋摘要轉述",
+     "州長辦公室、KXXV"
+    ],
+    [
+     "同一座研究廠的較早說法",
+     "馬斯克 4 月稱特斯拉計畫投入約 30 億美元蓋研究型晶圓廠、設在 Giga Texas、每月只做數千片晶圓；庫內《Terafab》檔：試產目標 2027 年 5～6 月（馬斯克 11/6 說法）",
+     "算術：80 億美元是 30 億美元的 2.67 倍、差 50 億美元；可能是範圍或階段不同，沒有資料證實（推論）",
+     "聯合新聞網、庫內檔"
+    ],
+    [
+     "Terafab 大廠（SpaceX 主導）",
+     "聯合新聞網：SpaceX 計畫在德州 Grimes County 投資 550 億美元；S&P 摘要：德州 AI 晶片園區首期 168 億美元；Yahoo Finance 標題：馬斯克稱特斯拉與 SpaceX 蓋 200 億美元 Terafab",
+     "三組金額互相不同；與這筆補助的特斯拉研究廠不是同一個專案",
+     "聯合新聞網、S&P、Yahoo Finance"
+    ],
+    [
+     "TSIF 其他補助",
+     "搜尋摘要：基金 2023/6 撥 6.98 億美元、2025/6 再撥 2.5 億美元（累計約 9.48 億美元）；三星 Taylor 廠 2.5 億美元（2025/9）；SpaceX 在 Bastrop County 的設施 1,730 萬美元；FormFactor 2,420 萬美元（600 個以上工作）",
+     "算術：特斯拉 4,000 萬美元約占累計撥款 4.2%、是三星 Taylor 廠補助的 16%（1÷6.25）；各筆用途不同，不能直接比大小",
+     "TSIF 專頁、Texas Standard、搜尋摘要"
+    ]
+   ],
+   "note": "核對結果：同一座研究廠在不同時間有 30 億與 80 億美元兩種金額；補助只占投資 0.5%，是背書性質而非資金來源（推論）。"
+  },
+  {
+   "title": "表三：台灣供應鏈與庫內對照",
+   "columns": [
+    "對象",
+    "查到什麼",
+    "判斷",
+    "標示"
+   ],
+   "rows": [
+    [
+     "帆宣（6196）、漢唐（2404）",
+     "庫內《Terafab》檔：被媒體點名可能受惠（廠務與無塵室），沒有訂單；本次補助新聞沒有提到任何台廠",
+     "沒有新證據；研究廠規模小於量產廠（推論）",
+     "不標"
+    ],
+    [
+     "環球晶（6488）",
+     "庫內《Terafab》檔：德州廠的地理位置優勢是推論；沒有訂單",
+     "沒有新證據",
+     "不標"
+    ],
+    [
+     "台積電（2330）",
+     "庫內《Terafab》檔：未見台積電被列為夥伴；特斯拉 AI5 目前在三星德州廠；這次補助與台積電無關",
+     "不連動",
+     "不標"
+    ],
+    [
+     "庫內對照",
+     "《供需事件：馬斯克 Terafab 與太空資料中心（Baron 訪談；目標多為本人說法）》（金額與時程的馬斯克說法）、《供需事件：SpaceX 與特斯拉合併談判進入最終條款階段（彭博、節目說法）》",
+     "不衝突；本檔補官方補助與 80 億美元的說法",
+     "對照"
+    ]
+   ],
+   "note": "只標有證據的：沒有任何台灣上市櫃公司被證實拿到這座研究廠的訂單。"
+  },
+  {
+   "title": "表四：擴產與稼動檢核（公司說法與官方轉述分開寫；沒有資料就寫沒有資料）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "特斯拉（研究晶圓廠）",
+     "設備進駐、製程開發與人力",
+     "沒有資料（尚未運轉）",
+     "州長聲明約 80 億美元、200 萬平方英尺；庫內較早說法約 30 億美元",
+     "試產目標 2027 年 5～6 月（馬斯克 11/6 說法，庫內檔）；州府補助的撥款條件沒有資料",
+     "80 億美元的組成不明；研究與學習性質、月產數千片（較早說法）",
+     "官方說法（搜尋摘要轉述）與公司說法"
+    ],
+    [
+     "SpaceX／Terafab（Grimes County）",
+     "同上，規模更大",
+     "沒有資料",
+     "550 億美元（聯合新聞網）、首期 168 億美元（S&P）、200 億美元（Yahoo 標題）",
+     "量產目標 2028 Q3～Q4（庫內檔，馬斯克稱 aspiration）",
+     "金額與範圍說法不一；與特斯拉研究廠是不同專案",
+     "媒體報導"
+    ],
+    [
+     "台灣設備與廠務廠商",
+     "無塵室、廠務與設備",
+     "沒有資料",
+     "沒有訂單資料",
+     "沒有資料",
+     "沒有任何台廠被公告證實",
+     "媒體點名（庫內檔）"
+    ]
+   ],
+   "note": "逐列檢查：①稼動：尚未運轉；②擴產：只有官方轉述的總投資與面積，沒有設備清單；③單一客戶專供：特斯拉與 SpaceX 自用為主（推論）；④設計產能不等於可出貨：研究廠本來就不是出貨用。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2026/3：馬斯克宣布 Terafab",
+   "composition": "媒體標題：200 億美元、從 Austin 開始",
+   "spec": "Yahoo Finance 等",
+   "application": "起點"
+  },
+  {
+   "name": "2026/4：特斯拉研究型晶圓廠",
+   "composition": "馬斯克稱約 30 億美元、設在 Giga Texas、月產數千片",
+   "spec": "聯合新聞網",
+   "application": "研究廠"
+  },
+  {
+   "name": "2026/11/6：Baron 訪談",
+   "composition": "Terafab 目標、試產 2027 年 5～6 月（馬斯克說法）",
+   "spec": "庫內檔",
+   "application": "時程說法"
+  },
+  {
+   "name": "2026/12/18：TSIF 補助特斯拉 4,000 萬美元",
+   "composition": "約 80 億美元投資、200 萬平方英尺、約 500 個新工作",
+   "spec": "州長辦公室（搜尋摘要轉述）",
+   "application": "本檔觸發"
+  },
+  {
+   "name": "待驗證：設備進駐與試產",
+   "composition": "設備清單、台廠訂單、試產進度",
+   "spec": "特斯拉與台廠公告",
+   "application": "待驗證"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "AI 晶片供給緊張 → 特斯拉與 SpaceX 想自建晶片產能（Terafab）→ 先用研究晶圓廠學習製程（Giga Texas）→ 設備進駐與無塵室廠務 → 之後才談量產廠；州府補助只降低一部分成本（0.5%，算術）",
+    "供需缺口怎麼來的：不是現貨缺口，是對 AI 晶片供給能否滿足需求的押注（推論）；瓶頸是設備進駐與製程開發人力"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "州政府：德州半導體創新基金（德州 CHIPS 法案 2023）；特斯拉與 SpaceX：Terafab 大廠由 SpaceX 主導（庫內檔）；晶片供給：三星德州廠代工特斯拉 AI5（庫內檔）"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "資金與市場為什麼這樣看（推論）：『州長宣布補助、80 億美元投資』容易被讀成台灣設備與廠務廠商的訂單利多；實際補助只占 0.5%，設施是研究與學習性質，沒有任何台廠被點名",
+    "慣性：把補助當訂單、把研究廠當量產廠、把兩個金額當同一件事、把大廠與研究廠混為一談、把彙整貼文當一手來源",
+    "痛點與解法：看新聞稿與補助協議、特斯拉與台廠公告、2027 年 5～6 月試產進度",
+    "限制：全是標題與搜尋摘要；擴產與稼動檢核見表四（研究廠尚未運轉，多數欄位沒有資料）"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "受惠：沒有證據；條件式：台廠公告取得德州研究廠訂單才標個股",
+    "受傷：沒有證據；中性：不標示個股"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "州長辦公室新聞稿與補助協議；特斯拉季報與電話會議；公開資訊觀測站台廠重大訊息；2027 年 5～6 月試產進度"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：德州州長辦公室 12/18 宣布 TSIF 補助特斯拉 4,000 萬美元；搜尋摘要轉述約 80 億美元資本投資、200 萬平方英尺、約 500 個新工作；特斯拉稱是新的研究晶圓廠；補助占投資 0.5%（算術）。",
+  "要分開：設施是研究與學習性質，不是量產廠；80 億美元與庫內較早的 30 億美元範圍沒有對齊（差 50 億美元）；Terafab 大廠（SpaceX 主導）是另一個專案；沒有任何台廠訂單證據；官方新聞稿全文沒讀到。",
+  "台股：不標個股（帆宣、漢唐等只有媒體點名）。要補：新聞稿原文、80 億美元組成、設備與台廠訂單。"
+ ],
+ "sources": [
+  {
+   "title": "德州州長辦公室（新聞稿標題；內文沒讀到）：Governor Abbott Announces Texas Semiconductor Innovation Fund Grant To Tesla（僅標題與搜尋摘要）",
+   "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla"
+  },
+  {
+   "title": "KXXV：Tesla to build $8 billion semiconductor facility in Austin, backed by state grant（僅標題與搜尋摘要）",
+   "url": "https://www.kxxv.com/news/local-news/tesla-to-build-8-billion-semiconductor-facility-in-austin-backed-by-state-grant"
+  },
+  {
+   "title": "TXK Today：Governor Abbott announces Texas Semiconductor Innovation Fund grant to Tesla（僅標題與搜尋摘要）",
+   "url": "https://txktoday.com/news/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-tesla/"
+  },
+  {
+   "title": "Crypto Briefing：Texas awards Tesla $40 million grant for chip research facility at Gigafactory Texas（僅標題與搜尋摘要）",
+   "url": "https://cryptobriefing.com/texas-grants-tesla-40-million-chip-facility/"
+  },
+  {
+   "title": "TipRanks（The Fly）：Texas grants Tesla $40M for semiconductor research - TipRanks.com（僅標題與搜尋摘要）",
+   "url": "https://www.tipranks.com/news/the-fly/texas-grants-tesla-40m-for-semiconductor-research-thefly-news"
+  },
+  {
+   "title": "StreetInsider：Texas awards Tesla $40M semiconductor grant for Gigafactory expansion（僅標題與搜尋摘要）",
+   "url": "https://www.streetinsider.com/Corporate+News/Texas+awards+Tesla+$40M+semiconductor+grant+for+Gigafactory+expansion/27496035.html"
+  },
+  {
+   "title": "Texas Border Business：Tesla Lands $40M Grant From Texas Semiconductor Innovation Fund - Texas Border Business（僅標題與搜尋摘要）",
+   "url": "https://texasborderbusiness.com/tesla-lands-40m-grant-from-texas-semiconductor-innovation-fund/"
+  },
+  {
+   "title": "Particle：Particle: Texas Awards Tesla $40 Million Grant for Chip Research Facility at Giga Texas（僅標題與搜尋摘要）",
+   "url": "https://particle.news/story/texas-awards-tesla-40-million-grant-for-chip-research-facility-at-giga-texas"
+  },
+  {
+   "title": "TeslAnt：Texas Gives Tesla $40 Million for an $8 Billion Research Chip Fab at Giga Texas — TeslAnt（僅標題與搜尋摘要）",
+   "url": "https://teslant.com/en/news/texas-grant-tesla-research-chip-fab-giga-texas-500-jobs-2026-12"
+  },
+  {
+   "title": "GSM Global News：Tesla Wins $40 Million Texas Semiconductor Grant for $8 Billion Austin Chip Research Fab, 500 Jobs（僅標題與搜尋摘要）",
+   "url": "https://gsmglobalnews.com/article/d20261218-sub13584-teslachip1.html"
+  },
+  {
+   "title": "德州州長辦公室（SpaceX 補助，標題）：Governor Abbott Announces Texas Semiconductor Innovation Fund Grant To SpaceX（僅標題與搜尋摘要）",
+   "url": "https://gov.texas.gov/news/post/governor-abbott-announces-texas-semiconductor-innovation-fund-grant-to-spacex"
+  },
+  {
+   "title": "德州州長辦公室（TSIF 專頁）：gov.texas.gov（僅標題與搜尋摘要）",
+   "url": "https://gov.texas.gov/business/page/tsif"
+  },
+  {
+   "title": "Texas Standard（德州晶片補助背景）：Texas’ bite of the microchip industry is growing thanks to public grants, incentives（僅標題與搜尋摘要）",
+   "url": "https://www.texasstandard.org/stories/texas-semiconductor-chips-texas-instruments-nvidia-elon-musk/"
+  },
+  {
+   "title": "聯合新聞網（馬斯克：英特爾 14A、另投資 30 億美元蓋研究型晶圓廠）：英特爾迎大利多!馬斯克:將採14A製程 另投資30億美元蓋研究型晶圓廠（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/6811/9459007"
+  },
+  {
+   "title": "聯合新聞網（SpaceX 德州建廠 550 億美元）：SpaceX 砸550億美元德州建廠 Terafab 計畫跨出關鍵一步（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/6811/9486689"
+  },
+  {
+   "title": "S&P Global Autotech Insight（SpaceX 與特斯拉德州 AI 晶片園區 168 億美元）：SpaceX and Tesla invest $16.8 billion in Texas AI chip complex（僅標題與搜尋摘要）",
+   "url": "https://autotechinsight.spglobal.com/news/5289973/spacex-and-tesla-invest-168-billion-in-texas-ai-chip-complex"
+  },
+  {
+   "title": "Yahoo Finance（馬斯克：特斯拉與 SpaceX 蓋 200 億美元 Terafab）：Musk says Tesla, SpaceX to build $20B Terafab chip plant in Texas（僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/sectors/technology/articles/musk-says-tesla-spacex-build-141300019.html"
+  }
+ ],
+ "evidence": "官方公告",
+ "layers": [
+  {
+   "layer": "州政府補助與特斯拉研究晶圓廠（Giga Texas）",
+   "description": "德州州長辦公室 12/18：TSIF 補助特斯拉 4,000 萬美元，用於 Giga Texas 的半導體研究與晶圓製造學習設施；搜尋摘要轉述約 80 億美元資本投資、200 萬平方英尺、約 500 個新工作，內容含晶片設計、試作、製程開發、測試驗證；特斯拉稱『新的研究晶圓廠』；庫內較早說法約 30 億美元、月產數千片。",
+   "global_players": [
+    "特斯拉（Tesla）",
+    "德州州政府（半導體創新基金）",
+    "SpaceX（Terafab 大廠）"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "設備、廠務與材料供應（台灣可能的位置）",
+   "description": "研究廠進入設備進駐階段才有訂單；帆宣、漢唐、環球晶等是庫內《Terafab》檔中被媒體點名的台廠，沒有訂單證據；本次補助新聞沒有提到任何台廠。",
+   "global_players": [],
+   "tw_stocks": []
+  }
+ ]
+}
