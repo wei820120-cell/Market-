@@ -1,5 +1,26 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "華南金（2880）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：華南金前 11 月稅後純益 300.27 億元（年增 23.0%）、EPS 2.14 元、年化 ROE 13.32%，創同期新高（自結）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2880",
+     "name": "華南金",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-19-華南金（2880）題材與產業.md",
+   "added": "2026-12-19T12:59:28+08:00"
+  }
+ ],
  "cursor": "2026-12-19T12:10+08:00",
  "last_flush": "2026-12-19T12:11:12+08:00"
 }
