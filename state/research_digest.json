@@ -1,5 +1,31 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：四家面板廠擬春節減產、檢修 機構估明年2月產能利",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：群智咨詢 12/17 夜報告指四家陸廠規劃春節前後減產或檢修，2027 Q1 稼動率估 83%、2 月 72%",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2409",
+     "name": "友達",
+     "fut": true
+    },
+    {
+     "code": "3481",
+     "name": "群創",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-19-供需事件：四家面板廠擬春節減產、檢修-機構估明年2月產能利.md",
+   "added": "2026-12-19T18:00:43+08:00"
+  }
+ ],
  "cursor": "2026-12-19T17:10+08:00",
  "last_flush": "2026-12-19T17:10:07+08:00"
 }
