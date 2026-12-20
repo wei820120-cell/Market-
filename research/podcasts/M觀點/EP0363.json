@@ -7,15 +7,15 @@
  "duration_min": 69,
  "paras": 27,
  "ad_paras": 4,
- "chars": 17956,
+ "chars": 17927,
  "market_start": "",
  "qa_start": "",
  "tags": {
-  "輝達": 8,
+  "輝達": 9,
   "特斯拉": 5,
-  "OpenAI": 4,
+  "OpenAI": 5,
+  "AWS": 3,
   "微軟": 3,
-  "AWS": 2,
   "進階（3118）": 1,
   "時報（8923）": 1,
   "Meta": 1,
@@ -37,6 +37,6 @@
   "毛利": 1
  },
  "model": "medium",
- "transcribed_at": "2026-12-20T05:43:02+00:00",
+ "transcribed_at": "2026-12-20T18:01:26+00:00",
  "archive_key": "a245ba719986"
 }
