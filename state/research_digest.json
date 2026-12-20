@@ -1,5 +1,20 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：Google Cloud前三季營收約755億美元、年增約84%（算術）；Gemini 4四款模型與布林掌權說法求證（Threads說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：Google Cloud Q3 約 307 億美元、年增 103%，前九個月較前一年增加 345 億美元（約 755 億美元、年增約 84.1%，算術）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-20-供需事件：Google-Cloud前三季營收約755億美元、年增約84%（算術）.md",
+   "added": "2026-12-20T11:00:44+08:00"
+  }
+ ],
  "cursor": "2026-12-20T08:05+08:00",
  "last_flush": "2026-12-20T08:11:49+08:00"
 }
