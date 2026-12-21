@@ -549,6 +549,52 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-21-富邦恒生國企（00700）題材與產業.md",
    "added": "2026-12-21T08:46:29+08:00"
+  },
+  {
+   "topic": "仁寶（2324）題材與產業",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：仁寶 AI 伺服器占營收 2026 Q3 突破 10%、Q3 毛利率 4.36%、前 10 月營收 7,695 億元（年增 22.4%，與 2025 年數字三篇互相對得上）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "fut": true
+    },
+    {
+     "code": "2357",
+     "name": "華碩",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    }
+   ],
+   "more_flat": 2,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-21-仁寶（2324）題材與產業.md",
+   "added": "2026-12-21T08:49:05+08:00"
   }
  ],
  "cursor": "2026-12-21T08:05+08:00",
