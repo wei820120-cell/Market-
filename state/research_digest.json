@@ -176,6 +176,87 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-21-聚隆（1466）題材與產業.md",
    "added": "2026-12-21T08:13:45+08:00"
+  },
+  {
+   "topic": "供需事件：NVIDIA財務長Kress瑞銀大會：客戶出貨前要認證資料中心、成長75%不變；12/4未如期提交10-Q",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：12/1 Kress 在瑞銀大會說業界從 KYC 轉向 Know Your Data Center、客戶出貨前要認證、輝達在等",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "fut": true
+    },
+    {
+     "code": "2357",
+     "name": "華碩",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-21-供需事件：NVIDIA財務長Kress瑞銀大會：客戶出貨前要認證資料中心、成長7.md",
+   "added": "2026-12-21T08:21:31+08:00"
+  },
+  {
+   "topic": "供需事件：SpaceX算力降價與Anthropic不續租說法（M觀點 EP358 23:49求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "更正：SpaceX 小型 Blackwell 現貨降價（15～15.5 → 10～12 美元）與 Anthropic 不續租約 5 萬顆 H200…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-21-供需事件：SpaceX算力降價與Anthropic不續租說法（M觀點-EP358.md",
+   "added": "2026-12-21T08:21:33+08:00"
   }
  ],
  "cursor": "2026-12-21T08:05+08:00",
