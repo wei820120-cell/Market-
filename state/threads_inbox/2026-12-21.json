@@ -78,6 +78,20 @@
     "OpenAI"
    ],
    "score": 4
+  },
+  {
+   "id": "ai.podcast.summarist/DhNOUiFEgti",
+   "author": "ai.podcast.summarist",
+   "url": "https://www.threads.com/@ai.podcast.summarist/post/DhNOUiFEgti",
+   "at": "2026-12-21T10:06:06.000Z",
+   "seen_at": "2026-12-21T18:14:46+08:00",
+   "reply_to": "",
+   "text": "AI 供應鏈出現雜音：台積電的先進封裝（CoWoS）裝機有小幅延遲，主持人推測原因是缺電與客戶轉向其他廠商，不是 AI 需求本身放緩。出貨給中國市場的產品確定全部停掉，下游 ODM（代工組裝）廠的訂單要到明年（2027 年）1 月才會真正下單，上游因為款項多半已收，影響較小。",
+   "tags": [
+    "台積電",
+    "CoWoS"
+   ],
+   "score": 4
   }
  ]
 }
