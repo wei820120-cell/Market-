@@ -51,6 +51,7 @@ DEFAULTS = {
     "entry_until": "12:30",         # 這之後的突破不進場（原文沒說，保守設定）
     "exit_times": ["13:10", "13:25"],   # 第一次出一半、第二次全出（盤中監控約 13:35 結束）
     "max_entries": 2,               # 一天最多進場（含停損後重進）幾次
+    "halt_after_blowoff": True,     # 「提早出場」（連漲／連跌日型、行情亂跳）之後當天不再進場（2026-12-23 使用者指定）
     "min_open_range_pct": 0.3,      # 進場前日內高低差至少 % ，避免開盤後一直平盤卻被小突破觸發
     # 時段與用詞（日盤預設；夜盤用 NIGHT 覆蓋）
     "session": "day",
@@ -75,7 +76,7 @@ STATE_KEY = {"day": "today", "night": "night"}
 # 會改變訊號或損益的參數：每一場計畫帳記錄當時用的值（futures_log），中途改了報表要標出來，免得累計損益默默跨越兩套規則
 RULE_KEYS = ("stop_pct", "lf_lots", "stop_noise_mult", "stop_noise_window", "active_range_pct", "early_trend_pct", "ext_add_pct", "ext_add_gap_sec",
              "bar_range_pct", "tick_jump_pct", "daily_loss_pct", "entry_start", "entry_until", "exit_times", "max_entries",
-             "min_open_range_pct", "unit_lots", "max_lots", "contract_multiplier", "capital")
+             "min_open_range_pct", "halt_after_blowoff", "unit_lots", "max_lots", "contract_multiplier", "capital")
 
 
 def rules_snapshot(cfg: dict) -> dict:
@@ -312,7 +313,10 @@ def step(st: dict, now: datetime, price: float, cfg: dict, closes: list[float] |
                 days = streak(closes)
                 _flat(st, price, "blowoff", "出場", now, out,
                       f"⚠️ 提早出場 {price:,.0f}：日線已{'連漲' if days > 0 else '連跌'} {abs(days)} 天（期貨商容易斷頭的日型），"
-                      f"現在{'單筆跳動' if jump >= cfg['tick_jump_pct'] else '5 分 K 振幅'}過大（{max(jump, brange):.2f}%）、行情亂跳，這通常是出場點。用市價（範圍市價），千萬不要掛限價，因為常常成交不了。")
+                      f"現在{'單筆跳動' if jump >= cfg['tick_jump_pct'] else '5 分 K 振幅'}過大（{max(jump, brange):.2f}%）、行情亂跳，這通常是出場點。用市價（範圍市價），千萬不要掛限價，因為常常成交不了。"
+                      + (f"{cfg['period']}不再進場。" if cfg.get("halt_after_blowoff", True) else ""))
+                if cfg.get("halt_after_blowoff", True):
+                    st["halted"] = True
                 return out
         done = st["exits_done"]
         if _after(now, cfg["exit_times"][-1], base) and "final" not in done:

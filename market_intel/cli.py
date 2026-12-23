@@ -14,6 +14,7 @@ import json
 import logging
 import os
 import re
+import threading
 import time
 from dataclasses import replace
 from pathlib import Path
@@ -1135,6 +1136,24 @@ def cmd_realtime(args) -> None:
     last_news = 0.0
     first_news = True
     checked_open = False
+    fut_stop = threading.Event()
+    fut_thread = None
+    if fd and not args.once:       # 台指期獨立 5 秒迴圈：不再跟個股／新聞同一圈（那一圈要 1～3 分鐘，會漏掉突破與停損）
+        fut_every = float(st.get("futures_interval_seconds", 5))
+
+        def _futures_loop() -> None:
+            while not fut_stop.is_set():
+                t0 = time.monotonic()
+                n = now_tw()
+                if _in_session(n):
+                    try:
+                        _futures_day_check(fd, n)
+                    except Exception as e:  # noqa: BLE001
+                        log.warning("台指期日內訊號失敗：%s", e)
+                fut_stop.wait(max(0.5, fut_every - (time.monotonic() - t0)))
+
+        fut_thread = threading.Thread(target=_futures_loop, name="futures-day", daemon=True)
+        fut_thread.start()
     while True:
         now = now_tw()
         if until and now.time() > until:
@@ -1166,7 +1185,7 @@ def cmd_realtime(args) -> None:
                     _volprice_check(vp, quotes, listings, now)
                 except Exception as e:  # noqa: BLE001
                     log.warning("量增價未漲預警失敗：%s", e)
-            if fd and _in_session(now):
+            if fd and fut_thread is None and _in_session(now):
                 try:
                     _futures_day_check(fd, now)
                 except Exception as e:  # noqa: BLE001
@@ -1276,6 +1295,9 @@ def cmd_realtime(args) -> None:
         if args.once:
             break
         time.sleep(interval)
+    fut_stop.set()
+    if fut_thread is not None:
+        fut_thread.join(timeout=30)
     if fd:
         try:
             _futures_day_close(fd)
@@ -1402,7 +1424,7 @@ def cmd_futures_night(args) -> None:
             return True
         return _futures_send(msg)
 
-    interval = args.interval or 20
+    interval = args.interval or float((config.settings().get("realtime") or {}).get("futures_interval_seconds", 5))
     deadline = time.monotonic() + args.minutes * 60 if args.minutes else None
     rc = 0
     while True:
