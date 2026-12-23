@@ -11,7 +11,7 @@ from market_intel.utils import TW_TZ
 
 @pytest.fixture(autouse=True)
 def _night_enabled_for_these_tests(monkeypatch):
-    """真的 config/settings.yaml 的夜盤已停用（enabled: false）；這個檔案的夜盤測試要測的是開著時的行為，停用的情形在最後面另外測。"""
+    """這個檔案的夜盤測試要測的是開著時的行為（不管 config/settings.yaml 現在開不開），停用的情形在最後面另外測。"""
     orig = fd.settings
     monkeypatch.setattr(fd, "settings", lambda session="day": {**orig(session), "enabled": True} if session == "night" else orig(session))
 
@@ -849,3 +849,9 @@ def test_blowoff_exit_halts_day_unless_switch_off():
     assert sum(s["kind"] == "進場" for s in sigs) == 1 and st["lots"] == 0 and st["halted"] and "不再進場" in [s for s in sigs if s["kind"] == "出場"][-1]["text"]
     sigs2, _ = fd.replay(base + after, dict(CFG, halt_after_blowoff=False), up3)       # 關掉開關：維持舊行為
     assert sum(s["kind"] == "進場" for s in sigs2) == 2
+
+
+def test_live_night_config_signals_only_two_entries_with_last_fill_stop():
+    cfg = fd.settings("night")
+    assert (cfg["max_entries"], cfg["lf_lots"], cfg["active_range_pct"], cfg["min_open_range_pct"]) == (2, 3, 0.7, 0.2)
+    assert cfg["entry_start"] == "15:15" and cfg["entry_until"] == "03:30"
