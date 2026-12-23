@@ -816,7 +816,7 @@ def test_cli_ai_cycle_failures_do_not_propagate(ai_on, monkeypatch):
 
 def test_cli_ai_context_uses_config_without_network():
     ctx = cli._ai_context("2026-12-10")
-    assert set(ctx) == {"themes_of", "research_of", "events_of", "events_today"}
+    assert set(ctx) == {"themes_of", "research_of", "events_of", "hurt_of", "events_today"}
     assert ctx["themes_of"] and all(isinstance(v, list) for v in ctx["themes_of"].values())
 
 

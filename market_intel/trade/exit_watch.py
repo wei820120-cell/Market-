@@ -4,6 +4,8 @@
   ・實單持倉（state/trade/real.json，你回報成交後才有）
   ・AI 模擬帳上沒被「沒進」取消的部位（state/trade/paper_AI.json）──你忘了回報成交也不會漏掉停損
   ・等開盤的 AI 計劃：用今天的開盤價當成本、停損＝開盤價 − 1.5ATR（開盤價高過「不追高價」的不盯）
+AI 帳的放空單（side＝-1，大盤空頭時 AI 判斷放空）方向相反：停損在進場價上方（現價 ≥ 停損就提醒回補）、+2R 在下方、等開盤的計劃停損＝開盤價 ＋ 1.5ATR
+（開盤價低過「不追低價」的不盯）。實單只有做多。
 碰到停損推 🔴、到 +2R 推 🎯（先出一半、停損移到成本）。同一檔同一個關卡一天只推一次；推播失敗不算推過，過一分鐘重試。
 報價要連續兩輪（約 15 秒以上）都符合才推：MIS 沒成交時會用買賣中價，單一筆怪報價不該讓你收到一則錯的「請出場」。
 
@@ -36,12 +38,13 @@ def be_key(contract: str, entry: float) -> str:
     return f"{contract}|{entry:.4f}"
 
 
-def _row(src: str, x: dict, entry: float, stop: float, r0: float, qty: int, half_done: bool, be: dict) -> dict:
+def _row(src: str, x: dict, entry: float, stop: float, r0: float, qty: int, half_done: bool, be: dict, side: int = 1) -> dict:
     # 只有 1 口的部位沒辦法「先出一半」：策略 B 回測在 +2R 時照樣把停損移到成本，這裡用 be 記住這件事
     moved = be_key(x["contract"], entry) in be
+    be_stop = (max(stop, entry) if side > 0 else min(stop, entry)) if moved else stop     # 放空：停損在上方，移到成本＝往下移
     return {"src": src, "code": x["code"], "name": x["name"], "label": bt.label(x["name"], x["mult"]), "contract": x["contract"],
-            "qty": qty, "entry": entry, "stop": max(stop, entry) if moved else stop, "r0": r0,
-            "half_done": half_done or moved, "bkey": be_key(x["contract"], entry)}
+            "qty": qty, "entry": entry, "stop": be_stop, "r0": r0,
+            "half_done": half_done or moved, "bkey": be_key(x["contract"], entry), **({"side": -1} if side < 0 else {})}
 
 
 def rows(real_st: dict, ai_st: dict, quotes: dict, p: bt.Params | None = None, be: dict | None = None) -> list[dict]:
@@ -54,17 +57,22 @@ def rows(real_st: dict, ai_st: dict, quotes: dict, p: bt.Params | None = None, b
             seen.add(x["code"])
     for x in ai_st.get("positions", []):
         if x["qty"] > 0 and not x.get("user_skipped") and x["code"] not in seen:
-            out.append(_row("ai", x, x["entry"], x["stop"], x["r0"], x["qty"], bool(x.get("half_done")), be))
+            out.append(_row("ai", x, x["entry"], x["stop"], x["r0"], x["qty"], bool(x.get("half_done")), be, int(x.get("side", 1))))
             seen.add(x["code"])
     for x in ai_st.get("plan", []):
         if x.get("user_skipped") or x["code"] in seen or x.get("fill") == "close":
             continue
+        side = int(x.get("side", 1))
         q = quotes.get(x["code"])
         o = float(q.open) if q is not None and q.open else None
-        if not o or (x.get("max_entry") and o > x["max_entry"]):
-            continue                                # 還沒開盤，或開盤高過不追高價（AI 帳也會放棄）
-        stop = o - p.atr_mult * x["atr"]
-        out.append(_row("plan", x, o, stop, o - stop, x["qty"], False, be))
+        if not o:
+            continue                                # 還沒開盤
+        if side > 0 and x.get("max_entry") and o > x["max_entry"]:
+            continue                                # 開盤高過不追高價（AI 帳也會放棄）
+        if side < 0 and x.get("min_entry") and o < x["min_entry"]:
+            continue                                # 放空：開盤低過不追低價（AI 帳也會放棄）
+        stop = o - side * p.atr_mult * x["atr"]
+        out.append(_row("plan", x, o, stop, (o - stop) * side, x["qty"], False, be, side))
     return out
 
 
@@ -77,30 +85,41 @@ def tracked_codes(real_st: dict, ai_st: dict) -> list[str]:
 
 
 def _tag(r: dict) -> str:
+    short = r.get("side", 1) < 0
     if r["src"] == "ai":
-        return f"（AI 進場追蹤，依 AI 帳的進場價 {r['entry']:,.2f} 計；你沒進場請回覆：沒進 {r['name']}）"
+        return (f"（AI 進場追蹤，依 AI 帳的{'放空價' if short else '進場價'} {r['entry']:,.2f} 計；你沒進場請回覆：沒進 {r['name']}）")
     if r["src"] == "plan":
-        return f"（AI 進場，依今天開盤價 {r['entry']:,.2f} 計；你沒進場請回覆：沒進 {r['name']}）"
+        return (f"（AI {'放空' if short else '進場'}，依今天開盤價 {r['entry']:,.2f} 計；你沒進場請回覆：沒進 {r['name']}）")
     return ""
 
 
 def stop_text(r: dict, price: float, now: datetime) -> str:
-    head = "🔴 保本出場" if r["half_done"] else "🔴 停損"
-    lines = [f"{head} {now:%H:%M}｜{r['label']} {r['contract']} 現價 {price:,.2f} 已碰到{'保本價' if r['half_done'] else '停損'} {r['stop']:,.2f}"
-             f"（成本 {r['entry']:,.2f}）" + ("，+2R 已到過、停損已移到成本" if r["half_done"] else ""),
-             f"請出場 {r['qty']} 口｜出場後回報：賣 {r['name']} 價位 {r['qty']}口"]
+    short = r.get("side", 1) < 0
+    head = ("🔴 保本回補" if r["half_done"] else "🔴 停損回補") if short else ("🔴 保本出場" if r["half_done"] else "🔴 停損")
+    lines = [f"{head} {now:%H:%M}｜{r['label']} {r['contract']} {'（空單）' if short else ''}現價 {price:,.2f} 已碰到"
+             f"{'保本價' if r['half_done'] else '停損'} {r['stop']:,.2f}"
+             f"（{'放空價' if short else '成本'} {r['entry']:,.2f}）" + ("，+2R 已到過、停損已移到成本" if r["half_done"] else ""),
+             (f"請回補 {r['qty']} 口（模擬空單；機器人不會下單，也不用回報）" if short
+              else f"請出場 {r['qty']} 口｜出場後回報：賣 {r['name']} 價位 {r['qty']}口")]
     if _tag(r):
         lines.append(_tag(r))
     return "\n".join(lines)
 
 
 def target_text(r: dict, price: float, now: datetime, take_r: float) -> str:
-    tgt = r["entry"] + take_r * r["r0"]
+    short = r.get("side", 1) < 0
+    tgt = r["entry"] + (-1 if short else 1) * take_r * r["r0"]
     half = max(1, r["qty"] // 2)
-    act = (f"建議先出 {half} 口（共 {r['qty']} 口），剩下停損移到成本 {r['entry']:,.2f}" if r["qty"] >= 2
-           else f"只有 1 口不分批，停損移到成本 {r['entry']:,.2f}")
-    lines = [f"🎯 停利 {now:%H:%M}｜{r['label']} {r['contract']} 現價 {price:,.2f} 到 +2R {tgt:,.2f}（成本 {r['entry']:,.2f}）",
-             f"{act}｜出場後回報：賣 {r['name']} 價位 {half}口"]
+    if short:
+        act = (f"建議先回補 {half} 口（共 {r['qty']} 口），剩下停損移到成本 {r['entry']:,.2f}" if r["qty"] >= 2
+               else f"只有 1 口不分批，停損移到成本 {r['entry']:,.2f}")
+        lines = [f"🎯 停利回補 {now:%H:%M}｜{r['label']} {r['contract']} （空單）現價 {price:,.2f} 到 +2R {tgt:,.2f}（放空價 {r['entry']:,.2f}）",
+                 f"{act}｜模擬空單，機器人不會下單、也不用回報"]
+    else:
+        act = (f"建議先出 {half} 口（共 {r['qty']} 口），剩下停損移到成本 {r['entry']:,.2f}" if r["qty"] >= 2
+               else f"只有 1 口不分批，停損移到成本 {r['entry']:,.2f}")
+        lines = [f"🎯 停利 {now:%H:%M}｜{r['label']} {r['contract']} 現價 {price:,.2f} 到 +2R {tgt:,.2f}（成本 {r['entry']:,.2f}）",
+                 f"{act}｜出場後回報：賣 {r['name']} 價位 {half}口"]
     if _tag(r):
         lines.append(_tag(r))
     return "\n".join(lines)
@@ -143,9 +162,10 @@ class ExitWatch:
                 continue
             price = float(q.price)
             move = None
-            if price <= r["stop"]:
+            side = r.get("side", 1)         # 放空：停損在上方（現價 ≥ 停損）、+2R 在下方（現價 ≤ 放空價 − 2R）
+            if side * (price - r["stop"]) <= 0:
                 kind, text = "stop", stop_text(r, price, now)
-            elif not r["half_done"] and price >= r["entry"] + self.p.take_r * r["r0"]:
+            elif not r["half_done"] and side * (price - r["entry"]) >= self.p.take_r * r["r0"]:
                 kind, text = "target", target_text(r, price, now, self.p.take_r)
                 move = r["bkey"] if r["qty"] < 2 else None   # 1 口不能分批：記下「停損已移到成本」，之後跌回成本要提醒保本出場
             else:

@@ -4092,10 +4092,13 @@ def _ai_context(today: str) -> dict:
                 if e not in events_of.setdefault(c, []):
                     events_of[c].append(e)
     research_of: dict[str, list[dict]] = {}
+    hurt_of: dict[str, list[dict]] = {}
     for topic, e in research.load_index().items():
         for c in e.get("codes", []):
             research_of.setdefault(str(c), []).append({"topic": topic, "date": e.get("date", ""), "file": e.get("file", "")})
-    return {"themes_of": themes_of, "research_of": research_of, "events_of": events_of,
+        for c in e.get("hurt_codes", []):      # 研究判定「受傷」的股票：放空候選的研究背景（舊的索引沒有這個欄位＝沒有）
+            hurt_of.setdefault(str(c), []).append({"topic": topic, "date": e.get("date", ""), "file": e.get("file", "")})
+    return {"themes_of": themes_of, "research_of": research_of, "events_of": events_of, "hurt_of": hurt_of,
             "events_today": [n for n in events_cfg if int(major_state.get(f"{n}|{today}") or 0) > 0]}
 
 
@@ -4136,7 +4139,7 @@ def _ai_slot_packet(slot: str, now: datetime) -> dict:
     want = [c for c in dict.fromkeys(list(pool) + [str(c) for n in notes for c in n.get("codes", [])] + held) if c in usable]
     hist = {c: _upto_yesterday(df) for c, df in _yahoo_histories(want, listings, range_="1y").items() if df is not None and len(df)}
     index_df = _upto_yesterday(yahoo.fetch_chart("^TWII", range_="1y")[0])
-    extra: dict = {"pool": sources, "quality": quality}
+    extra: dict = {"pool": sources, "quality": quality, "pool_s": ai_judge.split_pool_short(pool)}
     if slot == "pre":
         extra["overnight"] = overnight.build()      # 盤前還不知道今天開不開盤（market_open 留 None），Claude 自己判斷休市日
     else:
