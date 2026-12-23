@@ -23,7 +23,7 @@ from datetime import datetime, time as dtime, timedelta
 import pandas as pd
 
 from . import ai, central_bank, config, net, notify, overnight, prefetch, research, research_digest, signals, theme_card, xq
-from .analysis import group_surge, index_levels, news_signals, outperform, picks, sector_flow, target_price
+from .analysis import group_surge, index_levels, news_signals, outperform, picks, sector_flow, target_price, weakness
 from .fetchers import macro, news, podcast, ptt, stock_futures, taifex, telegram_channel, threads, tw_daily, tw_realtime, txf, yahoo
 from .report import md_table, news_table
 from .utils import CACHE_DIR, REPORT_DIR, ensure_dirs, now_tw
@@ -288,7 +288,9 @@ def cmd_daily(args) -> None:
         notify.send(build_news_digest(today, ranked), channel="news")
     if op_text:
         notify.send(op_text + f"\n\n完整報告：{_report_url(today)}", channel=outperform.push_channel())
-    short_text, short_codes = _picks_short_section(listings)      # 大盤空頭（名單放空開著）才有；其他時候是空字串＝訊息和以前一樣
+    get_index = _lazy(lambda: yahoo.fetch_chart("^TWII", range_="1y")[0])          # 放空候選與弱勢標的共用一次 1 年日 K 的抓取
+    get_hist = _lazy(lambda: _yahoo_histories(_futures_universe(listings), listings, range_="1y"))
+    short_text, short_codes = _picks_short_section(listings, get_index, get_hist)      # 大盤空頭（名單放空開著）才有；其他時候是空字串＝訊息和以前一樣
     _send_picks_close(picks_df, today, listings, short_text, short_codes)
     try:  # 全市場強勢股、營收爆發股，不在任何族群的 → 排入研究
         scan_new_themes(day, listings, stock_futures.load_stock_futures())
@@ -298,6 +300,79 @@ def cmd_daily(args) -> None:
         push_theme_cards(theme_df, picks_df, listings, "盤後")
     except Exception as e:  # noqa: BLE001
         log.warning("盤後題材卡推播失敗：%s", e)
+    try:  # 弱勢標的評分（試行）：所有推播都送完才算（要多抓一年的日 K），結果只補進報告檔，不推播
+        _append_weakness_report([path, REPORT_DIR / "latest.md"], listings, ranked, theme_df, themes_tw,
+                                inst_amounts(inst, closes) if inst_fresh else {}, get_index, get_hist)
+    except Exception as e:  # noqa: BLE001
+        log.warning("弱勢標的評分產生失敗：%s", e)
+
+
+def _lazy(fn):
+    """第一次呼叫才執行 fn，之後都回傳同一個結果（盤後流程共用 1 年日 K 的抓取，不重複打 Yahoo）。"""
+    box: list = []
+
+    def get():
+        if not box:
+            box.append(fn())
+        return box[0]
+    return get
+
+
+def _futures_universe(listings: dict) -> list[str]:
+    """有股票期貨（一般或小型）的股票代號，不含 ETF——模擬帳 B 能放空的範圍。"""
+    futures = stock_futures.load_stock_futures()
+    return [c for c, v in futures.items() if c in listings and not c.startswith("00") and (v.get("std") or v.get("mini"))]
+
+
+def inst_amounts(inst: pd.DataFrame | None, closes: dict) -> dict[str, float]:
+    """外資＋投信買賣超金額（億，賣超為負）；沒有收盤價或缺值的略過。"""
+    out: dict[str, float] = {}
+    if inst is None or inst.empty:
+        return out
+    for r in inst.itertuples():
+        px = closes.get(r.code)
+        if px and r.foreign is not None and r.trust is not None and not (pd.isna(r.foreign) or pd.isna(r.trust)):
+            out[r.code] = (r.foreign + r.trust) * px / 1e8
+    return out
+
+
+def _append_weakness_report(paths: list[Path], listings: dict, ranked: list, theme_df, themes_tw: dict, inst_map: dict,
+                            index_fn, data_fn) -> bool:
+    """把「弱勢標的（試行）」一節接在報告檔最後面（盤後報告已經寫好、推播都送完之後）。沒開、資料不夠就不動檔案，回傳 False。"""
+    section = _weakness_markdown(listings, ranked, theme_df, themes_tw, inst_map, index_fn, data_fn)
+    if not section:
+        return False
+    for f in paths:
+        f.write_text(f.read_text(encoding="utf-8") + "\n" + section, encoding="utf-8")
+    return True
+
+
+def _weakness_markdown(listings: dict, ranked: list, theme_df, themes_tw: dict, inst_map: dict, index_fn, data_fn) -> str:
+    """盤後報告的「弱勢標的（試行）」一節（analysis/weakness.py；2026-12-23 使用者要選股組有弱勢股評分）。
+    只出現在報告檔：不推播，也不給模擬帳 B、AI 判斷、任何下單用。設定 weakness.enabled 關掉就整段不動作（也不多抓日 K）。
+    榜單每天記進 state/weakness_log.json，之後用實際走勢對照（前瞻追蹤）。資料抓不到回傳空字串。"""
+    cfg = weakness.settings()
+    if not cfg["enabled"]:
+        return ""
+    data, index_df = data_fn(), index_fn()
+    if not data or index_df is None or len(index_df) < 6:
+        log.warning("弱勢標的評分：日 K 不足（個股 %d 檔），今天略過", len(data or {}))
+        return ""
+    ic = pd.Series(index_df["close"].to_numpy(dtype=float), index=weakness.norm_index(index_df.index))
+    ic = ic[~ic.index.duplicated()]
+    asof = ic.index[-1]
+    out_themes = set()
+    if theme_df is not None and not theme_df.empty:
+        out_themes = set(theme_df[theme_df["判讀"].astype(str).str.contains("放量下跌")]["族群"])
+    names = {c: (listings.get(c) or {}).get("name", c) for c in data}
+    cands = weakness.candidates(data, ic, names, inst=inst_map, news=weakness.news_by_code(ranked), theme_out=out_themes,
+                                theme_of=picks.themes_of(themes_tw), asof=asof)
+    table = weakness.rank_weak(cands, stock_futures.load_stock_futures(), top=cfg["top"], min_score=cfg["min_score"],
+                               alerts=_risk_alerts())
+    trail = weakness.load_log()
+    fwd = weakness.forward_summary(trail, data)          # 先算以前的榜單走得怎麼樣，再把今天的記進去
+    weakness.save_log(weakness.record(trail, f"{asof:%Y-%m-%d}", table))
+    return weakness.section_markdown(table, fwd, asof, len(cands), md_table, cfg["top"], cfg["min_score"])
 
 
 PICKS_SHORT_LIMIT = 8       # 選股組盤後名單最多列幾檔放空候選
@@ -336,26 +411,27 @@ def _send_picks_close(picks_df: pd.DataFrame, today: datetime, listings: dict, s
             log.warning("XQ 自選股匯入檔（盤後）產生失敗：%s", e)
 
 
-def _picks_short_section(listings: dict) -> tuple[str, list[str]]:
+def _picks_short_section(listings: dict, index_fn=None, data_fn=None) -> tuple[str, list[str]]:
     """選股組盤後名單附的「放空候選」（2026-12-23 使用者：選股組要有放空支援）。
     大盤空頭（加權收盤 < 60 日線且 20 日線 < 60 日線）、名單放空開著（config trade_lists.shorts）才有；其他時候回 ("", [])＝名單和以前一樣。
     股票池＝所有有股票期貨的股票（和模擬帳 B 放空的範圍一樣），訊號與 B 帳放空同一套（跌破、反彈受阻、接近跌破）；
     排除處置股；口數用模擬帳 B 的本金算（放空只有 B 帳在做）。只是名單：機器人不下單。失敗只記警告，不影響強勢標的推播。
+    index_fn／data_fn＝已經抓好的（共用的）加權指數與個股 1 年日 K，沒給就自己抓。
     回傳（接在名單後面的文字, 放空候選代號）。"""
     try:
         from .trade import candidates, paper
         if not candidates.shorts_enabled():
             return "", []
-        index_df, _ = yahoo.fetch_chart("^TWII", range_="1y")
+        index_df = index_fn() if index_fn else yahoo.fetch_chart("^TWII", range_="1y")[0]
         _, regime = candidates.regime_for(index_df)
         if regime != "空頭":
             return "", []
         futures = stock_futures.load_stock_futures()
-        codes = [c for c, v in futures.items() if c in listings and not c.startswith("00") and (v.get("std") or v.get("mini"))]
+        codes = _futures_universe(listings)
         names = {c: (listings.get(c) or {}).get("name", c) for c in codes}
         equity = paper.load()["equity"]
-        rs = candidates.rows_short(codes, _yahoo_histories(codes, listings, range_="1y"), futures, names, equity,
-                                   _margin_rates(), _risk_alerts())
+        rs = candidates.rows_short(codes, data_fn() if data_fn else _yahoo_histories(codes, listings, range_="1y"), futures, names,
+                                   equity, _margin_rates(), _risk_alerts())
         if not rs:
             return "", []
         header = (f"\n📉 放空候選（大盤空頭｜共 {len(rs)} 檔有放空訊號，列前 {min(len(rs), PICKS_SHORT_LIMIT)} 檔｜"
@@ -3655,6 +3731,25 @@ def _backtest_longshort(data, futures, index_df, rates, range_: str) -> None:
     print(f"\n已寫入 {p}")
 
 
+def _backtest_weakness(data, index_df, range_: str) -> None:
+    """弱勢標的評分的價量部分回測（analysis/weakness_backtest.py；使用者 2026-12-23 要選股組弱勢股評分，上線前先回測）。
+    寫到 research/weakness_backtest_<資料範圍>.md 與 research/backtest/weakness_<資料範圍>.json（5y、3y 各一份互不覆蓋）；
+    只是報告，不接進報告、推播、模擬帳、AI 判斷或任何下單。"""
+    from .analysis import weakness_backtest
+    tag = re.sub(r"[^0-9A-Za-z]+", "", range_) or "all"
+    res = weakness_backtest.run(data, index_df, weakness.settings()["min_score"])
+    print(pd.DataFrame(res["topk"]).to_string(index=False))
+    md = weakness_backtest.markdown(res, range_, f"{now_tw():%Y-%m-%d %H:%M}", _md_table)
+    out = research.RESEARCH_DIR / "backtest"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"weakness_{tag}.json").write_text(json.dumps(weakness_backtest.jsonable(res), ensure_ascii=False, indent=1, default=str),
+                                              encoding="utf-8")
+    p = research.ROOT / "research" / f"weakness_backtest_{tag}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(md, encoding="utf-8")
+    print(f"\n已寫入 {p}")
+
+
 def _md_table(df: pd.DataFrame) -> str:
     """DataFrame → Markdown 表格（不依賴 tabulate）。"""
     cols = [str(c) for c in df.columns]
@@ -3946,6 +4041,9 @@ def cmd_backtest(args) -> None:
         return
     if getattr(args, "longshort", False):
         _backtest_longshort(data, futures, index_df, rates, args.range)
+        return
+    if getattr(args, "weakness", False):
+        _backtest_weakness(data, index_df, args.range)
         return
     if args.launch:
         _backtest_launch(data, futures, index_df, rates, args.capital, args.range)
@@ -4688,6 +4786,7 @@ def main(argv: list[str] | None = None) -> None:
     bk.add_argument("--eventgroup", action="store_true", help="事件族群進場規則：族群同日 ≥3 檔漲 ≥5% 後的補漲／追價，訊號品質、組合回測、低軌衛星個案")
     bk.add_argument("--picksgroup", action="store_true", help="選股族群加權（A＋B）：加權前後的前 5／前 10 名，被加進來／被換掉的股票隔天開盤買進後的報酬")
     bk.add_argument("--longshort", action="store_true", help="多空都做（使用者 2026-12-17）：只做多 10 萬／50 萬、只做空、多空合計 3 檔、多空各 3 檔等情境比較；寫到 research/longshort_backtest_<範圍>.md，不接進實際流程")
+    bk.add_argument("--weakness", action="store_true", help="弱勢標的評分（選股組，2026-12-23）價量部分：分數高的股票之後是不是真的比全體弱；寫到 research/weakness_backtest_<範圍>.md")
     bk.add_argument("--speed", action="store_true", help="翻倍速度：不同風險／持倉數、不同起點，多久翻倍與回撤")
     bk.set_defaults(func=cmd_backtest)
     xqp = sub.add_parser("xq", help="XQ 自選股匯入檔（盤前版：最近一份盤後報告的強勢標的）")

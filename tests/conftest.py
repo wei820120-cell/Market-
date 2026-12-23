@@ -36,6 +36,8 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(exit_watch, "STATE_PATH", t / "exit_alerts.json")
     monkeypatch.setattr(ai_judge, "REVIEW_PATH", t / "ai_review.json")                   # Claude 盤後寫的檢討
     monkeypatch.setattr(review, "LOG_PATH", t / "review_log.json")                       # 每日賺賠快照
+    from market_intel.analysis import weakness
+    monkeypatch.setattr(weakness, "LOG_PATH", d / "weakness_log.json")                  # 弱勢標的的榜單記錄（前瞻追蹤）
 
 
 @pytest.fixture(autouse=True)
