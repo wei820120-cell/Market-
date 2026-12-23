@@ -118,7 +118,8 @@ def test_short_side_is_off_by_default_everywhere_it_is_used_live():
     p = bt.Params()
     assert (p.shorts, p.longs, p.short_slots, p.short_lock) == (False, True, 0, True)
     for q in [paper.PARAMS] + [v[1] for v in paper.VARIANTS.values()]:
-        assert q.shorts is False and q.longs is True and q.short_slots == 0   # 模擬帳目前都只做多
+        assert q.shorts is False and q.longs is True and q.short_slots == 0   # 引擎的空方開關在模擬帳用的參數上維持關閉
+    # B 帳放空走 make_plan(short_ok) / settle 的 side 欄位這條路（config trade_paper.shorts，測試在 test_trade_paper_short.py），不是靠 Params.shorts
     assert bt.SHORT_SETUPS == ("跌破", "反彈")
 
 

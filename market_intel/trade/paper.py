@@ -12,6 +12,13 @@
 10 天時間停損、每筆風險 2%、最多 3 檔、小型股期優先、每口準備 3 倍原始保證金且合計不超過權益），另外排除處置股。
 帳戶記錄在 state/trade/paper.json。模擬用股價代替期貨價，實際成交以期貨價為準。
 
+放空（2026-12-23 使用者：「大盤空頭／盤整，不開新倉」這個條件可以改，可以建空單；config trade_paper.shorts，關掉＝回到只做多）：
+只有 B 帳。大盤空頭（加權收盤 < 60 日線且 20 日線 < 60 日線；多頭濾網的鏡像，兩個不會同時成立）才開新的空單，規則是多方的鏡像：
+跌破（收盤跌破前 20 日低、量比 ≥ 1.5、收在 60 日線下）、反彈（20 日線 < 60 日線且向下，近 10 日內跌破過前低，今日最高碰到 20 日線下 1% 內、收在均線下）；
+停損＝進場價 + 1.5×ATR；跌到 +2R 先回補一半、停損移到成本；收盤站回 20 日線，或 10 天沒到 +1R → 隔天開盤回補；
+漲停鎖死（日 K 近似）回補不到就順延、跌停鎖死放不到空；和做多共用 3 檔名額。大盤既不是多頭也不是空頭＝「盤整」，一樣不開新倉。
+結算邏輯和回測引擎 trade/backtest.py 的 _short_day 一一對應（回測規則與結果見 README）。持倉與計劃的 side 欄位：沒有或 1＝做多、-1＝放空。
+
 本金與交易成本（2026-12-17 使用者：10 萬的模擬單改成 50 萬純模擬單，手續費單邊 20，期交稅一併計入）：
 純模擬帳（B；對照帳有開的話也算）用 config/settings.yaml 的 trade_paper（本金 50 萬、手續費單邊每口 20 元、
 期交稅十萬分之 2、滑價 0.1%）；實單帳（real.json）與 AI 模擬帳（paper_AI.json）不受影響，仍是 10 萬、回測預設成本。
@@ -83,6 +90,35 @@ def active_variants() -> dict:
         want = [want]
     keep = {str(x).strip().upper() for x in want}
     return {k: v for k, v in VARIANTS.items() if k.upper() in keep}
+
+
+def shorts_enabled() -> bool:
+    """B 帳在大盤空頭時可不可以放空（config trade_paper.shorts）。沒設定或壞值＝False＝只做多（舊行為）。
+    關掉之後已經持有的空單照規則繼續出場（結算看持倉自己的 side 欄位，不看這個開關）。"""
+    v = (config.settings().get("trade_paper") or {}).get("shorts")
+    if isinstance(v, str):
+        return v.strip().lower() in ("1", "true", "yes", "on", "y")
+    return bool(v) if isinstance(v, (bool, int, float)) else False
+
+
+def regime_of(mkt: bool, mkt_s: bool, shorts_on: bool) -> str:
+    """大盤狀態：多頭／空頭／盤整。放空沒開時維持舊的「空頭／盤整」（只分多空兩種）。"""
+    if mkt:
+        return "多頭"
+    if not shorts_on:
+        return "空頭／盤整"
+    return "空頭" if mkt_s else "盤整"
+
+
+def market_text(market_ok: bool, regime: str | None, when: str) -> str:
+    """報告與盤前那一行「大盤：…」。when＝「明天」（盤後報告）或「今天」（盤前）。regime 沒給＝舊格式（只分多空兩種）。"""
+    if regime == "空頭":
+        return f"🔴 空頭，{when}只放空（模擬），不做多"
+    if regime == "盤整":
+        return f"🟡 盤整（不是多頭也不是空頭），{when}先不要下新單"
+    if market_ok:
+        return "🟢 多頭，可以依計劃進場" if when == "明天" else "🟢 多頭"
+    return f"🔴 空頭／盤整，{when}先不要下新單"
 
 
 def target_of(st: dict) -> float:
@@ -165,23 +201,33 @@ def settle(st: dict, day: pd.Timestamp, prepped: dict, rates: dict, p: bt.Params
         d = prepped.get(plan["code"])
         if d is None or day not in d.index:
             continue
+        side = plan.get("side", 1)  # 1＝做多（舊計劃沒有這個欄位）、-1＝放空
         entry = float(d.loc[day, "open"])
-        stop = entry - p.atr_mult * plan["atr"]
+        if side < 0 and p.short_lock and bt.locked_down(d.loc[day], _prev_close(d, day)):
+            events.append(f"⏭ {plan['code']} {plan['name']} 開盤跌停鎖死，放不到空，放棄")
+            continue
+        stop = entry - side * p.atr_mult * plan["atr"]
         rate = rates.get(plan["code"], p.margin_rate)
         used = sum(bt.reserve(x["entry"], x["mult"], x["qty"], rates.get(x["code"], p.margin_rate), p)
                    for x in st["positions"])
         pp = bt.Params(**{**p.__dict__, "risk_pct": plan.get("risk_pct", p.risk_pct)}) if p.tier_risk else p
-        contract, mult, qty = bt.size(st["equity"], entry, stop, plan["info"], pp, rate, used)
+        contract, mult, qty = bt.size(st["equity"], entry, stop, plan["info"], pp, rate, used, side)
         if not qty:
             events.append(f"⏭ {plan['code']} {plan['name']} 開盤 {entry:,.1f}，風險或 3 倍保證金準備金不足、算不出 1 口，放棄")
             continue
         c = _cost(entry, mult, qty, st)
-        st["positions"].append({"code": plan["code"], "name": plan["name"], "setup": plan["setup"],
-                                "contract": contract, "mult": mult, "qty": qty, "qty0": qty,
-                                "entry_date": str(day.date()), "entry": entry, "stop": stop,
-                                "r0": entry - stop, "realized": -c, "half_done": False, "days": 0, "exit_next": ""})
-        events.append(f"🟢 模擬進場 {plan['code']} {plan['name']}｜{contract} {qty} 口 @ {entry:,.1f}"
-                      f"｜停損 {stop:,.1f}｜{plan['setup']}")
+        pos = {"code": plan["code"], "name": plan["name"], "setup": plan["setup"],
+               "contract": contract, "mult": mult, "qty": qty, "qty0": qty,
+               "entry_date": str(day.date()), "entry": entry, "stop": stop,
+               "r0": (entry - stop) * side, "realized": -c, "half_done": False, "days": 0, "exit_next": ""}
+        if side < 0:
+            pos["side"] = -1  # 做多的持倉不加這個欄位，檔案格式和以前一樣
+            events.append(f"🟣 模擬放空 {plan['code']} {plan['name']}｜{contract} {qty} 口 @ {entry:,.1f}"
+                          f"｜停損 {stop:,.1f}（進場價上方）｜{plan['setup']}")
+        else:
+            events.append(f"🟢 模擬進場 {plan['code']} {plan['name']}｜{contract} {qty} 口 @ {entry:,.1f}"
+                          f"｜停損 {stop:,.1f}｜{plan['setup']}")
+        st["positions"].append(pos)
     st["plan"] = []
     # 2) 出場
     for x in list(st["positions"]):
@@ -190,8 +236,11 @@ def settle(st: dict, day: pd.Timestamp, prepped: dict, rates: dict, p: bt.Params
             continue
         row = d.loc[day]
         x["days"] += 1
+        side = x.get("side", 1)
         px, reason = None, ""
-        if x["exit_next"]:
+        if side < 0:
+            px, reason = _short_exit_day(st, x, row, _prev_close(d, day), p, events)
+        elif x["exit_next"]:
             px, reason = float(row["open"]), x["exit_next"]
         elif row["low"] <= x["stop"]:
             px, reason = min(float(row["open"]), x["stop"]), ("保本出場" if x["half_done"] else "停損")
@@ -214,15 +263,65 @@ def settle(st: dict, day: pd.Timestamp, prepped: dict, rates: dict, p: bt.Params
                 x["exit_next"] = "時間停損"
                 events.append(f"⚠️ {x['code']} {bt.label(x['name'], x['mult'])} 持有 {x['days']} 天未達 +1R，明天開盤出場")
         if px is not None:
-            pnl = x["realized"] + (px - x["entry"]) * x["mult"] * x["qty"] - _cost(px, x["mult"], x["qty"], st)
+            pnl = x["realized"] + side * (px - x["entry"]) * x["mult"] * x["qty"] - _cost(px, x["mult"], x["qty"], st)
             r = pnl / (x["r0"] * x["mult"] * x["qty0"]) if x["r0"] > 0 else 0
             st["equity"] += pnl
             st["positions"].remove(x)
             st["closed"].append({**x, "exit_date": str(day.date()), "exit": px, "pnl": round(pnl), "r": round(r, 2),
                                  "reason": reason})
-            events.append(f"{'🔴' if pnl < 0 else '✅'} 模擬出場 {x['code']} {bt.label(x['name'], x['mult'])} @ {px:,.1f}（{reason}）"
+            events.append(f"{'🔴' if pnl < 0 else '✅'} 模擬{'出場' if side > 0 else '回補'} {x['code']} {bt.label(x['name'], x['mult'])} @ {px:,.1f}（{reason}）"
                           f"｜損益 {pnl:+,.0f}（{r:+.1f}R）")
     return events
+
+
+def _prev_close(d: pd.DataFrame, day: pd.Timestamp) -> float:
+    """前一個交易日的收盤（漲停／跌停鎖死要用漲跌幅判斷）；沒有前一天回 nan。"""
+    i = d.index.get_loc(day)
+    return float(d["close"].iloc[i - 1]) if isinstance(i, int) and i > 0 else float("nan")
+
+
+def _short_exit_day(st: dict, x: dict, row, prev_close: float, p: bt.Params, events: list[str]) -> tuple[float | None, str]:
+    """空單一天的出場判斷（做多那一段的鏡像，和回測引擎 backtest._short_day 一一對應）：回傳（回補價, 原因）；今天沒回補回（None, ""）。
+
+    順序：漲停鎖死（回補不到）→ 開盤回補昨天收盤排好的 → 盤中停損（跳空漲過停損價就用開盤價）
+    → 跌到 +2R 先回補一半、停損移到成本 → 收盤站回 20 日線、時間停損（隔天開盤回補）。
+    漲停鎖死那天整天成交不了：已排好的回補順延；鎖死價碰到停損價，停損單排著、等下一個能成交的開盤補（用開盤價）；
+    收盤的判斷（站回均線、時間停損）照做，一樣下一個能成交的開盤補。"""
+    label = bt.label(x["name"], x["mult"])
+    if p.short_lock and bt.locked_up(row, prev_close):
+        x["locked_days"] = x.get("locked_days", 0) + 1
+        if not x["exit_next"]:
+            if row["high"] >= x["stop"]:
+                x["exit_next"] = "保本出場" if x["half_done"] else "停損"
+            elif x["days"] >= p.ma_exit_from and row["close"] > row[p.exit_ma]:
+                x["exit_next"] = "站回20日線"
+            elif x["days"] >= p.time_stop and not x["half_done"] and row["close"] > x["entry"] - x["r0"]:
+                x["exit_next"] = "時間停損"
+        events.append(f"🔒 {x['code']} {label} 漲停鎖死，今天回補不到，順延到下一個能成交的開盤"
+                      + (f"（已排定：{x['exit_next']}）" if x["exit_next"] else ""))
+        return None, ""
+    if x["exit_next"]:
+        return float(row["open"]), x["exit_next"]
+    if row["high"] >= x["stop"]:
+        return max(float(row["open"]), x["stop"]), ("保本出場" if x["half_done"] else "停損")
+    goal = x["entry"] - p.take_r * x["r0"]
+    if not x["half_done"] and row["low"] <= goal:
+        fill = min(float(row["open"]), goal)
+        half = x["qty"] // 2
+        if half >= 1:
+            x["realized"] += (x["entry"] - fill) * x["mult"] * half - _cost(fill, x["mult"], half, st)
+            x["qty"] -= half
+            events.append(f"🎯 {x['code']} {label} 到 +2R {fill:,.1f}，先回補 {half} 口，停損移到成本")
+        else:
+            events.append(f"🎯 {x['code']} {label} 到 +2R {fill:,.1f}，只有 1 口不分批，停損移到成本")
+        x["half_done"], x["stop"] = True, x["entry"]
+    if x["days"] >= p.ma_exit_from and row["close"] > row[p.exit_ma]:
+        x["exit_next"] = "站回20日線"
+        events.append(f"⚠️ {x['code']} {label} 收盤站回 20 日線，明天開盤回補")
+    elif x["days"] >= p.time_stop and not x["half_done"] and row["close"] > x["entry"] - x["r0"]:
+        x["exit_next"] = "時間停損"
+        events.append(f"⚠️ {x['code']} {label} 持有 {x['days']} 天未達 +1R，明天開盤回補")
+    return None, ""
 
 
 def quality_scores(day: pd.Timestamp, prepped: dict, index_df: pd.DataFrame) -> dict[str, int]:
@@ -243,15 +342,17 @@ def quality_scores(day: pd.Timestamp, prepped: dict, index_df: pd.DataFrame) -> 
 
 def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: dict, rates: dict,
               alerts: dict, market_ok: bool, themes: dict | None = None, p: bt.Params | None = None,
-              scores: dict | None = None) -> list[dict]:
+              scores: dict | None = None, short_ok: bool = False) -> list[dict]:
     """今天收盤的訊號 → 明天的計劃（題材股優先，再依量比排序；扣掉已持有、處置股，最多補滿 3 檔）。
 
     themes：{代號: "族群／研究題材名稱"}，有題材的排前面。有訊號但口數算不出來的題材股記在 st["blocked"]。
+    short_ok：大盤空頭且放空打開（只有 B 帳會給 True）：改找跌破／反彈的空方訊號（計劃的 side＝-1）。
+    大盤多頭和空頭不會同時成立；萬一都給 True 以做多為主。空單不看研究題材（題材是做多的理由），也不進 blocked 清單。
     """
     p = p or PARAMS
     themes = themes or {}
     st["blocked"] = []
-    if not market_ok:
+    if not market_ok and not short_ok:
         return []
     cands = []
     for code, d in prepped.items():
@@ -260,11 +361,15 @@ def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: 
         if any("處置" in a for a in alerts.get(code, [])):
             continue
         row = d.loc[day]
-        setup = "突破" if row["sig_a"] else ("拉回" if row["sig_b"] else "")
+        side = 1 if market_ok else -1
+        if side > 0:
+            setup = "突破" if row["sig_a"] else ("拉回" if row["sig_b"] else "")
+        else:
+            setup = "跌破" if row["sig_a_s"] else ("反彈" if row["sig_b_s"] else "")
         if not setup:
             continue
         close, a = float(row["close"]), float(row["atr"])
-        stop = close - p.atr_mult * a
+        stop = close - side * p.atr_mult * a
         used = sum(bt.reserve(x["entry"], x["mult"], x["qty"], rates.get(x["code"], p.margin_rate), p)
                    for x in st["positions"])
         score = (scores or {}).get(code, 0)
@@ -273,9 +378,9 @@ def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: 
         pp = (bt.Params(**{**p.__dict__, "risk_pct": p.tier_risk[min(score, len(p.tier_risk) - 1)]})
               if p.tier_risk else p)
         contract, mult, qty = bt.size(st["equity"], close, stop, futures.get(code, {}), pp,
-                                      rates.get(code, p.margin_rate), used)
+                                      rates.get(code, p.margin_rate), used, side)
         if not qty:
-            if code in themes:  # 有題材、有訊號，但 10 萬本金的風險／保證金規則做不了
+            if code in themes and side > 0:  # 有題材、有訊號，但 10 萬本金的風險／保證金規則做不了
                 info = futures.get(code, {})
                 m = bt.MINI if info.get("mini") else bt.STD
                 c = info.get("mini") or info.get("std")
@@ -284,12 +389,16 @@ def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: 
                                       "contract": c, "risk_one": one, "need_capital": one / pp.risk_pct,
                                       "reserve_one": close * m * rates.get(code, p.margin_rate) * p.margin_mult})
             continue
-        cands.append({"code": code, "name": names.get(code, code), "setup": setup, "theme": themes.get(code, ""), "atr": a, "close": close,
-                      "vr": float(row["vr"]), "info": futures.get(code, {}), "contract": contract, "mult": mult,
-                      "qty": qty, "risk_pct": pp.risk_pct, "score": score, "stop_est": stop, "target_est": close + p.take_r * (close - stop),
-                      "margin_est": margin(close, mult, qty, rates.get(code, p.margin_rate)),
-                      "risk_est": (close - stop) * mult * qty})
-    cands.sort(key=lambda c: (bool(c["theme"]), c["setup"] == "突破", c["vr"]), reverse=True)
+        cand = {"code": code, "name": names.get(code, code), "setup": setup, "theme": themes.get(code, "") if side > 0 else "",
+                "atr": a, "close": close,
+                "vr": float(row["vr"]), "info": futures.get(code, {}), "contract": contract, "mult": mult,
+                "qty": qty, "risk_pct": pp.risk_pct, "score": score, "stop_est": stop, "target_est": close + p.take_r * (close - stop),
+                "margin_est": margin(close, mult, qty, rates.get(code, p.margin_rate)),
+                "risk_est": abs((close - stop) * mult * qty)}
+        if side < 0:
+            cand["side"] = -1  # 做多的計劃不加這個欄位，檔案格式和以前一樣；空單的 target_est 在進場價下方
+        cands.append(cand)
+    cands.sort(key=lambda c: (bool(c["theme"]), c["setup"] in ("突破", "跌破"), c["vr"]), reverse=True)
     n_base = sum(x["setup"] in bt.BASE_SETUPS for x in st["positions"]) if p.extra_slots else len(st["positions"])
     return cands[:max(0, p.max_pos - n_base)]
 
@@ -330,21 +439,24 @@ def add_lead_plan(st: dict, picks: list[dict], prepped: dict, futures: dict, nam
     return out
 
 
-def report(st: dict, day: pd.Timestamp, events: list[str], market_ok: bool, prepped: dict) -> str:
+def report(st: dict, day: pd.Timestamp, events: list[str], market_ok: bool, prepped: dict, regime: str | None = None) -> str:
+    """regime：多頭／空頭／盤整（放空打開時）；沒給＝舊格式，只分多空兩種。"""
     eq = st["equity"]
     mtm = 0.0
     lines = [f"📒 進出場（模擬）盤後 {day:%m/%d}",
-             f"大盤：{'🟢 多頭，可以依計劃進場' if market_ok else '🔴 空頭／盤整，明天先不要下新單'}"]
+             f"大盤：{market_text(market_ok, regime, '明天')}"]
     if events:
         lines += ["", "【今天】"] + events
     if st["positions"]:
         lines += ["", "【持倉】"]
         for x in st["positions"]:
             close = float(prepped[x["code"]]["close"].get(day, x["entry"])) if x["code"] in prepped else x["entry"]
-            u = (close - x["entry"]) * x["mult"] * x["qty"] + x["realized"]
+            side = x.get("side", 1)
+            u = side * (close - x["entry"]) * x["mult"] * x["qty"] + x["realized"]
             mtm += u
-            lines.append(f"・{x['code']} {bt.label(x['name'], x['mult'])} {x['contract']} {x['qty']} 口｜成本 {x['entry']:,.1f} 現價 {close:,.1f}"
-                         f"｜未實現 {u:+,.0f}｜停損 {x['stop']:,.1f}｜第 {x['days']} 天")
+            lines.append(f"・{x['code']} {bt.label(x['name'], x['mult'])}{'（空）' if side < 0 else ''} {x['contract']} {x['qty']} 口"
+                         f"｜{'放空價' if side < 0 else '成本'} {x['entry']:,.1f} 現價 {close:,.1f}"
+                         f"｜未實現 {u:+,.0f}｜停損{'（上方）' if side < 0 else ''} {x['stop']:,.1f}｜第 {x['days']} 天")
     total = eq + mtm
     wins = [c for c in st["closed"] if c["pnl"] > 0]
     target = target_of(st)
@@ -353,7 +465,7 @@ def report(st: dict, day: pd.Timestamp, events: list[str], market_ok: bool, prep
               f"已平倉 {len(st['closed'])} 筆，勝率 {len(wins) / len(st['closed']):.0%}" if st["closed"] else "已平倉 0 筆"]
     if st.get("sim"):
         lines.append(cost_note())
-    lines += ["", plan_text(st, market_ok, "明天")]
+    lines += ["", plan_text(st, market_ok, "明天", regime)]
     return "\n".join(lines)
 
 
@@ -378,16 +490,25 @@ def blocked_text(st: dict) -> str:
     return "\n".join(lines)
 
 
-def plan_text(st: dict, market_ok: bool, when: str = "今天") -> str:
-    if not market_ok:
+def plan_text(st: dict, market_ok: bool, when: str = "今天", regime: str | None = None) -> str:
+    """regime：多頭／空頭／盤整（放空打開時）；沒給＝舊格式，只分多空兩種。"""
+    short = regime == "空頭"
+    if regime == "盤整":
+        return f"📋 {when}計劃：大盤盤整（不是多頭也不是空頭），不開新倉（持倉照停損與出場規則處理）"
+    if not market_ok and not short:
         return f"📋 {when}計劃：大盤空頭／盤整，不開新倉（持倉照停損與出場規則處理）"
     if not st.get("plan"):
-        return f"📋 {when}計劃：沒有符合條件的標的（或持倉已滿 {PARAMS.max_pos} 檔）" + blocked_text(st)
+        what = "大盤空頭，可以放空，但沒有符合條件的標的" if short else "沒有符合條件的標的"
+        return f"📋 {when}計劃：{what}（或持倉已滿 {PARAMS.max_pos} 檔）" + blocked_text(st)
     scale = f"模擬本金 {st['capital'] / 10000:g} 萬，" if st.get("sim") else ""  # 口數照模擬本金算，不是實單帳的 10 萬
-    lines = [f"📋 {when}計劃（{scale}開盤進場；停損＝進場價 − 1.5×ATR，依實際開盤價重算口數）"]
+    if short:
+        lines = [f"📋 {when}計劃（{scale}開盤放空；停損＝進場價 + 1.5×ATR，在進場價上方，依實際開盤價重算口數）"]
+    else:
+        lines = [f"📋 {when}計劃（{scale}開盤進場；停損＝進場價 − 1.5×ATR，依實際開盤價重算口數）"]
     for c in st["plan"]:
+        act = "放空 " if c.get("side", 1) < 0 else ""
         lines.append(f"・{c['code']} {c['name']}" + (f"〔{c['theme']}〕" if c.get("theme") else "")
-                     + f"｜{c['setup']}｜{c['contract']} {c['qty']} 口"
+                     + f"｜{c['setup']}｜{act}{c['contract']} {c['qty']} 口"
                      f"｜參考價 {c['close']:,.1f}｜停損約 {c['stop_est']:,.1f}｜+2R 約 {c['target_est']:,.1f}"
                      f"｜最大虧損約 {c['risk_est']:,.0f}｜保證金約 {c['margin_est']:,.0f}"
                      f"（準備 3 倍 {c['margin_est'] * PARAMS.margin_mult:,.0f}）")
@@ -407,10 +528,13 @@ def run_post(data: dict, index_df: pd.DataFrame, futures: dict, names: dict, rat
         log.info("今天已結算過")
         return ""
     mkt = bool(bt.market_ok(index_df).iloc[-1])
+    shorts_on = shorts_enabled()
+    mkt_s = shorts_on and bool(bt.market_ok_short(index_df).iloc[-1])  # 大盤空頭（多頭濾網的鏡像）才開新空單
+    regime = regime_of(mkt, mkt_s, shorts_on)
     events = settle(st, day, prepped, rates) if st.get("last_date") else []
-    st["plan"] = make_plan(st, day, prepped, futures, names, rates, alerts, mkt, themes)
-    st["last_date"], st["regime"] = today, "多頭" if mkt else "空頭／盤整"
-    msg = report(st, day, events, mkt, prepped)
+    st["plan"] = make_plan(st, day, prepped, futures, names, rates, alerts, mkt, themes, short_ok=mkt_s)
+    st["last_date"], st["regime"] = today, regime
+    msg = report(st, day, events, mkt, prepped, regime)
     save(st)
     extra = run_variants(st, day, data, prepped, index_df, futures, names, rates, alerts, today, themes, mkt)
     return msg + ("\n\n" + extra if extra else "")
@@ -420,11 +544,12 @@ def _line(label: str, st: dict, day: pd.Timestamp, prepped: dict, tier: bool) ->
     mtm = 0.0
     for x in st["positions"]:
         close = float(prepped[x["code"]]["close"].get(day, x["entry"])) if x["code"] in prepped else x["entry"]
-        mtm += (close - x["entry"]) * x["mult"] * x["qty"] + x["realized"]
+        mtm += x.get("side", 1) * (close - x["entry"]) * x["mult"] * x["qty"] + x["realized"]
     total = st["equity"] + mtm
     closed = st["closed"]
     win = f"｜勝率 {sum(c['pnl'] > 0 for c in closed) / len(closed):.0%}" if closed else ""
-    plan = "、".join(f"{c['code']} {c['name']} {c['qty']}口" + (f"（{c.get('risk_pct', 0):.0%}）" if tier else "")
+    plan = "、".join(f"{c['code']} {c['name']} {'放空 ' if c.get('side', 1) < 0 else ''}{c['qty']}口"
+                    + (f"（{c.get('risk_pct', 0):.0%}）" if tier else "")
                     for c in st.get("plan", [])) or "無"
     return (f"{label}\n  權益 {total:,.0f}（{total / st['capital'] - 1:+.1%}）｜持倉 {len(st['positions'])}｜"
             f"已平倉 {len(closed)}{win}\n  明天：{plan}")
@@ -466,16 +591,21 @@ def last_date(df: pd.DataFrame) -> str:
 def run_pre(env: tuple[str, str] | None = None) -> str:
     """env：overnight.build() 的（文字, 燈號），夜盤／美股／亞股的開盤前環境，放在大盤多空下面當參考（不擋單）。"""
     st = load()
-    mkt = st.get("regime") == "多頭"
-    head = f"🌅 進出場（模擬）盤前 {now_tw():%m/%d}｜大盤：{'🟢 多頭' if mkt else '🔴 空頭／盤整，今天先不要下新單'}"
-    pos = "、".join(f"{x['code']} {bt.label(x['name'], x['mult'])}（停損 {x['stop']:,.1f}" + ("，開盤出場" if x["exit_next"] else "") + "）"
+    regime = st.get("regime")  # 多頭／空頭／盤整（放空打開之後），舊檔是「空頭／盤整」
+    mkt = regime == "多頭"
+    head = f"🌅 進出場（模擬）盤前 {now_tw():%m/%d}｜大盤：{market_text(mkt, regime, '今天')}"
+    pos = "、".join(f"{x['code']} {bt.label(x['name'], x['mult'])}" + ("（空單，" if x.get("side", 1) < 0 else "（")
+                    + f"停損 {x['stop']:,.1f}" + (("，開盤回補" if x.get("side", 1) < 0 else "，開盤出場") if x["exit_next"] else "") + "）"
                     for x in st.get("positions", []))
     env_lines = []
     if env and env[0]:
         env_lines = [env[0]]
         if env[1] == "red" and mkt:
             env_lines.append("⚠️ 加權日線雖是多頭，但隔夜環境偏空：下面的計劃先當候補名單，不要一開盤就追。")
-    return "\n".join([head, *env_lines, f"持倉：{pos}" if pos else "持倉：無", "", plan_text(st, mkt)])
+        if regime == "空頭" and st.get("plan"):  # 上面的燈號是看做多的跳空下殺風險；空單怕的是開盤跳空上漲
+            env_lines.append("⚠️ 上面的隔夜燈號是看做多的跳空下殺風險；放空要留意的是開盤跳空上漲，請自己對照夜盤與美股，"
+                             "下面的放空計劃先當候補名單，不要一開盤就追空。")
+    return "\n".join([head, *env_lines, f"持倉：{pos}" if pos else "持倉：無", "", plan_text(st, mkt, "今天", regime)])
 
 
 def push(text: str | None) -> None:

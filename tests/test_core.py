@@ -1896,7 +1896,7 @@ def test_overnight_build_text_partial_failures_and_pre_plan(monkeypatch):
     assert l3 == "" and "沒抓到" in t3
     # 盤前計劃：多頭 + 紅燈 → 附警語；沒有環境資料 → 和以前一樣
     monkeypatch.setattr(paper, "load", lambda: {"regime": "多頭", "positions": [], "orders": [], "equity": 100000})
-    monkeypatch.setattr(paper, "plan_text", lambda st, mkt: "計劃內容")
+    monkeypatch.setattr(paper, "plan_text", lambda st, mkt, *a, **k: "計劃內容")
     out = paper.run_pre((text, level))
     assert "開盤前環境" in out and "加權日線雖是多頭" in out and "計劃內容" in out
     assert "開盤前環境" not in paper.run_pre()
