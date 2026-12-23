@@ -20,7 +20,7 @@ import re
 from dataclasses import dataclass, field
 from datetime import timedelta
 
-from . import config, notify, research
+from . import config, name_match, notify, research
 from .utils import now_tw
 
 log = logging.getLogger(__name__)
@@ -101,7 +101,9 @@ def _terms(name_map: dict[str, str], aliases: dict[str, str]) -> dict[str, str]:
 
 
 def _find_all(text: str, term: str, used: list[bool]):
-    """term 在 text 的所有位置（英數字詞要整詞比對、不分大小寫），略過已被較長詞佔用的區段。"""
+    """term 在 text 的所有位置（英數字詞要整詞比對、不分大小寫），略過已被較長詞佔用的區段。
+    落在較長非公司詞裡的（「東南亞」裡的「南亞」，見 name_match.NAME_CONTEXT_EXCLUDES）不算比對，但仍佔住那幾個字：
+    旁邊重疊的短名稱（「東南亞電力」的「亞電」）才不會從縫裡冒出來。"""
     if re.fullmatch(r"[A-Za-z0-9.\- ]+", term):
         pat = re.compile(r"(?<![A-Za-z0-9])" + re.escape(term) + r"(?![A-Za-z0-9])", re.I)
         starts = [m.start() for m in pat.finditer(text)]
@@ -110,9 +112,14 @@ def _find_all(text: str, term: str, used: list[bool]):
         while i >= 0:
             starts.append(i)
             i = text.find(term, i + 1)
+    blocked = name_match.blocked_starts(text, term)
     for s in starts:
-        if not any(used[s:s + len(term)]):
-            yield s
+        if any(used[s:s + len(term)]):
+            continue
+        if s in blocked:
+            used[s:s + len(term)] = [True] * len(term)
+            continue
+        yield s
 
 
 def find_terms(text: str, terms: dict[str, str]) -> list[tuple[int, int, str]]:
