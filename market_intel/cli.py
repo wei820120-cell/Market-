@@ -288,13 +288,8 @@ def cmd_daily(args) -> None:
         notify.send(build_news_digest(today, ranked), channel="news")
     if op_text:
         notify.send(op_text + f"\n\n完整報告：{_report_url(today)}", channel=outperform.push_channel())
-    if not picks_df.empty:
-        notify.send(picks.picks_message(picks_df, f"🎯 盤後強勢標的 {today:%m/%d}", n=10)
-                    + f"\n\n完整報告：{_report_url(today)}", channel="picks")
-        try:  # 附一份 XQ 自選股匯入檔（隔天盤前觀察用）
-            _send_xq_watchlist(picks_df, f"盤後 {today:%m/%d}，明天盤前觀察", f"{today:%Y%m%d}_close", "after_close", listings)
-        except Exception as e:  # noqa: BLE001
-            log.warning("XQ 自選股匯入檔（盤後）產生失敗：%s", e)
+    short_text, short_codes = _picks_short_section(listings)      # 大盤空頭（名單放空開著）才有；其他時候是空字串＝訊息和以前一樣
+    _send_picks_close(picks_df, today, listings, short_text, short_codes)
     try:  # 全市場強勢股、營收爆發股，不在任何族群的 → 排入研究
         scan_new_themes(day, listings, stock_futures.load_stock_futures())
     except Exception as e:  # noqa: BLE001
@@ -303,6 +298,72 @@ def cmd_daily(args) -> None:
         push_theme_cards(theme_df, picks_df, listings, "盤後")
     except Exception as e:  # noqa: BLE001
         log.warning("盤後題材卡推播失敗：%s", e)
+
+
+PICKS_SHORT_LIMIT = 8       # 選股組盤後名單最多列幾檔放空候選
+
+
+def _note_picks_list(kind: str, title: str, picks_df, body: str, n: int, now: datetime | None = None) -> None:
+    """選股組的強勢標的名單（前 n 檔）存一份給 AI 當候選來源；AI 進出場判斷沒開什麼都不做，任何失敗只記警告。"""
+    try:
+        from .trade import ai_judge
+        ai_judge.note_picks(kind, title, [str(c) for c in picks_df["代號"].head(n)], body, now)
+    except Exception as e:  # noqa: BLE001
+        log.warning("選股組名單存檔失敗：%s", e)
+
+
+def _send_picks_close(picks_df: pd.DataFrame, today: datetime, listings: dict, short_text: str = "",
+                      short_codes: list[str] | None = None) -> None:
+    """選股組的盤後名單：強勢標的（前 10），大盤空頭時後面接放空候選（short_text）；每天最多這一則。
+    強勢標的是空的、但有放空候選：照樣推（標題寫今天沒有強勢標的）；兩者都沒有就不推。AI 進出場判斷開著時兩份名單各存一份當候選來源。"""
+    if picks_df.empty and not short_text:
+        return
+    head = f"🎯 盤後強勢標的 {today:%m/%d}"
+    body = picks.picks_message(picks_df, head, n=10) if not picks_df.empty else f"{head}：今天沒有符合條件的強勢標的"
+    notify.send(body + short_text + f"\n\n完整報告：{_report_url(today)}", channel="picks")
+    if not picks_df.empty:
+        _note_picks_list("選股組強勢標的", head, picks_df, body, 10)
+    if short_codes:
+        try:
+            from .trade import ai_judge
+            ai_judge.note_picks("選股組放空候選", f"盤後放空候選 {today:%m/%d}", short_codes, short_text.strip(), side=-1)
+        except Exception as e:  # noqa: BLE001
+            log.warning("選股組放空候選存檔失敗：%s", e)
+    if not picks_df.empty:
+        try:  # 附一份 XQ 自選股匯入檔（隔天盤前觀察用）
+            _send_xq_watchlist(picks_df, f"盤後 {today:%m/%d}，明天盤前觀察", f"{today:%Y%m%d}_close", "after_close", listings)
+        except Exception as e:  # noqa: BLE001
+            log.warning("XQ 自選股匯入檔（盤後）產生失敗：%s", e)
+
+
+def _picks_short_section(listings: dict) -> tuple[str, list[str]]:
+    """選股組盤後名單附的「放空候選」（2026-12-23 使用者：選股組要有放空支援）。
+    大盤空頭（加權收盤 < 60 日線且 20 日線 < 60 日線）、名單放空開著（config trade_lists.shorts）才有；其他時候回 ("", [])＝名單和以前一樣。
+    股票池＝所有有股票期貨的股票（和模擬帳 B 放空的範圍一樣），訊號與 B 帳放空同一套（跌破、反彈受阻、接近跌破）；
+    排除處置股；口數用模擬帳 B 的本金算（放空只有 B 帳在做）。只是名單：機器人不下單。失敗只記警告，不影響強勢標的推播。
+    回傳（接在名單後面的文字, 放空候選代號）。"""
+    try:
+        from .trade import candidates, paper
+        if not candidates.shorts_enabled():
+            return "", []
+        index_df, _ = yahoo.fetch_chart("^TWII", range_="1y")
+        _, regime = candidates.regime_for(index_df)
+        if regime != "空頭":
+            return "", []
+        futures = stock_futures.load_stock_futures()
+        codes = [c for c, v in futures.items() if c in listings and not c.startswith("00") and (v.get("std") or v.get("mini"))]
+        names = {c: (listings.get(c) or {}).get("name", c) for c in codes}
+        equity = paper.load()["equity"]
+        rs = candidates.rows_short(codes, _yahoo_histories(codes, listings, range_="1y"), futures, names, equity,
+                                   _margin_rates(), _risk_alerts())
+        if not rs:
+            return "", []
+        header = (f"\n📉 放空候選（大盤空頭｜共 {len(rs)} 檔有放空訊號，列前 {min(len(rs), PICKS_SHORT_LIMIT)} 檔｜"
+                  f"模擬放空，機器人不下單，口數用模擬帳 B 本金 {equity:,.0f} 算）：")
+        return "\n" + candidates.short_section(rs, limit=PICKS_SHORT_LIMIT, header=header), [x["code"] for x in rs]
+    except Exception as e:  # noqa: BLE001
+        log.warning("選股組放空候選產生失敗：%s", e)
+        return "", []
 
 
 def _xq_deliver(codes: list[str], label: str, tag: str, cfg: dict, listings: dict | None = None, note: str = "") -> bool:
@@ -707,7 +768,8 @@ def _group_surge_check(gs: dict, quotes: dict, themes_tw: dict, listings: dict, 
         notify.send(group_surge.message(g, now, fut_labels, sizing, research_line, market), channel="picks")
         proof = event_group.backing(topic, topic_date, events)
         if trade_rt and proof:
-            ai_judge.route("事件族群", event_group.message(g, cands, proof, trade_rt["market_ok"], now), codes=[r["code"] for r in cands],
+            ai_judge.route("事件族群", event_group.message(g, cands, proof, trade_rt["market_ok"], now, regime=trade_rt.get("regime")),
+                           codes=[r["code"] for r in cands],
                            title=g["theme"], now=now)
 
 
@@ -1223,6 +1285,7 @@ def cmd_realtime(args) -> None:
                     if not picks_df.empty:
                         body = picks.picks_message(picks_df, f"🎯 {now:%H:%M} 強勢標的")
                         notify.send((env_line + "\n\n" if env_line else "") + body, channel="picks")
+                        _note_picks_list("選股組強勢標的", f"{now:%H:%M} 強勢標的", picks_df, body, 5, now)    # AI 判斷開著才存
                         if not xq_done:  # 每天第一則盤中選股（約 09:15）附一份 XQ 自選股匯入檔
                             xq_done = True
                             try:
@@ -2598,9 +2661,17 @@ def push_trade_candidates(title: str, codes: list[str], listings: dict, context:
         hist = _yahoo_histories(codes, listings, range_="1y")
         index_df, _ = yahoo.fetch_chart("^TWII", range_="1y")
         names = {c: (listings.get(c) or {}).get("name", c) for c in codes}
-        rs = candidates.rows(codes, hist, futures, names, real.load()["equity"], _margin_rates())
-        mkt = bool(bt.market_ok(index_df).iloc[-1]) if len(index_df) > 60 else False
-        text = candidates.message(title, context, rs, mkt)
+        rates = _margin_rates()
+        rs = candidates.rows(codes, hist, futures, names, real.load()["equity"], rates)
+        mkt, regime = candidates.regime_for(index_df)
+        rs_short: list[dict] = []
+        if regime == "空頭":      # 大盤空頭（名單放空開著）：這批股票裡有放空訊號的另列一節；只是名單，機器人不下單
+            try:
+                from .trade import paper
+                rs_short = candidates.rows_short(codes, hist, futures, names, paper.load()["equity"], rates, _risk_alerts())
+            except Exception as e:  # noqa: BLE001
+                log.warning("可放空標的 %s 產生失敗：%s", title, e)
+        text = candidates.message(title, context, rs, mkt, regime=regime, rs_short=rs_short)
         try:  # 題材補漲：龍頭剛放量突破時，同題材還沒漲的受惠股另列一段（失敗不影響主訊息）
             from .trade import early
             from .trade.paper import PARAMS
@@ -2609,7 +2680,7 @@ def push_trade_candidates(title: str, codes: list[str], listings: dict, context:
             text += early.laggard_section(lead, lag, {x["code"]: x for x in rs}, names)
         except Exception as e:  # noqa: BLE001
             log.warning("補漲候選 %s 產生失敗：%s", title, e)
-        ai_judge.route("可卡位標的", text, codes=codes, title=title)
+        ai_judge.route("可卡位標的", text, codes=codes, title=title, short_codes=[x["code"] for x in rs_short])
     except Exception as e:  # noqa: BLE001
         log.warning("可卡位標的 %s 產生失敗：%s", title, e)
 
@@ -2644,11 +2715,11 @@ def push_lead_list(listings: dict, futures: dict, channel: str = "trade", force:
     states = {c: early.last_state(bt.prepare(df, PARAMS)) for c, df in hist.items() if df is not None and len(df) >= 80}
     picks_ = early.lead_picks(moves, themes_tw, {c: s for c, s in states.items() if s}, futures)
     index_df, _ = yahoo.fetch_chart("^TWII", range_="1y")
-    mkt = bool(bt.market_ok(index_df).iloc[-1]) if len(index_df) > 60 else False
+    mkt, regime = candidates.regime_for(index_df)
     names = {c: (listings.get(c) or {}).get("name", c) for c in codes}
     rows = {x["code"]: x for x in candidates.rows([p["code"] for p in picks_], hist, futures, names,
                                                   real.load()["equity"], _margin_rates())}
-    text = early.lead_message(f"{now_tw():%m/%d}", moves, picks_, rows, names, mkt, note=early.LEAD_NOTE)
+    text = early.lead_message(f"{now_tw():%m/%d}", moves, picks_, rows, names, mkt, note=early.LEAD_NOTE, regime=regime)
     try:  # 模擬帳戶 L（B 3 檔＋領先專用 1 檔，預設關閉）：把領先名單排進今天開盤的計劃，盤後 15:30 用開盤價成交
         lead_plan = _lead_paper_plan(picks_, hist, futures, listings, mkt)
         if lead_plan:
@@ -3985,8 +4056,7 @@ def _trade_intraday_setup(listings: dict, futures: dict) -> dict | None:
     """盤中進場訊號的準備：股期標的的昨日關卡、大盤濾網、題材、保證金比例、權益。沒設定進出場機器人就不啟用。"""
     if not os.environ.get("TELEGRAM_TRADE_BOT_TOKEN"):
         return None
-    from .trade import backtest as bt
-    from .trade import intraday, real
+    from .trade import candidates, intraday, real
     today = f"{now_tw():%Y-%m-%d}"
 
     def upto_yesterday(df):
@@ -3999,7 +4069,8 @@ def _trade_intraday_setup(listings: dict, futures: dict) -> dict | None:
     index_df = upto_yesterday(index_df)
     lv = intraday.levels(hist)
     log.info("盤中進場訊號：監控 %d 檔股期標的", len(lv))
-    return {"levels": lv, "market_ok": bool(bt.market_ok(index_df).iloc[-1]) if len(index_df) > 60 else False,
+    mkt, regime = candidates.regime_for(index_df)
+    return {"levels": lv, "market_ok": mkt, "regime": regime,
             "themes": _trade_theme_map(), "rates": _margin_rates(), "equity": real.load()["equity"],
             "alerted": set(), "confirmed": False}
 
@@ -4021,7 +4092,8 @@ def _trade_intraday_check(tr: dict, quotes: dict, futures: dict, now: datetime) 
             continue  # 沒題材、規則也做不了的不推，避免洗版
         tr["alerted"].add(s["code"])
         ai_judge.route("盤中突破", intraday.message(s, futures.get(s["code"], {}), tr["themes"].get(s["code"], ""), tr["equity"],
-                                                     tr["rates"].get(s["code"], 0.2025), tr["market_ok"], "alert", now),
+                                                     tr["rates"].get(s["code"], 0.2025), tr["market_ok"], "alert", now,
+                                                     regime=tr.get("regime")),
                        codes=[s["code"]], title=f"{s['code']} 盤中突破", now=now)
     if confirm:
         tr["confirmed"] = True
@@ -4030,7 +4102,8 @@ def _trade_intraday_check(tr: dict, quotes: dict, futures: dict, now: datetime) 
             ai_judge.route("盤中突破", f"📋 {now:%H:%M} 收盤前確認：今天沒有仍站穩 20 日高的突破標的", title="收盤前確認", now=now)
         for s in ok[:8]:
             ai_judge.route("盤中突破", intraday.message(s, futures.get(s["code"], {}), tr["themes"].get(s["code"], ""), tr["equity"],
-                                                         tr["rates"].get(s["code"], 0.2025), tr["market_ok"], "confirm", now),
+                                                         tr["rates"].get(s["code"], 0.2025), tr["market_ok"], "confirm", now,
+                                                         regime=tr.get("regime")),
                            codes=[s["code"]], title=f"{s['code']} 收盤前確認", now=now)
 
 
@@ -4104,10 +4177,14 @@ def _ai_context(today: str) -> dict:
 
 def _ai_build(slot: str, now: datetime, listings: dict, futures: dict, hist: dict, index_df: pd.DataFrame, rates: dict,
               **extra) -> dict:
-    """產生並存下一份決策包（trade/ai_judge.py）。hist＝{代號: 日 K}，已截到這個時段能用的最後一天；extra＝PacketInput 的其他欄位。"""
+    """產生並存下一份決策包（trade/ai_judge.py）。hist＝{代號: 日 K}，已截到這個時段能用的最後一天；extra＝PacketInput 的其他欄位
+    （notes＝清單來源；沒給就讀今天存檔的清單推播，盤前決策包另外帶昨晚收盤後存的）。"""
     from .trade import ai_judge, paper, real
     from .trade import backtest as bt
     today = f"{now:%Y-%m-%d}"
+    notes = extra.pop("notes", None)
+    if notes is None:
+        notes = ai_judge.notes_for(today)
     prepped = {c: bt.prepare(df, paper.PARAMS) for c, df in hist.items() if df is not None and len(df) > 80}
     try:
         alerts = tw_daily.load_alerts()
@@ -4117,7 +4194,7 @@ def _ai_build(slot: str, now: datetime, listings: dict, futures: dict, hist: dic
     inp = ai_judge.PacketInput(
         prepped=prepped, futures=futures, names={c: (v.get("name") or c) for c, v in listings.items()}, rates=rates,
         alerts=alerts, real_st=real.load(), ai_st=paper.load(ai_judge.LEDGER), index_df=index_df,
-        day=index_df.index[-1] if index_df is not None and len(index_df) else None, notes=ai_judge.notes_for(today),
+        day=index_df.index[-1] if index_df is not None and len(index_df) else None, notes=notes,
         reviews=ai_judge.recent_reviews(), **_ai_context(today), **extra)
     packet = ai_judge.build_packet(slot, now, inp)
     path = ai_judge.save_packet(packet)
@@ -4134,12 +4211,12 @@ def _ai_slot_packet(slot: str, now: datetime) -> dict:
     usable = {c for c, v in futures.items() if c in listings and not c.startswith("00") and (v.get("std") or v.get("mini"))}
     pool = ai_judge.load_pool()
     sources, quality = ai_judge.split_pool(pool)
-    notes = ai_judge.notes_for(f"{now:%Y-%m-%d}")
+    notes = ai_judge.notes_for_pre(f"{now:%Y-%m-%d}") if slot == "pre" else ai_judge.notes_for(f"{now:%Y-%m-%d}")
     held = [x["code"] for x in real.load()["positions"] + paper.load(ai_judge.LEDGER)["positions"]]
     want = [c for c in dict.fromkeys(list(pool) + [str(c) for n in notes for c in n.get("codes", [])] + held) if c in usable]
     hist = {c: _upto_yesterday(df) for c, df in _yahoo_histories(want, listings, range_="1y").items() if df is not None and len(df)}
     index_df = _upto_yesterday(yahoo.fetch_chart("^TWII", range_="1y")[0])
-    extra: dict = {"pool": sources, "quality": quality, "pool_s": ai_judge.split_pool_short(pool)}
+    extra: dict = {"pool": sources, "quality": quality, "pool_s": ai_judge.split_pool_short(pool), "notes": notes}
     if slot == "pre":
         extra["overnight"] = overnight.build()      # 盤前還不知道今天開不開盤（market_open 留 None），Claude 自己判斷休市日
     else:

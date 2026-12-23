@@ -157,6 +157,16 @@ def notes_for(day: str) -> list[dict]:
     return out
 
 
+def notes_for_pre(today: str, after: str = "15:30") -> list[dict]:
+    """盤前決策包的清單來源：今天的清單推播，加上前一個有存檔的日子收盤後（≥ after）存的——盤後選股組名單（16:35）、晚上研究完成的
+    可卡位標的，都比昨晚盤後決策包（15:30 起）產生得晚，進不了候選池；少了這一段，它們隔天早上就沒人看了。"""
+    days = sorted({p.name[:10] for p in LISTS_DIR.glob("*.jsonl") if re.match(r"\d{4}-\d{2}-\d{2}-", p.name)}) \
+        if LISTS_DIR.exists() else []
+    prev = [d for d in days if d < today]
+    late = [n for n in notes_for(prev[-1]) if str(n.get("ts", "")) >= after] if prev else []
+    return late + notes_for(today)
+
+
 def route(kind: str, text: str, *, channel: str = "trade", codes=(), title: str = "", force: bool = False,
           now: datetime | None = None, short_codes=()) -> bool:
     """清單類推播的出口（取代 notify.send(…, channel="trade")）。

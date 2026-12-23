@@ -70,7 +70,8 @@ def check_short(quotes: dict, lv_map: dict, frac: float) -> list[dict]:
 
 
 def message(sig: dict, info: dict, theme: str, equity: float, rate: float, market_ok: bool, kind: str,
-            now: datetime) -> str:
+            now: datetime, regime: str | None = None) -> str:
+    """regime＝多頭／空頭／盤整（名單放空開著時）；沒給＝舊格式。盤中突破是做多訊號，空頭時只改那一行（多單不開新倉）。"""
     p = PARAMS
     price = sig["price"]
     stop = price - p.atr_mult * sig["atr"]
@@ -86,7 +87,8 @@ def message(sig: dict, info: dict, theme: str, equity: float, rate: float, marke
             fut.append(f"{label} {info[key]} 一口停損虧約 {dist * m:,.0f}")
     lines.append("｜".join(fut) if fut else "股票期貨：無")
     if not market_ok:
-        lines.append("🔴 大盤空頭／盤整：依規則不開新倉，先不要下單")
+        lines.append({"空頭": "🔴 大盤空頭：依規則多單不開新倉（模擬帳只放空），先不要下單",
+                      "盤整": "🟡 大盤盤整：多空都不開新倉，先不要下單"}.get(regime, "🔴 大盤空頭／盤整：依規則不開新倉，先不要下單"))
     elif qty:
         lines.append(f"🟢 2% 規則可做：{contract} {qty} 口（最大虧損約 {dist * mult * qty:,.0f}｜"
                      f"3 倍保證金約 {bt.reserve(price, mult, qty, rate, p):,.0f}）")
