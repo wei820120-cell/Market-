@@ -839,3 +839,13 @@ def test_last_fill_stop_only_kicks_in_from_lf_lots_and_mirrors_for_shorts():
 def test_live_config_uses_the_combo_strategy():
     cfg = fd.settings("day")
     assert (cfg["lf_lots"], cfg["max_entries"], cfg["min_open_range_pct"]) == (3, 3, 1.0)
+
+
+def test_blowoff_exit_halts_day_unless_switch_off():
+    base = path([("08:46", 20000), ("08:58", 19960), ("09:00", 20040), ("09:08", 20120), ("09:20", 20260), ("09:40", 20330)]) + [(at("09:41"), 20480)]
+    after = [(at("09:45"), 20300), (at("09:50"), 20600), (at("09:55"), 20800)]       # 出場後再創新高：預設不再進場
+    up3 = [19500, 19700, 19900, 20000]
+    sigs, st = fd.replay(base + after, CFG, up3)
+    assert sum(s["kind"] == "進場" for s in sigs) == 1 and st["lots"] == 0 and st["halted"] and "不再進場" in [s for s in sigs if s["kind"] == "出場"][-1]["text"]
+    sigs2, _ = fd.replay(base + after, dict(CFG, halt_after_blowoff=False), up3)       # 關掉開關：維持舊行為
+    assert sum(s["kind"] == "進場" for s in sigs2) == 2
