@@ -476,6 +476,88 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-23-銘異（3060）題材與產業.md",
    "added": "2026-12-23T22:24:57+08:00"
+  },
+  {
+   "topic": "洋基工程（6691）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：洋基工程 12/8 09:46 拉至漲停 588 元（+9.91%，前收 535），12/9 收 571 元（−2.89%）",
+   "gain": [
+    {
+     "code": "6691",
+     "name": "洋基工程",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2404",
+     "name": "漢唐",
+     "fut": true
+    },
+    {
+     "code": "6139",
+     "name": "亞翔",
+     "fut": true
+    },
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-23-洋基工程（6691）題材與產業.md",
+   "added": "2026-12-23T22:32:31+08:00"
+  },
+  {
+   "topic": "聚陽（1477）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/8 聚陽盤中一度漲停 274 元（創 4 月以來新高）、儒鴻漲停 401.5 元、紡織指數 +3.7%",
+   "gain": [
+    {
+     "code": "1477",
+     "name": "聚陽",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "1476",
+     "name": "儒鴻",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-23-聚陽（1477）題材與產業.md",
+   "added": "2026-12-23T22:32:32+08:00"
+  },
+  {
+   "topic": "裕慶-KY（6957）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：裕慶-KY（6957）前三季營收 30.07 億（+12.46%）、淨利 2.57 億（−13.72%）、EPS 4.69 元",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6957",
+     "name": "裕慶-KY",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-23-裕慶-KY（6957）題材與產業.md",
+   "added": "2026-12-23T22:32:33+08:00"
   }
  ],
  "cursor": "2026-12-23T22:10+08:00",
