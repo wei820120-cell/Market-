@@ -4470,6 +4470,10 @@ def _trade_commands() -> None:
         if cmd["cmd"] == "positions":
             notify.send(real.positions_text(st), channel="trade")
             continue
+        if cmd["cmd"] == "statement":
+            from .trade import ai_judge, statement
+            notify.send(statement.reply(cmd.get("which"), ai_on=ai_judge.enabled()), channel="trade")
+            continue
         if cmd["cmd"] == "explain":
             notify.send(_trade_explain(cmd["query"], listings, futures, st["equity"]), channel="trade")
             continue

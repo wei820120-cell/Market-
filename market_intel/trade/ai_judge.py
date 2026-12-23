@@ -914,7 +914,8 @@ def _new_position(x: dict, entry: float, qty: int, mult: int, contract: str, sto
             "qty": qty, "qty0": qty, "entry_date": str(day.date()), "entry": entry, "stop": stop, "r0": entry - stop,
             "realized": -c, "half_done": False, "days": 0, "exit_next": "", "src": "AI", "decision": x.get("decision"),
             "reason": x.get("reason", ""), "entry_reason": x.get("reason", ""),      # 平倉時 reason 會被改成出場原因，進場理由另存給檢討用
-            "counter": bool(x.get("counter")), "user_skipped": bool(x.get("user_skipped")), "rate": x.get("rate")}
+            "counter": bool(x.get("counter")), "user_skipped": bool(x.get("user_skipped")), "rate": x.get("rate"),
+            "fills": [paper.fill_rec("in", day, entry, qty, mult, None, why=x.get("reason", ""))]}      # 成交明細（trade/statement.py）
 
 
 def _fill(st: dict, x: dict, entry: float, day: pd.Timestamp, rates: dict, p: bt.Params) -> tuple[dict | None, str]:
@@ -980,6 +981,7 @@ def settle_ledger(day: pd.Timestamp, prepped: dict, rates: dict, today: str, p: 
             st["positions"].append(pos)
     st["last_date"] = today
     paper.save(st, LEDGER)
+    paper.write_statement(LEDGER, st, day, prepped)
     return events
 
 

@@ -22,8 +22,9 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     from market_intel.fetchers import tw_daily
     monkeypatch.setattr(tw_daily, "load_alerts", lambda *a, **k: {})                    # 選股會標處置／注意股：測試不連網抓公告清單（要測的測試自己再覆蓋）
     # AI 進出場判斷（trade/ai_judge.py、exit_watch.py）和它用到的模擬帳、實單帳：存檔一律寫暫存，不碰真的 state/trade/
-    from market_intel.trade import ai_judge, exit_watch, paper, real, review
+    from market_intel.trade import ai_judge, exit_watch, paper, real, review, statement
     t = d / "trade"
+    monkeypatch.setattr(statement, "DIR", t)                                             # 成交明細檔（盤後結算會寫）
     monkeypatch.setattr(paper, "STATE", t / "paper.json")
     monkeypatch.setattr(real, "STATE", t / "real.json")
     monkeypatch.setattr(ai_judge, "TRADE_DIR", t)
