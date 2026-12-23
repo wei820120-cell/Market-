@@ -269,6 +269,19 @@ def backfill(st: dict, cfg: dict, session: str = "day", path: Path | None = None
 
 # ---------------------------------------------------------------- 排成人看的
 
+KINDS = ("day", "night")
+STRAT = {"day": "日盤", "night": "夜盤策略N1"}      # 日盤、夜盤各自獨立記帳（2026-12-24 起）：累計、勝率、月結、年度都分開算，不再加在一起
+
+
+def only(data: dict, kind: str) -> dict:
+    """只留某一種場次（日盤或夜盤）的資料：獨立記帳用。其他欄位（settled…）原樣帶著。"""
+    return {**data, "sessions": [s for s in data["sessions"] if s["session"] == kind]}
+
+
+def _has(data: dict, kind: str) -> bool:
+    return any((s.get("summary") or {}).get("entries") for s in data["sessions"] if s["session"] == kind)
+
+
 def _name(s: dict) -> str:
     return "夜盤" if s["session"] == "night" else "日盤"
 
@@ -326,12 +339,12 @@ def segments(data: dict) -> list[dict]:
     return out
 
 
-def _rules_lines(data: dict) -> list[str]:
-    """報表裡的規則改動提醒（沒改過規則回空：報表和以前逐字相同）。"""
+def _rules_lines(data: dict, who: str = "") -> list[str]:
+    """報表裡的規則改動提醒（沒改過規則回空：報表和以前逐字相同）。who＝策略名（日盤、夜盤分開時標出是哪個）。"""
     ch = rule_changes(data)
     if not ch:
         return []
-    out = ["> ⚠️ **規則參數在中途改過**：下面的累計損益、勝率跨越不同規則，不能直接相加比較；請看各段小計。（沒記規則的舊場次歸第一段）"]
+    out = [f"> ⚠️ **{who}規則參數在中途改過**：下面的累計損益、勝率跨越不同規則，不能直接相加比較；請看各段小計。（沒記規則的舊場次歸第一段）"]
     out += [f"> - {c['date']} {c['session']}起：{_changes_text(c['changes'])}" for c in ch]
     out += ["", "**各段小計**："]
     for i, g in enumerate(segments(data), 1):
@@ -363,20 +376,25 @@ def render_md(data: dict) -> str:
              "> 每月結算與年度績效表：state/futures_yearly.md。", ""]
     if not st["n"]:
         return "\n".join(lines + ["（還沒有觸發紀錄）", ""])
-    lines += [f"**累計**：{st['n']} 場有進場，賺 {st['win']}／賠 {st['lose']}，合計 {st['pts']:+,.0f} 點（{_twd_txt(st['twd'], st['fee'], st['tax'])}）；"
-              f"累計損益曲線最大回落 {st['max_dd']:,} 元。", ""]
+    lines += ["> 日盤、夜盤是兩個獨立策略，**分開記帳**（累計、勝率、回落、月結都各算各的，不加總）。", ""]
+    for k in KINDS:
+        sk = stats(only(data, k))
+        if sk["n"]:
+            lines += [f"**{STRAT[k]}累計**：{sk['n']} 場有進場，賺 {sk['win']}／賠 {sk['lose']}，合計 {sk['pts']:+,.0f} 點（{_twd_txt(sk['twd'], sk['fee'], sk['tax'])}）；"
+                      f"累計損益曲線最大回落 {sk['max_dd']:,} 元。", ""]
     ts = trade_stats(data)
     if ts["n"]:
         lines += [f"**逐筆交易**（有明細的 {ts['n']} 筆）：賺 {ts['win']}／賠 {ts['lose']}，平均賺 {ts['avg_win']:+,.0f} 點、平均賠 {ts['avg_lose']:+,.0f} 點；"
                   f"賠單平均曾浮盈 {ts['lose_mfe']:,.0f} 點（{ts['lose_had_profit']}／{ts['lose']} 筆曾浮盈 30 點以上）；平均持有 賺單 {ts['hold_win']:.0f} 分、賠單 {ts['hold_lose']:.0f} 分。", ""]
-    lines += _rules_lines(data)
-    lines += ["## 總表", "", "| 日期 | 場次 | 方向 | 進場 | 加碼 | 點數 | 元 | 累計元 | 備註 |", "|---|---|---|---|---|---:|---:|---:|---|"]
-    cum = 0
+    for k in KINDS:
+        lines += _rules_lines(only(data, k), STRAT[k] if _has(data, "day") and _has(data, "night") else "")
+    lines += ["## 總表", "", "| 日期 | 場次 | 方向 | 進場 | 加碼 | 點數 | 元 | 該策略累計元 | 備註 |", "|---|---|---|---|---|---:|---:|---:|---|"]
+    cum_k = {k: 0 for k in KINDS}
     for s in sess:
         m = s.get("summary") or {}
         if not m.get("entries"):
             continue
-        cum += m["twd"]
+        cum_k[s["session"]] = cum = cum_k.get(s["session"], 0) + m["twd"]
         note = []
         if s.get("source") == "補錄":
             note.append("補錄")
@@ -432,8 +450,16 @@ def _line(s: dict) -> str:
     return f"{day} {_name(s)} {d} {m['pts']:+,.0f} 點（{m['twd']:+,} 元）{tail}"
 
 
-def performance_text(data: dict, now: datetime, live: list[dict] | None = None, last_n: int = 8) -> str:
-    """微台計畫帳績效：累計（只算已結束、有進場的場次）、勝率與平均賺賠、最近幾場、進行中的場次。
+def performance_text(data: dict, now: datetime, live: list[dict] | None = None, last_n: int = 8, session: str | None = None) -> str:
+    """日盤、夜盤分開算：每種場次一段（有進場紀錄的才顯示）；session 指定就只回那一種。"""
+    kinds = [session] if session else [k for k in KINDS if _has(data, k) or any(lv["session"] == k and lv["summary"].get("entries") for lv in live or [])]
+    if not kinds:
+        kinds = ["day"]
+    return "\n\n".join(_performance_one(only(data, k), now, [lv for lv in live or [] if lv["session"] == k], last_n, k) for k in kinds)
+
+
+def _performance_one(data: dict, now: datetime, live: list[dict] | None, last_n: int, kind: str) -> str:
+    """微台計畫帳績效（一種場次）：累計（只算已結束、有進場的場次）、勝率與平均賺賠、最近幾場、進行中的場次。
     live：存檔裡正在進行的場次的最新快照（[{date, session, summary}]），會取代紀錄裡同一場過期的數字。
     只是模擬計畫帳，不是真實成交，也不是投資建議。"""
     sess = [dict(s) for s in data["sessions"]]
@@ -450,7 +476,7 @@ def performance_text(data: dict, now: datetime, live: list[dict] | None = None, 
     done = [s for s in with_entry if _is_done(s, now)]
     running = [s for s in with_entry if not _is_done(s, now)]
     st = stats({"sessions": done})
-    head = "📊 微台計畫帳績效（模擬、不下單）"
+    head = "📊 微台計畫帳績效（模擬、不下單）" if kind == "day" else f"📊 {STRAT[kind]} 績效（獨立記帳，模擬、不下單）"
     if not st["n"]:
         return head + "\n還沒有已結束且有進場的場次。"
     twd = [s["summary"]["twd"] for s in done]
@@ -510,14 +536,15 @@ def pnl_line(st: dict, cfg: dict, session: str = "day", path: Path | None = None
     出錯回空字串（損益總結不能擋住進出場訊號）。"""
     try:
         snap = futures_day.snapshot(st, cfg)
-        sess = [s for s in load(path)["sessions"] if not (s["date"] == st["date"] and s["session"] == session)]
+        sess = [s for s in load(path)["sessions"] if s["session"] == session and s["date"] != st["date"]]      # 日盤、夜盤各算各的
         sess.append({"date": st["date"], "session": session, "summary": snap, "events": []})
         month = st["date"].rstrip("N")[:7]
         year = month[:4]
         m_pts, m_twd, m_fee, m_tax = _sum([s for s in sess if _month(s) == month])
         y_pts, y_twd, y_fee, y_tax = _sum([s for s in sess if _month(s)[:4] == year])
         unreal = f"（含未平 {snap['lots_left']} 口浮動 {snap['open_pts']:+,.0f} 點）" if snap["lots_left"] else ""
-        return (f"💰 損益總結（模擬）：本場 {_money(snap['pts'], snap['twd'], snap.get('fee', 0), snap.get('tax', 0))}{unreal}\n"
+        tag = "" if session == "day" else f"，{STRAT.get(session, session)}"
+        return (f"💰 損益總結（模擬{tag}）：本場 {_money(snap['pts'], snap['twd'], snap.get('fee', 0), snap.get('tax', 0))}{unreal}\n"
                 f"本月累計 {_money(m_pts, m_twd, m_fee, m_tax)}｜今年累計 {_money(y_pts, y_twd, y_fee, y_tax)}")
     except Exception as e:  # noqa: BLE001
         log.warning("微台損益總結計算失敗：%s", e)
@@ -562,16 +589,29 @@ def yearly(data: dict, now: datetime | None = None) -> list[dict]:
 
 
 def render_yearly_md(data: dict, now: datetime) -> str:
-    """state/futures_yearly.md：每月結算表＋年度績效表（只算已結束、有進場的場次；進行中的場次收盤後才計入）。"""
+    """state/futures_yearly.md：每月結算表＋年度績效表（只算已結束、有進場的場次；進行中的場次收盤後才計入）。日盤、夜盤各一份，分開記帳。"""
     lines = ["# 微台計畫帳 — 每月結算與年度績效表（模擬、不下單）", "",
              "> 由 state/futures_log.json 自動排出，每次紀錄更新就重寫。只算已結束、有進場的場次；元 ＝ 點數 × 每點 10 元（微台）− 交易成本" + _fee_note() + "，表內的元都是扣完手續費與期交稅的淨額。",
-             "> 場次歸月份＝場次代號的日期（夜盤算開盤那天）。含「補錄」場次（記錄功能上線前或當天存檔失敗，只剩收盤彙總數字）。",
+             "> 日盤、夜盤是兩個獨立策略，**分開記帳**（不加總）。場次歸月份＝場次代號的日期（夜盤算開盤那天）。含「補錄」場次（記錄功能上線前或當天存檔失敗，只剩收盤彙總數字）。",
              "> 只是模擬計畫帳，不是真實成交，也不是投資建議；門檻是暫定值，尚未校準。", ""]
+    any_ = False
+    for k in KINDS:
+        d = only(data, k)
+        if _has(d, k):
+            any_ = True
+            lines += _yearly_md_one(d, now, STRAT[k])
+    if not any_:
+        return "\n".join(lines + ["（還沒有已結束且有進場的場次）", ""])
+    return "\n".join(lines).rstrip() + "\n"
+
+
+def _yearly_md_one(data: dict, now: datetime, who: str) -> list[str]:
+    lines: list[str] = []
     years = yearly(data, now)
     if not years:
-        return "\n".join(lines + ["（還沒有已結束且有進場的場次）", ""])
+        return [f"# {who}", "", "（還沒有已結束且有進場的場次）", ""]
     cur = f"{now:%Y-%m}"
-    lines += ["## 年度績效表", "", "| 年度 | 場次 | 賺／賠／平 | 勝率 | 點數 | 元（淨） | 手續費 | 期交稅 | 年內最大回落（元） | 最佳月 | 最差月 |", "|---|---:|---|---:|---:|---:|---:|---:|---:|---|---|"]
+    lines += [f"# {who}", "", "## 年度績效表", "", "| 年度 | 場次 | 賺／賠／平 | 勝率 | 點數 | 元（淨） | 手續費 | 期交稅 | 年內最大回落（元） | 最佳月 | 最差月 |", "|---|---:|---|---:|---:|---:|---:|---:|---:|---|---|"]
     for y in years:
         lines.append(f"| {y['year']} | {y['n']} | {y['win']}／{y['lose']}／{y['flat']} | {_rate(y['win'], y['lose'])} | {y['pts']:+,.0f} | {y['twd']:+,} | {y['fee']:,} | {y['tax']:,} | {y['max_dd']:,} | "
                      f"{y['best_month']['month']}（{y['best_month']['twd']:+,}） | {y['worst_month']['month']}（{y['worst_month']['twd']:+,}） |")
@@ -585,17 +625,18 @@ def render_yearly_md(data: dict, now: datetime) -> str:
             note = "進行中（尚未結算）" if m["month"] >= cur else ("已結算" if m["month"] >= FIRST_SETTLE_MONTH else "")
             lines.append(f"| {m['month']} | {m['n']} | {m['win']}／{m['lose']}／{m['flat']} | {_rate(m['win'], m['lose'])} | {m['pts']:+,.0f} | {m['twd']:+,} | {m['fee']:,} | {m['tax']:,} | {cum:+,} | "
                          f"{m['max_dd']:,} | {m['best']['tag']}（{m['best']['twd']:+,}） | {m['worst']['tag']}（{m['worst']['twd']:+,}） | {note} |")
-    return "\n".join(lines).rstrip() + "\n"
+    return lines + [""]
 
 
-def settle_text(m: dict, year_rows: list[dict]) -> str:
+def settle_text(m: dict, year_rows: list[dict], kind: str = "day") -> str:
     """月結算推播：這個月的成績＋今年累計。"""
     mon = int(m["month"][5:])
     ytd = [r for r in year_rows if r["month"] <= m["month"] and r["month"][:4] == m["month"][:4]]
     y_pts, y_twd = round(sum(r["pts"] for r in ytd), 1), sum(r["twd"] for r in ytd)
     y_fee, y_tax = sum(r.get("fee", 0) for r in ytd), sum(r.get("tax", 0) for r in ytd)
     return "\n".join([
-        f"🗓 微台計畫帳 {m['month'][:4]} 年 {mon} 月結算（模擬、不下單）",
+        (f"🗓 微台計畫帳 {m['month'][:4]} 年 {mon} 月結算（模擬、不下單）" if kind == "day"
+         else f"🗓 {STRAT[kind]} {m['month'][:4]} 年 {mon} 月結算（獨立記帳，模擬、不下單）"),
         f"共 {m['n']} 場有進場：賺 {m['win']}／賠 {m['lose']}／平 {m['flat']}，勝率 {_rate(m['win'], m['lose'])}",
         f"本月損益 {_money(m['pts'], m['twd'], m.get('fee', 0), m.get('tax', 0))}｜當月累計最大回落 {m['max_dd']:,} 元",
         f"最佳一場 {m['best']['tag']} {m['best']['twd']:+,} 元｜最差一場 {m['worst']['tag']} {m['worst']['twd']:+,} 元",
@@ -605,51 +646,71 @@ def settle_text(m: dict, year_rows: list[dict]) -> str:
 
 
 def settle(data: dict, now: datetime) -> list[str]:
-    """還沒結算的整月（FIRST_SETTLE_MONTH 起、早於本月、有已結束的進場場次）：回傳月結算文字，並記進 data["settled"]（呼叫端要 save）。"""
-    rows = monthly(data, now)
-    done = set(data.get("settled", []))
-    cur = f"{now:%Y-%m}"
-    running = {_month(s) for s in _entered(data["sessions"]) if not _is_done(s, now)}      # 還有場次沒結束（例：月底夜盤跨到下個月凌晨）的月份先不結
+    """還沒結算的整月（FIRST_SETTLE_MONTH 起、早於本月、有已結束的進場場次）：回傳月結算文字，並記進 data["settled"]（日盤）／data["settled_night"]（夜盤）（呼叫端要 save）。
+    日盤、夜盤各結各的。夜盤第一次結算（沒有 settled_night）時，本月以前的月份視為已結（它們是合併記帳時期、已經在合併的月結推過），只從之後的月份開始單獨結。"""
     texts = []
-    for m in rows:
-        if FIRST_SETTLE_MONTH <= m["month"] < cur and m["month"] not in done and m["month"] not in running:
-            texts.append(settle_text(m, rows))
-            done.add(m["month"])
-    if texts:
-        data["settled"] = sorted(done)
+    cur = f"{now:%Y-%m}"
+    for kind in KINDS:
+        key = "settled" if kind == "day" else "settled_night"
+        d = only(data, kind)
+        if kind == "night" and key not in data:
+            data[key] = sorted({_month(x) for x in _entered(d["sessions"]) if _month(x) < cur and _is_done(x, now)})
+            continue
+        rows = monthly(d, now)
+        done = set(data.get(key, []))
+        running = {_month(s_) for s_ in _entered(d["sessions"]) if not _is_done(s_, now)}      # 還有場次沒結束（例：月底夜盤跨到下個月凌晨）的月份先不結
+        new = False
+        for m in rows:
+            if FIRST_SETTLE_MONTH <= m["month"] < cur and m["month"] not in done and m["month"] not in running:
+                texts.append(settle_text(m, rows, kind))
+                done.add(m["month"])
+                new = True
+        if new:
+            data[key] = sorted(done)
     return texts
 
 
-def monthly_text(data: dict, now: datetime) -> str:
-    rows = monthly(data, now)
-    if not rows:
-        return "還沒有已結束且有進場的場次，沒有月結算。"
+def monthly_text(data: dict, now: datetime, session: str | None = None) -> str:
+    kinds = [session] if session else [k for k in KINDS if _has(data, k)] or ["day"]
     cur = f"{now:%Y-%m}"
-    lines = ["🗓 微台計畫帳每月結算（模擬、不下單）"]
-    for m in reversed(rows[-6:]):
-        lines.append(f"{m['month']}{'（進行中）' if m['month'] >= cur else ''}：{m['n']} 場，賺 {m['win']}／賠 {m['lose']}／平 {m['flat']}，勝率 {_rate(m['win'], m['lose'])}，"
-                     f"{_money(m['pts'], m['twd'], m.get('fee', 0), m.get('tax', 0))}，最大回落 {m['max_dd']:,} 元")
-    lines.append("只是模擬計畫帳，不是真實成交，也不是投資建議。")
-    return "\n".join(lines)
+    blocks = []
+    for k in kinds:
+        rows = monthly(only(data, k), now)
+        head = "🗓 微台計畫帳每月結算（模擬、不下單）" if k == "day" else f"🗓 {STRAT[k]} 每月結算（獨立記帳，模擬、不下單）"
+        if not rows:
+            blocks.append(head + "\n還沒有已結束且有進場的場次，沒有月結算。")
+            continue
+        lines = [head]
+        for m in reversed(rows[-6:]):
+            lines.append(f"{m['month']}{'（進行中）' if m['month'] >= cur else ''}：{m['n']} 場，賺 {m['win']}／賠 {m['lose']}／平 {m['flat']}，勝率 {_rate(m['win'], m['lose'])}，"
+                         f"{_money(m['pts'], m['twd'], m.get('fee', 0), m.get('tax', 0))}，最大回落 {m['max_dd']:,} 元")
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks) + "\n只是模擬計畫帳，不是真實成交，也不是投資建議。"
 
 
-def yearly_text(data: dict, now: datetime) -> str:
-    years = yearly(data, now)
-    if not years:
-        return "還沒有已結束且有進場的場次，沒有年度績效。"
-    lines = ["📆 微台計畫帳年度績效（模擬、不下單）"]
-    for y in reversed(years):
-        lines += ["", f"{y['year']} 年：{y['n']} 場，賺 {y['win']}／賠 {y['lose']}／平 {y['flat']}，勝率 {_rate(y['win'], y['lose'])}，{_money(y['pts'], y['twd'], y.get('fee', 0), y.get('tax', 0))}",
-                  f"年內累計最大回落 {y['max_dd']:,} 元｜最佳月 {y['best_month']['month']} {y['best_month']['twd']:+,} 元｜最差月 {y['worst_month']['month']} {y['worst_month']['twd']:+,} 元",
-                  "月別：" + "；".join(f"{int(m['month'][5:])} 月 {m['twd']:+,}" for m in y["months"])]
-    lines += ["", "完整表格：state/futures_yearly.md。只是模擬計畫帳，不是真實成交，也不是投資建議。"]
-    return "\n".join(lines)
+def yearly_text(data: dict, now: datetime, session: str | None = None) -> str:
+    kinds = [session] if session else [k for k in KINDS if _has(data, k)] or ["day"]
+    blocks = []
+    for k in kinds:
+        years = yearly(only(data, k), now)
+        head = "📆 微台計畫帳年度績效（模擬、不下單）" if k == "day" else f"📆 {STRAT[k]} 年度績效（獨立記帳，模擬、不下單）"
+        if not years:
+            blocks.append(head + "\n還沒有已結束且有進場的場次，沒有年度績效。")
+            continue
+        lines = [head]
+        for y in reversed(years):
+            lines += ["", f"{y['year']} 年：{y['n']} 場，賺 {y['win']}／賠 {y['lose']}／平 {y['flat']}，勝率 {_rate(y['win'], y['lose'])}，{_money(y['pts'], y['twd'], y.get('fee', 0), y.get('tax', 0))}",
+                      f"年內累計最大回落 {y['max_dd']:,} 元｜最佳月 {y['best_month']['month']} {y['best_month']['twd']:+,} 元｜最差月 {y['worst_month']['month']} {y['worst_month']['twd']:+,} 元",
+                      "月別：" + "；".join(f"{int(m['month'][5:])} 月 {m['twd']:+,}" for m in y["months"])]
+        blocks.append("\n".join(lines))
+    return "\n\n".join(blocks) + "\n\n完整表格：state/futures_yearly.md。只是模擬計畫帳，不是真實成交，也不是投資建議。"
 
 
 # ---------------------------------------------------------------- 微台機器人的指令回覆
 
 HELP = """微台機器人指令（直接傳文字）：
-績效（或：微台）：累計損益、勝率、平均賺賠、最近 8 場
+績效（或：微台）：日盤、夜盤（夜盤策略N1）各自的累計損益、勝率、平均賺賠、最近 8 場（兩邊分開記帳，不加總）
+日盤／夜盤：只看那一邊的績效
 今天（或：進行中）：今天各場次的損益
 明細（或：紀錄）：最近一場的觸發紀錄（時間、價格、訊號）
 月結（或：月報）：每月結算（最近 6 個月）
@@ -664,6 +725,8 @@ _TODAY = {"今天", "今日", "進行中", "狀態", "今天績效"}
 _DETAIL = {"明細", "紀錄", "記錄", "最近", "訊號"}
 _MONTH = {"月結", "月報", "月結算", "每月", "本月", "月績效"}
 _YEAR = {"年度", "年報", "年度績效", "今年", "年績效", "年表"}
+_NIGHT = {"夜盤", "夜盤績效", "n1", "夜盤策略n1"}
+_DAYK = {"日盤", "日盤績效"}
 _HELP = {"說明", "help", "/help", "/start", "start", "?", "？", "指令", "怎麼用"}
 
 
@@ -672,6 +735,10 @@ def reply(text: str, data: dict, now: datetime, live: list[dict] | None = None) 
     t = (text or "").strip().lower().replace("　", " ")
     if t in _HELP:
         return HELP
+    if t in _NIGHT:
+        return performance_text(data, now, live, session="night")
+    if t in _DAYK:
+        return performance_text(data, now, live, session="day")
     if t in _PERF:
         return performance_text(data, now, live)
     if t in _MONTH:
