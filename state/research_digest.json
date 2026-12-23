@@ -1,5 +1,66 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：納德拉12月20日發文要求前沿AI實驗室以算力成本價提供資安防禦、戴蒙「縱火犯滅火器」比喻（Threads說法求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：納德拉 12/20 在 LinkedIn 發文（AP 稿多家轉載）：呼籲給防禦者受信任的早期取用、優先防禦、以算力成本價提供跨模型資安系統，並稱放任下會形成永久的稅",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-23-供需事件：納德拉12月20日發文要求前沿AI實驗室以算力成本價提供資安防禦、戴蒙.md",
+   "added": "2026-12-23T21:59:58+08:00"
+  },
+  {
+   "topic": "供需事件：華碩拿下輝達訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "更正前提：查不到華碩拿下輝達訂單或認證",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2357",
+     "name": "華碩",
+     "fut": true
+    },
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-23-供需事件：華碩拿下輝達訂單或認證（傳聞求證）.md",
+   "added": "2026-12-23T21:59:59+08:00"
+  }
+ ],
  "cursor": "2026-12-23T17:10+08:00",
  "last_flush": "2026-12-21T12:11:24+08:00"
 }
