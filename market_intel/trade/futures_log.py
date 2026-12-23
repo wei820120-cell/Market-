@@ -118,6 +118,54 @@ def _session(data: dict, st: dict, session: str) -> dict:
     return s
 
 
+# ---------------------------------------------------------------- 逐筆交易明細（最大浮盈／浮虧、持有時間）
+
+def trade_details(st: dict, events: list[dict], direction: str | None) -> list[dict]:
+    """把一場的事件切成「進場 → 全數出場」的逐筆交易，並用這一場存的報價算每筆的最大浮盈（MFE）、最大浮虧（MAE）、持有分鐘。
+    點數都是「每口、相對第一次進場價」；pts 是這一筆實際賺賠（所有口數合計，不含成本）。拿來檢討：賠單是不是曾經賺過、停損是不是太近。"""
+    sign = {"long": 1, "short": -1}.get(direction or "")
+    if not sign:
+        return []
+    ticks = st.get("ticks") or []
+    out: list[dict] = []
+    cur: dict | None = None
+    prev_pts = 0.0
+    for e in events:
+        k = e.get("kind")
+        if k == "進場":
+            cur = {"entry_ts": e.get("ts"), "entry": e.get("price"), "adds": 0, "lots_max": e.get("lots_after") or 1}
+        elif cur and k == "加碼":
+            cur["adds"] += 1
+            cur["lots_max"] = max(cur["lots_max"], e.get("lots_after") or 0)
+        elif cur and k in ("停損", "出場") and not e.get("lots_after"):
+            txt = e.get("text") or ""
+            why = "提早出場" if "提早出場" in txt else "虧損上限" if "虧損已達上限" in txt else "停損" if k == "停損" else "收盤出場"
+            pts_after = e.get("pts_after") or 0.0
+            cur.update(exit_ts=e.get("ts"), exit=e.get("price"), why=why, pts=round(pts_after - prev_pts, 1))
+            prev_pts = pts_after
+            path = [p for t, p in ticks if cur["entry_ts"] and cur["exit_ts"] and cur["entry_ts"] <= t <= cur["exit_ts"]]
+            if path and cur["entry"] is not None:
+                moves = [(p - cur["entry"]) * sign for p in path]
+                cur["mfe"], cur["mae"] = round(max(0.0, max(moves)), 1), round(min(0.0, min(moves)), 1)
+            try:
+                cur["hold_min"] = round((datetime.fromisoformat(cur["exit_ts"]) - datetime.fromisoformat(cur["entry_ts"])).total_seconds() / 60, 1)
+            except (TypeError, ValueError):
+                pass
+            out.append(cur)
+            cur = None
+    return out
+
+
+def trade_stats(data: dict) -> dict:
+    """所有有逐筆明細的交易：賺賠次數、平均賺賠、賠單曾經浮盈多少（看停損前是不是賺過）。"""
+    tr = [t for s in data["sessions"] for t in s.get("trades", []) if t.get("pts") is not None]
+    win, lose = [t for t in tr if t["pts"] > 0], [t for t in tr if t["pts"] <= 0]
+    avg = lambda xs: round(sum(xs) / len(xs), 1) if xs else 0.0   # noqa: E731
+    return {"n": len(tr), "win": len(win), "lose": len(lose), "avg_win": avg([t["pts"] for t in win]), "avg_lose": avg([t["pts"] for t in lose]),
+            "lose_mfe": avg([t.get("mfe", 0) for t in lose]), "lose_had_profit": sum(1 for t in lose if t.get("mfe", 0) >= 30),
+            "hold_win": avg([t["hold_min"] for t in win if "hold_min" in t]), "hold_lose": avg([t["hold_min"] for t in lose if "hold_min" in t])}
+
+
 # ---------------------------------------------------------------- 即時記錄
 
 def record(st: dict, sigs: list[dict], cfg: dict, session: str = "day", path: Path | None = None) -> None:
@@ -137,6 +185,7 @@ def record(st: dict, sigs: list[dict], cfg: dict, session: str = "day", path: Pa
         s["events"].append({"ts": g.get("ts"), "time": g["time"], "kind": g["kind"], "price": g["price"], "text": g["text"],
                             "lots_after": st["lots"], "pts_after": snap["pts"]})
     s["summary"] = snap
+    s["trades"] = trade_details(st, s["events"], snap.get("dir"))
     save(data, path)
 
 
@@ -146,6 +195,8 @@ def refresh(st: dict, cfg: dict, session: str = "day", finished: bool = True, pa
     for s in data["sessions"]:
         if s["date"] == st["date"] and s["session"] == session:
             s["summary"] = futures_day.snapshot(st, cfg)
+            if s.get("source") != "補錄":
+                s["trades"] = trade_details(st, s["events"], s["summary"].get("dir"))
             s["finished"] = finished
             s.setdefault("rules", futures_day.rules_snapshot(cfg))
             save(data, path)
@@ -314,6 +365,10 @@ def render_md(data: dict) -> str:
         return "\n".join(lines + ["（還沒有觸發紀錄）", ""])
     lines += [f"**累計**：{st['n']} 場有進場，賺 {st['win']}／賠 {st['lose']}，合計 {st['pts']:+,.0f} 點（{_twd_txt(st['twd'], st['fee'], st['tax'])}）；"
               f"累計損益曲線最大回落 {st['max_dd']:,} 元。", ""]
+    ts = trade_stats(data)
+    if ts["n"]:
+        lines += [f"**逐筆交易**（有明細的 {ts['n']} 筆）：賺 {ts['win']}／賠 {ts['lose']}，平均賺 {ts['avg_win']:+,.0f} 點、平均賠 {ts['avg_lose']:+,.0f} 點；"
+                  f"賠單平均曾浮盈 {ts['lose_mfe']:,.0f} 點（{ts['lose_had_profit']}／{ts['lose']} 筆曾浮盈 30 點以上）；平均持有 賺單 {ts['hold_win']:.0f} 分、賠單 {ts['hold_lose']:.0f} 分。", ""]
     lines += _rules_lines(data)
     lines += ["## 總表", "", "| 日期 | 場次 | 方向 | 進場 | 加碼 | 點數 | 元 | 累計元 | 備註 |", "|---|---|---|---|---|---:|---:|---:|---|"]
     cum = 0
@@ -349,6 +404,11 @@ def render_md(data: dict) -> str:
                 t = "隔天 " + t            # 夜盤跨午夜
             px = f" {e['price']:,.0f}" if e.get("price") is not None else ""
             lines.append(f"- {t}{px}｜{e['text']}")
+        if s.get("trades"):
+            lines += ["", "| 進場 | 出場 | 原因 | 點數 | 最大浮盈 | 最大浮虧 | 持有分 | 最多口 |", "|---|---|---|---:|---:|---:|---:|---:|"]
+            for tr in s["trades"]:
+                lines.append(f"| {(tr.get('entry_ts') or '')[11:16]} {tr.get('entry', 0):,.0f} | {(tr.get('exit_ts') or '')[11:16]} {tr.get('exit', 0):,.0f} | {tr.get('why', '')} | "
+                             f"{tr.get('pts', 0):+,.0f} | {tr.get('mfe', 0):+,.0f} | {tr.get('mae', 0):+,.0f} | {tr.get('hold_min', 0):.0f} | {tr.get('lots_max', 1)} |")
         lines.append("")
     return "\n".join(lines).rstrip() + "\n"
 
