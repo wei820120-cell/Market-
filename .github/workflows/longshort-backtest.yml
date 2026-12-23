@@ -1,0 +1,53 @@
+# 多空都做回測（market_intel/trade/ls_backtest.py；使用者 2026-12-17 要求「改成多空都做、保證金提高到 50 萬」，上線前先回測）。
+# 同一批標的、同一段期間比較：現行只做多 10 萬、只做多 50 萬、只做空 50 萬、多空合計 3 檔、多空各 3 檔、多空合計 5 檔、10 萬多空、不處理漲停鎖死的樂觀對照。
+# 預設跑 5y（含 2022 年那一段大盤空頭）和 2y（和之前『近 2 年』的回測數字可以直接對照）。
+# Yahoo 日 K、期交所保證金在雲端沙盒抓不到，所以在 GitHub 上跑，結果 commit 回去（research/longshort_backtest_5y.md、…_2y.md，也印在日誌裡）。
+# 只是回測：不接進模擬帳、盤前計劃、盤中提醒、實單、AI 判斷，也不動任何推播。
+# 手動執行（workflow_dispatch，只在預設分支）；開發分支改這個檔時也會跑一次（push 觸發，方便檢查）。
+# 第二版（2026-12-17）：報表加平均 R 的標準誤、依型態與出場原因拆解（第一版的數字不變）。
+name: longshort-backtest
+on:
+  workflow_dispatch:
+    inputs:
+      ranges:
+        description: "回測資料範圍（Yahoo range，多個用空格隔開，例如 5y 2y）"
+        default: "5y 2y"
+  push:
+    branches: [claude/trade-long-short]
+    paths: [".github/workflows/longshort-backtest.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: longshort-backtest
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 回測
+        env:
+          RANGES: ${{ inputs.ranges || '5y 2y' }}
+        run: |
+          set -o pipefail
+          for r in $RANGES; do
+            python -m market_intel backtest --longshort --range "$r" 2>&1 | tee "longshort_backtest_$r.log"
+          done
+      - name: 存檔
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/longshort_backtest_*.md research/backtest/longshort_*.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "多空都做回測 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true; sleep 5
+          done
+          echo "存檔衝突，放棄這次記錄"
