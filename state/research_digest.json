@@ -80,6 +80,107 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-23-立端（6245）題材與產業.md",
    "added": "2026-12-23T22:15:40+08:00"
+  },
+  {
+   "topic": "怡利電（2497）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：怡利電 11 月營收自結 6.04 億創新高（年增 47.64%）、前 11 月 51.51 億（年增 25.35%），公司說主因是併購統亞電子與泰國訂單",
+   "gain": [
+    {
+     "code": "2497",
+     "name": "怡利電",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-23-怡利電（2497）題材與產業.md",
+   "added": "2026-12-23T22:22:06+08:00"
+  },
+  {
+   "topic": "瑞祺電通（6416）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：瑞祺電通營運與題材面強（11 月營收 5.02 億、年增 61.77%；前三季 EPS 5.40 元；11 月簽美系 CSP 五年約 9 億元；12/1、12/4 兩個漲停…",
+   "gain": [
+    {
+     "code": "6416",
+     "name": "瑞祺電通",
+     "fut": false
+    },
+    {
+     "code": "6245",
+     "name": "立端",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-23-瑞祺電通（6416）題材與產業.md",
+   "added": "2026-12-23T22:22:07+08:00"
+  },
+  {
+   "topic": "雷射供需",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：威世波（興櫃 7930）12/7 宣布三款高功率 CW 雷射晶片達量產階段、中壢新廠投資 4.5 億元",
+   "gain": [
+    {
+     "code": "3081",
+     "name": "聯亞",
+     "fut": true
+    },
+    {
+     "code": "2455",
+     "name": "全新",
+     "fut": true
+    },
+    {
+     "code": "2340",
+     "name": "台亞",
+     "fut": true
+    },
+    {
+     "code": "4979",
+     "name": "華星光",
+     "fut": false
+    },
+    {
+     "code": "3234",
+     "name": "光環",
+     "fut": false
+    },
+    {
+     "code": "3450",
+     "name": "聯鈞",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3105",
+     "name": "穩懋",
+     "fut": true
+    },
+    {
+     "code": "4906",
+     "name": "正文",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-23-雷射供需.md",
+   "added": "2026-12-23T22:22:08+08:00"
   }
  ],
  "cursor": "2026-12-23T22:10+08:00",
