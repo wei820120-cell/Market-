@@ -168,12 +168,15 @@ def test_performance_text_counts_done_sessions_and_lists_recent():
     data = {"sessions": [_sess("2026-11-09", "day", 22540, source="補錄"), _sess("2026-11-10", "day", -1380, source="補錄"),
                          _sess("2026-11-11", "day", 0), _sess("2026-11-12", "day", -750),
                          _sess("2026-11-13", "night", -2250, finished=False)]}       # 夜盤沒標收盤，但 11/14 05:00 已過 → 算結束
-    text = fl.performance_text(data, tw("2026-11-16 14:30"), last_n=3)
-    assert "累計 5 場有進場：賺 1／賠 3／平 1" in text and "合計 +1,816 點（+18,160 元）" in text
-    assert "勝率 25%" in text and "平均賺 +22,540 元" in text and "平均賠 -1,460 元" in text
-    assert "最近 3 場：" in text and text.index("11/13 夜盤") < text.index("11/12 日盤") < text.index("11/11 日盤")
-    assert "11/10" not in text.split("最近 3 場：")[1].split("註：")[0]            # 只列最近 3 場
-    assert "註：2 場標「補錄」" in text and "不是真實成交" in text
+    text = fl.performance_text(data, tw("2026-11-16 14:30"), last_n=2)
+    day, night = text.split("📊 夜盤策略N1")                                          # 日盤、夜盤分開記帳：不加總
+    assert "累計 4 場有進場：賺 1／賠 2／平 1" in day and "合計 +2,041 點（+20,410 元）" in day
+    assert "勝率 33%" in day and "平均賺 +22,540 元" in day and "平均賠 -1,065 元" in day
+    assert "最近 2 場：" in day and day.index("11/12 日盤") < day.index("11/11 日盤") and "11/10" not in day.split("最近 2 場：")[1].split("註：")[0]
+    assert "夜盤" not in day.split("註：")[0].replace("夜盤策略N1", "")
+    assert "註：2 場標「補錄」" in day and "不是真實成交" in day
+    assert "累計 1 場有進場：賺 0／賠 1" in night and "-225 點（-2,250 元）" in night and "11/13 夜盤" in night
+    assert fl.performance_text(data, tw("2026-11-16 14:30"), session="night").startswith("📊 夜盤策略N1")
 
 
 def test_performance_text_running_session_and_live_snapshot_replace():
@@ -281,13 +284,14 @@ def test_pnl_line_totals_replace_current_session_and_split_month_year(tmp_path):
     fl.save(data, path)
     line = fl.pnl_line(_live_state("2026-11-17", realized=50.0), cfg, "day", path=path)
     assert "💰 損益總結（模擬）：本場 +50 點（+500 元）" in line and "9,999" not in line
-    assert "本月累計 -250 點（-2,500 元）" in line                 # 11 月：-750 -2250 +500
-    assert "今年累計 -250 點（-2,500 元）" in line                 # 2026 年：10/30 的 0 與去年 12 月的 +1000 不混進來
+    assert "本月累計 -25 點（-250 元）" in line                    # 11 月日盤：-750 +500（夜盤的 -2250 另計）
+    assert "今年累計 -25 點（-250 元）" in line                    # 2026 年日盤：10/30 的 0 與去年 12 月的 +1000 不混進來
     assert "含未平" not in line
     openl = fl.pnl_line(_live_state("2026-11-17", lots=2, avg=44000.0, last=44100.0), cfg, "day", path=path)
     assert "含未平 2 口浮動" in openl
     night = fl.pnl_line(_live_state("2026-11-17N", realized=-10.0, direction="short"), cfg, "night", path=path)
-    assert "本場 -10 點（-100 元）" in night                       # 夜盤是另一場：日盤那筆（紀錄裡的 9999）照算，不被夜盤蓋掉
+    assert "本場 -10 點（-100 元）" in night and "夜盤策略N1" in night               # 夜盤是另一個策略：只加夜盤自己的場次
+    assert "本月累計 -235 點（-2,350 元）" in night and "9,999" not in night       # 11 月夜盤：-2250 + 本場 -100，日盤的 9999 不算進來
     assert fl.pnl_line({"date": "bad"}, cfg, "day", path=path) == ""     # 算不出來：空字串，不擋訊號
 
 
@@ -339,8 +343,10 @@ def test_settle_once_skips_early_and_current_months_and_waits_for_running_night(
     assert "今年累計" in texts[0] and "不是投資建議" in texts[0]
     assert data["settled"] == ["2026-11"] and fl.settle(data, tw("2026-12-02 10:00")) == []   # 10 月（測試紀錄）不結、11 月只結一次
     late = {"sessions": [_sess("2026-11-09", "day", 100), _sess("2026-11-30N", "night", 50, finished=False)]}
-    assert fl.settle(late, tw("2026-12-01 04:00")) == []                              # 月底夜盤還沒收（12/1 05:00 才結束）：先不結
-    assert len(fl.settle(late, tw("2026-12-01 05:30"))) == 1
+    first = fl.settle(late, tw("2026-12-01 04:00"))                                   # 日盤 11 月已收：照結；月底夜盤還沒收（12/1 05:00 才結束）：夜盤先不結
+    assert len(first) == 1 and "夜盤策略N1" not in first[0]
+    later = fl.settle(late, tw("2026-12-01 05:30"))
+    assert len(later) == 1 and "夜盤策略N1 2026 年 11 月結算" in later[0]               # 夜盤收了才單獨結
 
 
 def test_futures_replies_for_month_and_year():
@@ -547,3 +553,21 @@ def test_collect_checks_night_ticks_again_when_night_is_enabled(tmp_path, monkey
     checks = health.collect(tmp_path, NOW, runs_fn=lambda n: [], commit_fn=lambda root: None)
     by = {c["name"]: c for c in checks}
     assert by["期貨夜盤報價"]["level"] == "warn"                                                           # 開著而且沒有場次存檔 → 照常提醒
+
+
+def test_night_strategy_is_ledgered_separately_in_every_report():
+    from market_intel.trade import futures_log as fl
+    data = {"sessions": [_sess("2026-11-09", "day", 1000), _sess("2026-11-10", "day", -300),
+                         _sess("2026-11-09N", "night", -500), _sess("2026-11-10N", "night", -700)]}
+    now = tw("2026-12-02 10:00")
+    md = fl.render_md(data)
+    assert "**日盤累計**：2 場有進場" in md and "**夜盤策略N1累計**：2 場有進場，賺 0／賠 2" in md and "分開記帳" in md
+    assert "（-500 元" not in md.split("## 總表")[0] and "該策略累計元" in md                  # 沒有把日盤、夜盤加成一個累計
+    ym = fl.render_yearly_md(data, now)
+    assert "# 日盤" in ym and "# 夜盤策略N1" in ym
+    assert "夜盤策略N1 每月結算" in fl.monthly_text(data, now) and "夜盤策略N1 年度績效" in fl.yearly_text(data, now)
+    assert "夜盤策略N1" in fl.reply("夜盤", data, now) and "日盤" in fl.reply("日盤", data, now) and "夜盤策略N1" not in fl.reply("日盤", data, now)
+    only_day = {"sessions": [_sess("2026-11-09", "day", 1000)]}
+    assert "夜盤策略N1" not in fl.performance_text(only_day, now) and "夜盤策略N1" not in fl.monthly_text(only_day, now)   # 沒有夜盤紀錄：報表和以前一樣
+    d2 = {"sessions": list(data["sessions"])}
+    assert fl.settle(d2, tw("2026-12-02 10:00")) and d2["settled"] == ["2026-11"] and d2["settled_night"] == ["2026-11"]   # 夜盤第一次：舊月份視為已結，不重推

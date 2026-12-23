@@ -321,3 +321,25 @@ def test_reports_show_fee_and_tax(tmp_path):
     assert "已扣手續費 80 元、期交稅 32 元" in fl.monthly_text(data, now) and "已扣手續費 80 元、期交稅 32 元" in fl.yearly_text(data, now)
     assert "| 元（淨） | 手續費 | 期交稅 |" in fl.render_yearly_md(data, now) and "| +488 | 80 | 32 |" in fl.render_yearly_md(data, now)
     assert "已扣手續費 80 元、期交稅 32 元" in "\n".join(fl.settle(data, datetime.fromisoformat("2027-01-02T10:00:00+08:00")))
+
+
+def test_trade_details_mfe_mae_hold_and_stats(tmp_path):
+    cfg = dict(CFG)
+    st = fd.new_day("2026-10-30")
+    p = tmp_path / "futures_day.json"
+    for ts, px in TREND:                     # 和即時一樣：每一筆報價觸發就記（事件裡的口數、累計點數才是當下的）
+        sigs = fd.step(st, ts, px, cfg, [])
+        if sigs:
+            fl.record(st, sigs, cfg, "day", p)
+    fl.refresh(st, cfg, "day", True, p)
+    d = fl.load(p)
+    trades = d["sessions"][0]["trades"]
+    assert len(trades) == 1, "趨勢日：一次進場，分批出場不算結束，全出才算一筆"
+    t = trades[0]
+    assert t["adds"] >= 1 and t["lots_max"] >= 2 and t["why"] == "收盤出場"
+    assert t["entry"] == 20040 and t["mae"] <= 0 <= t["mfe"] and t["hold_min"] > 200
+    assert abs(t["pts"] - d["sessions"][0]["summary"]["pts"]) < 0.11
+    ts_ = fl.trade_stats(d)
+    assert ts_["n"] == 1 and ts_["win"] == 1 and ts_["lose"] == 0
+    md = fl.render_md(d)
+    assert "逐筆交易" in md and "最大浮盈" in md
