@@ -1632,6 +1632,180 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-雅特力-KY（6907）題材與產業.md",
    "added": "2026-12-24T12:42:52+08:00"
+  },
+  {
+   "topic": "供需事件：Anthropic（ANT）12月18日收155.07美元創高、市值破2兆美元，12月21日納入那斯達克100（Threads說法求證）",
+   "status": "已證實",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：ANT 12/18 收 155.07 美元、+12.78%、創掛牌以來新高並首度收在 2 兆美元市值以上",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：Anthropic（ANT）12月18日收155.07美元創高、市值破.md",
+   "added": "2026-12-24T12:45:44+08:00"
+  },
+  {
+   "topic": "供需事件：人工石墨片與輝達Rubin導熱材料之爭——液態金屬或石墨烯導熱墊片（股癌EP723觀眾提問求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：消費級 RTX 5090 Founders Edition 用液態金屬（CES 2025）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：人工石墨片與輝達Rubin導熱材料之爭——液態金屬或石墨烯導熱墊片（股.md",
+   "added": "2026-12-24T12:45:44+08:00"
+  },
+  {
+   "topic": "供需事件：德州州長宣布半導體創新基金補助特斯拉4,000萬美元、Giga Texas研究晶圓廠投資80億美元（Threads說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：德州州長辦公室 12/18 宣布 TSIF 補助特斯拉 4,000 萬美元",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：德州州長宣布半導體創新基金補助特斯拉4,000萬美元、Giga-Tex.md",
+   "added": "2026-12-24T12:45:44+08:00"
+  },
+  {
+   "topic": "供需事件：步入產業寒冬...陸三大面板廠 醞釀春節減產",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：群智咨詢 12/17 報告（新浪科技轉述）稱京東方、TCL 華星、惠科、超視界規劃 2027 春節前後減產，Q1 稼動率預估 83%、2 月 72%…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2409",
+     "name": "友達",
+     "fut": true
+    },
+    {
+     "code": "3481",
+     "name": "群創",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：步入產業寒冬...陸三大面板廠-醞釀春節減產.md",
+   "added": "2026-12-24T12:45:44+08:00"
+  },
+  {
+   "topic": "供需事件：美光FQ1財報：營收636億美元年增366%、毛利率87%、FQ2財測680億美元、長約剩餘履約義務1,720億美元（Threads說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：美光 FQ1 營收 636.1 億美元（年增 366%）、非 GAAP 毛利率 87.0%、EPS 39.93 美元優於預期",
+   "gain": [
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "fut": true
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "8299",
+     "name": "群聯",
+     "fut": true
+    },
+    {
+     "code": "2337",
+     "name": "旺宏",
+     "fut": true
+    },
+    {
+     "code": "3260",
+     "name": "威剛",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美光FQ1財報：營收636億美元年增366%、毛利率87%、FQ2財測.md",
+   "added": "2026-12-24T12:45:44+08:00"
+  },
+  {
+   "topic": "供需事件：美國BIS實體清單新增47個實體、台灣12筆（德晉、優必達台灣、華運等；輝達晶片轉運風波，12月18日公告）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：BIS 12/18 最終規則新增 47 個實體、修訂 3 筆，台灣 12 筆（10 家企業＋2 名個人），12/18 生效、聯邦公報預定 12/22 刊登",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "3466",
+     "name": "德晉",
+     "fut": false
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2345",
+     "name": "智邦",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美國BIS實體清單新增47個實體、台灣12筆（德晉、優必達台灣、華運等.md",
+   "added": "2026-12-24T12:45:45+08:00"
+  },
+  {
+   "topic": "德晉（3466）題材與產業",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：BIS 12/18 最終規則新增 47 個實體、台灣 12 筆，德晉科技（Skardin Industrial，3466）在列，12/18 生效…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "3466",
+     "name": "德晉",
+     "fut": false
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-德晉（3466）題材與產業.md",
+   "added": "2026-12-24T12:45:45+08:00"
+  },
+  {
+   "topic": "華南金（2880）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：華南金前 11 月稅後純益 300.27 億元（年增 23.0%）、EPS 2.14 元、年化 ROE 13.32%，創同期新高（自結）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2880",
+     "name": "華南金",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-華南金（2880）題材與產業.md",
+   "added": "2026-12-24T12:45:45+08:00"
   }
  ],
  "cursor": "2026-12-24T12:10+08:00",
