@@ -126,8 +126,12 @@ def make_entry(out: dict, now: datetime | None = None, conf: dict | None = None)
     conf = conf or settings()
     data = out.get("data") or {}
     layers = out.get("layers") or data.get("layers") or []
-    gain, more_gain = _stocks(layers, "受惠", int(conf["max_gain"]))
-    hurt, more_hurt = _stocks(layers, "受傷", int(conf["max_hurt"]), skip={g["code"] for g in gain})
+    if research.is_bearish(data.get("topic")):      # 利空題材：受傷的是主角（用 max_gain 的名額、同一檔兩種影響都有時算受傷），相對受惠的用 max_hurt 的名額
+        hurt, more_hurt = _stocks(layers, "受傷", int(conf["max_gain"]))
+        gain, more_gain = _stocks(layers, "受惠", int(conf["max_hurt"]), skip={h["code"] for h in hurt})
+    else:
+        gain, more_gain = _stocks(layers, "受惠", int(conf["max_gain"]))
+        hurt, more_hurt = _stocks(layers, "受傷", int(conf["max_hurt"]), skip={g["code"] for g in gain})
     flat, more_flat = _stocks(layers, "中性", int(conf["max_neutral"]), skip={x["code"] for x in gain + hurt})
     fname = out.get("file") or ""
     return {"topic": data.get("topic") or "", "status": data.get("status") or "", "horizon": data.get("horizon") or "",

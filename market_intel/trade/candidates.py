@@ -131,6 +131,7 @@ def short_section(rs: list[dict], limit: int = 5, note: bool = True, header: str
                                        f"小型 {x['info']['mini']}" if x["info"].get("mini") else ""]))
         tag = {"跌破": "🔻跌破", "反彈": "↪️反彈受阻", "接近跌破": f"👀差 {x['gap']:.1f}% 跌破"}[x["signal"]]
         lines.append(f"{tag} {x['code']} {x['name']} {x['close']:,.2f}（{x['pct']:+.1f}%）量比 {x['vr']:.1f}｜{fut}"
+                     + ("｜📚研究判定受傷" if x.get("hurt") else "")
                      + ("｜⛔今天跌停鎖死，明天不一定放得到空" if x.get("locked") else "")
                      + (f"｜⚠{x['warn']}" if x.get("warn") else ""))
         if x["qty"]:
@@ -169,4 +170,34 @@ def message(title: str, context: str, rs: list[dict], market_ok: bool, limit: in
                      f"停損 +{p.atr_mult}ATR｜+2R 出一半、20 日線出場｜做多成交後回報：名稱 價位 口數；放空只記模擬帳（機器人不下單），不用回報")
         return "\n".join(lines)
     lines.append(f"\n規則：只做多、停損 −{p.atr_mult}ATR、+2R 出一半、跌破 20 日線出場｜成交後回報：名稱 價位 口數")
+    return "\n".join(lines)
+
+
+def bearish_message(title: str, context: str, hurt: list[dict], rs_short: list[dict], market_ok: bool,
+                    regime: str | None = None, limit: int = 12) -> str:
+    """利空題材研究完成的名單（研究判定受傷、有股票期貨的股票）。沒有「做多」那一節：利空題材沒有做多的標的。
+
+    hurt＝[{"code","name","info"}]；rs_short＝這批股票裡有放空訊號的（rows_short 的結果，大盤空頭時才有）。
+    大盤空頭：列出可放空的（機器人不下單，模擬帳 B 照規則記帳）；多頭／盤整：只列受傷股供觀察，依規則不放空。
+    regime＝None（名單放空沒開）：只分多空兩種，和舊的名單一樣的說法。"""
+    lines = [f"📉 利空研究：{title}"] + ([context] if context else [])
+    if regime == "空頭":
+        lines.append("大盤：🔴 空頭：依規則多單不開新倉，模擬帳 B 只放空；下面是研究判定受傷的標的")
+    elif regime == "盤整":
+        lines.append("大盤：🟡 盤整（不是多頭也不是空頭）：多空都先不要下新單；下面受傷的標的只供觀察")
+    elif market_ok:
+        lines.append("大盤：🟢 多頭：依規則只做多、不放空；下面受傷的標的只供觀察")
+    else:
+        lines.append("大盤：🔴 空頭／盤整，依規則先不要下新單；下面受傷的標的只供觀察")
+    lines.append("\n研究判定受傷、有股票期貨的標的：")
+    for x in hurt[:limit]:
+        fut = "／".join(filter(None, [f"一般 {x['info']['std']}" if x["info"].get("std") else "",
+                                       f"小型 {x['info']['mini']}" if x["info"].get("mini") else ""]))
+        lines.append(f"  ▼ {x['code']} {x['name']}｜{fut}")
+    if len(hurt) > limit:
+        lines.append(f"  …還有 {len(hurt) - limit} 檔")
+    if regime == "空頭":
+        sec = short_section(rs_short, note=False)
+        lines.append(sec if sec else "\n目前這些股票都沒有放空訊號（跌破前 20 日低、反彈受阻、離前 20 日低 3% 內）：先觀察，不追")
+        lines.append("\n" + SHORT_NOTE)
     return "\n".join(lines)

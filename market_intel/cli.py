@@ -2674,12 +2674,21 @@ def _send_card_for_topic(topic: str, listings: dict, push: str, context: str) ->
 
 
 def _push_done_candidates(topic: str, listings: dict) -> None:
-    """研究完成的可卡位標的 → 進出場機器人；同一個題材一天只推一次。"""
-    codes = (research.load_index().get(topic) or {}).get("codes", [])
+    """研究完成的可卡位標的 → 進出場機器人；同一個題材一天只推一次。
+    利空題材研究（名稱以「利空：」開頭）：沒有做多的那一節，名單是研究判定受傷、有股票期貨的標的（大盤空頭時另列放空訊號）。
+    一般題材：照舊推做多名單，另外把研究判定受傷的代號帶進去，大盤空頭的「可放空」那一節會在這些股票上註明。"""
+    meta = research.load_index().get(topic) or {}
+    codes = meta.get("codes", [])
+    hurt = meta.get("hurt_codes", [])
     done_key = f"trade:研究完成:{topic}"
     if theme_card.already_sent(done_key):
         return
-    push_trade_candidates(f"{topic}（研究完成）", codes, listings, "🔬 研究完成，以下是研究裡有股期的標的")
+    if research.is_bearish(topic):
+        push_trade_candidates(f"{research.bearish_core(topic)}（利空研究完成）", [], listings,
+                              "🔬 利空研究完成，以下是研究判定受傷的標的", hurt_codes=hurt, bearish=True)
+    else:
+        push_trade_candidates(f"{topic}（研究完成）", codes, listings, "🔬 研究完成，以下是研究裡有股期的標的",
+                              **({"hurt_codes": hurt} if hurt else {}))      # 沒有受傷的股票：呼叫的樣子和以前完全一樣
     theme_card.mark_sent(done_key)
 
 
@@ -2721,22 +2730,32 @@ def _digest_tick(push: str, force: bool = False) -> list[str]:
 
 
 def push_trade_candidates(title: str, codes: list[str], listings: dict, context: str = "",
-                          futures: dict | None = None) -> None:
-    """可卡位標的 → 進出場機器人（沒設定進出場機器人就略過）。"""
-    if not os.environ.get("TELEGRAM_TRADE_BOT_TOKEN") or not codes:
+                          futures: dict | None = None, hurt_codes: list[str] | None = None, bearish: bool = False) -> None:
+    """可卡位標的 → 進出場機器人（沒設定進出場機器人就略過）。
+
+    hurt_codes＝研究判定「受傷」的代號（有給才影響訊息：大盤空頭的「可放空」那一節在這些股票上註明「研究判定受傷」）。
+    bearish＝利空題材研究的名單：沒有做多的那一節，名單就是 hurt_codes 裡有股票期貨的標的（candidates.bearish_message）。"""
+    hurt_codes = [str(c) for c in (hurt_codes or [])]
+    if not os.environ.get("TELEGRAM_TRADE_BOT_TOKEN") or not (codes or (bearish and hurt_codes)):
         return
     try:
         from .trade import ai_judge
         from .trade import backtest as bt
         from .trade import candidates, real
         futures = futures if futures is not None else stock_futures.load_stock_futures()
-        codes = [c for c in codes if (futures.get(c) or {}).get("std") or (futures.get(c) or {}).get("mini")]
-        if not codes:
+        has_fut = lambda c: (futures.get(c) or {}).get("std") or (futures.get(c) or {}).get("mini")  # noqa: E731
+        codes = [c for c in codes if has_fut(c)]
+        hurt_codes = [c for c in hurt_codes if has_fut(c)]
+        if bearish and not hurt_codes:
+            ai_judge.route("可卡位標的", f"📉 {title}：研究判定受傷的股票裡沒有股票期貨標的", title=title)
+            return
+        if not bearish and not codes:
             ai_judge.route("可卡位標的", f"🎯 {title}：題材裡沒有股票期貨標的", title=title)
             return
-        hist = _yahoo_histories(codes, listings, range_="1y")
+        pool = list(dict.fromkeys(codes + hurt_codes))      # 一般題材：受傷的本來就在 codes 裡，pool＝codes（和以前一樣）
+        hist = _yahoo_histories(pool, listings, range_="1y")
         index_df, _ = yahoo.fetch_chart("^TWII", range_="1y")
-        names = {c: (listings.get(c) or {}).get("name", c) for c in codes}
+        names = {c: (listings.get(c) or {}).get("name", c) for c in pool}
         rates = _margin_rates()
         rs = candidates.rows(codes, hist, futures, names, real.load()["equity"], rates)
         mkt, regime = candidates.regime_for(index_df)
@@ -2744,18 +2763,26 @@ def push_trade_candidates(title: str, codes: list[str], listings: dict, context:
         if regime == "空頭":      # 大盤空頭（名單放空開著）：這批股票裡有放空訊號的另列一節；只是名單，機器人不下單
             try:
                 from .trade import paper
-                rs_short = candidates.rows_short(codes, hist, futures, names, paper.load()["equity"], rates, _risk_alerts())
+                rs_short = candidates.rows_short(pool, hist, futures, names, paper.load()["equity"], rates, _risk_alerts())
+                for x in rs_short:
+                    if x["code"] in hurt_codes:
+                        x["hurt"] = True
             except Exception as e:  # noqa: BLE001
                 log.warning("可放空標的 %s 產生失敗：%s", title, e)
-        text = candidates.message(title, context, rs, mkt, regime=regime, rs_short=rs_short)
-        try:  # 題材補漲：龍頭剛放量突破時，同題材還沒漲的受惠股另列一段（失敗不影響主訊息）
-            from .trade import early
-            from .trade.paper import PARAMS
-            states = {c: early.last_state(bt.prepare(df, PARAMS)) for c, df in hist.items() if df is not None and len(df) >= 80}
-            lead, lag = early.laggard_picks(codes, {c: s for c, s in states.items() if s})
-            text += early.laggard_section(lead, lag, {x["code"]: x for x in rs}, names)
-        except Exception as e:  # noqa: BLE001
-            log.warning("補漲候選 %s 產生失敗：%s", title, e)
+        if bearish:
+            text = candidates.bearish_message(
+                title, context, [{"code": c, "name": names.get(c, c), "info": futures.get(c) or {}} for c in hurt_codes],
+                rs_short, mkt, regime)
+        else:
+            text = candidates.message(title, context, rs, mkt, regime=regime, rs_short=rs_short)
+            try:  # 題材補漲：龍頭剛放量突破時，同題材還沒漲的受惠股另列一段（失敗不影響主訊息）
+                from .trade import early
+                from .trade.paper import PARAMS
+                states = {c: early.last_state(bt.prepare(df, PARAMS)) for c, df in hist.items() if df is not None and len(df) >= 80}
+                lead, lag = early.laggard_picks(codes, {c: s for c, s in states.items() if s})
+                text += early.laggard_section(lead, lag, {x["code"]: x for x in rs}, names)
+            except Exception as e:  # noqa: BLE001
+                log.warning("補漲候選 %s 產生失敗：%s", title, e)
         ai_judge.route("可卡位標的", text, codes=codes, title=title, short_codes=[x["code"] for x in rs_short])
     except Exception as e:  # noqa: BLE001
         log.warning("可卡位標的 %s 產生失敗：%s", title, e)
@@ -4137,6 +4164,21 @@ def _trade_theme_map() -> dict[str, str]:
     return themes
 
 
+def _short_theme_map(days: int = 30) -> dict[str, str]:
+    """{代號: "題材（研究判定受傷）"}：近 days 天內研究判定「受傷」的股票（研究索引的 hurt_codes）。
+    B 帳放空時有這個標記的排前面（trade_paper.short_hurt_priority 開著才會用到）；同一檔被好幾份研究判受傷，取最新的一份。"""
+    cutoff = (now_tw() - timedelta(days=days)).strftime("%Y-%m-%d")
+    best: dict[str, tuple[str, str]] = {}
+    for topic, e in research.load_index().items():
+        day = str(e.get("date", ""))
+        if day < cutoff:
+            continue
+        for c in e.get("hurt_codes", []):
+            if str(c) not in best or day >= best[str(c)][0]:
+                best[str(c)] = (day, f"{research.bearish_core(topic)}（研究判定受傷）")
+    return {c: v[1] for c, v in best.items()}
+
+
 def _margin_rates() -> dict[str, float]:
     from . import net
     rates = {}
@@ -4487,7 +4529,8 @@ def cmd_trade(args) -> None:
     for topic, e in research.load_index().items():
         for c in e.get("codes", []):
             themes[c] = topic
-    msg = paper.run_post(data, index_df, futures, names, rates, tw_daily.load_alerts(), today, themes)
+    msg = paper.run_post(data, index_df, futures, names, rates, tw_daily.load_alerts(), today, themes,
+                         short_themes=_short_theme_map(paper.short_hurt_days()) if paper.short_hurt_priority() else None)
     if msg is None and f"{now:%H:%M}" < TRADE_POST_GIVEUP and not args.post:
         return  # 日 K 可能還沒更新，下一輪再試
     if msg is not None:  # 實單持倉：盤後檢查停損與出場

@@ -101,6 +101,25 @@ def shorts_enabled() -> bool:
     return bool(v) if isinstance(v, (bool, int, float)) else False
 
 
+def short_hurt_priority() -> bool:
+    """B 帳放空時，近期研究判定「受傷」的股票要不要排前面（config trade_paper.short_hurt_priority）。沒設定或壞值＝False＝照舊（空單不看研究）。
+    只影響同一天好幾檔都有空方訊號時誰先佔名額：不會多開空單、不改訊號、停損、口數與出場。"""
+    v = (config.settings().get("trade_paper") or {}).get("short_hurt_priority")
+    if isinstance(v, str):
+        return v.strip().lower() in ("1", "true", "yes", "on", "y")
+    return bool(v) if isinstance(v, (bool, int, float)) else False
+
+
+def short_hurt_days() -> int:
+    """研究判定受傷多久內算數（config trade_paper.short_hurt_days，預設 30 天）；壞值、小於 1 都用預設。"""
+    v = (config.settings().get("trade_paper") or {}).get("short_hurt_days")
+    try:
+        n = int(float(v))
+    except (TypeError, ValueError):
+        return 30
+    return n if n >= 1 else 30
+
+
 def regime_of(mkt: bool, mkt_s: bool, shorts_on: bool) -> str:
     """大盤狀態：多頭／空頭／盤整。放空沒開時維持舊的「空頭／盤整」（只分多空兩種）。"""
     if mkt:
@@ -379,12 +398,14 @@ def quality_scores(day: pd.Timestamp, prepped: dict, index_df: pd.DataFrame) -> 
 
 def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: dict, rates: dict,
               alerts: dict, market_ok: bool, themes: dict | None = None, p: bt.Params | None = None,
-              scores: dict | None = None, short_ok: bool = False) -> list[dict]:
+              scores: dict | None = None, short_ok: bool = False, short_themes: dict | None = None) -> list[dict]:
     """今天收盤的訊號 → 明天的計劃（題材股優先，再依量比排序；扣掉已持有、處置股，最多補滿 3 檔）。
 
     themes：{代號: "族群／研究題材名稱"}，有題材的排前面。有訊號但口數算不出來的題材股記在 st["blocked"]。
     short_ok：大盤空頭且放空打開（只有 B 帳會給 True）：改找跌破／反彈的空方訊號（計劃的 side＝-1）。
     大盤多頭和空頭不會同時成立；萬一都給 True 以做多為主。空單不看研究題材（題材是做多的理由），也不進 blocked 清單。
+    short_themes：{代號: "研究判定受傷的題材"}，只有放空的計劃會看：有的排前面（trade_paper.short_hurt_priority 開著、cli 才會給；
+    沒給＝空單不看研究，和以前一樣）。
     """
     p = p or PARAMS
     themes = themes or {}
@@ -426,7 +447,8 @@ def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: 
                                       "contract": c, "risk_one": one, "need_capital": one / pp.risk_pct,
                                       "reserve_one": close * m * rates.get(code, p.margin_rate) * p.margin_mult})
             continue
-        cand = {"code": code, "name": names.get(code, code), "setup": setup, "theme": themes.get(code, "") if side > 0 else "",
+        cand = {"code": code, "name": names.get(code, code), "setup": setup,
+                "theme": themes.get(code, "") if side > 0 else (short_themes or {}).get(code, ""),
                 "atr": a, "close": close,
                 "vr": float(row["vr"]), "info": futures.get(code, {}), "contract": contract, "mult": mult,
                 "qty": qty, "risk_pct": pp.risk_pct, "score": score, "stop_est": stop, "target_est": close + p.take_r * (close - stop),
@@ -553,7 +575,7 @@ def plan_text(st: dict, market_ok: bool, when: str = "今天", regime: str | Non
 
 
 def run_post(data: dict, index_df: pd.DataFrame, futures: dict, names: dict, rates: dict, alerts: dict,
-             today: str, themes: dict | None = None) -> str | None:
+             today: str, themes: dict | None = None, short_themes: dict | None = None) -> str | None:
     """盤後：今天有新的日 K 才結算（休市日不動作）。回傳推播文字。"""
     st = load()
     prepped = {c: bt.prepare(df, PARAMS) for c, df in data.items() if len(df) > 80}
@@ -569,7 +591,7 @@ def run_post(data: dict, index_df: pd.DataFrame, futures: dict, names: dict, rat
     mkt_s = shorts_on and bool(bt.market_ok_short(index_df).iloc[-1])  # 大盤空頭（多頭濾網的鏡像）才開新空單
     regime = regime_of(mkt, mkt_s, shorts_on)
     events = settle(st, day, prepped, rates) if st.get("last_date") else []
-    st["plan"] = make_plan(st, day, prepped, futures, names, rates, alerts, mkt, themes, short_ok=mkt_s)
+    st["plan"] = make_plan(st, day, prepped, futures, names, rates, alerts, mkt, themes, short_ok=mkt_s, short_themes=short_themes)
     st["last_date"], st["regime"] = today, regime
     msg = report(st, day, events, mkt, prepped, regime)
     save(st)
