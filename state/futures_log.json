@@ -5809,10 +5809,10 @@
     "tax": 48,
     "twd": -2128,
     "open": 38234.0,
-    "high": 38466.0,
-    "low": 38190.0,
-    "close": 38303.0,
-    "range_pct": 0.72,
+    "high": 38746.0,
+    "low": 37901.0,
+    "close": 37988.0,
+    "range_pct": 2.21,
     "qualified": true,
     "halted": false
    },
@@ -5852,8 +5852,6 @@
      "exit": 38218.0,
      "why": "停損",
      "pts": -61.0,
-     "mfe": 74.0,
-     "mae": -61.0,
      "hold_min": 109.1
     },
     {
@@ -5865,11 +5863,10 @@
      "exit": 38303.0,
      "why": "停損",
      "pts": -135.0,
-     "mfe": 111.0,
-     "mae": -51.0,
      "hold_min": 70.8
     }
-   ]
+   ],
+   "finished": true
   }
  ],
  "settled": [
