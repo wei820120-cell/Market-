@@ -287,6 +287,11 @@ def forward_summary(log_: dict, data: dict[str, pd.DataFrame], horizons=(1, 5, 1
 
 # ---------------------------------------------------------------- 盤後報告的一節
 
+# 價量部分的雲端回測結果（research/weakness_backtest_5y.md、…_2y.md；analysis/weakness_backtest.py）。重跑回測、數字變了要一起改。
+BACKTEST_NOTE = ("價量部分的回測（2026-12-24，5 年、250 檔、1,140 個交易日）：分數 ≥ 5 的前 5～10 名，之後 5～20 個交易日"
+                 "**沒有可靠地比同期全體弱**（超額報酬的 t 值絕對值都小於 1.5）；放空只在大盤空頭時做，而空頭那 287 天，"
+                 "分數高的並沒有更弱（超額 −0.05%～+0.28%、比全體弱的比例 51%～55%）。所以目前只當觀察名單，不當放空依據。")
+
 SCORE_RULE = ("跌破前 20 日低 +3｜收 20 日線下 +1｜收 60 日線下 +1｜20 日線在 60 日線下且向下 +1｜下跌放量 min(量比,5)×2｜"
               "近 5 日比大盤弱 5 個百分點以上 +2｜法人賣超每 5 億 +1（買超扣分，−3～+6）｜利空新聞（價量沒確認打折，最多 6）｜族群放量下跌 +2；"
               "當天上漲打五折")
@@ -296,8 +301,8 @@ def section_markdown(table: pd.DataFrame, fwd: list[dict], asof, n_scored: int, 
     """報告「弱勢標的（試行）」一節。md_table＝報告用的表格函式（df, 列數上限）→ 文字。"""
     lines = ["\n## 9. 弱勢標的（試行：只列名單，不推播、不影響任何下單）\n",
              f"_資料日 {pd.Timestamp(asof):%Y-%m-%d}｜評了 {n_scored} 檔有股票期貨的標的，分數 ≥ {min_score:g} 的前 {top} 名。"
-             f"分數越高越弱（放空要找的是這種），**這是新規則，還沒有足夠驗證，不要直接照著做**。"
-             f"價量那幾項的歷史回測在 research/weakness_backtest_*.md；法人賣超、利空新聞、族群放量下跌沒有歷史資料可回測，"
+             f"分數越高越弱，**這是新規則，還沒有足夠驗證，不要直接照著做**。{BACKTEST_NOTE}"
+             f"回測細節在 research/weakness_backtest_*.md；法人賣超、利空新聞、族群放量下跌沒有歷史資料可回測，"
              f"只能從開始那天起逐日記錄、之後用實際走勢對照（下方「前瞻追蹤」）。\n評分：{SCORE_RULE}。_\n"]
     lines.append(md_table(table, top) + "\n" if not table.empty else f"_今天沒有分數 ≥ {min_score:g} 的標的。_\n")
     lines.append("\n### 前瞻追蹤（榜單前 10 名之後的實際表現）\n")

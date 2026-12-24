@@ -509,6 +509,7 @@ def test_weakness_markdown_section_log_and_no_push(monkeypatch, wk_on):
     assert md.startswith("\n## 9. 弱勢標的（試行：只列名單，不推播、不影響任何下單）")
     assert f"資料日 {ic_of(idx_df).index[-1]:%Y-%m-%d}｜評了 3 檔有股票期貨的標的，分數 ≥ 5 的前 15 名" in md
     assert wk.SCORE_RULE in md and "還沒有足夠驗證，不要直接照著做" in md
+    assert wk.BACKTEST_NOTE in md and "不當放空依據" in md                       # 回測結論寫在報告裡，讀的人不會誤以為分數有效
     # 價量 16＋法人賣 10 億 2＋利空新聞 3（價量都確認）＋族群放量下跌 2＝23
     row = next(line for line in md.splitlines() if line.startswith("| 1101 |"))
     assert row == "| 1101 | 台泥 | -10.0 | 4.0 | 23.0 | 跌破20日低、收60日線下、20日線在季線下且向下、下跌放量4.0倍、弱於大盤、法人賣10億、利空新聞、族群放量下跌 | CDF／小型CDFS |  |"
