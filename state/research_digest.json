@@ -2431,6 +2431,202 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-雷虎（8033）題材與產業.md",
    "added": "2026-12-24T09:17:56+08:00"
+  },
+  {
+   "topic": "供需事件：三星德州投資上調至最高1,330億美元、Anthropic洽談170億美元融資買輝達晶片、美光獲蘋果85億美元承諾（Threads說法求證）",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：三星 12/15 聲明德州投資最高 1,330 億美元（原約 370 億美元）、約 750 億美元新建三座 2 奈米以下晶圓廠、泰勒將有五座廠",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "fut": false
+    },
+    {
+     "code": "6139",
+     "name": "亞翔",
+     "fut": true
+    },
+    {
+     "code": "2404",
+     "name": "漢唐",
+     "fut": true
+    }
+   ],
+   "more_flat": 8,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：三星德州投資上調至最高1,330億美元、Anthropic洽談170億.md",
+   "added": "2026-12-24T09:20:48+08:00"
+  },
+  {
+   "topic": "供需事件：久陽拿下訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：台鋼集團 12/16 發表『台鋼 3.0』，與工研院簽產研合作，友訊、友勁、鑫永洋、聯光通、久陽組成 AI 光通訊生態系",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5011",
+     "name": "久陽",
+     "fut": false
+    },
+    {
+     "code": "4903",
+     "name": "聯光通",
+     "fut": false
+    },
+    {
+     "code": "2332",
+     "name": "友訊",
+     "fut": true
+    },
+    {
+     "code": "6241",
+     "name": "鑫永洋",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：久陽拿下訂單或認證（傳聞求證）.md",
+   "added": "2026-12-24T09:20:51+08:00"
+  },
+  {
+   "topic": "供需事件：時報拿下博通訂單或認證（傳聞求證）",
+   "status": "傳聞",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：路透 12/16 引兩位知情人士稱 SpaceX 與博通開發自家 AI 晶片，用於地球資料中心",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "3443",
+     "name": "創意",
+     "fut": true
+    },
+    {
+     "code": "3661",
+     "name": "世芯-KY",
+     "fut": true
+    },
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "fut": true
+    }
+   ],
+   "more_flat": 4,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：時報拿下博通訂單或認證（傳聞求證）.md",
+   "added": "2026-12-24T09:20:52+08:00"
+  },
+  {
+   "topic": "供需事件：群創拿下訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：群創有 FOPLP 封裝的國際大廠訂單（董事長間接證實，用於低軌衛星地端接收元件）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3481",
+     "name": "群創",
+     "fut": true
+    },
+    {
+     "code": "2409",
+     "name": "友達",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：群創拿下訂單或認證（傳聞求證）.md",
+   "added": "2026-12-24T09:20:53+08:00"
+  },
+  {
+   "topic": "友訊（2332）題材與產業",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：友訊是台灣網通品牌",
+   "gain": [
+    {
+     "code": "2345",
+     "name": "智邦",
+     "fut": true
+    },
+    {
+     "code": "6442",
+     "name": "光聖",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5011",
+     "name": "久陽",
+     "fut": false
+    },
+    {
+     "code": "4903",
+     "name": "聯光通",
+     "fut": false
+    },
+    {
+     "code": "6241",
+     "name": "鑫永洋",
+     "fut": false
+    },
+    {
+     "code": "2332",
+     "name": "友訊",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-友訊（2332）題材與產業.md",
+   "added": "2026-12-24T09:20:54+08:00"
+  },
+  {
+   "topic": "時報（8923）題材與產業",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：8923 是時報文化出版企業（書刊雜誌出版、展覽服務；1999 年 12 月上櫃）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "8923",
+     "name": "時報",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-時報（8923）題材與產業.md",
+   "added": "2026-12-24T09:20:55+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",
