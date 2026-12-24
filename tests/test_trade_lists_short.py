@@ -137,6 +137,36 @@ def test_rows_short_signal_kinds_and_order():
     assert by["2368"]["name"] == "2368"                                                     # 沒有名稱對照就用代號
 
 
+def near_gap_bars(gap_pct: float) -> pd.DataFrame:
+    """一路下跌的股票，最後一天（一字棒、沒放量）收在前 20 日最低上方 gap_pct%：前 20 日最低不含今天，不受今天這根影響。"""
+    df = down_bars(breakdown=False).copy()
+    ll = float(bt.prepare(df, paper.PARAMS)["ll"].iloc[-1])
+    for col in ("open", "high", "low", "close"):
+        df.iloc[-1, df.columns.get_loc(col)] = ll * (1 + gap_pct / 100)
+    return df
+
+
+@pytest.mark.parametrize("gap,signal", [(0.5, "接近跌破"), (2.9, "接近跌破"), (3.1, ""), (3.5, ""), (4.9, ""), (8.0, "")])
+def test_rows_short_near_break_window_is_three_percent_above_the_20_day_low(gap, signal):
+    rs = candidates.rows_short(["8046"], {"8046": near_gap_bars(gap)}, FUT, NAMES, 500_000, RATES)
+    assert [x["signal"] for x in rs] == ([signal] if signal else [])
+    if signal:
+        assert rs[0]["gap"] == pytest.approx(gap, abs=1e-6)
+
+
+def test_rows_short_near_break_needs_the_close_below_the_60_day_line():
+    idx = pd.bdate_range(end="2026-12-09", periods=200)
+    close = pd.Series(np.linspace(100, 200, 200), index=idx)                    # 一路上漲的股票
+    df = pd.DataFrame({"open": close, "high": close * 1.01, "low": close * 0.99, "close": close, "volume": 1e6})
+    ll = float(bt.prepare(df, paper.PARAMS)["ll"].iloc[-1])
+    for col in ("open", "high", "low", "close"):
+        df.iloc[-1, df.columns.get_loc(col)] = ll * 1.02                       # 最後一天跌到前 20 日低上方 2%（但還在 60 日線上）
+    row = bt.prepare(df, paper.PARAMS).iloc[-1]
+    assert 0 < (row["close"] / row["ll"] - 1) * 100 <= 3 and row["close"] > row["ma60"]      # 前提：離前 20 日低 3% 內、但在 60 日線上
+    assert not bool(row["sig_a_s"]) and not bool(row["sig_b_s"])
+    assert candidates.rows_short(["8046"], {"8046": df}, FUT, NAMES, 500_000, RATES) == []     # 在 60 日線上就不算「接近跌破」
+
+
 def test_rows_short_skips_disposal_stocks_and_flags_attention_stocks(monkeypatch):
     hist = {"8046": down_bars(), "2368": down_bars(base=107)}
     rs = candidates.rows_short(list(hist), hist, FUT, NAMES, 500_000, RATES, {"8046": ["處置股"], "2368": ["注意股"]})
@@ -151,6 +181,15 @@ def test_rows_short_marks_a_flat_limit_down_bar_and_orders_it_last(monkeypatch):
     no_lock = bt.Params(**{**paper.PARAMS.__dict__, "short_lock": False})
     monkeypatch.setattr(candidates, "PARAMS", no_lock)                  # 沒開漲跌停鎖死假設：不標
     assert [x["locked"] for x in candidates.rows_short(list(hist), hist, FUT, NAMES, 500_000, RATES)] == [False, False]
+
+
+def test_rows_short_a_locked_bar_goes_after_the_others_even_with_a_bigger_volume_ratio():
+    calm = down_bars(base=107).copy()
+    calm.iloc[-1, calm.columns.get_loc("volume")] = 2e6                 # 量比約 2（仍 ≥ 1.5，有跌破訊號），比鎖死那檔的 3 小
+    hist = {"8046": locked_down_bars(), "2368": calm}
+    rs = candidates.rows_short(list(hist), hist, FUT, NAMES, 500_000, RATES)
+    assert [(x["code"], x["signal"], x["locked"], x["qty"] >= 1) for x in rs] == [("2368", "跌破", False, True), ("8046", "跌破", True, True)]
+    assert rs[0]["vr"] < rs[1]["vr"]                                    # 鎖死的排後面，不是因為量比小：放不到空的單比量大更不該排前面
 
 
 # ---------------------------------------------------------------- 訊息
@@ -313,6 +352,22 @@ def test_push_candidates_in_a_bear_market_adds_the_short_section(monkeypatch, li
     assert f"🟣 可放空 QSF {x['qty']} 口｜停損 {x['stop']:,.2f}（進場價上方）" in sec     # 口數用模擬帳 B（50 萬）算，不是實單帳
     assert paper.load()["equity"] == 500_000 and x["qty"] > bt.size(real.load()["equity"], x["close"], x["stop"], FUT["8046"],
                                                                    paper.PARAMS, RATES["8046"], 0.0, -1)[2]
+
+
+def test_push_candidates_only_hands_shorts_to_the_ai_in_a_bear_market(monkeypatch, lists_on):
+    seen = []
+    monkeypatch.setattr(ai_judge, "route", lambda kind, text, **kw: seen.append(kw.get("short_codes")) or True)
+    for idx in (index_frame(True), chop_index(), index_frame(False)):                       # 多頭、盤整、空頭
+        _wire_lists(monkeypatch, idx, {"8046": down_bars(), "2368": bars(base=107)})
+        cli.push_trade_candidates("PCB", ["8046", "2368"], LISTINGS, "", FUT)
+    assert seen == [[], [], ["8046"]]                                                      # 放空訊號只有空頭才算（多頭、盤整的 8046 照樣是下跌股，但不是放空候選）
+
+
+def test_picks_short_section_does_not_fetch_anything_when_the_lists_switch_is_off(monkeypatch):
+    monkeypatch.setattr(config, "settings", lambda: {"trade_lists": {"shorts": False}})
+    calls = []
+    out = cli._picks_short_section(LISTINGS, lambda: calls.append("index") or index_frame(False), lambda: calls.append("data") or {})
+    assert out == ("", []) and calls == []
 
 
 def test_push_candidates_bull_market_or_lists_off_is_the_old_message(monkeypatch, lists_on):

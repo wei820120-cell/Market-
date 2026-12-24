@@ -219,6 +219,15 @@ def test_summary_message_for_bearish_topics_leads_with_the_hurt_stocks():
     assert "傷5" in text and "傷6" not in text and "惠2" in text and "惠3" not in text
 
 
+def test_summary_message_for_normal_topics_caps_gain_at_six_and_hurt_at_three():
+    many = {"layer": "L1", "tw_stocks": [{"code": str(10 + i), "name": f"惠{i}", "role": "r", "impact": "受惠", "futures": "無"} for i in range(8)]
+            + [{"code": str(20 + i), "name": f"傷{i}", "role": "r", "impact": "受傷", "futures": "無"} for i in range(5)]}
+    text = research.summary_message({"topic": "T", "status": "混合", "horizon": "中期（3-12個月）", "one_line": "x"}, [many], "http://u")
+    body = [x for x in text.splitlines() if x.startswith("  ")]
+    assert [x.split()[0] for x in body] == ["▲"] * 6 + ["▼"] * 3
+    assert "惠5" in text and "惠6" not in text and "傷2" in text and "傷3" not in text
+
+
 def digest_out(topic: str, layers: list[dict]) -> dict:
     return {"data": {"topic": topic, "status": "混合", "horizon": "中期", "one_line": "x"}, "layers": layers, "file": "f.md"}
 
@@ -264,6 +273,9 @@ def test_bearish_message_text_in_each_market_state():
     many = [{"code": str(1000 + i), "name": f"股{i}", "info": {"mini": "XF"}} for i in range(15)]
     text = candidates.bearish_message("T", "", many, [], True, "多頭")
     assert "1011 股11" in text and "1012" not in text and "…還有 3 檔" in text
+    exact = candidates.bearish_message("T", "", many[:12], [], True, "多頭")
+    assert "1011 股11" in exact and "還有" not in exact                                            # 剛好 12 檔：不顯示「還有 0 檔」
+    assert "還有 1 檔" in candidates.bearish_message("T", "", many[:13], [], True, "多頭")
 
 
 def test_bearish_message_has_no_long_section():
@@ -345,6 +357,14 @@ def test_normal_push_tags_research_hurt_stocks_and_is_otherwise_the_same(monkeyp
     assert "📚" not in sent[0][1] and "📉" not in sent[0][1]
 
 
+def test_bearish_done_push_never_hands_long_codes_over_even_for_a_hand_edited_index(rdir, monkeypatch):
+    calls = []
+    monkeypatch.setattr(cli, "push_trade_candidates", lambda title, codes, listings, context="", futures=None, **kw: calls.append((codes, kw)))
+    research.save_index({BEAR: {"date": "2026-12-24", "codes": ["2408", "3260"], "hurt_codes": ["2408"], "direction": "利空"}})
+    cli._push_done_candidates(BEAR, LIST_R)
+    assert calls == [([], {"hurt_codes": ["2408"], "bearish": True})]                              # 利空題材沒有做多的名單，就算索引被手改過也一樣
+
+
 def test_research_done_candidates_wiring(rdir, monkeypatch):
     calls = []
     monkeypatch.setattr(prefetch, "expand", lambda *a, **k: None)
@@ -404,7 +424,7 @@ def test_short_hurt_priority_defaults_off_and_the_repo_config_keeps_it_off(monke
     assert paper.short_hurt_priority() is False and paper.short_hurt_days() == 30                  # config/settings.yaml 現在的值（開它要有意識地改這個測試）
 
 
-@pytest.mark.parametrize("value,expect", [(10, 10), ("7", 7), (3.0, 3), (0, 30), (-5, 30), ("x", 30), (None, 30), ([], 30)])
+@pytest.mark.parametrize("value,expect", [(10, 10), ("7", 7), (3.0, 3), (1, 1), (0, 30), (-5, 30), ("x", 30), (None, 30), ([], 30)])
 def test_short_hurt_days(monkeypatch, value, expect):
     monkeypatch.setattr(paper.config, "settings", lambda: {"trade_paper": {"short_hurt_days": value}})
     assert paper.short_hurt_days() == expect
@@ -466,6 +486,20 @@ def test_short_theme_map_uses_recent_hurt_codes_and_the_latest_research(rdir, mo
     assert cli._short_theme_map(30) == {"2408": "AI伺服器（研究判定受傷）", "2344": "記憶體跌價（研究判定受傷）"}   # 2408：取較新的一份；超過 30 天的不算
     assert cli._short_theme_map(60)["1101"] == "舊題材（研究判定受傷）"
     assert cli._short_theme_map(0) == {}
+
+
+def test_short_theme_map_boundaries_and_same_day_ties(rdir):
+    now = research.now_tw()
+    day = lambda n: (now - pd.Timedelta(days=n)).strftime("%Y-%m-%d")                              # noqa: E731
+    research.save_index({
+        "剛好 30 天": {"date": day(30), "hurt_codes": ["1101"]},
+        "31 天": {"date": day(31), "hurt_codes": ["1102"]},
+        "同一天的先": {"date": day(3), "hurt_codes": ["1103"]},
+        "同一天的後": {"date": day(3), "hurt_codes": ["1103"]},
+    })
+    m = cli._short_theme_map(30)
+    assert "1101" in m and "1102" not in m                                                         # 30 天內（含第 30 天）算數，第 31 天不算
+    assert m["1103"] == "同一天的後（研究判定受傷）"                                                # 同一天：索引裡排後面的（較晚研究的）算
 
 
 def test_trade_post_run_builds_short_themes_only_when_the_switch_is_on():
