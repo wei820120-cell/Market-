@@ -837,6 +837,54 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美光庫藏股解禁了！352-億美元額度成-AI-震.md",
    "added": "2026-12-24T08:30:36+08:00"
+  },
+  {
+   "topic": "供需事件：彬台拿下台積電訂單或認證（傳聞求證）",
+   "status": "傳聞",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：查無『彬台打入台積電供應鏈、毛利率提升至 15%～18%』的原文或旁證（9 次搜尋）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：彬台拿下台積電訂單或認證（傳聞求證）.md",
+   "added": "2026-12-24T08:45:25+08:00"
+  },
+  {
+   "topic": "供需事件：美通過AI晶片禁令法案 川普保留簽署態度憂重創美",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：S. 6088 參院 12/20 一致同意、眾院 12/21 以 331-0 通過、送川普",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美通過AI晶片禁令法案-川普保留簽署態度憂重創美.md",
+   "added": "2026-12-24T08:45:25+08:00"
+  },
+  {
+   "topic": "時碩工業（4566）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：時碩 12/21 +10.00% 漲停（成交 3.6 億元、加權 +2.82%）",
+   "gain": [
+    {
+     "code": "4566",
+     "name": "時碩工業",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-時碩工業（4566）題材與產業.md",
+   "added": "2026-12-24T08:45:25+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",

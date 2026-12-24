@@ -1,6 +1,6 @@
 {
  "topic": "供需事件：美通過AI晶片禁令法案 川普保留簽署態度憂重創美",
- "one_line": "《出口管制現代化法案》（S. 6088）把 Chip Security、AI Overwatch、MATCH 等法案併成一包，參院 12/20 一致同意、眾院 12/21 以 331-0 通過，送川普；川普 12/22 被問到是否簽署只說『We'll see』『I'm looking at it now』，稱法案可能傷害晶片股、先前警告可能引發大規模貿易戰，截至 12/22 沒有簽署、否決或白宮聲明。條文重點（媒體摘要，非法案文本）：部分 covered 晶片許可須提前至少 15 天通知國會、分 restricted 與 covered 兩級且不得對中國境內公司核發 restricted 晶片許可、商務部一年內建立位置查證規則（不得用 kill switch 與硬體改動）、遠端算力納入許可、處罰加重、90 天內 BIS 列設備與設施並與荷蘭日本對齊。更正 12/21 國防授權法案檔：同批條文已以獨立法案通過，不是跟著卡關。市場：美股 12/22 輝達 −4.6%、費半跌逾 4.5%、S&P 同日調降輝達評級（AA→AA−）；台股 12/22 −853.2 點、12/23 −1,396.36 點；智邦跌停是名稱雷同，載板重挫疊著 2028 砍單疑慮與目標價下修，法案貢獻拆不出來。全是二手摘要，法案文本沒讀到；沒有台廠訂單證據，不標個股。",
+ "one_line": "《出口管制現代化法案》（S. 6088）把 Chip Security、AI Overwatch、MATCH 等法案併成一包，參院 12/20 一致同意、眾院 12/21 以 331-0 通過，送川普；川普 12/22 被問到是否簽署只說『We'll see』『I'm looking at it now』，稱法案可能傷害晶片股、先前警告可能引發大規模貿易戰，截至 12/22 沒有簽署、否決或白宮聲明。條文重點（媒體摘要，非法案文本）：部分 covered 晶片許可須提前至少 15 天通知國會、分 restricted 與 covered 兩級且不得對中國境內公司核發 restricted 晶片許可、商務部一年內建立位置查證規則（不得用 kill switch 與硬體改動）、遠端算力納入許可、處罰加重、90 天內 BIS 列設備與設施並與荷蘭日本對齊。更正 12/21 國防授權法案檔：同批條文已以獨立法案通過，不是跟著卡關。市場：美股 12/22 輝達 −4.6%、費半跌逾 4.5%、S&P 同日調降輝達評級（AA→AA−）；台股 12/22 −853.2 點、12/23 −1,396.36 點；智邦跌停是名稱雷同，載板重挫疊著 2028 砍單疑慮與目標價下修，法案貢獻拆不出來。12/24 補（Threads @ai.podcast.summarist 說法求證）：『H200 對中國（含澳門）出貨不得超過對美 50%』是 BIS 1/15 生效的行政規則（另有第三方檢測、證明美國需求已滿足、25% 關稅），不在本法案的條文摘要；『核准前至少 15 天通知國會』才是本法案條文；貼文把兩者併成一套流程並把智邦 12/22 跌停（名稱雷同）當後果，『連跌停』只核到 12/22。全是二手摘要，法案文本沒讀到；沒有台廠訂單證據，不標個股。",
  "status": "混合",
  "horizon": "中期（3-12個月）",
  "keywords": [
@@ -13,21 +13,25 @@
   "川普簽署",
   "口袋否決",
   "331-0",
-  "費半"
+  "費半",
+  "H200",
+  "50%上限"
  ],
  "catalysts": [
   "川普簽署、否決或不處理（十天窗口，週日不算）",
   "登記版文本：15 天通知、資料庫、訴訟時效、150 天條款",
   "BIS 90 天關鍵設備與設施列表、一年內位置查證規則",
   "荷蘭、日本與歐盟對最終版的回應",
-  "輝達與台灣伺服器代工對合規要求的說明"
+  "輝達與台灣伺服器代工對合規要求的說明",
+  "BIS H200 規則下的實際出貨與核准件數（Bloomberg 2/24 稱零出貨、較新摘要稱少量，口徑未核對）"
  ],
  "risks": [
   "全是二手摘要，法案文本與白宮聲明沒讀到",
   "各來源在參院日期、併案數、15 天通知、訴訟時效與資料庫上有出入",
   "市場歸因全是媒體口徑，12/22～12/23 多事件疊加，拆不出法案貢獻",
   "美銀下修名單（台燿對台光電）與數字歸屬沒有第二來源核對",
-  "『台灣 ODM 須回報』只有 Podcast 說法，未證實"
+  "『台灣 ODM 須回報』只有 Podcast 說法，未證實",
+  "Threads 把 BIS 行政規則（50%）、本法案（15 天通知）與智邦跌停（名稱雷同）併成一個因果，三者來源不同"
  ],
  "spec_tables": [
   {
@@ -98,9 +102,21 @@
      "NDAA 路徑停擺（眾院 12/10 197-224、12/15、12/16 三度失敗，參院 12/20 56-42 未過），同批條文以獨立法案 S. 6088 通過",
      "沒有讀到說明為何、如何拆出的報導；兩件事都在 12/20 前後；庫內《供需事件：美國1.15兆美元國防授權法案闖關失敗！今年恐無》原寫『晶片條款跟著卡關、改走獨立立法沒有證據』，已更正",
      "庫內檔、ABC、VOA"
+    ],
+    [
+     "Threads 說法求證（@ai.podcast.summarist，12/24 台北 08:02）",
+     "貼文：對中國出貨輝達 H200 這類晶片設有上限——出貨中國（含澳門）的數量不能超過出貨美國的 50%，核准前還要先花至少 15 天送資料給國會；流程被拖長，市場更不敢接壞消息，智邦等股票才會連跌停",
+     "三段分開核：①『含澳門的 50%』屬實，但是 BIS 的 H200／MI325X 最終規則（2026/1/15 生效）：出口商須證明對中國與澳門的加總處理效能（TPP）低於對美國客戶供美國終端使用量的 50%；另有第三方實驗室檢測、證明美國需求已滿足、25% 關稅；不是 S. 6088。②『核准前至少 15 天通知國會』是 S. 6088 的條文（部分 covered 晶片；媒體與律所摘要），BIS 規則的搜尋摘要沒找到 15 天；議員（華倫與米克斯）另函要求核准後 48 小時內公開許可。③智邦 12/22 收跌停是名稱雷同（華運別名，見表三），『連跌停』只核到 12/22 一天、12/23 收盤沒核到",
+     "Threads、NBC、The Register、Mayer Brown、Tom's Hardware、Yahoo、搜尋摘要"
+    ],
+    [
+     "H200 規則與本法案的關係（12/24 補）",
+     "BIS 規則是 1 月生效的行政規則，已讓 H200 可申請對中許可；S. 6088 是尚未簽署的法案，本檔的條文摘要沒有 50% 上限、也沒有點名 H200",
+     "『S. 6088 沒有 50% 條款』是『摘要沒提』，不是看過法案文本；實際出貨：Bloomberg 2/24 標題稱官員說至今零出貨（僅標題）；較新的搜尋摘要稱次長向國會證實有少量出貨、3 家中國企業獲准（出處頁沒標明、未核對）",
+     "Bloomberg（標題）、搜尋摘要"
     ]
    ],
-   "note": "核對結果：『通過國會』已確認，『簽署生效』沒有；條文是許可、通知、位置查證與處罰，不是全面禁售；細節（15 天、資料庫、訴訟時效、150 天）要等登記版文本。"
+   "note": "核對結果：『通過國會』已確認，『簽署生效』沒有；條文是許可、通知、位置查證與處罰，不是全面禁售；細節（15 天、資料庫、訴訟時效、150 天）要等登記版文本。12/24 補：Threads 的『對中國出貨不得超過對美 50%』來自 BIS 1/15 生效的行政規則、不是本法案；15 天通知才是本法案條文。"
   },
   {
    "title": "表二：時間線（台北日期；美國事件以當地日期標註）",
@@ -309,6 +325,12 @@
  ],
  "evolution": [
   {
+   "name": "2026/1/15：BIS 對 H200／MI325X 對中出口的最終規則生效（背景）",
+   "composition": "對中國與澳門的加總出貨低於對美客戶供美國使用量的 50%；第三方實驗室檢測；證明美國需求已滿足；25% 關稅",
+   "spec": "NBC、The Register、Mayer Brown、Tom's Hardware",
+   "application": "行政規則（已生效）"
+  },
+  {
    "name": "12/8～12/10：NDAA 文本與眾院規則表決失敗",
    "composition": "Title CIII 併入四個晶片法案；197-224",
    "spec": "庫內檔",
@@ -388,7 +410,7 @@
  ],
  "conclusion": [
   "可確認：S. 6088 參院 12/20 一致同意、眾院 12/21 以 331-0 通過、送川普；川普 12/22 只說『We'll see』並警告晶片股與貿易戰風險，截至 12/22 沒有簽署或否決；條文是許可、通知、位置查證與處罰，不是全面禁售。",
-  "要分開：15 天通知、訴訟時效、資料庫是否強制、150 天對齊在各來源有出入；同批條文原載於 NDAA，12/21 國防授權法案檔的『跟著卡關』已更正；美股與台股 12/22～12/23 的下跌疊著 S&P 調降輝達、GPT-Ada 報導、2028 砍單疑慮與目標價下修，智邦跌停是名稱雷同。",
+  "要分開：15 天通知、訴訟時效、資料庫是否強制、150 天對齊在各來源有出入；同批條文原載於 NDAA，12/21 國防授權法案檔的『跟著卡關』已更正；美股與台股 12/22～12/23 的下跌疊著 S&P 調降輝達、GPT-Ada 報導、2028 砍單疑慮與目標價下修，智邦跌停是名稱雷同。Threads 說法求證（12/24）：H200 對中國（含澳門）出貨不得超過對美 50% 是 BIS 1/15 生效的行政規則、不是本法案，15 天通知才是本法案條文，智邦『連跌停』只核到 12/22 一天。",
   "台股：沒有訂單或出貨變動證據，不標個股。要補：白宮簽署結果與送達日期、登記版文本、BIS 規則時程、荷蘭日本回應、台廠對合規要求的揭露。"
  ],
  "sources": [
@@ -579,6 +601,34 @@
   {
    "title": "ASML 營收曝險（鉅亨）：卡中國也傷盟友？美擬加碼出口管制 ASML最壞恐傷16%營收（僅標題與搜尋摘要）",
    "url": "https://news.cnyes.com/news/id/6686521"
+  },
+  {
+   "title": "Threads 說法（@ai.podcast.summarist，12/24 台北 08:02；貼文全文已讀，待檢視清單 12/24 08:10 看到）：H200 對中國出貨上限 50%（含澳門）、核准前 15 天送國會、智邦連跌停",
+   "url": "https://www.threads.com/@ai.podcast.summarist/post/DhT3lg8EhlE"
+  },
+  {
+   "title": "H200 規則①NBC News：us approves nvidia h200 chip exports china conditions rcna253948（僅標題與搜尋摘要）",
+   "url": "https://www.nbcnews.com/world/asia/us-approves-nvidia-h200-chip-exports-china-conditions-rcna253948"
+  },
+  {
+   "title": "H200 規則②The Register：Trump administration sets GPU export rules that put Chinese buyers at the back of the queue（僅標題與搜尋摘要）",
+   "url": "https://www.theregister.com/2026/01/14/us_gpu_export_rules/"
+  },
+  {
+   "title": "H200 規則③Mayer Brown 律所（搜尋結果標題只有日期『January 16, 2026』，網址寫 administration-policies-on-advanced-ai-chips-codified；僅標題與搜尋摘要）",
+   "url": "https://www.mayerbrown.com/en/insights/publications/2026/01/administration-policies-on-advanced-ai-chips-codified"
+  },
+  {
+   "title": "H200 規則④Tom's Hardware：u s posts official h200 and mi325x ai gpu export rules to china but with plenty of caveats a string of requirments greatly limits the total number of gpus that can be shipped to china（僅標題與搜尋摘要）",
+   "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/u-s-posts-official-h200-and-mi325x-ai-gpu-export-rules-to-china-but-with-plenty-of-caveats-a-string-of-requirments-greatly-limits-the-total-number-of-gpus-that-can-be-shipped-to-china"
+  },
+  {
+   "title": "H200 國會要求公開許可 Yahoo：US lawmakers want disclosure of license reviews for Nvidia H200 chip sales to China（僅標題與搜尋摘要）",
+   "url": "https://www.yahoo.com/news/articles/lawmakers-want-us-disclose-approvals-175808178.html"
+  },
+  {
+   "title": "H200 實際出貨 Bloomberg 2/24：Nvidia Has Sold Zero H200s to China, US Official Says（僅標題與搜尋摘要）",
+   "url": "https://www.bloomberg.com/news/articles/2026-02-24/nvidia-has-sold-zero-h200s-to-china-top-us-export-enforcer-says"
   }
  ],
  "evidence": "媒體報導",
