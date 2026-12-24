@@ -1,103 +1,6 @@
 {
  "pending": [
   {
-   "topic": "微程式（7721）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：微程式（7721）2025/7/29 上市，主要業務智慧設備、電子支付、半導體感測控制",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "7721",
-     "name": "微程式",
-     "fut": false
-    },
-    {
-     "code": "3680",
-     "name": "家登",
-     "fut": true
-    },
-    {
-     "code": "6438",
-     "name": "迅得",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-微程式（7721）題材與產業.md",
-   "added": "2026-12-24T08:22:12+08:00"
-  },
-  {
-   "topic": "普鴻（6590）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：普鴻（6590）2018/12/24 上櫃，做資安國造、金融機一體化伺服器、HSM、自研 Hardened OS 與監理科技（捷智商訊）",
-   "gain": [
-    {
-     "code": "7765",
-     "name": "中華資安",
-     "fut": false
-    },
-    {
-     "code": "6690",
-     "name": "安碁資訊",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "6590",
-     "name": "普鴻",
-     "fut": false
-    },
-    {
-     "code": "2471",
-     "name": "資通",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-普鴻（6590）題材與產業.md",
-   "added": "2026-12-24T08:22:13+08:00"
-  },
-  {
-   "topic": "聯光通（4903）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：聯光通（4903）隸屬台鋼集團，2025 年營收 91.13% 來自系統整合",
-   "gain": [
-    {
-     "code": "3163",
-     "name": "波若威",
-     "fut": false
-    },
-    {
-     "code": "6442",
-     "name": "光聖",
-     "fut": true
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "4903",
-     "name": "聯光通",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-聯光通（4903）題材與產業.md",
-   "added": "2026-12-24T08:22:13+08:00"
-  },
-  {
    "topic": "訊達（6140）題材與產業",
    "status": "混合",
    "horizon": "中期（3-12個月）",
@@ -2693,6 +2596,102 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-致伸（4915）題材與產業.md",
    "added": "2026-12-24T09:36:23+08:00"
+  },
+  {
+   "topic": "供需事件：網通股11月營收年增幅度差很多——智邦107%、啟碁98%、中磊55%、智易不到9%（Threads說法求證）",
+   "status": "已證實",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：智邦 11 月營收 466.0 億元（+107%）、啟碁 164.51 億元（+98.15%）、中磊 75.29 億元（+55%）…",
+   "gain": [
+    {
+     "code": "2345",
+     "name": "智邦",
+     "fut": true
+    },
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "fut": true
+    },
+    {
+     "code": "5388",
+     "name": "中磊",
+     "fut": true
+    },
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "fut": true
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3596",
+     "name": "智易",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：網通股11月營收年增幅度差很多——智邦107%、啟碁98%、中磊55%.md",
+   "added": "2026-12-24T09:41:38+08:00"
+  },
+  {
+   "topic": "台汽電（8926）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：台汽電 2026 年初以 114.6 億元取得三家民營天然氣電廠並併表",
+   "gain": [
+    {
+     "code": "8926",
+     "name": "台汽電",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-台汽電（8926）題材與產業.md",
+   "added": "2026-12-24T09:41:40+08:00"
+  },
+  {
+   "topic": "晶心科（6533）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/17 漲停價 234.5 元（前收 213.5 元）、12/16 也漲停 213.5 元",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6533",
+     "name": "晶心科",
+     "fut": false
+    },
+    {
+     "code": "3529",
+     "name": "力旺",
+     "fut": true
+    },
+    {
+     "code": "3035",
+     "name": "智原",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-晶心科（6533）題材與產業.md",
+   "added": "2026-12-24T09:41:40+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",
