@@ -1,530 +1,6 @@
 {
  "pending": [
   {
-   "topic": "洋基工程（6691）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：洋基工程 12/8 09:46 拉至漲停 588 元（+9.91%，前收 535），12/9 收 571 元（−2.89%）",
-   "gain": [
-    {
-     "code": "6691",
-     "name": "洋基工程",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2404",
-     "name": "漢唐",
-     "fut": true
-    },
-    {
-     "code": "6139",
-     "name": "亞翔",
-     "fut": true
-    },
-    {
-     "code": "6196",
-     "name": "帆宣",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-洋基工程（6691）題材與產業.md",
-   "added": "2026-12-24T13:10:23+08:00"
-  },
-  {
-   "topic": "聚陽（1477）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：12/8 聚陽盤中一度漲停 274 元（創 4 月以來新高）、儒鴻漲停 401.5 元、紡織指數 +3.7%",
-   "gain": [
-    {
-     "code": "1477",
-     "name": "聚陽",
-     "fut": true
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "1476",
-     "name": "儒鴻",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-聚陽（1477）題材與產業.md",
-   "added": "2026-12-24T13:10:23+08:00"
-  },
-  {
-   "topic": "裕慶-KY（6957）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：裕慶-KY（6957）前三季營收 30.07 億（+12.46%）、淨利 2.57 億（−13.72%）、EPS 4.69 元",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "6957",
-     "name": "裕慶-KY",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-裕慶-KY（6957）題材與產業.md",
-   "added": "2026-12-24T13:10:24+08:00"
-  },
-  {
-   "topic": "金益鼎（8390）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：金益鼎（8390，上櫃）前三季營收 48.72 億（+43.38%）、毛利率 26.7%、EPS 7.82 元",
-   "gain": [
-    {
-     "code": "8390",
-     "name": "金益鼎",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "1785",
-     "name": "光洋科",
-     "fut": false
-    },
-    {
-     "code": "9955",
-     "name": "佳龍",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-金益鼎（8390）題材與產業.md",
-   "added": "2026-12-24T13:10:24+08:00"
-  },
-  {
-   "topic": "銘異（3060）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：銘異（3060，上市）是 HDD 音圈馬達與上蓋廠，客戶為希捷與威騰",
-   "gain": [
-    {
-     "code": "3060",
-     "name": "銘異",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2312",
-     "name": "金寶",
-     "fut": true
-    },
-    {
-     "code": "1785",
-     "name": "光洋科",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-銘異（3060）題材與產業.md",
-   "added": "2026-12-24T13:10:24+08:00"
-  },
-  {
-   "topic": "佳龍（9955）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：佳龍（9955）2025 年營收 87.01% 是貴金屬、毛利率約 3%～5%",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "9955",
-     "name": "佳龍",
-     "fut": false
-    },
-    {
-     "code": "1785",
-     "name": "光洋科",
-     "fut": false
-    },
-    {
-     "code": "8390",
-     "name": "金益鼎",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-佳龍（9955）題材與產業.md",
-   "added": "2026-12-24T13:15:13+08:00"
-  },
-  {
-   "topic": "供需事件：友達拿下台積電訂單或認證（傳聞求證）",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：友達董事會 10/29 通過把台中二期廠以 388 億元賣給台積電、預估處分利益約 185 億元（董事長說今年底前不會入帳）、台積電同日確認",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2409",
-     "name": "友達",
-     "fut": true
-    },
-    {
-     "code": "3481",
-     "name": "群創",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：友達拿下台積電訂單或認證（傳聞求證）.md",
-   "added": "2026-12-24T13:15:13+08:00"
-  },
-  {
-   "topic": "供需事件：天二科技拿下輝達訂單或認證（傳聞求證）",
-   "status": "傳聞",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：天二科技（6834）是晶片電阻廠，10 月營收 2.87 億元（年增 179.6%）、前 10 月 20.61 億元",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "6834",
-     "name": "天二科技",
-     "fut": false
-    },
-    {
-     "code": "3624",
-     "name": "光頡",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：天二科技拿下輝達訂單或認證（傳聞求證）.md",
-   "added": "2026-12-24T13:15:13+08:00"
-  },
-  {
-   "topic": "供需事件：從未授權、也未僱用",
-   "status": "混合",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：美超微 12/8 聲明稱合規機制 2025/2 擋下 Megaspeed、公司不是起訴對象（公司自己的說法，多家一致轉述）",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [
-    {
-     "code": "2376",
-     "name": "技嘉",
-     "fut": true
-    },
-    {
-     "code": "2324",
-     "name": "仁寶",
-     "fut": true
-    },
-    {
-     "code": "2357",
-     "name": "華碩",
-     "fut": true
-    }
-   ],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "5386",
-     "name": "青雲",
-     "fut": false
-    },
-    {
-     "code": "6561",
-     "name": "是方",
-     "fut": false
-    },
-    {
-     "code": "2382",
-     "name": "廣達",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：從未授權、也未僱用.md",
-   "added": "2026-12-24T13:15:14+08:00"
-  },
-  {
-   "topic": "供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me",
-   "status": "混合",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：12/8（美東週二）司法部公布更新起訴書，三名被告被控共謀把含輝達 GPU 的伺服器轉運中國，新增被告 Shuwei “Sam” Shao",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [
-    {
-     "code": "2376",
-     "name": "技嘉",
-     "fut": true
-    },
-    {
-     "code": "2324",
-     "name": "仁寶",
-     "fut": true
-    },
-    {
-     "code": "2357",
-     "name": "華碩",
-     "fut": true
-    }
-   ],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "fut": true
-    },
-    {
-     "code": "2317",
-     "name": "鴻海",
-     "fut": true
-    },
-    {
-     "code": "2382",
-     "name": "廣達",
-     "fut": true
-    },
-    {
-     "code": "3231",
-     "name": "緯創",
-     "fut": true
-    }
-   ],
-   "more_flat": 1,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴-Me.md",
-   "added": "2026-12-24T13:15:14+08:00"
-  },
-  {
-   "topic": "兆赫（2485）題材與產業",
-   "status": "混合",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：兆赫 12/21 盤中漲停 34.00 元（前收 30.95 元為算術）",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2485",
-     "name": "兆赫",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-兆赫（2485）題材與產業.md",
-   "added": "2026-12-24T13:15:14+08:00"
-  },
-  {
-   "topic": "原相（3227）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：原相 12/21 盤中 208 元附近、+17 元（+8.90%，昨收 191 元；單一頁面）",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "3227",
-     "name": "原相",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-原相（3227）題材與產業.md",
-   "added": "2026-12-24T13:15:14+08:00"
-  },
-  {
-   "topic": "新應材（4749）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：新應材（4749）是台積電先進製程的特化材料供應商（3 奈米後 Rinse、2 奈米 EBR 與 BARC），半導體材料近九成",
-   "gain": [
-    {
-     "code": "4749",
-     "name": "新應材",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "fut": true
-    },
-    {
-     "code": "5234",
-     "name": "達興材料",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-新應材（4749）題材與產業.md",
-   "added": "2026-12-24T13:15:15+08:00"
-  },
-  {
-   "topic": "榮惠-KY創（6924）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：榮惠-KY創（6924）是輕資產的 PCB 整合服務商，2026 前 9 月營收 17.07 億元已超越 2025 全年（16.93 億元）…",
-   "gain": [
-    {
-     "code": "6924",
-     "name": "榮惠-KY創",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "3324",
-     "name": "雙鴻",
-     "fut": true
-    },
-    {
-     "code": "3017",
-     "name": "奇鋐",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-榮惠-KY創（6924）題材與產業.md",
-   "added": "2026-12-24T13:15:15+08:00"
-  },
-  {
-   "topic": "盛餘（2029）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：盛餘（2029）12/9 董事會決議設立美國子公司，理由是拓展美國業務、因應美國對外國進口商要求趨嚴、強化客戶服務與反傾銷風險管理",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2029",
-     "name": "盛餘",
-     "fut": false
-    },
-    {
-     "code": "2023",
-     "name": "燁輝",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-盛餘（2029）題材與產業.md",
-   "added": "2026-12-24T13:15:15+08:00"
-  },
-  {
-   "topic": "達明（4585）題材與產業",
-   "status": "傳聞",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：達明（4585）是廣達集團的協作機器人廠",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2382",
-     "name": "廣達",
-     "fut": true
-    },
-    {
-     "code": "4585",
-     "name": "達明",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-達明（4585）題材與產業.md",
-   "added": "2026-12-24T13:15:15+08:00"
-  },
-  {
-   "topic": "青雲（5386）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：青雲（5386）是記憶體與伺服器通路商，代理技嘉、美超微等",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [
-    {
-     "code": "2376",
-     "name": "技嘉",
-     "fut": true
-    }
-   ],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "5386",
-     "name": "青雲",
-     "fut": false
-    },
-    {
-     "code": "6561",
-     "name": "是方",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-青雲（5386）題材與產業.md",
-   "added": "2026-12-24T13:15:15+08:00"
-  },
-  {
-   "topic": "中光電投控（3718）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：中光電投控（3718）2026/9/3 上櫃、由中光電（原 5371）股份轉換成立",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "3718",
-     "name": "中光電投控",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-中光電投控（3718）題材與產業.md",
-   "added": "2026-12-24T13:18:09+08:00"
-  },
-  {
    "topic": "供需事件：〈能源盤後〉中東能源設施遭襲推升風險溢價 原油止",
    "status": "混合",
    "horizon": "中期（3-12個月）",
@@ -2633,6 +2109,563 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-雷虎（8033）題材與產業.md",
    "added": "2026-12-24T13:30:57+08:00"
+  },
+  {
+   "topic": "供需事件：SpaceX稱要把越南打造成Starlink設備製造中心（Threads說法求證）",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：12/4 SpaceX 向越南副總理表示要把越南發展為 Starlink 設備的區域與全球製造樞紐",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "fut": true
+    },
+    {
+     "code": "3491",
+     "name": "昇達科",
+     "fut": false
+    },
+    {
+     "code": "3305",
+     "name": "昇貿",
+     "fut": false
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：SpaceX稱要把越南打造成Starlink設備製造中心（Thread.md",
+   "added": "2026-12-24T13:34:29+08:00"
+  },
+  {
+   "topic": "供需事件：三星德州投資上調至最高1,330億美元、Anthropic洽談170億美元融資買輝達晶片、美光獲蘋果85億美元承諾（Threads說法求證）",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：三星 12/15 聲明德州投資最高 1,330 億美元（原約 370 億美元）、約 750 億美元新建三座 2 奈米以下晶圓廠、泰勒將有五座廠",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "fut": false
+    },
+    {
+     "code": "6139",
+     "name": "亞翔",
+     "fut": true
+    },
+    {
+     "code": "2404",
+     "name": "漢唐",
+     "fut": true
+    }
+   ],
+   "more_flat": 8,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：三星德州投資上調至最高1,330億美元、Anthropic洽談170億.md",
+   "added": "2026-12-24T13:34:30+08:00"
+  },
+  {
+   "topic": "供需事件：久陽拿下訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：台鋼集團 12/16 發表『台鋼 3.0』，與工研院簽產研合作，友訊、友勁、鑫永洋、聯光通、久陽組成 AI 光通訊生態系",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5011",
+     "name": "久陽",
+     "fut": false
+    },
+    {
+     "code": "4903",
+     "name": "聯光通",
+     "fut": false
+    },
+    {
+     "code": "2332",
+     "name": "友訊",
+     "fut": true
+    },
+    {
+     "code": "6241",
+     "name": "鑫永洋",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：久陽拿下訂單或認證（傳聞求證）.md",
+   "added": "2026-12-24T13:34:30+08:00"
+  },
+  {
+   "topic": "供需事件：明年夏天恐輪流停電",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認（標題與摘要）：PJM 12/16 聲明最受限地區（馬里蘭、華府、北維吉尼亞）最早 2027 年夏季可能需要受控停電（最後手段）…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2308",
+     "name": "台達電",
+     "fut": true
+    },
+    {
+     "code": "1519",
+     "name": "華城",
+     "fut": true
+    },
+    {
+     "code": "1503",
+     "name": "士電",
+     "fut": true
+    },
+    {
+     "code": "1513",
+     "name": "中興電",
+     "fut": true
+    }
+   ],
+   "more_flat": 2,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：明年夏天恐輪流停電.md",
+   "added": "2026-12-24T13:34:31+08:00"
+  },
+  {
+   "topic": "供需事件：時報拿下博通訂單或認證（傳聞求證）",
+   "status": "傳聞",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：路透 12/16 引兩位知情人士稱 SpaceX 與博通開發自家 AI 晶片，用於地球資料中心",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "3443",
+     "name": "創意",
+     "fut": true
+    },
+    {
+     "code": "3661",
+     "name": "世芯-KY",
+     "fut": true
+    },
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "fut": true
+    }
+   ],
+   "more_flat": 4,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：時報拿下博通訂單或認證（傳聞求證）.md",
+   "added": "2026-12-24T13:34:31+08:00"
+  },
+  {
+   "topic": "供需事件：甲骨文FQ2財報OCI年增146%、單季資本支出308億美元、自由現金流流出244億美元（Threads說法求證）",
+   "status": "已證實",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認（官方公告）：Oracle FQ2 FY27 OCI 營收 100 億美元（年增 146%）、資本支出 308 億美元…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：甲骨文FQ2財報OCI年增146%、單季資本支出308億美元、自由現金.md",
+   "added": "2026-12-24T13:34:31+08:00"
+  },
+  {
+   "topic": "供需事件：美光財報前小客戶開始拿得到貨說法求證（DRAM現貨走弱、合約價漲幅收窄；Threads說法求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：DRAM 現貨走弱（TrendForce 12/9：DDR4 單週 −1.85%、DDR5 只小幅修正；搜尋摘要稱 DigiTimes 引 TrendForce：DDR5…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "fut": true
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "fut": true
+    },
+    {
+     "code": "3260",
+     "name": "威剛",
+     "fut": true
+    },
+    {
+     "code": "8299",
+     "name": "群聯",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美光財報前小客戶開始拿得到貨說法求證（DRAM現貨走弱、合約價漲幅收窄.md",
+   "added": "2026-12-24T13:34:31+08:00"
+  },
+  {
+   "topic": "供需事件：群創拿下訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：群創有 FOPLP 封裝的國際大廠訂單（董事長間接證實，用於低軌衛星地端接收元件）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3481",
+     "name": "群創",
+     "fut": true
+    },
+    {
+     "code": "2409",
+     "name": "友達",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：群創拿下訂單或認證（傳聞求證）.md",
+   "added": "2026-12-24T13:34:31+08:00"
+  },
+  {
+   "topic": "供需事件：雲端四大廠積壓訂單約一半來自OpenAI與Anthropic、當期營收占比遠低於此（Threads說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：『近一半』的是積壓訂單不是營收——The Information 稱涉及兩家的合約占四大雲約 2 兆美元積壓的一半以上、Jefferies 約半數",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 2,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：雲端四大廠積壓訂單約一半來自OpenAI與Anthropic、當期營收.md",
+   "added": "2026-12-24T13:34:31+08:00"
+  },
+  {
+   "topic": "供需事件：鴻海拿下蘋果訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/14 多家媒體轉述 Rest of World——塔塔電子與鴻海在印度互挖 iPhone 工程師",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "4938",
+     "name": "和碩",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：鴻海拿下蘋果訂單或認證（傳聞求證）.md",
+   "added": "2026-12-24T13:34:32+08:00"
+  },
+  {
+   "topic": "北極星藥業-KY（6550）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認（公告文字與標題）：12/23 重訊擬停止北加州 DesigneRx 廠生產營運、租約移轉 FedBio、ADI-PEG 20 生產移到成都",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6550",
+     "name": "北極星藥業-KY",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-北極星藥業-KY（6550）題材與產業.md",
+   "added": "2026-12-24T13:34:32+08:00"
+  },
+  {
+   "topic": "友訊（2332）題材與產業",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：友訊是台灣網通品牌",
+   "gain": [
+    {
+     "code": "2345",
+     "name": "智邦",
+     "fut": true
+    },
+    {
+     "code": "6442",
+     "name": "光聖",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5011",
+     "name": "久陽",
+     "fut": false
+    },
+    {
+     "code": "4903",
+     "name": "聯光通",
+     "fut": false
+    },
+    {
+     "code": "6241",
+     "name": "鑫永洋",
+     "fut": false
+    },
+    {
+     "code": "2332",
+     "name": "友訊",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-友訊（2332）題材與產業.md",
+   "added": "2026-12-24T13:34:32+08:00"
+  },
+  {
+   "topic": "國泰金（2882）題材與產業",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：歐洲銀行網路事件屬實（葡萄牙 CGD 12/21、法國 Arkéa 與 BRED），ECB 通報件數 2026 年 90 件約為前一年 45 件的兩倍",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2882",
+     "name": "國泰金",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-國泰金（2882）題材與產業.md",
+   "added": "2026-12-24T13:34:32+08:00"
+  },
+  {
+   "topic": "時報（8923）題材與產業",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：8923 是時報文化出版企業（書刊雜誌出版、展覽服務；1999 年 12 月上櫃）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "8923",
+     "name": "時報",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-時報（8923）題材與產業.md",
+   "added": "2026-12-24T13:34:32+08:00"
+  },
+  {
+   "topic": "美利達（9914）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：CBP 於美東 12/16 撤除對巨大台灣廠的暫扣令（2025/9/24 發布、448 天），台灣廠恢復輸美",
+   "gain": [
+    {
+     "code": "9921",
+     "name": "巨大",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "9914",
+     "name": "美利達",
+     "fut": true
+    },
+    {
+     "code": "6804",
+     "name": "明係",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-美利達（9914）題材與產業.md",
+   "added": "2026-12-24T13:34:32+08:00"
+  },
+  {
+   "topic": "美律（2439）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/15 美律與致伸董事會通過股份交換，1 美律換 1.35 致伸，交易後美律持致伸約 10.00%、致伸持美律約 13.49%，基準日暫定 2027-01-29",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2439",
+     "name": "美律",
+     "fut": true
+    },
+    {
+     "code": "4915",
+     "name": "致伸",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-美律（2439）題材與產業.md",
+   "added": "2026-12-24T13:34:32+08:00"
+  },
+  {
+   "topic": "致伸（4915）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/15 美律與致伸董事會通過股份交換，1 美律換 1.35 致伸，交易後美律持致伸約 10.00%、致伸持美律約 13.49%，基準日暫定 2027-01-29",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2439",
+     "name": "美律",
+     "fut": true
+    },
+    {
+     "code": "4915",
+     "name": "致伸",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-致伸（4915）題材與產業.md",
+   "added": "2026-12-24T13:34:32+08:00"
+  },
+  {
+   "topic": "被動元件供需",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：村田通知停產 9 個系列的部分料號（消費性與車用），最後下單 2028/3/31、最後出貨 2029/3/31，村田說是產品組合調整、不是縮減整體 MLCC 產能",
+   "gain": [
+    {
+     "code": "2327",
+     "name": "國巨*",
+     "fut": true
+    },
+    {
+     "code": "2492",
+     "name": "華新科",
+     "fut": true
+    },
+    {
+     "code": "6173",
+     "name": "信昌電",
+     "fut": true
+    },
+    {
+     "code": "3026",
+     "name": "禾伸堂",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-被動元件供需.md",
+   "added": "2026-12-24T13:34:33+08:00"
   }
  ],
  "cursor": "2026-12-24T12:10+08:00",
