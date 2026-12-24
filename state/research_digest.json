@@ -1,223 +1,6 @@
 {
  "pending": [
   {
-   "topic": "晶心科（6533）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：12/17 漲停價 234.5 元（前收 213.5 元）、12/16 也漲停 213.5 元",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "6533",
-     "name": "晶心科",
-     "fut": false
-    },
-    {
-     "code": "3529",
-     "name": "力旺",
-     "fut": true
-    },
-    {
-     "code": "3035",
-     "name": "智原",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-晶心科（6533）題材與產業.md",
-   "added": "2026-12-24T12:29:55+08:00"
-  },
-  {
-   "topic": "誠美材",
-   "status": "混合",
-   "horizon": "長期（1年以上）",
-   "brief": "可確認：誠美材 2026 年 11 月營收 6.10 億元（年減 15.51%）、前 11 月 68.84 億元",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "4960",
-     "name": "誠美材",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-誠美材.md",
-   "added": "2026-12-24T12:29:55+08:00"
-  },
-  {
-   "topic": "中信金（2891）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：中信金 12/16 晚間宣布以約 310 億元現金收購安泰銀 100% 股權（普通股 20.6 元、溢價約 19%、P/B 約 0.86 倍）…",
-   "gain": [
-    {
-     "code": "2849",
-     "name": "安泰銀",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2891",
-     "name": "中信金",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-中信金（2891）題材與產業.md",
-   "added": "2026-12-24T12:34:46+08:00"
-  },
-  {
-   "topic": "供需事件：SpaceX預計向輝達買2500億美元晶片、占輝達全年營收35.7%說法求證（游庭皓早晨財經速解讀、Threads）",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：SpaceX 與輝達的實際動作有 400 億美元債務融資（馬斯克稱，2027 年第一、二季交付）、8 月稱完全押注輝達、2027 年底算力目標 ≥ 13 GW",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：SpaceX預計向輝達買2500億美元晶片、占輝達全年營收35.7%說.md",
-   "added": "2026-12-24T12:34:46+08:00"
-  },
-  {
-   "topic": "供需事件：央行利率決策對台股的影響",
-   "status": "已證實",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：央行 12/17 升息半碼至重貼現率 2.125%（12/18 起）、終結連 10 季凍結",
-   "gain": [
-    {
-     "code": "2886",
-     "name": "兆豐金",
-     "fut": true
-    },
-    {
-     "code": "2884",
-     "name": "玉山金",
-     "fut": true
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2891",
-     "name": "中信金",
-     "fut": true
-    },
-    {
-     "code": "2892",
-     "name": "第一金",
-     "fut": true
-    },
-    {
-     "code": "2883",
-     "name": "凱基金",
-     "fut": true
-    },
-    {
-     "code": "2882",
-     "name": "國泰金",
-     "fut": true
-    }
-   ],
-   "more_flat": 3,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：央行利率決策對台股的影響.md",
-   "added": "2026-12-24T12:34:46+08:00"
-  },
-  {
-   "topic": "供需事件：盧特尼克12月17日參院銀行委員會出口管制聽證：Megaspeed列管空窗、H200許可與黃樂將被起訴說法（直播快訊求證）",
-   "status": "混合",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：盧特尼克 12/17（週四）在參議院銀行委員會公開作證，是唯一證人、有官方直播",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：盧特尼克12月17日參院銀行委員會出口管制聽證：Megaspeed列管.md",
-   "added": "2026-12-24T12:34:46+08:00"
-  },
-  {
-   "topic": "供需事件：美參院要求輝達董事長等5人6周內公開作證 未自願",
-   "status": "混合",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：史考特與華倫 12/17 聯名發函，要求輝達董事長、3 名董事與法務長 6 週內出席公開聽證、12/31 前回覆，不自願可能發傳票",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美參院要求輝達董事長等5人6周內公開作證-未自願.md",
-   "added": "2026-12-24T12:34:46+08:00"
-  },
-  {
-   "topic": "供需事件：美通過AI晶片禁令法案 川普保留簽署態度憂重創美",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：S. 6088 參院 12/20 一致同意、眾院 12/21 以 331-0 通過、送川普",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美通過AI晶片禁令法案-川普保留簽署態度憂重創美.md",
-   "added": "2026-12-24T12:34:46+08:00"
-  },
-  {
-   "topic": "供需事件：聯發科台積電掉單或遭淘汰（傳聞求證）",
-   "status": "傳聞",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：觸發文是 12/21 大盤與籌碼評論，標題三個數字對得上獨立報導（加權 +1,083.31 點、外資買超 472.15 億元、外資台指期淨空單 107,488 口）",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "fut": true
-    },
-    {
-     "code": "2454",
-     "name": "聯發科",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：聯發科台積電掉單或遭淘汰（傳聞求證）.md",
-   "added": "2026-12-24T12:34:46+08:00"
-  },
-  {
-   "topic": "供需事件：輝達讓亞馬遜最長364天付款（金融時報報導、M觀點EP363說法求證）",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認（二手一致）：輝達讓亞馬遜在收到最先進 AI 晶片後最長 364 天付款（Meta 90 天），金額數十億美元級",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：輝達讓亞馬遜最長364天付款（金融時報報導、M觀點EP363說法求證）.md",
-   "added": "2026-12-24T12:34:46+08:00"
-  },
-  {
    "topic": "供需事件：黃仁勳風暴延燒商務部 盧特尼克聽證7大重點一次看",
    "status": "混合",
    "horizon": "短期（3個月內）",
@@ -2150,6 +1933,279 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-記憶體封裝基板漲價：三星DDR5基板採購價上調約15%（12月7日）.md",
    "added": "2026-12-24T13:02:46+08:00"
+  },
+  {
+   "topic": "中磊（5388）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：智邦英文名與華運別名同名屬實、智邦未被列入並將申請更正，12/22 收跌停",
+   "gain": [
+    {
+     "code": "5388",
+     "name": "中磊",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2345",
+     "name": "智邦",
+     "fut": true
+    },
+    {
+     "code": "3596",
+     "name": "智易",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-中磊（5388）題材與產業.md",
+   "added": "2026-12-24T13:07:37+08:00"
+  },
+  {
+   "topic": "供需事件：台股明年獲利拚10兆元 大盤挑戰54000點",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：國泰世華首席經濟學家 12/7 預估 2027 年上市櫃獲利約 9.5～10 兆元（另有 10.1 兆與樂觀 10.3 兆的寫法）…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：台股明年獲利拚10兆元-大盤挑戰54000點.md",
+   "added": "2026-12-24T13:07:38+08:00"
+  },
+  {
+   "topic": "供需事件：國安基金擴編案卡關（立院財委會12月7日未通過、12月14日公聽會）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：12/7 立法院財委會審查國安基金擴編案，朝野未達共識、未通過，改 12/14 先開公聽會、請行政院提建議金額",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2885",
+     "name": "元大金",
+     "fut": true
+    },
+    {
+     "code": "2881",
+     "name": "富邦金",
+     "fut": true
+    },
+    {
+     "code": "2883",
+     "name": "凱基金",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：國安基金擴編案卡關（立院財委會12月7日未通過、12月14日公聽會）.md",
+   "added": "2026-12-24T13:07:39+08:00"
+  },
+  {
+   "topic": "凌群（2453）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：凌群是金融與政府系統整合與維護的資訊服務商（系統整合與銷售約 77%、維護與租賃約 23%）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2453",
+     "name": "凌群",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-凌群（2453）題材與產業.md",
+   "added": "2026-12-24T13:07:39+08:00"
+  },
+  {
+   "topic": "怡利電（2497）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：怡利電 11 月營收自結 6.04 億創新高（年增 47.64%）、前 11 月 51.51 億（年增 25.35%），公司說主因是併購統亞電子與泰國訂單",
+   "gain": [
+    {
+     "code": "2497",
+     "name": "怡利電",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-怡利電（2497）題材與產業.md",
+   "added": "2026-12-24T13:07:39+08:00"
+  },
+  {
+   "topic": "瑞祺電通（6416）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：瑞祺電通營運與題材面強（11 月營收 5.02 億、年增 61.77%；前三季 EPS 5.40 元；11 月簽美系 CSP 五年約 9 億元；12/1、12/4 兩個漲停…",
+   "gain": [
+    {
+     "code": "6416",
+     "name": "瑞祺電通",
+     "fut": false
+    },
+    {
+     "code": "6245",
+     "name": "立端",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-瑞祺電通（6416）題材與產業.md",
+   "added": "2026-12-24T13:07:39+08:00"
+  },
+  {
+   "topic": "立端（6245）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：立端 12/7 逆勢漲停（盤後佇列 +9.9%、成交 20.3 億），原因是 12/4 法說會的利多（B/B 值連三季 >1.5、2027 年營收看高雙位數增長）與資安題材",
+   "gain": [
+    {
+     "code": "6245",
+     "name": "立端",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2308",
+     "name": "台達電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-立端（6245）題材與產業.md",
+   "added": "2026-12-24T13:07:39+08:00"
+  },
+  {
+   "topic": "精誠（6214）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/21 資安概念股漲停潮名單有精誠（報導點出微軟後量子密碼升級目標提前兩年，力旺、精誠同步漲停）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6214",
+     "name": "精誠",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-精誠（6214）題材與產業.md",
+   "added": "2026-12-24T13:07:39+08:00"
+  },
+  {
+   "topic": "關貿（6183）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/21 資安漲停潮名單點名關貿",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6183",
+     "name": "關貿",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-關貿（6183）題材與產業.md",
+   "added": "2026-12-24T13:07:42+08:00"
+  },
+  {
+   "topic": "雷射供需",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：威世波（興櫃 7930）12/7 宣布三款高功率 CW 雷射晶片達量產階段、中壢新廠投資 4.5 億元",
+   "gain": [
+    {
+     "code": "3081",
+     "name": "聯亞",
+     "fut": true
+    },
+    {
+     "code": "2455",
+     "name": "全新",
+     "fut": true
+    },
+    {
+     "code": "2340",
+     "name": "台亞",
+     "fut": true
+    },
+    {
+     "code": "4979",
+     "name": "華星光",
+     "fut": false
+    },
+    {
+     "code": "3234",
+     "name": "光環",
+     "fut": false
+    },
+    {
+     "code": "3450",
+     "name": "聯鈞",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3105",
+     "name": "穩懋",
+     "fut": true
+    },
+    {
+     "code": "4906",
+     "name": "正文",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-雷射供需.md",
+   "added": "2026-12-24T13:07:43+08:00"
   }
  ],
  "cursor": "2026-12-24T12:10+08:00",
