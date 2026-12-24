@@ -1,42 +1,6 @@
 {
  "pending": [
   {
-   "topic": "鑫永洋（6241）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：鑫永洋（6241）2026 前三季營收 5.24 億元（年減 3%）、毛利率 15.7%、EPS 0.74 元（2025 全年 −0.16 元）",
-   "gain": [
-    {
-     "code": "3081",
-     "name": "聯亞",
-     "fut": true
-    },
-    {
-     "code": "4979",
-     "name": "華星光",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "6241",
-     "name": "鑫永洋",
-     "fut": false
-    },
-    {
-     "code": "4903",
-     "name": "聯光通",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-鑫永洋（6241）題材與產業.md",
-   "added": "2026-12-24T08:27:13+08:00"
-  },
-  {
    "topic": "仁大資訊（7767）題材與產業",
    "status": "混合",
    "horizon": "中期（3-12個月）",
@@ -2688,6 +2652,20 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-誠美材.md",
    "added": "2026-12-24T09:44:23+08:00"
+  },
+  {
+   "topic": "供需事件：盧特尼克12月17日參院銀行委員會出口管制聽證：Megaspeed列管空窗、H200許可與黃樂將被起訴說法（直播快訊求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：盧特尼克 12/17（週四）在參議院銀行委員會公開作證，是唯一證人、有官方直播",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：盧特尼克12月17日參院銀行委員會出口管制聽證：Megaspeed列管.md",
+   "added": "2026-12-24T09:50:07+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",
