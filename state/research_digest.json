@@ -1,216 +1,6 @@
 {
  "pending": [
   {
-   "topic": "安普新（6743）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：11 月營收 8.33 億元、年增 97.01%，與 2025 年 11 月基期 4.226 億元對得上",
-   "gain": [
-    {
-     "code": "6743",
-     "name": "安普新",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "6526",
-     "name": "達發",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-安普新（6743）題材與產業.md",
-   "added": "2026-12-24T08:48:48+08:00"
-  },
-  {
-   "topic": "定穎投控（3715）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：11 月營收 40.25 億元（月增 +6.28%、年增 +122.25%）、1～11 月 290.10 億元（年增 +65.44%）",
-   "gain": [
-    {
-     "code": "3715",
-     "name": "定穎投控",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2383",
-     "name": "台光電",
-     "fut": true
-    },
-    {
-     "code": "1802",
-     "name": "台玻",
-     "fut": true
-    },
-    {
-     "code": "3044",
-     "name": "健鼎",
-     "fut": true
-    },
-    {
-     "code": "2368",
-     "name": "金像電",
-     "fut": true
-    }
-   ],
-   "more_flat": 3,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-定穎投控（3715）題材與產業.md",
-   "added": "2026-12-24T08:48:49+08:00"
-  },
-  {
-   "topic": "磐儀（3594）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：11 月營收約 4.00 億元（月增 +24.5%、年增 +60.8%）創單月新高，與 2025 年 11 月基期 2.49 億元對得上",
-   "gain": [
-    {
-     "code": "3594",
-     "name": "磐儀",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2454",
-     "name": "聯發科",
-     "fut": true
-    },
-    {
-     "code": "3260",
-     "name": "威剛",
-     "fut": true
-    },
-    {
-     "code": "2395",
-     "name": "研華",
-     "fut": true
-    },
-    {
-     "code": "6166",
-     "name": "凌華",
-     "fut": false
-    }
-   ],
-   "more_flat": 4,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-磐儀（3594）題材與產業.md",
-   "added": "2026-12-24T08:48:51+08:00"
-  },
-  {
-   "topic": "供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不賣（Threads說法求證）",
-   "status": "混合",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：12/11 台股 −5.31%（36,814.39，史上第 6 大跌點）、12/10 美股三大指數約 −3%…",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [
-    {
-     "code": "3037",
-     "name": "欣興",
-     "fut": true
-    },
-    {
-     "code": "3189",
-     "name": "景碩",
-     "fut": true
-    },
-    {
-     "code": "8046",
-     "name": "南電",
-     "fut": true
-    }
-   ],
-   "more_hurt": 10,
-   "flat": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "fut": true
-    },
-    {
-     "code": "2317",
-     "name": "鴻海",
-     "fut": true
-    },
-    {
-     "code": "2382",
-     "name": "廣達",
-     "fut": true
-    },
-    {
-     "code": "3231",
-     "name": "緯創",
-     "fut": true
-    }
-   ],
-   "more_flat": 3,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：台股12月11日重挫2,065點：AI融資疑慮、Fed升息與輝達只租不.md",
-   "added": "2026-12-24T08:53:33+08:00"
-  },
-  {
-   "topic": "供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫",
-   "status": "混合",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：12/10（週四）黃仁勳出席眾議院情報委員會機密閉門聽證（CNBC 預告與會後報導；不開放媒體、預計不公布逐字稿）",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [
-    {
-     "code": "2376",
-     "name": "技嘉",
-     "fut": true
-    },
-    {
-     "code": "2324",
-     "name": "仁寶",
-     "fut": true
-    },
-    {
-     "code": "2357",
-     "name": "華碩",
-     "fut": true
-    }
-   ],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "fut": true
-    },
-    {
-     "code": "2317",
-     "name": "鴻海",
-     "fut": true
-    },
-    {
-     "code": "2382",
-     "name": "廣達",
-     "fut": true
-    },
-    {
-     "code": "3231",
-     "name": "緯創",
-     "fut": true
-    }
-   ],
-   "more_flat": 1,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫.md",
-   "added": "2026-12-24T08:53:35+08:00"
-  },
-  {
    "topic": "大城地產（6171）題材與產業",
    "status": "混合",
    "horizon": "中期（3-12個月）",
@@ -2491,6 +2281,94 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-系微（6231）題材與產業.md",
    "added": "2026-12-24T10:08:52+08:00"
+  },
+  {
+   "topic": "供需事件：美擬擴大晶片設備禁令 荷蘭首相將赴G20向川普交",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：荷蘭首相耶滕 12/16 稱已當面向川普反對、德法荷三大工商團體 12/16 聯合聲明反對",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美擬擴大晶片設備禁令-荷蘭首相將赴G20向川普交.md",
+   "added": "2026-12-24T10:13:59+08:00"
+  },
+  {
+   "topic": "供需事件：黃仁勳G20晚宴行程數度反轉　輝達面臨監理壓力引",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認（多家一致）：黃仁勳缺席 12/14 川普的 G20 官方晚宴、人在輝達總部，輝達不予置評",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：黃仁勳G20晚宴行程數度反轉-輝達面臨監理壓力引.md",
+   "added": "2026-12-24T10:13:59+08:00"
+  },
+  {
+   "topic": "浩鼎（4174）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認（公告的媒體整理）：11/13 浩鼎與諾華簽 ADC 平台全球授權（簽約金 3,000 萬美元、潛在總額逾 20 億美元）",
+   "gain": [
+    {
+     "code": "4174",
+     "name": "浩鼎",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-浩鼎（4174）題材與產業.md",
+   "added": "2026-12-24T10:13:59+08:00"
+  },
+  {
+   "topic": "王座（2751）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：王座 12/16 董事會決議買回庫藏股 500 張（40～75 元、轉讓員工、12/17～2027/2/16、占股數 2.52%）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2751",
+     "name": "王座",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-王座（2751）題材與產業.md",
+   "added": "2026-12-24T10:14:00+08:00"
+  },
+  {
+   "topic": "郡都開發（4402）題材與產業",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：郡都開發 12/16 董事會決議設立合資公司（預計持股 49%、授權董事長全權處理）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "4402",
+     "name": "郡都開發",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-郡都開發（4402）題材與產業.md",
+   "added": "2026-12-24T10:14:00+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",
