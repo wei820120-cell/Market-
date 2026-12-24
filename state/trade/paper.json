@@ -4,9 +4,82 @@
  "equity": 500000.0,
  "positions": [],
  "closed": [],
- "plan": [],
- "last_date": "2026-12-23",
- "regime": "空頭／盤整",
+ "plan": [
+  {
+   "code": "2376",
+   "name": "技嘉",
+   "setup": "反彈",
+   "theme": "",
+   "atr": 13.673444195468353,
+   "close": 241.0,
+   "vr": 1.153931775869008,
+   "info": {
+    "std": "GHF",
+    "mini": "SLF",
+    "night": false
+   },
+   "contract": "SLF",
+   "mult": 100,
+   "qty": 4,
+   "risk_pct": 0.02,
+   "score": 0,
+   "stop_est": 261.51016629320253,
+   "target_est": 199.97966741359494,
+   "margin_est": 19521.0,
+   "risk_est": 8204.066517281011,
+   "side": -1
+  },
+  {
+   "code": "9904",
+   "name": "寶成",
+   "setup": "反彈",
+   "theme": "",
+   "atr": 0.5344313591723828,
+   "close": 24.049999237060547,
+   "vr": 0.764784647629681,
+   "info": {
+    "std": "KLF",
+    "mini": null,
+    "night": false
+   },
+   "contract": "KLF",
+   "mult": 2000,
+   "qty": 6,
+   "risk_pct": 0.02,
+   "score": 0,
+   "stop_est": 24.85164627581912,
+   "target_est": 22.4467051595434,
+   "margin_est": 38960.998764038086,
+   "risk_est": 9619.76446510289,
+   "side": -1
+  },
+  {
+   "code": "2883",
+   "name": "凱基金",
+   "setup": "反彈",
+   "theme": "",
+   "atr": 1.1882324808899292,
+   "close": 28.649999618530273,
+   "vr": 0.7596227190703356,
+   "info": {
+    "std": "LRF",
+    "mini": null,
+    "night": false
+   },
+   "contract": "LRF",
+   "mult": 2000,
+   "qty": 2,
+   "risk_pct": 0.02,
+   "score": 0,
+   "stop_est": 30.432348339865168,
+   "target_est": 25.085302175860484,
+   "margin_est": 15470.99979400635,
+   "risk_est": 7129.394885339579,
+   "side": -1
+  }
+ ],
+ "last_date": "2026-12-24",
+ "regime": "空頭",
  "sim": true,
  "blocked": []
 }
