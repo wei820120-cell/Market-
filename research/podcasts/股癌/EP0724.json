@@ -7,7 +7,7 @@
  "duration_min": 53,
  "paras": 26,
  "ad_paras": 1,
- "chars": 19777,
+ "chars": 19731,
  "market_start": "",
  "qa_start": "",
  "tags": {
@@ -40,6 +40,6 @@
   "供應鏈": 2
  },
  "model": "medium",
- "transcribed_at": "2026-12-23T14:27:22+00:00",
+ "transcribed_at": "2026-12-24T02:08:43+00:00",
  "archive_key": "a245ba719986"
 }
