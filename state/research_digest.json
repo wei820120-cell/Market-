@@ -1091,6 +1091,247 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-誠美材.md",
    "added": "2026-12-24T12:29:55+08:00"
+  },
+  {
+   "topic": "中信金（2891）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：中信金 12/16 晚間宣布以約 310 億元現金收購安泰銀 100% 股權（普通股 20.6 元、溢價約 19%、P/B 約 0.86 倍）…",
+   "gain": [
+    {
+     "code": "2849",
+     "name": "安泰銀",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2891",
+     "name": "中信金",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-中信金（2891）題材與產業.md",
+   "added": "2026-12-24T12:34:46+08:00"
+  },
+  {
+   "topic": "供需事件：SpaceX預計向輝達買2500億美元晶片、占輝達全年營收35.7%說法求證（游庭皓早晨財經速解讀、Threads）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：SpaceX 與輝達的實際動作有 400 億美元債務融資（馬斯克稱，2027 年第一、二季交付）、8 月稱完全押注輝達、2027 年底算力目標 ≥ 13 GW",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：SpaceX預計向輝達買2500億美元晶片、占輝達全年營收35.7%說.md",
+   "added": "2026-12-24T12:34:46+08:00"
+  },
+  {
+   "topic": "供需事件：央行利率決策對台股的影響",
+   "status": "已證實",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：央行 12/17 升息半碼至重貼現率 2.125%（12/18 起）、終結連 10 季凍結",
+   "gain": [
+    {
+     "code": "2886",
+     "name": "兆豐金",
+     "fut": true
+    },
+    {
+     "code": "2884",
+     "name": "玉山金",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2891",
+     "name": "中信金",
+     "fut": true
+    },
+    {
+     "code": "2892",
+     "name": "第一金",
+     "fut": true
+    },
+    {
+     "code": "2883",
+     "name": "凱基金",
+     "fut": true
+    },
+    {
+     "code": "2882",
+     "name": "國泰金",
+     "fut": true
+    }
+   ],
+   "more_flat": 3,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：央行利率決策對台股的影響.md",
+   "added": "2026-12-24T12:34:46+08:00"
+  },
+  {
+   "topic": "供需事件：盧特尼克12月17日參院銀行委員會出口管制聽證：Megaspeed列管空窗、H200許可與黃樂將被起訴說法（直播快訊求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：盧特尼克 12/17（週四）在參議院銀行委員會公開作證，是唯一證人、有官方直播",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：盧特尼克12月17日參院銀行委員會出口管制聽證：Megaspeed列管.md",
+   "added": "2026-12-24T12:34:46+08:00"
+  },
+  {
+   "topic": "供需事件：美參院要求輝達董事長等5人6周內公開作證 未自願",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：史考特與華倫 12/17 聯名發函，要求輝達董事長、3 名董事與法務長 6 週內出席公開聽證、12/31 前回覆，不自願可能發傳票",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美參院要求輝達董事長等5人6周內公開作證-未自願.md",
+   "added": "2026-12-24T12:34:46+08:00"
+  },
+  {
+   "topic": "供需事件：美通過AI晶片禁令法案 川普保留簽署態度憂重創美",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：S. 6088 參院 12/20 一致同意、眾院 12/21 以 331-0 通過、送川普",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美通過AI晶片禁令法案-川普保留簽署態度憂重創美.md",
+   "added": "2026-12-24T12:34:46+08:00"
+  },
+  {
+   "topic": "供需事件：聯發科台積電掉單或遭淘汰（傳聞求證）",
+   "status": "傳聞",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：觸發文是 12/21 大盤與籌碼評論，標題三個數字對得上獨立報導（加權 +1,083.31 點、外資買超 472.15 億元、外資台指期淨空單 107,488 口）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：聯發科台積電掉單或遭淘汰（傳聞求證）.md",
+   "added": "2026-12-24T12:34:46+08:00"
+  },
+  {
+   "topic": "供需事件：輝達讓亞馬遜最長364天付款（金融時報報導、M觀點EP363說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認（二手一致）：輝達讓亞馬遜在收到最先進 AI 晶片後最長 364 天付款（Meta 90 天），金額數十億美元級",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：輝達讓亞馬遜最長364天付款（金融時報報導、M觀點EP363說法求證）.md",
+   "added": "2026-12-24T12:34:46+08:00"
+  },
+  {
+   "topic": "供需事件：黃仁勳風暴延燒商務部 盧特尼克聽證7大重點一次看",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：導語五句話都有出處——盧特尼克 12/17 首度就此案作證（約 3 小時）、稱出口管制比拜登時期更嚴、預期黃樂與其夫被起訴、商務部擬推晶片位置驗證新規（『未來幾週內』）…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：黃仁勳風暴延燒商務部-盧特尼克聽證7大重點一次看.md",
+   "added": "2026-12-24T12:34:46+08:00"
+  },
+  {
+   "topic": "可寧衛*（8422）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/17 子公司大藤循環（原上評資源循環）董事會通過營運轉型再生能源規劃，年產能 54,000→27,000 噸、停工項目占『公司』114 年營收 41.40%",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "8422",
+     "name": "可寧衛*",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-可寧衛-（8422）題材與產業.md",
+   "added": "2026-12-24T12:34:46+08:00"
+  },
+  {
+   "topic": "牧德（3563）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：牧德 2026 Q3 營收 10.92 億元、單季 EPS 5.12 元，前三季 EPS 14.92 元、稅後純益 9.54 億元（年增 23.59%）…",
+   "gain": [
+    {
+     "code": "3563",
+     "name": "牧德",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-牧德（3563）題材與產業.md",
+   "added": "2026-12-24T12:34:46+08:00"
+  },
+  {
+   "topic": "系微（6231）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：系微 2026 Q3 營收 4.86 億元（年增 14.08%、單季新高）、營業利益率 24.77%",
+   "gain": [
+    {
+     "code": "6231",
+     "name": "系微",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-系微（6231）題材與產業.md",
+   "added": "2026-12-24T12:34:47+08:00"
   }
  ],
  "cursor": "2026-12-24T12:10+08:00",
