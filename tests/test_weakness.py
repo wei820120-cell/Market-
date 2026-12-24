@@ -193,6 +193,21 @@ def test_news_by_code_sums_negative_scores_only_and_shares_broad_articles():
     assert wk.news_by_code([]) == {}
 
 
+def test_candidates_need_exactly_min_bars_daily_bars():
+    """60 日線要 60 根、算當天漲跌幅還要多 1 根：剛好 61 根可以評，60 根不行（兩檔最後一天都和指數同一天）。"""
+    ic = ic_of(flat_index())
+    asof = ic.index[-1]
+    ref = frame()
+
+    def ending_like_ref(n):
+        return frame(n=n, crash=True, start=str((ref.index[-n] - pd.Timedelta(hours=1)).date()))
+
+    d61, d60 = ending_like_ref(61), ending_like_ref(60)
+    assert wk.MIN_BARS == 61 and len(d61) == 61 and len(d60) == 60
+    assert d61.index[-1] == ref.index[-1] == d60.index[-1]
+    assert [w.code for w in wk.candidates({"A": d61, "B": d60}, ic, {}, asof=asof)] == ["A"]
+
+
 def test_candidates_builds_from_daily_bars_and_skips_unscorable_stocks():
     idx_df = flat_index()
     ic = ic_of(idx_df)
@@ -426,6 +441,15 @@ def test_panel_aligns_scores_forward_returns_and_regimes_with_the_raw_data():
     assert not pn["warm"].iloc[:wb.WARMUP].any() and pn["warm"].iloc[wb.WARMUP:].all()
     with pytest.raises(ValueError):
         wb.panel({"x": frame(n=30)}, index_df)                                # 日 K 太短：直接說沒資料，不是回一份空報告
+
+
+def test_panel_needs_min_bars_plus_5_daily_bars_per_stock():
+    """回測的面板：日 K 少於 MIN_BARS + 5 根（算得出分數、又有幾天可以看後續報酬的最低根數）的股票不進面板。"""
+    index_df = flat_index()
+    with pytest.raises(ValueError):
+        wb.panel({"x": frame(n=wk.MIN_BARS + 4)}, index_df)
+    pn = wb.panel({"x": frame(n=wk.MIN_BARS + 5), "y": frame(n=wk.MIN_BARS + 4)}, index_df, horizons=(1,))
+    assert list(pn["score"].columns) == ["x"]
 
 
 def planted(plant: int, seed: int, n=320, n_stocks=24):
