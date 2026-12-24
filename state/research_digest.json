@@ -1,81 +1,6 @@
 {
  "pending": [
   {
-   "topic": "供需事件：國安基金擴編案卡關（立院財委會12月7日未通過、12月14日公聽會）",
-   "status": "混合",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：12/7 立法院財委會審查國安基金擴編案，朝野未達共識、未通過，改 12/14 先開公聽會、請行政院提建議金額",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "fut": true
-    },
-    {
-     "code": "2885",
-     "name": "元大金",
-     "fut": true
-    },
-    {
-     "code": "2881",
-     "name": "富邦金",
-     "fut": true
-    },
-    {
-     "code": "2883",
-     "name": "凱基金",
-     "fut": true
-    }
-   ],
-   "more_flat": 1,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：國安基金擴編案卡關（立院財委會12月7日未通過、12月14日公聽會）.md",
-   "added": "2026-12-24T11:13:54+08:00"
-  },
-  {
-   "topic": "凌群（2453）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：凌群是金融與政府系統整合與維護的資訊服務商（系統整合與銷售約 77%、維護與租賃約 23%）",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2453",
-     "name": "凌群",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-凌群（2453）題材與產業.md",
-   "added": "2026-12-24T11:13:55+08:00"
-  },
-  {
-   "topic": "怡利電（2497）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：怡利電 11 月營收自結 6.04 億創新高（年增 47.64%）、前 11 月 51.51 億（年增 25.35%），公司說主因是併購統亞電子與泰國訂單",
-   "gain": [
-    {
-     "code": "2497",
-     "name": "怡利電",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-怡利電（2497）題材與產業.md",
-   "added": "2026-12-24T11:13:56+08:00"
-  },
-  {
    "topic": "瑞祺電通（6416）題材與產業",
    "status": "混合",
    "horizon": "中期（3-12個月）",
@@ -2532,6 +2457,111 @@
    "more_flat": 1,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：輝達調查燒向川普政府！國會追查盧特尼克、盧比歐等.md",
    "added": "2026-12-24T11:55:47+08:00"
+  },
+  {
+   "topic": "供需事件：世芯-KYAWS掉單或遭淘汰（傳聞求證）",
+   "status": "傳聞",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：經濟日報 12/12 標題是反問、內文結論是世芯不會被取代",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3661",
+     "name": "世芯-KY",
+     "fut": true
+    },
+    {
+     "code": "3443",
+     "name": "創意",
+     "fut": true
+    },
+    {
+     "code": "3035",
+     "name": "智原",
+     "fut": true
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：世芯-KYAWS掉單或遭淘汰（傳聞求證）.md",
+   "added": "2026-12-24T12:03:28+08:00"
+  },
+  {
+   "topic": "供需事件：微軟AI執行長蘇萊曼稱自家模型刻意落後前沿約2～3個月（M觀點 EP361 說法求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：蘇萊曼 12/7（週一）在舊金山的 Fortune Brainstorm AI 研討會說微軟 AI 自家模型刻意落後最前沿約 2～3 個月…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：微軟AI執行長蘇萊曼稱自家模型刻意落後前沿約2～3個月（M觀點-EP3.md",
+   "added": "2026-12-24T12:03:28+08:00"
+  },
+  {
+   "topic": "供需事件：特斯拉與SpaceX宣布終止合併談判（12月7日SEC文件）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：特斯拉與 SpaceX 12/7 各向 SEC 提交文件，宣布終止合併談判，原因是兩邊特別委員會對包括估值在內的條款談不攏，委員會解散、顧問聘約終止",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5243",
+     "name": "乙盛-KY",
+     "fut": false
+    },
+    {
+     "code": "7717",
+     "name": "萊德光電-KY",
+     "fut": false
+    },
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "fut": true
+    },
+    {
+     "code": "3491",
+     "name": "昇達科",
+     "fut": false
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：特斯拉與SpaceX宣布終止合併談判（12月7日SEC文件）.md",
+   "added": "2026-12-24T12:03:29+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",
