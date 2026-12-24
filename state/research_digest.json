@@ -1,97 +1,6 @@
 {
  "pending": [
   {
-   "topic": "華建（2530）題材與產業",
-   "status": "已證實",
-   "horizon": "短期（3個月內）",
-   "brief": "可確認：華建 11 月營收 43.84 億元（年增 +21,143.85%，去年同月基期約 2,064 萬元）、10 月 15.52 億元…",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2530",
-     "name": "華建",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-華建（2530）題材與產業.md",
-   "added": "2026-12-24T08:56:25+08:00"
-  },
-  {
-   "topic": "亞泥（1102）題材與產業",
-   "status": "已證實",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：亞泥前三季稅後純益 95.13 億元（年增 17.66%）、EPS 2.86 元，營業利益 39.18 億元（年減約 41%）",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "1102",
-     "name": "亞泥",
-     "fut": true
-    },
-    {
-     "code": "1402",
-     "name": "遠東新",
-     "fut": true
-    },
-    {
-     "code": "2606",
-     "name": "裕民",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-亞泥（1102）題材與產業.md",
-   "added": "2026-12-24T09:01:51+08:00"
-  },
-  {
-   "topic": "供需事件：台泥拿下台積電訂單或認證（傳聞求證）",
-   "status": "已證實",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：台泥 12/8 公開說明今年第 2 季起以北、中、南 10 座預拌廠供應台積電建廠工程 IL 型低碳混凝土（較 I 型減碳約 35%，環境部核定的產品碳足跡標籤）",
-   "gain": [
-    {
-     "code": "1101",
-     "name": "台泥",
-     "fut": true
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "fut": true
-    },
-    {
-     "code": "1102",
-     "name": "亞泥",
-     "fut": true
-    },
-    {
-     "code": "1103",
-     "name": "嘉泥",
-     "fut": false
-    },
-    {
-     "code": "1104",
-     "name": "環泥",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：台泥拿下台積電訂單或認證（傳聞求證）.md",
-   "added": "2026-12-24T09:01:52+08:00"
-  },
-  {
    "topic": "台泥（1101）題材與產業",
    "status": "混合",
    "horizon": "中期（3-12個月）",
@@ -2248,6 +2157,54 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-智易（3596）題材與產業.md",
    "added": "2026-12-24T10:16:43+08:00"
+  },
+  {
+   "topic": "供需事件：中磊拿下美光訂單或認證（傳聞求證）",
+   "status": "傳聞",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：觸發文是鉅亨網 12/18 的中磊法說會報導（北美急單、Cable 與 5G FWA 年增逾 100%、企業級 +40%、CSP +50%），沒有美光訂單或認證",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：中磊拿下美光訂單或認證（傳聞求證）.md",
+   "added": "2026-12-24T10:21:42+08:00"
+  },
+  {
+   "topic": "供需事件：新應材、智邦拿下美光訂單或認證（傳聞求證）",
+   "status": "傳聞",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：觸發文是鉅亨網 12/18 的大盤評論（加權 +170 點收 38,437、成交 1.02 兆元、美光財報後獲利回吐、資金轉向規格升級與邊緣 AI）…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：新應材、智邦拿下美光訂單或認證（傳聞求證）.md",
+   "added": "2026-12-24T10:21:42+08:00"
+  },
+  {
+   "topic": "雅特力-KY（6907）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：雅特力 11 月營收 2.59 億元（年增 85.03%）、前 11 月 32.33 億元（年增 115.4%）、Q3 營收 11.2 億元（年增 191%）…",
+   "gain": [
+    {
+     "code": "6907",
+     "name": "雅特力-KY",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-雅特力-KY（6907）題材與產業.md",
+   "added": "2026-12-24T10:21:42+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",
