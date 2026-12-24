@@ -1,5 +1,184 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "中光電投控（3718）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：中光電投控（3718）2026/9/3 上櫃、由中光電（原 5371）股份轉換成立",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3718",
+     "name": "中光電投控",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-中光電投控（3718）題材與產業.md",
+   "added": "2026-12-24T08:13:33+08:00"
+  },
+  {
+   "topic": "兆赫（2485）題材與產業",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：兆赫 12/21 盤中漲停 34.00 元（前收 30.95 元為算術）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2485",
+     "name": "兆赫",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-兆赫（2485）題材與產業.md",
+   "added": "2026-12-24T08:13:34+08:00"
+  },
+  {
+   "topic": "原相（3227）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：原相 12/21 盤中 208 元附近、+17 元（+8.90%，昨收 191 元；單一頁面）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3227",
+     "name": "原相",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-原相（3227）題材與產業.md",
+   "added": "2026-12-24T08:13:35+08:00"
+  },
+  {
+   "topic": "新應材（4749）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：新應材（4749）是台積電先進製程的特化材料供應商（3 奈米後 Rinse、2 奈米 EBR 與 BARC），半導體材料近九成",
+   "gain": [
+    {
+     "code": "4749",
+     "name": "新應材",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "5234",
+     "name": "達興材料",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-新應材（4749）題材與產業.md",
+   "added": "2026-12-24T08:13:36+08:00"
+  },
+  {
+   "topic": "榮惠-KY創（6924）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：榮惠-KY創（6924）是輕資產的 PCB 整合服務商，2026 前 9 月營收 17.07 億元已超越 2025 全年（16.93 億元）…",
+   "gain": [
+    {
+     "code": "6924",
+     "name": "榮惠-KY創",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3324",
+     "name": "雙鴻",
+     "fut": true
+    },
+    {
+     "code": "3017",
+     "name": "奇鋐",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-榮惠-KY創（6924）題材與產業.md",
+   "added": "2026-12-24T08:13:37+08:00"
+  },
+  {
+   "topic": "盛餘（2029）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：盛餘（2029）12/9 董事會決議設立美國子公司，理由是拓展美國業務、因應美國對外國進口商要求趨嚴、強化客戶服務與反傾銷風險管理",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2029",
+     "name": "盛餘",
+     "fut": false
+    },
+    {
+     "code": "2023",
+     "name": "燁輝",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-盛餘（2029）題材與產業.md",
+   "added": "2026-12-24T08:13:38+08:00"
+  },
+  {
+   "topic": "青雲（5386）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：青雲（5386）是記憶體與伺服器通路商，代理技嘉、美超微等",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2376",
+     "name": "技嘉",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5386",
+     "name": "青雲",
+     "fut": false
+    },
+    {
+     "code": "6561",
+     "name": "是方",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-青雲（5386）題材與產業.md",
+   "added": "2026-12-24T08:13:39+08:00"
+  }
+ ],
  "cursor": "2026-12-24T08:05+08:00",
  "last_flush": "2026-12-24T08:05:57+08:00"
 }
