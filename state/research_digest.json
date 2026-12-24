@@ -901,6 +901,196 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-被動元件供需.md",
    "added": "2026-12-24T12:27:17+08:00"
+  },
+  {
+   "topic": "供需事件：勒索軟體通報年增76% 南韓電池大廠預防性停工全",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：LGES 12/6 遭外部網路攻擊、預防性切斷網路，全球 15 座廠停工，12/9 晚上 10 點全部恢復（約 87 小時，一則摘要）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：勒索軟體通報年增76%-南韓電池大廠預防性停工全.md",
+   "added": "2026-12-24T12:29:54+08:00"
+  },
+  {
+   "topic": "供需事件：整機減產、旗艦晶片漲價與自研比重提高",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：IDC（12/2）預估 2027 年全球手機出貨 −12.6% 至 9.53 億支",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2454",
+     "name": "聯發科",
+     "fut": true
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：整機減產、旗艦晶片漲價與自研比重提高.md",
+   "added": "2026-12-24T12:29:54+08:00"
+  },
+  {
+   "topic": "供需事件：網通股11月營收年增幅度差很多——智邦107%、啟碁98%、中磊55%、智易不到9%（Threads說法求證）",
+   "status": "已證實",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：智邦 11 月營收 466.0 億元（+107%）、啟碁 164.51 億元（+98.15%）、中磊 75.29 億元（+55%）…",
+   "gain": [
+    {
+     "code": "2345",
+     "name": "智邦",
+     "fut": true
+    },
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "fut": true
+    },
+    {
+     "code": "5388",
+     "name": "中磊",
+     "fut": true
+    },
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "fut": true
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3596",
+     "name": "智易",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：網通股11月營收年增幅度差很多——智邦107%、啟碁98%、中磊55%.md",
+   "added": "2026-12-24T12:29:55+08:00"
+  },
+  {
+   "topic": "供需事件：美參議員追查輝達AI晶片是否流入中國軍方！台灣等",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：華倫 12/10 致函商務部要求許可例外與先進晶片許可紀錄（十個目的地含台灣）、12/14 公開",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美參議員追查輝達AI晶片是否流入中國軍方！台灣等.md",
+   "added": "2026-12-24T12:29:55+08:00"
+  },
+  {
+   "topic": "台汽電（8926）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：台汽電 2026 年初以 114.6 億元取得三家民營天然氣電廠並併表",
+   "gain": [
+    {
+     "code": "8926",
+     "name": "台汽電",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-台汽電（8926）題材與產業.md",
+   "added": "2026-12-24T12:29:55+08:00"
+  },
+  {
+   "topic": "晶心科（6533）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/17 漲停價 234.5 元（前收 213.5 元）、12/16 也漲停 213.5 元",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6533",
+     "name": "晶心科",
+     "fut": false
+    },
+    {
+     "code": "3529",
+     "name": "力旺",
+     "fut": true
+    },
+    {
+     "code": "3035",
+     "name": "智原",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-晶心科（6533）題材與產業.md",
+   "added": "2026-12-24T12:29:55+08:00"
+  },
+  {
+   "topic": "誠美材",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：誠美材 2026 年 11 月營收 6.10 億元（年減 15.51%）、前 11 月 68.84 億元",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "4960",
+     "name": "誠美材",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-誠美材.md",
+   "added": "2026-12-24T12:29:55+08:00"
   }
  ],
  "cursor": "2026-12-24T12:10+08:00",
