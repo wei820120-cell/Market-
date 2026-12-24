@@ -313,6 +313,287 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-達明（4585）題材與產業.md",
    "added": "2026-12-24T08:19:08+08:00"
+  },
+  {
+   "topic": "供需事件：〈能源盤後〉中東能源設施遭襲推升風險溢價 原油止",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：美國財政部 12/8 的『Operation Economic Outcast』制裁 11 名個人與 21 家公司並列兩艘油輪為受管制財產",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6505",
+     "name": "台塑化",
+     "fut": true
+    },
+    {
+     "code": "1301",
+     "name": "台塑",
+     "fut": true
+    },
+    {
+     "code": "2610",
+     "name": "華航",
+     "fut": true
+    },
+    {
+     "code": "2618",
+     "name": "長榮航",
+     "fut": true
+    }
+   ],
+   "more_flat": 3,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：〈能源盤後〉中東能源設施遭襲推升風險溢價-原油止.md",
+   "added": "2026-12-24T08:22:07+08:00"
+  },
+  {
+   "topic": "供需事件：美晶片禁令擴大輸中半導體設備、維修納管",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：國會把 AI OVERWATCH Act、Chip Security Act 與 MATCH Act 併入 2027 財年 NDAA 協商文本（美國當地 12/8 公布）",
+   "gain": [
+    {
+     "code": "2303",
+     "name": "聯電",
+     "fut": true
+    },
+    {
+     "code": "6770",
+     "name": "力積電",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3131",
+     "name": "弘塑",
+     "fut": false
+    },
+    {
+     "code": "3680",
+     "name": "家登",
+     "fut": true
+    },
+    {
+     "code": "6196",
+     "name": "帆宣",
+     "fut": false
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美晶片禁令擴大輸中半導體設備、維修納管.md",
+   "added": "2026-12-24T08:22:09+08:00"
+  },
+  {
+   "topic": "光頡（3624）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：光頡（3624）10 月營收 3.71 億元（年增 73.11%）、前 10 月 30.92 億元（年增 38.51%）",
+   "gain": [
+    {
+     "code": "3624",
+     "name": "光頡",
+     "fut": false
+    },
+    {
+     "code": "6834",
+     "name": "天二科技",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2327",
+     "name": "國巨*",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-光頡（3624）題材與產業.md",
+   "added": "2026-12-24T08:22:10+08:00"
+  },
+  {
+   "topic": "創泓科技（7714）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：創泓科技（7714）是資安軟硬體代理與整合商，持有 Sentrycs 反無人機代理權",
+   "gain": [
+    {
+     "code": "7765",
+     "name": "中華資安",
+     "fut": false
+    },
+    {
+     "code": "6245",
+     "name": "立端",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "7714",
+     "name": "創泓科技",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-創泓科技（7714）題材與產業.md",
+   "added": "2026-12-24T08:22:11+08:00"
+  },
+  {
+   "topic": "微程式（7721）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：微程式（7721）2025/7/29 上市，主要業務智慧設備、電子支付、半導體感測控制",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "7721",
+     "name": "微程式",
+     "fut": false
+    },
+    {
+     "code": "3680",
+     "name": "家登",
+     "fut": true
+    },
+    {
+     "code": "6438",
+     "name": "迅得",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-微程式（7721）題材與產業.md",
+   "added": "2026-12-24T08:22:12+08:00"
+  },
+  {
+   "topic": "普鴻（6590）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：普鴻（6590）2018/12/24 上櫃，做資安國造、金融機一體化伺服器、HSM、自研 Hardened OS 與監理科技（捷智商訊）",
+   "gain": [
+    {
+     "code": "7765",
+     "name": "中華資安",
+     "fut": false
+    },
+    {
+     "code": "6690",
+     "name": "安碁資訊",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6590",
+     "name": "普鴻",
+     "fut": false
+    },
+    {
+     "code": "2471",
+     "name": "資通",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-普鴻（6590）題材與產業.md",
+   "added": "2026-12-24T08:22:13+08:00"
+  },
+  {
+   "topic": "聯光通（4903）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：聯光通（4903）隸屬台鋼集團，2025 年營收 91.13% 來自系統整合",
+   "gain": [
+    {
+     "code": "3163",
+     "name": "波若威",
+     "fut": false
+    },
+    {
+     "code": "6442",
+     "name": "光聖",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "4903",
+     "name": "聯光通",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-聯光通（4903）題材與產業.md",
+   "added": "2026-12-24T08:22:13+08:00"
+  },
+  {
+   "topic": "訊達（6140）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：訊達（6140）2026 前三季稅後淨利 5,679 萬元、EPS 1.03 元（去年同期 −1.16 元）",
+   "gain": [
+    {
+     "code": "8099",
+     "name": "大世科",
+     "fut": false
+    },
+    {
+     "code": "3029",
+     "name": "零壹",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6140",
+     "name": "訊達",
+     "fut": false
+    },
+    {
+     "code": "6112",
+     "name": "邁達特",
+     "fut": false
+    },
+    {
+     "code": "2453",
+     "name": "凌群",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-訊達（6140）題材與產業.md",
+   "added": "2026-12-24T08:22:14+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",
