@@ -1490,6 +1490,219 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-華建（2530）題材與產業.md",
    "added": "2026-12-24T08:56:25+08:00"
+  },
+  {
+   "topic": "亞泥（1102）題材與產業",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：亞泥前三季稅後純益 95.13 億元（年增 17.66%）、EPS 2.86 元，營業利益 39.18 億元（年減約 41%）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "1102",
+     "name": "亞泥",
+     "fut": true
+    },
+    {
+     "code": "1402",
+     "name": "遠東新",
+     "fut": true
+    },
+    {
+     "code": "2606",
+     "name": "裕民",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-亞泥（1102）題材與產業.md",
+   "added": "2026-12-24T09:01:51+08:00"
+  },
+  {
+   "topic": "供需事件：台泥拿下台積電訂單或認證（傳聞求證）",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：台泥 12/8 公開說明今年第 2 季起以北、中、南 10 座預拌廠供應台積電建廠工程 IL 型低碳混凝土（較 I 型減碳約 35%，環境部核定的產品碳足跡標籤）",
+   "gain": [
+    {
+     "code": "1101",
+     "name": "台泥",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "1102",
+     "name": "亞泥",
+     "fut": true
+    },
+    {
+     "code": "1103",
+     "name": "嘉泥",
+     "fut": false
+    },
+    {
+     "code": "1104",
+     "name": "環泥",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：台泥拿下台積電訂單或認證（傳聞求證）.md",
+   "added": "2026-12-24T09:01:52+08:00"
+  },
+  {
+   "topic": "台泥（1101）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：台泥前三季 EPS 0.63 元、Q3 0.24 元",
+   "gain": [
+    {
+     "code": "1101",
+     "name": "台泥",
+     "fut": true
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "1102",
+     "name": "亞泥",
+     "fut": true
+    },
+    {
+     "code": "1103",
+     "name": "嘉泥",
+     "fut": false
+    },
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-台泥（1101）題材與產業.md",
+   "added": "2026-12-24T09:01:54+08:00"
+  },
+  {
+   "topic": "嘉泥（1103）題材與產業",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：嘉泥前三季稅後淨利 5.99 億元（年增約 25%）、EPS 0.88 元",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "1103",
+     "name": "嘉泥",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-嘉泥（1103）題材與產業.md",
+   "added": "2026-12-24T09:01:54+08:00"
+  },
+  {
+   "topic": "新普（6121）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：新普 10 月營收 56.06 億元（年減 28.82%）、11 月 56.81 億元（年減 29.05%）、1～11 月 705.79 億元（年減 4.98%）",
+   "gain": [
+    {
+     "code": "6781",
+     "name": "AES-KY",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6121",
+     "name": "新普",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-新普（6121）題材與產業.md",
+   "added": "2026-12-24T09:01:55+08:00"
+  },
+  {
+   "topic": "新美齊（2442）題材與產業",
+   "status": "已證實",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：新美齊 11 月營收 14.47 億元（年增 +5,667.74%，去年同月 2,508.6 萬元）、10 月 15.69 億元…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2442",
+     "name": "新美齊",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-新美齊（2442）題材與產業.md",
+   "added": "2026-12-24T09:01:56+08:00"
+  },
+  {
+   "topic": "立凱-KY（5227）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：立凱-KY 1～11 月營收 7,781.4 萬元（年減 79.13%）、前三季稅後淨損 3.22 億元（EPS −4.27 元）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5227",
+     "name": "立凱-KY",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-立凱-KY（5227）題材與產業.md",
+   "added": "2026-12-24T09:01:56+08:00"
+  },
+  {
+   "topic": "華友聯（1436）題材與產業",
+   "status": "已證實",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：華友聯 11 月營收 3.93 億元（年增 +1,275.63%，去年同月約 2,858 萬元）、10 月 2,024.4 萬元…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "1436",
+     "name": "華友聯",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-華友聯（1436）題材與產業.md",
+   "added": "2026-12-24T09:01:57+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",
