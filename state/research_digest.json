@@ -1,112 +1,6 @@
 {
  "pending": [
   {
-   "topic": "研華（2395）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：中國商務部與海關 11/30 公告、12/29 起對部分腿式與輪足機器人及關鍵零組件、軟體、技術出口實施許可（多家媒體一致，原文沒讀到）",
-   "gain": [
-    {
-     "code": "2049",
-     "name": "上銀",
-     "fut": true
-    },
-    {
-     "code": "4576",
-     "name": "大銀微系統",
-     "fut": false
-    },
-    {
-     "code": "2395",
-     "name": "研華",
-     "fut": true
-    },
-    {
-     "code": "6166",
-     "name": "凌華",
-     "fut": false
-    },
-    {
-     "code": "8234",
-     "name": "新漢",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2453",
-     "name": "凌群",
-     "fut": false
-    },
-    {
-     "code": "2464",
-     "name": "盟立",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-研華（2395）題材與產業.md",
-   "added": "2026-12-24T11:10:51+08:00"
-  },
-  {
-   "topic": "記憶體封裝基板漲價：三星DDR5基板採購價上調約15%（12月7日）",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：12/7 多家媒體報導三星與主要基板供應商談妥 DDR5 封裝基板採購價上調約 15%（今年第二次）、SK 海力士協商中",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "3189",
-     "name": "景碩",
-     "fut": true
-    },
-    {
-     "code": "8046",
-     "name": "南電",
-     "fut": true
-    },
-    {
-     "code": "3037",
-     "name": "欣興",
-     "fut": true
-    },
-    {
-     "code": "2408",
-     "name": "南亞科",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-記憶體封裝基板漲價：三星DDR5基板採購價上調約15%（12月7日）.md",
-   "added": "2026-12-24T11:10:52+08:00"
-  },
-  {
-   "topic": "供需事件：台股明年獲利拚10兆元 大盤挑戰54000點",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：國泰世華首席經濟學家 12/7 預估 2027 年上市櫃獲利約 9.5～10 兆元（另有 10.1 兆與樂觀 10.3 兆的寫法）…",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "2330",
-     "name": "台積電",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：台股明年獲利拚10兆元-大盤挑戰54000點.md",
-   "added": "2026-12-24T11:13:53+08:00"
-  },
-  {
    "topic": "供需事件：國安基金擴編案卡關（立院財委會12月7日未通過、12月14日公聽會）",
    "status": "混合",
    "horizon": "短期（3個月內）",
@@ -2517,6 +2411,127 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-華友聯（1436）題材與產業.md",
    "added": "2026-12-24T11:52:55+08:00"
+  },
+  {
+   "topic": "供需事件：中國生產全球約8成電池！美國對進口電池與儲能系統",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：商務部 12/11（週五）依 232 條款對進口電池、高性能儲能系統與相關零組件展開國安調查（路透、中央社與多家轉載）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2308",
+     "name": "台達電",
+     "fut": true
+    },
+    {
+     "code": "6121",
+     "name": "新普",
+     "fut": true
+    },
+    {
+     "code": "5227",
+     "name": "立凱-KY",
+     "fut": false
+    },
+    {
+     "code": "1301",
+     "name": "台塑",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：中國生產全球約8成電池！美國對進口電池與儲能系統.md",
+   "added": "2026-12-24T11:55:46+08:00"
+  },
+  {
+   "topic": "供需事件：中國電池市占高達8成成箭靶！美國啟動232調查 ",
+   "status": "已證實",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：美國商務部 12/11（週五）依 232 條款啟動對進口電池、高性能儲能系統與相關零組件的國安調查（路透及多家轉載）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2308",
+     "name": "台達電",
+     "fut": true
+    },
+    {
+     "code": "6121",
+     "name": "新普",
+     "fut": true
+    },
+    {
+     "code": "5227",
+     "name": "立凱-KY",
+     "fut": false
+    },
+    {
+     "code": "1301",
+     "name": "台塑",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：中國電池市占高達8成成箭靶！美國啟動232調查.md",
+   "added": "2026-12-24T11:55:46+08:00"
+  },
+  {
+   "topic": "供需事件：輝達調查燒向川普政府！國會追查盧特尼克、盧比歐等",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：參院銀行委員會排定 12/17（週四）要盧特尼克就 Megaspeed 作證",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [
+    {
+     "code": "2376",
+     "name": "技嘉",
+     "fut": true
+    },
+    {
+     "code": "2324",
+     "name": "仁寶",
+     "fut": true
+    },
+    {
+     "code": "2357",
+     "name": "華碩",
+     "fut": true
+    }
+   ],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2330",
+     "name": "台積電",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    },
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    }
+   ],
+   "more_flat": 1,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：輝達調查燒向川普政府！國會追查盧特尼克、盧比歐等.md",
+   "added": "2026-12-24T11:55:47+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",
