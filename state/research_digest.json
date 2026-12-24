@@ -1,88 +1,6 @@
 {
  "pending": [
   {
-   "topic": "台泥（1101）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：台泥前三季 EPS 0.63 元、Q3 0.24 元",
-   "gain": [
-    {
-     "code": "1101",
-     "name": "台泥",
-     "fut": true
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "1102",
-     "name": "亞泥",
-     "fut": true
-    },
-    {
-     "code": "1103",
-     "name": "嘉泥",
-     "fut": false
-    },
-    {
-     "code": "2330",
-     "name": "台積電",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-台泥（1101）題材與產業.md",
-   "added": "2026-12-24T09:01:54+08:00"
-  },
-  {
-   "topic": "嘉泥（1103）題材與產業",
-   "status": "已證實",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：嘉泥前三季稅後淨利 5.99 億元（年增約 25%）、EPS 0.88 元",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "1103",
-     "name": "嘉泥",
-     "fut": false
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-嘉泥（1103）題材與產業.md",
-   "added": "2026-12-24T09:01:54+08:00"
-  },
-  {
-   "topic": "新普（6121）題材與產業",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：新普 10 月營收 56.06 億元（年減 28.82%）、11 月 56.81 億元（年減 29.05%）、1～11 月 705.79 億元（年減 4.98%）",
-   "gain": [
-    {
-     "code": "6781",
-     "name": "AES-KY",
-     "fut": false
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "6121",
-     "name": "新普",
-     "fut": true
-    }
-   ],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-新普（6121）題材與產業.md",
-   "added": "2026-12-24T09:01:55+08:00"
-  },
-  {
    "topic": "新美齊（2442）題材與產業",
    "status": "已證實",
    "horizon": "短期（3個月內）",
@@ -2205,6 +2123,60 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-雅特力-KY（6907）題材與產業.md",
    "added": "2026-12-24T10:21:42+08:00"
+  },
+  {
+   "topic": "供需事件：人工石墨片與輝達Rubin導熱材料之爭——液態金屬或石墨烯導熱墊片（股癌EP723觀眾提問求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：消費級 RTX 5090 Founders Edition 用液態金屬（CES 2025）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：人工石墨片與輝達Rubin導熱材料之爭——液態金屬或石墨烯導熱墊片（股.md",
+   "added": "2026-12-24T10:24:40+08:00"
+  },
+  {
+   "topic": "沛爾*-創（6949）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：沛爾*-創（6949）主力新藥 PL001 二期期中分析達標（25 位病人反應率 84%、計入失去追蹤者為 72%），正申請附款許可",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6949",
+     "name": "沛爾*-創",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-沛爾--創（6949）題材與產業.md",
+   "added": "2026-12-24T10:24:40+08:00"
+  },
+  {
+   "topic": "能率（5392）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：能率 11 月營收 9.29 億元（月增 13.85%、年增 35.07%）創 2022/3 以來單月新高、前 11 月 85.66 億元（年增 8.62%）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "5392",
+     "name": "能率",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-能率（5392）題材與產業.md",
+   "added": "2026-12-24T10:24:40+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",
