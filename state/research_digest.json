@@ -2249,6 +2249,188 @@
    "more_flat": 7,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-樺漢（6414）題材與產業.md",
    "added": "2026-12-24T09:12:45+08:00"
+  },
+  {
+   "topic": "供需事件：SpaceX稱要把越南打造成Starlink設備製造中心（Threads說法求證）",
+   "status": "混合",
+   "horizon": "長期（1年以上）",
+   "brief": "可確認：12/4 SpaceX 向越南副總理表示要把越南發展為 Starlink 設備的區域與全球製造樞紐",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "fut": true
+    },
+    {
+     "code": "3491",
+     "name": "昇達科",
+     "fut": false
+    },
+    {
+     "code": "3305",
+     "name": "昇貿",
+     "fut": false
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：SpaceX稱要把越南打造成Starlink設備製造中心（Thread.md",
+   "added": "2026-12-24T09:17:51+08:00"
+  },
+  {
+   "topic": "供需事件：甲骨文FQ2財報OCI年增146%、單季資本支出308億美元、自由現金流流出244億美元（Threads說法求證）",
+   "status": "已證實",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認（官方公告）：Oracle FQ2 FY27 OCI 營收 100 億美元（年增 146%）、資本支出 308 億美元…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2382",
+     "name": "廣達",
+     "fut": true
+    },
+    {
+     "code": "6669",
+     "name": "緯穎",
+     "fut": true
+    },
+    {
+     "code": "3231",
+     "name": "緯創",
+     "fut": true
+    },
+    {
+     "code": "2317",
+     "name": "鴻海",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：甲骨文FQ2財報OCI年增146%、單季資本支出308億美元、自由現金.md",
+   "added": "2026-12-24T09:17:52+08:00"
+  },
+  {
+   "topic": "供需事件：美光財報前小客戶開始拿得到貨說法求證（DRAM現貨走弱、合約價漲幅收窄；Threads說法求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：DRAM 現貨走弱（TrendForce 12/9：DDR4 單週 −1.85%、DDR5 只小幅修正；搜尋摘要稱 DigiTimes 引 TrendForce：DDR5…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2408",
+     "name": "南亞科",
+     "fut": true
+    },
+    {
+     "code": "2344",
+     "name": "華邦電",
+     "fut": true
+    },
+    {
+     "code": "3260",
+     "name": "威剛",
+     "fut": true
+    },
+    {
+     "code": "8299",
+     "name": "群聯",
+     "fut": true
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-供需事件：美光財報前小客戶開始拿得到貨說法求證（DRAM現貨走弱、合約價漲幅收窄.md",
+   "added": "2026-12-24T09:17:53+08:00"
+  },
+  {
+   "topic": "普萊德（6263）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：普萊德是網通品牌廠（2024 年工業網通 53.1%、PoE 20.6%、歐洲 49.3%）",
+   "gain": [
+    {
+     "code": "6263",
+     "name": "普萊德",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6245",
+     "name": "立端",
+     "fut": true
+    },
+    {
+     "code": "2345",
+     "name": "智邦",
+     "fut": true
+    },
+    {
+     "code": "6285",
+     "name": "啟碁",
+     "fut": true
+    },
+    {
+     "code": "2471",
+     "name": "資通",
+     "fut": false
+    }
+   ],
+   "more_flat": 2,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-普萊德（6263）題材與產業.md",
+   "added": "2026-12-24T09:17:55+08:00"
+  },
+  {
+   "topic": "雷虎（8033）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：雷虎是台灣中大型無人機與遙控模型機廠",
+   "gain": [
+    {
+     "code": "8033",
+     "name": "雷虎",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "2634",
+     "name": "漢翔",
+     "fut": true
+    },
+    {
+     "code": "5314",
+     "name": "世紀*",
+     "fut": false
+    },
+    {
+     "code": "6209",
+     "name": "今國光",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-24-雷虎（8033）題材與產業.md",
+   "added": "2026-12-24T09:17:56+08:00"
   }
  ],
  "cursor": "2026-12-24T08:05+08:00",
