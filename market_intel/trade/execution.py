@@ -151,7 +151,7 @@ class PaperBroker(Broker):
 @dataclass
 class Limits:
     max_lots: int = 1                  # 口數硬上限（訊號想加更多也只做到這裡）
-    daily_loss_twd: float = 10000.0    # 當日虧損（含浮動、含成本）達這個數字：全平、停止新增部位
+    daily_loss_twd: float = 5000.0     # 當日虧損（含浮動、含成本）達這個數字：全平、停止新增部位
     stale_sec: float = 30.0            # 有部位時，報價超過這麼多秒沒更新：全平、停止新增部位
     max_dev_pts: float = 100.0         # 市價單前：訊號價和最新報價差超過這麼多點就不送
     kill_file: str | None = None       # 這個檔案存在＝緊急全平（手動建立一個檔案即可）
