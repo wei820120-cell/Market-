@@ -1,0 +1,54 @@
+# AI 進出場判斷的「真實資料乾跑」（market_intel/trade/ai_dryrun.py）：用真的 Yahoo／期交所／證交所資料把決策包、發布、成交、結算、
+# 成交明細、賺賠檢討整條跑一遍，逐日對帳（權益、損益、口數、名額、準備金），找出只有真實資料才會冒出來的問題。
+# 不推播（沒有 Telegram 金鑰、推播也被換成記在記憶體）、不碰 state/（存檔導到暫存資料夾）；結果只寫 research/ai_dryrun/
+# （report.md 是人看的報告、report.json、幾份樣本）。重播用機械式決策，只驗證管線，不代表 AI 判斷的績效。
+# 手動執行（workflow_dispatch，只在預設分支）；開發分支改程式或這個檔時也會跑一次（push 觸發，方便開發時檢查）。
+name: ai-dryrun
+on:
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "重播最近幾個交易日"
+        default: "60"
+  push:
+    branches: [claude/trade-ai-complete]
+    paths:
+      - ".github/workflows/ai-dryrun.yml"
+      - "market_intel/trade/**"
+      - "market_intel/cli.py"
+      - "config/**"
+permissions:
+  contents: write
+concurrency:
+  group: ai-dryrun
+  cancel-in-progress: true
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 乾跑
+        env:
+          DAYS: ${{ inputs.days || '60' }}
+        run: |
+          set -o pipefail
+          python -m market_intel.trade.ai_dryrun --out research/ai_dryrun --days "$DAYS" 2>&1 | tee ai_dryrun.log
+      - name: 存檔
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/ai_dryrun
+          git diff --cached --quiet && exit 0
+          git commit -q -m "AI 乾跑報告 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true; sleep 5
+          done
+          echo "存檔衝突，放棄這次記錄"
