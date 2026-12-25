@@ -54,7 +54,7 @@ VARIANTS = {
 }
 
 
-SIM_NAMES = ("B", *VARIANTS)  # 純模擬帳：本金與交易成本照 config 的 trade_paper；其他帳戶（AI 帳 paper_AI.json）不在內
+SIM_NAMES = ("B", *VARIANTS)  # 純模擬帳：本金與交易成本照 config 的 trade_paper；AI 帳（paper_AI.json）只有 trade_ai.sim_account 開著才算（見 is_sim）
 SIM_DEFAULTS = {"capital": 500_000.0, "fee_per_side": 20.0, "tax_rate": 0.00002, "slippage": bt.SLIP}
 
 
@@ -78,7 +78,19 @@ def settings() -> dict:
     return out
 
 
+def ai_sim_account() -> bool:
+    """AI 帳（paper_AI.json）是不是獨立的純模擬帳（config trade_ai.sim_account，2026-12-25 使用者選「50 萬純模擬」）。
+    開著：本金與交易成本照 trade_paper（50 萬、手續費單邊 20、期交稅、滑價），決策包的口數、名額、準備金只看 AI 帳自己（trade/ai_judge.basis）。
+    沒設定或壞值＝False＝舊行為（AI 帳 10 萬、照回測預設成本、口數與名額跟實單帳共用）。"""
+    v = (config.settings().get("trade_ai") or {}).get("sim_account")
+    if isinstance(v, str):
+        return v.strip().lower() in ("1", "true", "yes", "on", "y")
+    return bool(v) if isinstance(v, (bool, int, float)) else False
+
+
 def is_sim(name: str = "B") -> bool:
+    if name == "AI":
+        return ai_sim_account()
     return name in SIM_NAMES
 
 
@@ -99,6 +111,25 @@ def shorts_enabled() -> bool:
     if isinstance(v, str):
         return v.strip().lower() in ("1", "true", "yes", "on", "y")
     return bool(v) if isinstance(v, (bool, int, float)) else False
+
+
+def short_hurt_priority() -> bool:
+    """B 帳放空時，近期研究判定「受傷」的股票要不要排前面（config trade_paper.short_hurt_priority）。沒設定或壞值＝False＝照舊（空單不看研究）。
+    只影響同一天好幾檔都有空方訊號時誰先佔名額：不會多開空單、不改訊號、停損、口數與出場。"""
+    v = (config.settings().get("trade_paper") or {}).get("short_hurt_priority")
+    if isinstance(v, str):
+        return v.strip().lower() in ("1", "true", "yes", "on", "y")
+    return bool(v) if isinstance(v, (bool, int, float)) else False
+
+
+def short_hurt_days() -> int:
+    """研究判定受傷多久內算數（config trade_paper.short_hurt_days，預設 30 天）；壞值、小於 1 都用預設。"""
+    v = (config.settings().get("trade_paper") or {}).get("short_hurt_days")
+    try:
+        n = int(float(v))
+    except (TypeError, ValueError):
+        return 30
+    return n if n >= 1 else 30
 
 
 def regime_of(mkt: bool, mkt_s: bool, shorts_on: bool) -> str:
@@ -131,7 +162,7 @@ def _path(name: str = "B"):
 
 
 def new_ledger(name: str = "B") -> dict:
-    """全新的帳戶。純模擬帳（B、A、T3、Q3、L）用 trade_paper 的本金並標上 sim；其他帳戶（AI 帳）照回測預設本金。"""
+    """全新的帳戶。純模擬帳（B、A、T3、Q3、L，AI 帳開了 trade_ai.sim_account 也是）用 trade_paper 的本金並標上 sim；其他帳戶（AI 帳預設）照回測預設本金。"""
     cap = settings()["capital"] if is_sim(name) else PARAMS.capital
     st = {"start": f"{now_tw():%Y-%m-%d}", "capital": cap, "equity": cap,
           "positions": [], "closed": [], "plan": [], "last_date": None, "regime": None}
@@ -181,6 +212,38 @@ def _cost(price, mult, qty, st: dict | None = None) -> float:
     return bt.cost(price, mult, qty)
 
 
+def cost_parts(price: float, mult: int, qty: int, st: dict | None = None) -> tuple[float, float, float]:
+    """一次成交的交易成本拆成（手續費, 期交稅, 滑價）；加起來等於 _cost。純模擬帳照 trade_paper 的設定，其他帳戶（AI 帳）照回測預設。"""
+    if st is not None and st.get("sim"):
+        c = settings()
+        fee, tax, slip = c["fee_per_side"], c["tax_rate"], c["slippage"]
+    else:
+        fee, tax, slip = bt.FEE, bt.TAX, bt.SLIP
+    notional = price * mult * qty
+    return qty * fee, notional * tax, notional * slip
+
+
+def fill_rec(kind: str, day, price: float, qty: int, mult: int, st: dict | None = None, **extra) -> dict:
+    """成交明細的一筆（記在持倉的 fills 裡，平倉後跟著進 closed）：
+    kind＝in（進場）／half（+2R 先出一半）／out（最後出場）；px 成交價、q 口數；fee／tax／slip＝這一筆的手續費、期交稅、滑價（元）。
+    extra＝選填的說明（例如 why：為什麼進場）。只有「成交明細」（trade/statement.py）讀它，結算邏輯不看。"""
+    fee, tax, slip = cost_parts(price, mult, qty, st)
+    return {"k": kind, "d": f"{day:%Y-%m-%d}", "px": float(price), "q": int(qty),
+            "fee": round(fee, 2), "tax": round(tax, 2), "slip": round(slip, 2), **extra}
+
+
+def entry_why(plan: dict, regime: str | None = None) -> str:
+    """進場理由（成交明細用）：型態、量比、題材、計劃當時的大盤。"""
+    parts = [str(plan.get("setup") or "")]
+    if plan.get("vr"):
+        parts.append(f"量比 {float(plan['vr']):.1f}")
+    if plan.get("theme"):
+        parts.append(f"題材 {plan['theme']}")
+    if regime:
+        parts.append(f"計劃當時大盤 {regime}")
+    return "｜".join(x for x in parts if x)
+
+
 def slot_full(st: dict, setup: str, p: bt.Params) -> bool:
     """這個型態的名額滿了沒。有「額外名額」的帳戶（L）：領先等額外型態有自己的名額，突破／拉回另算；其他帳戶共用 max_pos。"""
     n = len(st["positions"])
@@ -220,8 +283,9 @@ def settle(st: dict, day: pd.Timestamp, prepped: dict, rates: dict, p: bt.Params
                "contract": contract, "mult": mult, "qty": qty, "qty0": qty,
                "entry_date": str(day.date()), "entry": entry, "stop": stop,
                "r0": (entry - stop) * side, "realized": -c, "half_done": False, "days": 0, "exit_next": ""}
+        pos["fills"] = [fill_rec("in", day, entry, qty, mult, st, why=entry_why(plan, st.get("regime")))]
         if side < 0:
-            pos["side"] = -1  # 做多的持倉不加這個欄位，檔案格式和以前一樣
+            pos["side"] = -1  # 做多的持倉不加這個欄位（舊的長倉檔案格式沒有 side）
             events.append(f"🟣 模擬放空 {plan['code']} {plan['name']}｜{contract} {qty} 口 @ {entry:,.1f}"
                           f"｜停損 {stop:,.1f}（進場價上方）｜{plan['setup']}")
         else:
@@ -239,7 +303,7 @@ def settle(st: dict, day: pd.Timestamp, prepped: dict, rates: dict, p: bt.Params
         side = x.get("side", 1)
         px, reason = None, ""
         if side < 0:
-            px, reason = _short_exit_day(st, x, row, _prev_close(d, day), p, events)
+            px, reason = _short_exit_day(st, x, row, _prev_close(d, day), p, events, day)
         elif x["exit_next"]:
             px, reason = float(row["open"]), x["exit_next"]
         elif row["low"] <= x["stop"]:
@@ -252,6 +316,7 @@ def settle(st: dict, day: pd.Timestamp, prepped: dict, rates: dict, p: bt.Params
                 if half >= 1:
                     x["realized"] += (fill - x["entry"]) * x["mult"] * half - _cost(fill, x["mult"], half, st)
                     x["qty"] -= half
+                    x.setdefault("fills", []).append(fill_rec("half", day, fill, half, x["mult"], st))
                     events.append(f"🎯 {x['code']} {bt.label(x['name'], x['mult'])} 到 +2R {fill:,.1f}，先出 {half} 口，停損移到成本")
                 else:
                     events.append(f"🎯 {x['code']} {bt.label(x['name'], x['mult'])} 到 +2R {fill:,.1f}，只有 1 口不分批，停損移到成本")
@@ -263,6 +328,7 @@ def settle(st: dict, day: pd.Timestamp, prepped: dict, rates: dict, p: bt.Params
                 x["exit_next"] = "時間停損"
                 events.append(f"⚠️ {x['code']} {bt.label(x['name'], x['mult'])} 持有 {x['days']} 天未達 +1R，明天開盤出場")
         if px is not None:
+            x.setdefault("fills", []).append(fill_rec("out", day, px, x["qty"], x["mult"], st))
             pnl = x["realized"] + side * (px - x["entry"]) * x["mult"] * x["qty"] - _cost(px, x["mult"], x["qty"], st)
             r = pnl / (x["r0"] * x["mult"] * x["qty0"]) if x["r0"] > 0 else 0
             st["equity"] += pnl
@@ -280,7 +346,8 @@ def _prev_close(d: pd.DataFrame, day: pd.Timestamp) -> float:
     return float(d["close"].iloc[i - 1]) if isinstance(i, int) and i > 0 else float("nan")
 
 
-def _short_exit_day(st: dict, x: dict, row, prev_close: float, p: bt.Params, events: list[str]) -> tuple[float | None, str]:
+def _short_exit_day(st: dict, x: dict, row, prev_close: float, p: bt.Params, events: list[str],
+                    day: pd.Timestamp | None = None) -> tuple[float | None, str]:
     """空單一天的出場判斷（做多那一段的鏡像，和回測引擎 backtest._short_day 一一對應）：回傳（回補價, 原因）；今天沒回補回（None, ""）。
 
     順序：漲停鎖死（回補不到）→ 開盤回補昨天收盤排好的 → 盤中停損（跳空漲過停損價就用開盤價）
@@ -311,6 +378,7 @@ def _short_exit_day(st: dict, x: dict, row, prev_close: float, p: bt.Params, eve
         if half >= 1:
             x["realized"] += (x["entry"] - fill) * x["mult"] * half - _cost(fill, x["mult"], half, st)
             x["qty"] -= half
+            x.setdefault("fills", []).append(fill_rec("half", day if day is not None else row.name, fill, half, x["mult"], st))
             events.append(f"🎯 {x['code']} {label} 到 +2R {fill:,.1f}，先回補 {half} 口，停損移到成本")
         else:
             events.append(f"🎯 {x['code']} {label} 到 +2R {fill:,.1f}，只有 1 口不分批，停損移到成本")
@@ -342,12 +410,14 @@ def quality_scores(day: pd.Timestamp, prepped: dict, index_df: pd.DataFrame) -> 
 
 def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: dict, rates: dict,
               alerts: dict, market_ok: bool, themes: dict | None = None, p: bt.Params | None = None,
-              scores: dict | None = None, short_ok: bool = False) -> list[dict]:
+              scores: dict | None = None, short_ok: bool = False, short_themes: dict | None = None) -> list[dict]:
     """今天收盤的訊號 → 明天的計劃（題材股優先，再依量比排序；扣掉已持有、處置股，最多補滿 3 檔）。
 
     themes：{代號: "族群／研究題材名稱"}，有題材的排前面。有訊號但口數算不出來的題材股記在 st["blocked"]。
     short_ok：大盤空頭且放空打開（只有 B 帳會給 True）：改找跌破／反彈的空方訊號（計劃的 side＝-1）。
     大盤多頭和空頭不會同時成立；萬一都給 True 以做多為主。空單不看研究題材（題材是做多的理由），也不進 blocked 清單。
+    short_themes：{代號: "研究判定受傷的題材"}，只有放空的計劃會看：有的排前面（trade_paper.short_hurt_priority 開著、cli 才會給；
+    沒給＝空單不看研究，和以前一樣）。
     """
     p = p or PARAMS
     themes = themes or {}
@@ -389,7 +459,8 @@ def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: 
                                       "contract": c, "risk_one": one, "need_capital": one / pp.risk_pct,
                                       "reserve_one": close * m * rates.get(code, p.margin_rate) * p.margin_mult})
             continue
-        cand = {"code": code, "name": names.get(code, code), "setup": setup, "theme": themes.get(code, "") if side > 0 else "",
+        cand = {"code": code, "name": names.get(code, code), "setup": setup,
+                "theme": themes.get(code, "") if side > 0 else (short_themes or {}).get(code, ""),
                 "atr": a, "close": close,
                 "vr": float(row["vr"]), "info": futures.get(code, {}), "contract": contract, "mult": mult,
                 "qty": qty, "risk_pct": pp.risk_pct, "score": score, "stop_est": stop, "target_est": close + p.take_r * (close - stop),
@@ -516,7 +587,7 @@ def plan_text(st: dict, market_ok: bool, when: str = "今天", regime: str | Non
 
 
 def run_post(data: dict, index_df: pd.DataFrame, futures: dict, names: dict, rates: dict, alerts: dict,
-             today: str, themes: dict | None = None) -> str | None:
+             today: str, themes: dict | None = None, short_themes: dict | None = None) -> str | None:
     """盤後：今天有新的日 K 才結算（休市日不動作）。回傳推播文字。"""
     st = load()
     prepped = {c: bt.prepare(df, PARAMS) for c, df in data.items() if len(df) > 80}
@@ -532,12 +603,22 @@ def run_post(data: dict, index_df: pd.DataFrame, futures: dict, names: dict, rat
     mkt_s = shorts_on and bool(bt.market_ok_short(index_df).iloc[-1])  # 大盤空頭（多頭濾網的鏡像）才開新空單
     regime = regime_of(mkt, mkt_s, shorts_on)
     events = settle(st, day, prepped, rates) if st.get("last_date") else []
-    st["plan"] = make_plan(st, day, prepped, futures, names, rates, alerts, mkt, themes, short_ok=mkt_s)
+    st["plan"] = make_plan(st, day, prepped, futures, names, rates, alerts, mkt, themes, short_ok=mkt_s, short_themes=short_themes)
     st["last_date"], st["regime"] = today, regime
     msg = report(st, day, events, mkt, prepped, regime)
     save(st)
+    write_statement("B", st, day, prepped)
     extra = run_variants(st, day, data, prepped, index_df, futures, names, rates, alerts, today, themes, mkt)
     return msg + ("\n\n" + extra if extra else "")
+
+
+def write_statement(name: str, st: dict, day: pd.Timestamp, prepped: dict) -> None:
+    """結算完把這個帳的成交明細寫成 state/trade/statement_<帳>.md（trade/statement.py）。失敗只記警告，不影響結算與推播。"""
+    try:
+        from . import statement
+        statement.write(name, st, statement.closes_of(st, day, prepped))
+    except Exception as e:  # noqa: BLE001
+        log.warning("成交明細（%s）寫入失敗：%s", name, e)
 
 
 def _line(label: str, st: dict, day: pd.Timestamp, prepped: dict, tier: bool) -> str:

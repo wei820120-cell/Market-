@@ -13,6 +13,11 @@
 寫入的檔案各有單一寫入者（watch.yml 和 realtime.yml 會同時改 state/，realtime 衝突時以它為準）：
   這個模組寫的 state/trade/ai_*、paper_AI.json 只由 watch.yml 寫；realtime 只讀（見 exit_watch.py）。
 
+放空（2026-12-24 使用者：像交易員可以自己進行交易、多空都做）：大盤空頭（加權收盤 < 60 日線且 20 日線 < 60 日線，和多頭濾網互為鏡像）時，
+決策包多列放空候選（日線跌破、反彈、接近跌破、盤中跌破，以及選股組、研究組的放空名單）；Claude 對放空候選說 enter ＝ 放空。
+停損在進場價上方（＋1.5ATR）、+2R 在下方、風險 2%／3 檔／3 倍保證金的規則和做多一樣；不追低價用 min_entry（做多是 max_entry）。
+config trade_ai.shorts 可以關（關掉＝決策包只有做多、一切和以前一樣）。
+
 機器人只提醒、不下單。整套功能預設關閉（settings trade_ai.enabled）：關閉時 route() 原樣推播、其餘函式都不動作。
 """
 from __future__ import annotations
@@ -23,7 +28,7 @@ import math
 import os
 import re
 import subprocess
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
 
@@ -51,13 +56,15 @@ SLOTS = ("pre", "mid", "post")
 SLOT_LABEL = {"pre": "盤前", "mid": "收盤前", "post": "盤後"}
 WHEN = {"pre": "今天開盤", "mid": "收盤前（現價附近）", "post": "下個交易日開盤"}
 FILL = {"pre": "open", "mid": "close", "post": "open"}   # AI 帳的成交假設：開盤價／當天收盤價
-SETUPS_WITH_SIGNAL = ("突破", "拉回", "盤中突破")
+SHORT_SETUPS = ("跌破", "反彈", "盤中跌破")                 # 放空的型態（突破、拉回、盤中突破的鏡像）
+SETUPS_WITH_SIGNAL = ("突破", "拉回", "盤中突破") + SHORT_SETUPS
 ACTIONS = ("enter", "wait", "skip", "cancel")
 MAX_ITEMS = 30
 PLAN_MAX_AGE_DAYS = 4                            # 等開盤的計劃超過幾個日曆天還沒成交就丟掉（遇連假）
 
 DEFAULTS = {
-    "enabled": False, "mute_lists": True, "exit_alerts": True, "exit_refresh_sec": 90, "counter_regime_max": 1,
+    "enabled": False, "mute_lists": True, "exit_alerts": True, "exit_refresh_sec": 90, "counter_regime_max": 1, "shorts": True,
+    "sim_account": False,
     "branch": "claude/trade-ai-decisions", "pending_dir": "state/trade/ai_pending",
     "pre_at": "08:20", "pre_deadline": "09:10", "mid_at": "13:00", "mid_until": "13:15", "max_candidates": 25,
 }
@@ -72,6 +79,7 @@ def settings() -> dict:
         if over.get(k) is None:
             continue
         out[k] = bool(over[k]) if isinstance(v, bool) else type(v)(over[k])
+    out["sim_account"] = paper.ai_sim_account()          # 和 paper.is_sim("AI") 同一個來源：決策包算口數的帳、和帳本本金／成本的判斷不會不一致
     return out
 
 
@@ -83,6 +91,20 @@ def muted() -> bool:
     """開著而且要把清單類推播改成存檔。"""
     cfg = settings()
     return bool(cfg["enabled"] and cfg["mute_lists"])
+
+
+def sim_account(cfg: dict | None = None) -> bool:
+    """AI 帳是不是獨立的純模擬帳（config trade_ai.sim_account；預設 False＝舊行為）。"""
+    return bool((cfg if cfg is not None else settings()).get("sim_account"))
+
+
+def basis(real_st: dict, ai_st: dict, cfg: dict | None = None) -> dict:
+    """決策包與驗證拿來算口數、名額、準備金的「實單帳」。
+    sim_account 關著＝真的實單帳（舊行為：AI 單當成你的單，跟實單共用名額與準備金）；
+    開著＝AI 帳自己是一個獨立的純模擬帳：權益用 AI 帳的，實單持倉不占 AI 的名額與準備金、也不列在 AI 的決策包裡。"""
+    if not sim_account(cfg):
+        return real_st
+    return {"equity": float(ai_st["equity"]), "capital": ai_st.get("capital"), "positions": []}
 
 
 def _hm(now: datetime) -> str:
@@ -127,12 +149,14 @@ def _prune(directory: Path, now: datetime, keep_days: int) -> None:
                 pass
 
 
-def note(kind: str, title: str, codes, text: str, now: datetime | None = None) -> None:
+def note(kind: str, title: str, codes, text: str, now: datetime | None = None, side: int = 1) -> None:
     """清單類推播改成存檔：state/trade/ai_lists/<日期>-<workflow>.jsonl，一行一則。
-    watch 與 realtime 各寫各的檔（同一個檔兩邊改會被 realtime 的 -X theirs 蓋掉）。"""
+    watch 與 realtime 各寫各的檔（同一個檔兩邊改會被 realtime 的 -X theirs 蓋掉）。
+    side＝-1：這是放空的名單（選股組的弱勢標的、研究組判定受傷的股票…），決策包把它們列成放空候選；做多的名單沒有這個欄位。"""
     now = now or now_tw()
     LISTS_DIR.mkdir(parents=True, exist_ok=True)
-    rec = {"ts": _hm(now), "kind": kind, "title": title, "codes": [str(c) for c in codes][:60], "text": text[:2500]}
+    rec = {"ts": _hm(now), "kind": kind, "title": title, "codes": [str(c) for c in codes][:60], "text": text[:2500],
+           **({"side": -1} if side < 0 else {})}
     with (LISTS_DIR / f"{now:%Y-%m-%d}-{_workflow()}.jsonl").open("a", encoding="utf-8") as f:
         f.write(json.dumps(rec, ensure_ascii=False) + "\n")
     _prune(LISTS_DIR, now, 7)
@@ -149,17 +173,42 @@ def notes_for(day: str) -> list[dict]:
     return out
 
 
+def notes_for_pre(today: str, after: str = "15:30") -> list[dict]:
+    """盤前決策包的清單來源：今天的清單推播，加上前一個有存檔的日子收盤後（≥ after）存的——盤後選股組名單（16:35）、晚上研究完成的
+    可卡位標的，都比昨晚盤後決策包（15:30 起）產生得晚，進不了候選池；少了這一段，它們隔天早上就沒人看了。"""
+    days = sorted({p.name[:10] for p in LISTS_DIR.glob("*.jsonl") if re.match(r"\d{4}-\d{2}-\d{2}-", p.name)}) \
+        if LISTS_DIR.exists() else []
+    prev = [d for d in days if d < today]
+    late = [n for n in notes_for(prev[-1]) if str(n.get("ts", "")) >= after] if prev else []
+    return late + notes_for(today)
+
+
 def route(kind: str, text: str, *, channel: str = "trade", codes=(), title: str = "", force: bool = False,
-          now: datetime | None = None) -> bool:
+          now: datetime | None = None, short_codes=()) -> bool:
     """清單類推播的出口（取代 notify.send(…, channel="trade")）。
-    功能關閉、或 force（使用者手動指令）→ 照推；開著且 mute_lists → 只存檔，回傳 True（當作已處理）。回傳 False＝推播失敗。"""
-    if channel == "trade" and not force and muted():
+    功能關閉、或 force（使用者手動指令）→ 照推；開著 → 一律存檔給 AI 當候選來源，mute_lists 開著就只存檔不推（回傳 True＝當作已處理），
+    mute_lists 關掉就存檔之後照推（研究組、選股組的名單照樣看得到，AI 也讀得到）。回傳 False＝推播失敗。
+    codes＝這則名單裡做多的股票；short_codes＝名單裡「可放空」的股票（大盤空頭時才有），AI 決策包把它們列成放空候選。"""
+    if channel == "trade" and not force and enabled():
         try:
             note(kind, title or kind, codes, text, now)
+            if short_codes:
+                note(kind, title or kind, short_codes, text, now, side=-1)
         except OSError as e:  # 存檔失敗不能影響其他流程
             log.warning("清單存檔失敗（%s）：%s", kind, e)
-        return True
+        if muted():
+            return True
     return notify.send(text, channel=channel) is not False
+
+
+def note_picks(kind: str, title: str, codes, text: str = "", now: datetime | None = None, side: int = 1) -> None:
+    """選股組的名單（強勢標的、弱勢標的）：照樣推給選股組，另外存一份給 AI 當候選來源。AI 判斷沒開就什麼都不做；存檔失敗只記警告。"""
+    if not enabled() or not codes:
+        return
+    try:
+        note(kind, title, codes, text, now, side)
+    except OSError as e:
+        log.warning("選股組名單存檔失敗（%s）：%s", kind, e)
 
 
 # ---------------------------------------------------------------- 名額與準備金
@@ -209,6 +258,8 @@ class PacketInput:
     overnight: tuple[str, str] | None = None        # overnight.build() 的（文字, 燈號）
     notes: list[dict] = field(default_factory=list)  # 今天被改成存檔的清單推播（note()）
     pool: dict = field(default_factory=dict)        # 昨晚決策包的候選池 {代號: [來源]}
+    pool_s: dict = field(default_factory=dict)      # 昨晚決策包的放空候選池 {代號: [來源]}
+    hurt_of: dict = field(default_factory=dict)     # {代號: [{"topic","date","file"}]} 研究判定「受傷」的題材（放空候選的研究背景）
     quality: dict | None = None                     # 品質分數 {代號: 0～4}。盤後用全市場算；盤前、收盤前沿用盤後存的（只看候選池會讓排名失真）
     quotes: dict | None = None                      # 收盤前：即時報價 {代號: Quote}
     levels: dict | None = None                      # 收盤前：intraday.levels（到昨天為止的 20 日高、60 日線、ATR、均量）
@@ -219,25 +270,37 @@ class PacketInput:
     reviews: list = field(default_factory=list)     # 最近幾天 Claude 寫過的檢討與教訓（recent_reviews()），判斷前先讀
 
 
-def _market(index_df: pd.DataFrame | None) -> dict:
+def _market(index_df: pd.DataFrame | None, shorts_on: bool = False) -> dict:
+    """大盤狀態。shorts_on（config trade_ai.shorts）：多一個 ok_short（空頭濾網，多頭濾網的鏡像）、regime 分多頭／空頭／盤整三種；
+    關掉就是舊的二分法（多頭／空頭／盤整三個字都不出現 ok_short）。"""
     if index_df is None or len(index_df) < 61:
+        if shorts_on:
+            return {"ok": False, "ok_short": False, "regime": "盤整", "note": "加權指數資料不足，一律當作盤整（不做多也不放空）"}
         return {"ok": False, "regime": "空頭／盤整", "note": "加權指數資料不足，一律當作空頭／盤整"}
     c = index_df["close"]
     ma20, ma60 = c.rolling(20).mean().iloc[-1], c.rolling(60).mean().iloc[-1]
     ok = bool(bt.market_ok(index_df).iloc[-1])
-    return {"ok": ok, "regime": "多頭" if ok else "空頭／盤整", "index_close": _num(c.iloc[-1]), "ma20": _num(ma20),
-            "ma60": _num(ma60), "rule": "加權收盤 > 60 日線，且 20 日線 > 60 日線 ＝ 多頭"}
+    if not shorts_on:
+        return {"ok": ok, "regime": "多頭" if ok else "空頭／盤整", "index_close": _num(c.iloc[-1]), "ma20": _num(ma20),
+                "ma60": _num(ma60), "rule": "加權收盤 > 60 日線，且 20 日線 > 60 日線 ＝ 多頭"}
+    ok_s = bool(bt.market_ok_short(index_df).iloc[-1])
+    return {"ok": ok, "ok_short": ok_s, "regime": "多頭" if ok else ("空頭" if ok_s else "盤整"), "index_close": _num(c.iloc[-1]),
+            "ma20": _num(ma20), "ma60": _num(ma60),
+            "rule": "加權收盤 > 60 日線，且 20 日線 > 60 日線 ＝ 多頭（做多）；加權收盤 < 60 日線，且 20 日線 < 60 日線 ＝ 空頭（可以放空）；"
+                    "其他＝盤整（不開新倉）"}
 
 
 def candidate(code: str, name: str, *, ref: float, atr: float, info: dict, rate: float, equity: float, reserved: float,
               p: bt.Params, setup: str = "", sources=(), themes=(), research=(), events=(), alerts=(), quality: int = 0,
               close: float | None = None, pct: float | None = None, vr: float | None = None, gap: float | None = None,
-              above_ma60: bool | None = None, pace: float | None = None, live: bool = False) -> dict:
-    """決策包裡的一檔候選：停損、+2R、一口虧損、口數都由程式算好；Claude 只決定要不要做。"""
-    stop = ref - p.atr_mult * atr
-    contract, mult, qty = bt.size(equity, ref, stop, info, p, rate, reserved)
+              above_ma60: bool | None = None, pace: float | None = None, live: bool = False, side: int = 1) -> dict:
+    """決策包裡的一檔候選：停損、+2R、一口虧損、口數都由程式算好；Claude 只決定要不要做。
+    side＝-1（放空）：停損在參考價上方、+2R 在下方；gap_pct 是離 20 日低還差幾 %（做多是離 20 日高）。做多的候選不帶 side 欄位。"""
+    stop = ref - side * p.atr_mult * atr
+    contract, mult, qty = bt.size(equity, ref, stop, info, p, rate, reserved, side)
     m = bt.MINI if info.get("mini") else bt.STD
-    one = (ref - stop) * m
+    dist = (ref - stop) * side
+    one = dist * m
     blocked = ""
     if not qty:
         cap = equity * p.risk_pct
@@ -250,9 +313,10 @@ def candidate(code: str, name: str, *, ref: float, atr: float, info: dict, rate:
             "atr": _num(atr, 3), "stop": _num(stop), "target": _num(ref + p.take_r * (ref - stop)),
             "one_lot_loss": _num(one, 0), "info": {k: v for k, v in info.items() if k in ("std", "mini")}, "rate": _num(rate, 4),
             "doable": bool(qty), "blocked": blocked,
-            "sizing": ({"contract": contract, "mult": mult, "qty": qty, "risk": _num((ref - stop) * mult * qty, 0),
+            "sizing": ({"contract": contract, "mult": mult, "qty": qty, "risk": _num(dist * mult * qty, 0),
                         "margin": _num(ref * mult * qty * rate, 0), "reserve": _num(bt.reserve(ref, mult, qty, rate, p), 0)}
-                       if qty else None)}
+                       if qty else None),
+            **({"side": -1, "direction": "放空"} if side < 0 else {})}
 
 
 def _from_bars(code: str, d: pd.DataFrame, day: pd.Timestamp) -> dict | None:
@@ -272,20 +336,48 @@ def _from_bars(code: str, d: pd.DataFrame, day: pd.Timestamp) -> dict | None:
             "setup": "突破" if row["sig_a"] else ("拉回" if row["sig_b"] else "")}
 
 
+def _from_bars_short(d: pd.DataFrame, day: pd.Timestamp) -> dict | None:
+    """日 K 最後一根的空方指標（跌破／反彈訊號、離 20 日低還差幾 %、是不是在 60 日線下）。資料不足回 None。"""
+    if day not in d.index or "sig_a_s" not in d.columns:
+        return None
+    row = d.loc[day]
+    close, atr = _num(row["close"], 4), _num(row["atr"], 4)
+    if not close or not atr or atr <= 0:
+        return None
+    i = d.index.get_loc(day)
+    prev = float(d["close"].iloc[i - 1]) if isinstance(i, int) and i > 0 else close
+    ll = _num(row["ll"], 4)
+    return {"close": close, "atr": atr, "pct": (close / prev - 1) * 100 if prev else None, "vr": _num(row["vr"], 2),
+            "gap": ((close / ll - 1) * 100) if ll else None,
+            "below_ma60": bool(close < float(row["ma60"])) if pd.notna(row["ma60"]) else False,
+            "setup": "跌破" if row["sig_a_s"] else ("反彈" if row["sig_b_s"] else "")}
+
+
 def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = None) -> dict:
     """產生決策包。slot＝pre／mid／post。候選＝今天有突破／拉回訊號、離 20 日高 3% 內且站上 60 日線、昨晚候選池、
-    今天被改成存檔的清單推播點名的股票、（收盤前）盤中突破；算得出口數的才列，算不出的只列前幾檔當參考。"""
+    今天被改成存檔的清單推播點名的股票、（收盤前）盤中突破；算得出口數的才列，算不出的只列前幾檔當參考。
+    大盤空頭且 trade_ai.shorts 開著：另外列放空候選（日線跌破、反彈、離 20 日低 3% 內且在 60 日線下、昨晚放空候選池、
+    放空名單的股票、收盤前盤中跌破），候選帶 side＝-1。"""
     cfg = cfg or settings()
     p = paper.PARAMS
+    sim = sim_account(cfg)
+    inp = replace(inp, real_st=basis(inp.real_st, inp.ai_st, cfg))      # sim_account：實單帳換成 AI 帳自己（權益是 AI 帳的、實單持倉不算）
     equity = float(inp.real_st["equity"])
     exp = exposure(inp.real_st, inp.ai_st, inp.rates, p)
-    mk = _market(inp.index_df)
+    shorts_on = bool(cfg.get("shorts"))
+    mk = _market(inp.index_df, shorts_on)
+    short_ok = shorts_on and bool(mk.get("ok_short"))
     today = f"{now:%Y-%m-%d}"
     day = inp.day
     bar_date = f"{day:%Y-%m-%d}" if day is not None else None
     date = bar_date if (slot == "post" and bar_date) else today
     want: dict[str, list[str]] = {c: list(v) for c, v in inp.pool.items()}
+    want_s: dict[str, list[str]] = {c: list(v) for c, v in inp.pool_s.items()}      # 放空的來源（只有空頭才用）
     for n in inp.notes:
+        if int(n.get("side", 1)) < 0:
+            for c in n.get("codes", []):
+                want_s.setdefault(str(c), []).append(f"放空名單·{n.get('kind', '清單')}：{str(n.get('title', ''))[:30]}")
+            continue
         for c in n.get("codes", []):
             want.setdefault(str(c), []).append(f"{n.get('kind', '清單')}：{str(n.get('title', ''))[:30]}")
     quality = inp.quality
@@ -305,17 +397,34 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
         src = list(kw.pop("sources", []))
         old = rows.get(code)
         if old:  # 同一檔多個來源：只合併來源
+            if int(kw.get("side", 1)) != int(old.get("side", 1)):
+                return   # 做多、放空的來源不混在一起：同一檔已經是放空（或做多）候選，另一個方向的略過（空頭時放空優先，因為放空才順大盤）
             old["sources"] = list(dict.fromkeys(old["sources"] + src))
             return
+        short = int(kw.get("side", 1)) < 0
         rows[code] = candidate(code, inp.names.get(code, code), ref=ref, atr=atr, info=info,
                                rate=inp.rates.get(code, p.margin_rate), equity=equity, reserved=exp["reserved"], p=p,
-                               themes=inp.themes_of.get(code, []), research=inp.research_of.get(code, []),
+                               themes=inp.themes_of.get(code, []),
+                               research=(inp.hurt_of if short else inp.research_of).get(code, []),   # 放空：研究判定受傷的題材
                                events=inp.events_of.get(code, []), alerts=inp.alerts.get(code, []),
-                               quality=quality.get(code, 0), sources=src, **kw)
+                               quality=0 if short else quality.get(code, 0), sources=src, **kw)   # 品質分數是看強勢的，放空用不到
 
     for code, d in inp.prepped.items():
         if day is None or code in exp["held"]:
             continue
+        if short_ok:        # 空頭：先看放空（放空名單的股票以放空為主）；同一檔後面做多那一段只會把來源併進來
+            ms = _from_bars_short(d, day)
+            if ms:
+                near_s = ms["gap"] is not None and 0 < ms["gap"] <= 3 and bool(ms["below_ma60"])
+                src_s = []
+                if ms["setup"]:
+                    src_s.append(f"日線{ms['setup']}")
+                if near_s and not ms["setup"]:
+                    src_s.append("接近跌破")
+                src_s += want_s.get(code, [])
+                if src_s:
+                    add(code, ms["close"], ms["atr"], side=-1, setup=ms["setup"] or ("接近跌破" if near_s else ""), sources=src_s,
+                        close=ms["close"], pct=ms["pct"], vr=ms["vr"], gap=ms["gap"], above_ma60=not ms["below_ma60"])
         m = _from_bars(code, d, day)
         if not m:
             continue
@@ -332,7 +441,7 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
         add(code, m["close"], m["atr"], setup=m["setup"] or ("接近突破" if near else ""), sources=src, close=m["close"],
             pct=m["pct"], vr=m["vr"], gap=m["gap"], above_ma60=m["above_ma60"])
     if slot == "mid" and inp.quotes is not None:
-        _overlay_live(rows, inp, p, equity, exp, add)
+        _overlay_live(rows, inp, p, equity, exp, add, short_ok)
     ranked = sorted(rows.values(), key=_rank_key, reverse=True)
     if inp.market_open is False:   # 休市：報價是舊的，不列候選（Claude 只會看到「今天休市」）
         ranked = []
@@ -349,10 +458,15 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
         "rules": {"risk_pct": p.risk_pct, "max_pos": p.max_pos, "atr_mult": p.atr_mult, "take_r": p.take_r,
                   "margin_mult": p.margin_mult, "time_stop_days": p.time_stop, "counter_regime_max": cfg["counter_regime_max"],
                   "exit_ma": p.exit_ma, "note": "停損＝進場價−1.5ATR、+2R 先出一半並把停損移到成本、收盤跌破 20 日線隔天出場、"
-                                                "10 天未達 +1R 出場；口數與停損由程式算，決策只能決定要不要做、做幾口、不追高價"},
+                                                "10 天未達 +1R 出場；口數與停損由程式算，決策只能決定要不要做、做幾口、不追高價",
+                  **({"shorts": True, "short_note": "放空（候選有 side＝-1）：停損＝進場價＋1.5ATR（在上方）、+2R 在下方先補一半並把停損移到成本、"
+                                                    "收盤站回 20 日線隔天開盤回補、10 天未達 +1R 回補；不追低價用 min_entry（做多是 max_entry）；"
+                                                    "只有大盤空頭才有放空候選，放空和做多共用 3 檔名額"} if shorts_on else {})},
         "account": {"equity": _num(equity, 0), "risk_cap": _num(cap, 0), "slots_used": exp["n"], "slots_free": max(0, p.max_pos - exp["n"]),
                     "reserved": _num(exp["reserved"], 0), "margin_free": _num(max(0.0, equity - exp["reserved"]), 0),
-                    "counter_used": exp["counter"], "counter_max": cfg["counter_regime_max"]},
+                    "counter_used": exp["counter"], "counter_max": cfg["counter_regime_max"],
+                    **({"sim": True, "note": "AI 模擬帳：獨立的純模擬帳（本金、成本照 trade_paper），口數、名額、準備金只看這個帳，不看實單持倉；機器人不下單、不用回報成交"}
+                       if sim else {})},
         "positions": _positions(inp), "pending": _pending(inp.ai_st),
         "candidates": cands, "blocked": blocked, "events_today": list(inp.events_today)[:8],
         "rates": {c["code"]: c["rate"] for c in cands} | {x["code"]: inp.rates.get(x["code"], p.margin_rate)
@@ -367,12 +481,16 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
 
 
 def _rank_key(c: dict):
-    backed = bool(c["themes"] or c["research"] or c["events"])
+    if c.get("side", 1) < 0:   # 放空：題材、事件是做多的理由；有放空名單、研究判定受傷的才算有依據
+        backed = bool(c["research"]) or any(str(x).startswith("放空名單") for x in c["sources"])
+    else:
+        backed = bool(c["themes"] or c["research"] or c["events"])
     return (c["setup"] in SETUPS_WITH_SIGNAL, backed, c["quality"], c.get("pace") or c.get("vr") or 0)
 
 
-def _overlay_live(rows: dict, inp: PacketInput, p: bt.Params, equity: float, exp: dict, add) -> None:
-    """收盤前：候選改用即時價重算停損與口數，並加入盤中突破（現價站上 20 日高、60 日線，量能步調達標）。"""
+def _overlay_live(rows: dict, inp: PacketInput, p: bt.Params, equity: float, exp: dict, add, short_ok: bool = False) -> None:
+    """收盤前：候選改用即時價重算停損與口數，並加入盤中突破（現價站上 20 日高、60 日線，量能步調達標）；
+    short_ok（大盤空頭且放空開著）再加盤中跌破（現價跌破 20 日低、在 60 日線下，量能步調達標）。"""
     from . import intraday
     levels = inp.levels or {}
     frac = inp.frac or 0.0
@@ -389,13 +507,19 @@ def _overlay_live(rows: dict, inp: PacketInput, p: bt.Params, equity: float, exp
                                    setup=old["setup"], sources=old["sources"], themes=old["themes"], research=old["research"],
                                    events=old["events"], alerts=old["alerts"], quality=old["quality"], close=old["close"],
                                    pct=getattr(q, "change_pct", None), vr=old["vr"], gap=old["gap_pct"],
-                                   above_ma60=old["above_ma60"], pace=pace, live=True)
+                                   above_ma60=old["above_ma60"], pace=pace, live=True, side=int(old.get("side", 1)))
     if levels:
         for s in intraday.check(inp.quotes or {}, levels, frac):
             if s["code"] in exp["held"]:
                 continue
             add(s["code"], float(s["price"]), float(s["atr"]), setup="盤中突破", sources=["盤中突破"], live=True,
                 pct=s.get("pct"), pace=s.get("pace"), above_ma60=True)
+        if short_ok:      # 空頭：盤中跌破 20 日低、在 60 日線下、量能步調達標
+            for s in intraday.check_short(inp.quotes or {}, levels, frac):
+                if s["code"] in exp["held"]:
+                    continue
+                add(s["code"], float(s["price"]), float(s["atr"]), side=-1, setup="盤中跌破", sources=["盤中跌破"], live=True,
+                    pct=s.get("pct"), pace=s.get("pace"), above_ma60=False)       # 已經有候選的同一檔：add() 只在同方向時併來源
 
 
 def _positions(inp: PacketInput) -> list[dict]:
@@ -407,18 +531,21 @@ def _positions(inp: PacketInput) -> list[dict]:
             seen.add(x["code"])
             d = inp.prepped.get(x["code"])
             last = _num(d["close"].iloc[-1]) if d is not None and len(d) else None
+            side = int(x.get("side", 1))
             out.append({"source": src, "code": x["code"], "name": bt.label(x["name"], x["mult"]), "contract": x["contract"],
                         "qty": x["qty"], "entry": _num(x["entry"]), "stop": _num(x["stop"]),
-                        "target": _num(x["entry"] + paper.PARAMS.take_r * x["r0"]), "half_done": bool(x.get("half_done")),
+                        "target": _num(x["entry"] + side * paper.PARAMS.take_r * x["r0"]), "half_done": bool(x.get("half_done")),
                         "days": x.get("days"), "last": last,
-                        "unrealized": _num((last - x["entry"]) * x["mult"] * x["qty"], 0) if last else None})
+                        "unrealized": _num(side * (last - x["entry"]) * x["mult"] * x["qty"], 0) if last else None,
+                        **({"side": -1, "direction": "放空"} if side < 0 else {})})
     return out
 
 
 def _pending(ai_st: dict) -> list[dict]:
     return [{"code": x["code"], "name": x["name"], "contract": x["contract"], "qty": x["qty"], "ref": x["ref"],
              "applies": x.get("applies", ""), "decision": x.get("decision"), "counter": bool(x.get("counter")),
-             "user_skipped": bool(x.get("user_skipped"))} for x in ai_st.get("plan", [])]
+             "user_skipped": bool(x.get("user_skipped")), **({"side": -1} if x.get("side", 1) < 0 else {})}
+            for x in ai_st.get("plan", [])]
 
 
 def save_packet(packet: dict) -> Path:
@@ -436,7 +563,7 @@ def load_packet(packet_id: str) -> dict | None:
 def save_pool(packet: dict) -> None:
     """盤後決策包的候選池：盤前、收盤前的決策包從這些代號接著看（連同盤後用全市場算好的品質分數）。"""
     pool = {c["code"]: {"sources": [s for s in c["sources"] if not s.startswith("昨晚")][:3] + ["昨晚候選池"],
-                        "quality": c["quality"]} for c in packet["candidates"]}
+                        "quality": c["quality"], **({"side": -1} if c.get("side", 1) < 0 else {})} for c in packet["candidates"]}
     _write_json(POOL_PATH, {"asof": packet["date"], "codes": pool})
 
 
@@ -454,9 +581,14 @@ def load_pool(max_age_days: int = 5) -> dict:
 
 
 def split_pool(pool: dict) -> tuple[dict, dict]:
-    """load_pool() 的結果 → （{代號: [來源]}, {代號: 品質分數}），給 PacketInput 的 pool、quality 用。"""
-    return ({c: list(v.get("sources", [])) for c, v in pool.items()},
-            {c: int(v.get("quality", 0) or 0) for c, v in pool.items()})
+    """load_pool() 的結果 → （{代號: [來源]}, {代號: 品質分數}），給 PacketInput 的 pool、quality 用。放空的候選不在這裡（見 split_pool_short）。"""
+    return ({c: list(v.get("sources", [])) for c, v in pool.items() if v.get("side", 1) > 0},
+            {c: int(v.get("quality", 0) or 0) for c, v in pool.items() if v.get("side", 1) > 0})
+
+
+def split_pool_short(pool: dict) -> dict:
+    """load_pool() 的結果裡昨晚的放空候選 → {代號: [來源]}，給 PacketInput 的 pool_s 用。"""
+    return {c: list(v.get("sources", [])) for c, v in pool.items() if v.get("side", 1) < 0}
 
 
 def save_levels(levels: dict, asof: str) -> None:
@@ -495,10 +627,11 @@ def parse_decision(text: str) -> dict:
         row = {"code": code, "action": action, "reason": str(it.get("reason", "")).strip()[:300]}
         if it.get("qty") not in (None, ""):
             row["qty"] = max(1, int(it["qty"]))
-        if it.get("max_entry") not in (None, ""):
-            row["max_entry"] = float(it["max_entry"])
-            if not math.isfinite(row["max_entry"]) or row["max_entry"] <= 0:
-                raise ValueError(f"max_entry 要是正數：{it['max_entry']!r}")
+        for key in ("max_entry", "min_entry"):        # 不追高價（做多）、不追低價（放空）
+            if it.get(key) not in (None, ""):
+                row[key] = float(it[key])
+                if not math.isfinite(row[key]) or row[key] <= 0:
+                    raise ValueError(f"{key} 要是正數：{it[key]!r}")
         pref = str(it.get("contract", "auto")).lower()
         row["contract"] = pref if pref in ("mini", "std", "auto") else "auto"
         out.append(row)
@@ -538,9 +671,10 @@ def validate(dec: dict, packet: dict, real_st: dict, ai_st: dict, cfg: dict | No
     p = paper.PARAMS
     res = Result()
     cands = {c["code"]: c for c in packet.get("candidates", [])}
-    exp = exposure(real_st, ai_st, packet.get("rates", {}), p)
+    exp = exposure(basis(real_st, ai_st, cfg), ai_st, packet.get("rates", {}), p)
     equity = float(packet["account"]["equity"])
     regime_ok = bool(packet["market"]["ok"])
+    regime_short = bool(packet["market"].get("ok_short"))        # 大盤空頭（放空才算順大盤）；放空關掉的決策包沒有這個欄位
     slots_left = p.max_pos - exp["n"]
     counter_left = int(cfg["counter_regime_max"]) - exp["counter"]
     reserved = exp["reserved"]
@@ -570,13 +704,14 @@ def validate(dec: dict, packet: dict, real_st: dict, ai_st: dict, cfg: dict | No
             s_left, r_left, c_left = slots_left, reserved, counter_left
             if replace:
                 s_left, r_left, c_left = s_left + 1, r_left - replace["reserve"], c_left + (1 if replace["counter"] else 0)
+            side = int(c.get("side", 1))
             ref = float(c["ref"])
-            stop = ref - p.atr_mult * float(c["atr"])
+            stop = ref - side * p.atr_mult * float(c["atr"])
             info = _pick_info(c["info"], it["contract"])
             if not info:
                 res.rejected.append({**row, "why": f"沒有{'小型' if it['contract'] == 'mini' else '一般'}股期契約"})
                 continue
-            contract, mult, qty = bt.size(equity, ref, stop, info, p, c.get("rate") or p.margin_rate, r_left)
+            contract, mult, qty = bt.size(equity, ref, stop, info, p, c.get("rate") or p.margin_rate, r_left, side)
             if not qty:
                 res.rejected.append({**row, "why": c.get("blocked") or "依 2% 風險與 3 倍保證金規則算不出 1 口"})
                 continue
@@ -584,22 +719,27 @@ def validate(dec: dict, packet: dict, real_st: dict, ai_st: dict, cfg: dict | No
             final = min(want, qty)
             if want > qty:
                 res.notes.append(f"{name} 想做 {want} 口，依風險／準備金上限調成 {qty} 口")
-            counter = not regime_ok
+            counter = (not regime_ok) if side > 0 else (not regime_short)
             if counter and c_left <= 0:
-                res.rejected.append({**row, "why": f"大盤空頭／盤整，逆大盤名額已用完（最多 {cfg['counter_regime_max']} 檔）"})
+                res.rejected.append({**row, "why": (f"大盤空頭／盤整，逆大盤名額已用完（最多 {cfg['counter_regime_max']} 檔）" if side > 0
+                                                    else f"大盤不是空頭，放空算逆大盤，名額已用完（最多 {cfg['counter_regime_max']} 檔）")})
                 continue
-            if it.get("max_entry") and it["max_entry"] < ref:
+            if side > 0 and it.get("max_entry") and it["max_entry"] < ref:
                 res.rejected.append({**row, "why": f"不追高價 {it['max_entry']:,.2f} 低於參考價 {ref:,.2f}"})
+                continue
+            if side < 0 and it.get("min_entry") and it["min_entry"] > ref:
+                res.rejected.append({**row, "why": f"不追低價 {it['min_entry']:,.2f} 高於參考價 {ref:,.2f}"})
                 continue
             rate = c.get("rate") or p.margin_rate
             item = {"code": code, "name": name, "setup": c.get("setup") or "AI", "theme": (c.get("themes") or [""])[0],
                     "atr": float(c["atr"]), "close": float(c["close"]), "vr": c.get("vr") or 0, "info": info, "contract": contract,
                     "mult": mult, "qty": final, "risk_pct": p.risk_pct, "score": c.get("quality", 0), "stop_est": stop,
                     "target_est": ref + p.take_r * (ref - stop), "margin_est": ref * mult * final * rate,
-                    "risk_est": (ref - stop) * mult * final,
+                    "risk_est": (ref - stop) * side * mult * final,
                     "src": "AI", "ref": ref, "fill": FILL[packet["slot"]], "applies": WHEN[packet["slot"]],
                     "decision": dec["id"], "reason": it["reason"], "max_entry": it.get("max_entry"), "counter": counter,
-                    "plan_date": packet["date"], "rate": rate}
+                    "plan_date": packet["date"], "rate": rate,
+                    **({"side": -1, "min_entry": it.get("min_entry")} if side < 0 else {})}
             res.accepted.append(item)
             slots_left, reserved, counter_left = s_left - 1, r_left + bt.reserve(ref, mult, final, rate, p), c_left - (1 if counter else 0)
     return res
@@ -650,13 +790,17 @@ def apply(ai_st: dict, res: Result, packet: dict, dec: dict, now: datetime) -> N
 # ---------------------------------------------------------------- 推播文字
 
 def _entry_text(x: dict, counter_max: int) -> str:
-    lines = [f"🟢 進場｜{bt.label(x['name'], x['mult'])}（{x['code']}）{x['contract']} {x['qty']} 口"
+    short = x.get("side", 1) < 0
+    lines = [f"{'🟣 放空' if short else '🟢 進場'}｜{bt.label(x['name'], x['mult'])}（{x['code']}）{x['contract']} {x['qty']} 口"
              + (f"｜{x['setup']}" if x.get("setup") else "") + (f"〔{x['theme']}〕" if x.get("theme") else ""),
-             f"時機：{x['applies']}｜參考價 {x['ref']:,.2f}" + (f"，不追高過 {x['max_entry']:,.2f}" if x.get("max_entry") else ""),
-             f"停損約 {x['stop_est']:,.2f}（−1.5ATR，依實際成交價重算）｜+2R 約 {x['target_est']:,.2f} 先出一半、停損移到成本",
+             f"時機：{x['applies']}｜參考價 {x['ref']:,.2f}" + ((f"，不追低過 {x['min_entry']:,.2f}" if x.get("min_entry") else "") if short
+                                                              else (f"，不追高過 {x['max_entry']:,.2f}" if x.get("max_entry") else "")),
+             (f"停損約 {x['stop_est']:,.2f}（＋1.5ATR，在進場價上方，依實際成交價重算）｜+2R 約 {x['target_est']:,.2f} 先補一半、停損移到成本" if short
+              else f"停損約 {x['stop_est']:,.2f}（−1.5ATR，依實際成交價重算）｜+2R 約 {x['target_est']:,.2f} 先出一半、停損移到成本"),
              f"最大虧損約 {x['risk_est']:,.0f}｜保證金約 {x['margin_est']:,.0f}（準備 3 倍 {x['margin_est'] * paper.PARAMS.margin_mult:,.0f}）"]
     if x.get("counter"):
-        lines.append(f"⚠️ 逆大盤單：大盤空頭／盤整，逆大盤最多同時 {counter_max} 檔")
+        lines.append(f"⚠️ 逆大盤單：大盤不是空頭，放空算逆大盤，最多同時 {counter_max} 檔" if short
+                     else f"⚠️ 逆大盤單：大盤空頭／盤整，逆大盤最多同時 {counter_max} 檔")
     if x.get("reason"):
         lines.append(f"理由：{x['reason']}")
     return "\n".join(lines)
@@ -673,6 +817,15 @@ def _positions_line(packet: dict) -> str:
     return "持倉：" + "、".join(f"{x['name']} {x['qty']} 口（停損 {x['stop']:,.2f}）" for x in ps)
 
 
+def _regime_label(mk: dict) -> str:
+    """推播上的大盤標籤。放空開著的決策包分多頭／空頭／盤整三種；沒開的維持舊的二分法。"""
+    if mk.get("ok"):
+        return "🟢 多頭"
+    if "ok_short" not in mk:
+        return "🔴 空頭／盤整"
+    return "🔴 空頭（可放空）" if mk["ok_short"] else "🟡 盤整（不開新倉）"
+
+
 def format_message(packet: dict, dec: dict, res: Result, cfg: dict | None = None, review: dict | None = None) -> str | None:
     """要推進出場機器人的文字。盤前每天一定有一則（連「今天不進場」也說）；收盤前、盤後只有進場或取消時才推。
     review＝前一個交易日 Claude 盤後寫的賺賠檢討（pending_review()）：只附在盤前這則的開頭，不另外多推一則。"""
@@ -681,7 +834,7 @@ def format_message(packet: dict, dec: dict, res: Result, cfg: dict | None = None
     if slot != "pre" and not (res.accepted or res.cancels):
         return None
     date = packet["date"]
-    regime = "🟢 多頭" if mk["ok"] else "🔴 空頭／盤整"
+    regime = _regime_label(mk)
     if slot == "pre":
         head = f"🌅 AI 進出場判斷（試行）盤前 {date[5:7]}/{date[8:]}｜大盤：{regime}"
     elif slot == "mid":
@@ -716,8 +869,17 @@ def format_message(packet: dict, dec: dict, res: Result, cfg: dict | None = None
         extra.append(_positions_line(packet))
     if extra:
         lines += [""] + extra
-    if res.accepted:
-        lines += ["", "成交後回報：名稱 價位 口數｜沒進場請回覆：沒進 名稱（之後不再提醒它的停損停利）"]
+    if res.accepted and (packet.get("account") or {}).get("sim"):
+        lines += ["", "🧪 AI 模擬帳（純模擬）的單：機器人不下單、不用回報成交；盤前、盤後的單用開盤價、收盤前的單用當天收盤價模擬成交｜明細請傳「明細 AI」"]
+    elif res.accepted:
+        n_short = sum(1 for x in res.accepted if x.get("side", 1) < 0)
+        tail = []
+        if n_short < len(res.accepted):
+            tail.append("成交後回報：名稱 價位 口數｜沒進場請回覆：沒進 名稱（之後不再提醒它的停損停利）")
+        if n_short:   # 放空只記在 AI 模擬帳（實單帳只記做多），沒有「回報成交」這回事
+            tail.append("🟣 放空是 AI 模擬帳的單（機器人不下單；實單帳只記做多，放空不用回報成交）"
+                        + ("｜沒進場請回覆：沒進 名稱（之後不再提醒它的停損停利）" if n_short == len(res.accepted) else ""))
+        lines += [""] + tail
     return "\n".join(lines)
 
 
@@ -896,7 +1058,7 @@ def deadline_notice(now: datetime, send=None, is_open=None) -> str | None:
     packet = load_packet(f"{today}-pre")
     regime = ""
     if packet:
-        regime = "｜大盤：" + ("🟢 多頭" if packet["market"]["ok"] else "🔴 空頭／盤整")
+        regime = "｜大盤：" + _regime_label(packet["market"])
     text = (f"⏰ AI 盤前判斷到 {cfg['pre_deadline']} 還沒有結論{regime}\n"
             "（排程的 Claude 工作階段可能還沒跑完或沒跑）今天先不要依 AI 進場；已持有的停損、停利提醒照常。")
     if (send or (lambda t: notify.send(t, channel="trade")))(text) is False:
@@ -908,26 +1070,33 @@ def deadline_notice(now: datetime, send=None, is_open=None) -> str | None:
 
 # ---------------------------------------------------------------- AI 模擬帳（和 paper 的對照帳戶同一套成交與出場規則）
 
-def _new_position(x: dict, entry: float, qty: int, mult: int, contract: str, stop: float, day: pd.Timestamp) -> dict:
-    c = bt.cost(entry, mult, qty)
+def _new_position(x: dict, entry: float, qty: int, mult: int, contract: str, stop: float, day: pd.Timestamp,
+                  st: dict | None = None) -> dict:
+    side = int(x.get("side", 1))       # 1＝做多、-1＝放空（做多的持倉不加 side 欄位，檔案格式和以前一樣）
+    c = paper._cost(entry, mult, qty, st)      # st＝AI 帳；純模擬帳（sim）照 trade_paper 的成本，不是 sim 就是回測預設（和以前一樣）
     return {"code": x["code"], "name": x["name"], "setup": x.get("setup") or "AI", "contract": contract, "mult": mult,
-            "qty": qty, "qty0": qty, "entry_date": str(day.date()), "entry": entry, "stop": stop, "r0": entry - stop,
+            "qty": qty, "qty0": qty, "entry_date": str(day.date()), "entry": entry, "stop": stop, "r0": (entry - stop) * side,
             "realized": -c, "half_done": False, "days": 0, "exit_next": "", "src": "AI", "decision": x.get("decision"),
             "reason": x.get("reason", ""), "entry_reason": x.get("reason", ""),      # 平倉時 reason 會被改成出場原因，進場理由另存給檢討用
-            "counter": bool(x.get("counter")), "user_skipped": bool(x.get("user_skipped")), "rate": x.get("rate")}
+            "counter": bool(x.get("counter")), "user_skipped": bool(x.get("user_skipped")), "rate": x.get("rate"),
+            "fills": [paper.fill_rec("in", day, entry, qty, mult, st, why=x.get("reason", ""))],      # 成交明細（trade/statement.py）
+            **({"side": -1} if side < 0 else {})}
 
 
 def _fill(st: dict, x: dict, entry: float, day: pd.Timestamp, rates: dict, p: bt.Params) -> tuple[dict | None, str]:
     """成交一個計劃：照實際成交價重算停損與口數，不超過 Claude 決定的口數。回傳（持倉或 None, 事件文字）。"""
-    stop = entry - p.atr_mult * x["atr"]
+    side = int(x.get("side", 1))
+    stop = entry - side * p.atr_mult * x["atr"]
     rate = x.get("rate") or rates.get(x["code"], p.margin_rate)
     used = sum(bt.reserve(y["entry"], y["mult"], y["qty"], rates.get(y["code"], p.margin_rate), p) for y in st["positions"])
-    contract, mult, qty = bt.size(st["equity"], entry, stop, x["info"], p, rate, used)
+    contract, mult, qty = bt.size(st["equity"], entry, stop, x["info"], p, rate, used, side)
     qty = min(qty, x["qty"])
     label = f"{x['code']} {x['name']}"
     if not qty:
         return None, f"⏭ {label} 成交價 {entry:,.1f}，風險或 3 倍保證金準備金不足、算不出 1 口，放棄"
-    pos = _new_position(x, entry, qty, mult, contract, stop, day)
+    pos = _new_position(x, entry, qty, mult, contract, stop, day, st)
+    if side < 0:
+        return pos, f"🟣 AI 帳放空 {label}｜{contract} {qty} 口 @ {entry:,.1f}｜停損 {stop:,.1f}（進場價上方）｜{x.get('setup') or 'AI'}"
     return pos, f"🟢 AI 帳進場 {label}｜{contract} {qty} 口 @ {entry:,.1f}｜停損 {stop:,.1f}｜{x.get('setup') or 'AI'}"
 
 
@@ -958,8 +1127,14 @@ def settle_ledger(day: pd.Timestamp, prepped: dict, rates: dict, today: str, p: 
         if x["code"] in held or d is None or day not in d.index:
             continue
         o = float(d.loc[day, "open"])
-        if x.get("max_entry") and o > x["max_entry"]:
+        if x.get("side", 1) > 0 and x.get("max_entry") and o > x["max_entry"]:
             events.append(f"⏭ {x['code']} {x['name']} 開盤 {o:,.1f} 高於不追高價 {x['max_entry']:,.1f}，放棄（AI 帳）")
+            continue
+        if x.get("side", 1) < 0 and x.get("min_entry") and o < x["min_entry"]:
+            events.append(f"⏭ {x['code']} {x['name']} 開盤 {o:,.1f} 低於不追低價 {x['min_entry']:,.1f}，放棄（AI 帳）")
+            continue
+        if x.get("side", 1) < 0 and p.short_lock and bt.locked_down(d.loc[day], paper._prev_close(d, day)):
+            events.append(f"⏭ {x['code']} {x['name']} 開盤跌停鎖死，放不到空，放棄（AI 帳）")
             continue
         if paper.slot_full(st, x.get("setup") or "AI", p):
             events.append(f"⏭ {x['code']} {x['name']} 持倉已滿 {p.max_pos} 檔，放棄（AI 帳）")
@@ -974,12 +1149,16 @@ def settle_ledger(day: pd.Timestamp, prepped: dict, rates: dict, today: str, p: 
         d = prepped.get(x["code"])
         if x["code"] in held or d is None or day not in d.index or paper.slot_full(st, x.get("setup") or "AI", p):
             continue
+        if x.get("side", 1) < 0 and p.short_lock and bt.locked_down(d.loc[day], paper._prev_close(d, day)):
+            events.append(f"⏭ {x['code']} {x['name']} 今天跌停鎖死，放不到空，放棄（AI 帳）")
+            continue
         pos, ev = _fill(st, x, float(d.loc[day, "close"]), day, rates, p)
         events.append(ev)
         if pos:
             st["positions"].append(pos)
     st["last_date"] = today
     paper.save(st, LEDGER)
+    paper.write_statement(LEDGER, st, day, prepped)
     return events
 
 
@@ -990,11 +1169,12 @@ def ledger_section(events: list[str], day: pd.Timestamp, prepped: dict) -> str:
     for x in st["positions"]:
         d = prepped.get(x["code"])
         close = float(d["close"].get(day, x["entry"])) if d is not None else x["entry"]
-        mtm += (close - x["entry"]) * x["mult"] * x["qty"] + x["realized"]
+        mtm += x.get("side", 1) * (close - x["entry"]) * x["mult"] * x["qty"] + x["realized"]
     total = st["equity"] + mtm
     closed = st["closed"]
     win = f"｜勝率 {sum(c['pnl'] > 0 for c in closed) / len(closed):.0%}" if closed else ""
-    plan = "、".join(f"{x['code']} {x['name']} {x['qty']}口" for x in st.get("plan", []) if not x.get("user_skipped")) or "無"
+    plan = "、".join(f"{x['code']} {x['name']} {'放空 ' if x.get('side', 1) < 0 else ''}{x['qty']}口"
+                    for x in st.get("plan", []) if not x.get("user_skipped")) or "無"
     lines = ["🤖 AI 模擬帳（試行，和 B 對照）"] + events
     lines.append(f"權益 {total:,.0f}（{total / st['capital'] - 1:+.1%}）｜持倉 {len(st['positions'])}｜已平倉 {len(closed)}{win}｜等開盤的計劃：{plan}")
     return "\n".join(lines)

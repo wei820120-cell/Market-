@@ -49,6 +49,39 @@ SYSTEM = """你是台股產業研究員，專門把一個新題材拆解成完�
 - 公司的一方說法與分析報告的預估，要和獨立數據（海關、TrendForce、月營收、資本支出公告、設備訂單）分開寫；只有單一來源就明說。
 - 不給買賣建議，只做產業與供應鏈分析。"""
 
+# ---------- 利空題材研究（2026-12-23 使用者：研究組要有利空題材研究）----------
+# 方向只靠題材名稱：以「利空：」開頭＝研究誰會受傷（空方）。佇列、Telegram 指令、待發布檔都不用另外帶欄位，
+# 報告、索引、日報、推播的每個地方也直接看得出來。一般題材（誰受惠）的提示、存檔、監控一律照舊。
+BEARISH_PREFIX = "利空："
+
+BEARISH_SYSTEM = """
+
+這次是「利空題材」研究（題材名稱以「利空：」開頭）：要找出誰會因為這件事變差，而不是誰受惠。
+- 先講利空怎麼傳導：需求下滑、報價下跌、庫存去化、成本上升、法規或關稅限制、被取代、失去訂單，是哪一種、從哪一段開始、多久會反映到營收與毛利。
+- 受傷的公司要寫「代號 名稱」、受傷的機制與幅度（有數字就寫數字），impact 標『受傷』；因為這件事相對受惠的公司（買方、替代方案、拿到轉單的競爭者）標『受惠』，沒有證據的標『中性』。
+- 證據要比一般題材更嚴：只有公司公告、法說會、海關／TrendForce 等數據能寫「已證實」；單一媒體或社群說法一律標「傳聞」。
+- 一定要寫反方觀點：利空是不是已經反映在股價與評價、是不是只影響一季、有沒有被誤判的可能。
+- 不給放空建議，只做產業與供應鏈分析。"""
+
+BEARISH_PROMPT = "【利空研究】請聚焦在「誰會受傷、為什麼、什麼時候反映在財報」；受傷的台股公司要列完整，受惠的只列有明確證據的。\n\n"
+
+
+def is_bearish(topic: str | None) -> bool:
+    """題材名稱以「利空：」（半形冒號也算）開頭＝利空題材研究。"""
+    return str(topic or "").strip().startswith(("利空：", "利空:"))
+
+
+def bearish_core(topic: str | None) -> str:
+    """去掉前面的「利空：」（半形冒號、冒號後的空白也算）：給訊息標題用。"""
+    return re.sub(r"^利空[：:]\s*", "", str(topic or "").strip())
+
+
+def bearish_topic(name: str) -> str:
+    """題材名稱 → 利空題材名稱，前綴統一用全形冒號（已經是利空題材就只是統一格式，再套一次也一樣）：
+    「記憶體跌價」→「利空：記憶體跌價」、「利空:記憶體跌價」→「利空：記憶體跌價」。"""
+    return f"{BEARISH_PREFIX}{bearish_core(name)}"
+
+
 REPORT_TEMPLATE = """請研究這個題材：「{topic}」
 
 觸發來源（可能是新聞或社群貼文，僅供理解背景）：
@@ -241,6 +274,8 @@ def recently_researched(topic: str, index: dict, days: int = 14) -> bool:
     key = topic.strip().lower()
     cutoff = (now_tw() - timedelta(days=days)).strftime("%Y-%m-%d")
     for name, meta in index.items():
+        if is_bearish(name) != is_bearish(topic):      # 利空研究和一般研究各算各的：研究過利多不擋利空，反過來也一樣
+            continue
         if (name.lower() == key or key in name.lower() or name.lower() in key) and meta.get("date", "") >= cutoff:
             return True
     return False
@@ -320,20 +355,20 @@ def render_markdown(data: dict, layers: list[dict], dropped: list[str], report: 
 
 
 def summary_message(data: dict, layers: list[dict], url: str) -> str:
-    lines = [f"🔬 題材研究：{data.get('topic')}", f"{data.get('status')}｜{data.get('horizon')}", "",
-             data.get("one_line", ""), ""]
+    bearish = is_bearish(data.get("topic"))
+    title = f"🔻 利空題材研究：{bearish_core(data.get('topic'))}" if bearish else f"🔬 題材研究：{data.get('topic')}"
+    lines = [title, f"{data.get('status')}｜{data.get('horizon')}", "", data.get("one_line", ""), ""]
     for layer in layers:
         gain = [s for s in layer["tw_stocks"] if s["impact"] == "受惠"]
         hurt = [s for s in layer["tw_stocks"] if s["impact"] == "受傷"]
         if not gain and not hurt:
             continue
         lines.append(f"【{layer['layer']}】")
-        for s in gain[:6]:
-            fut = "" if s["futures"] in ("無", "未知") else f"｜股期 {s['futures']}"
-            lines.append(f"  ▲ {s['code']} {s['name']}：{s['role'][:40]}{fut}")
-        for s in hurt[:3]:
-            fut = "" if s["futures"] in ("無", "未知") else f"｜股期 {s['futures']}"
-            lines.append(f"  ▼ {s['code']} {s['name']}：{s['role'][:40]}{fut}")
+        # 利空題材：受傷的是主角（最多 6 檔排前面），相對受惠的只列 3 檔；一般題材照舊
+        for mark, group, n in ((("▼", hurt, 6), ("▲", gain, 3)) if bearish else (("▲", gain, 6), ("▼", hurt, 3))):
+            for s in group[:n]:
+                fut = "" if s["futures"] in ("無", "未知") else f"｜股期 {s['futures']}"
+                lines.append(f"  {mark} {s['code']} {s['name']}：{s['role'][:40]}{fut}")
     if data.get("catalysts"):
         lines += ["", "📅 催化劑：" + "；".join(data["catalysts"][:3])]
     if data.get("risks"):
@@ -383,13 +418,22 @@ def _save_report(topic: str, data: dict, report: str, trigger: str, listings: di
     RESEARCH_DIR.mkdir(parents=True, exist_ok=True)
     (RESEARCH_DIR / fname).write_text(render_markdown(data, layers, dropped, report, trigger, usage), encoding="utf-8")
     index = load_index()
+    bearish = is_bearish(topic)
+    # codes＝做多這一側會用到的成分（題材監控、B 帳題材優先、量增價未漲…都讀它）；利空題材不放：受傷的股票不能變成「題材成分」被優先做多，
+    # 研究判定受傷的記在 hurt_codes（AI 判斷放空的研究背景、研究完成的可放空名單、B 帳空單優先都讀這個）。一般題材 codes 照舊放全部。
     index[topic] = {"file": fname, "date": f"{now_tw():%Y-%m-%d}", "keywords": data.get("keywords", []),
-                    "codes": [s["code"] for layer in layers for s in layer["tw_stocks"]],
+                    "codes": [] if bearish else [s["code"] for layer in layers for s in layer["tw_stocks"]],
                     "status": data.get("status"), "usd": round(usage.usd(), 3), "auto": auto}
+    hurt = list(dict.fromkeys(s["code"] for layer in layers for s in layer["tw_stocks"] if s["impact"] == "受傷"))
+    if hurt:
+        index[topic]["hurt_codes"] = hurt
+    if bearish:
+        index[topic]["direction"] = "利空"
     if data.get("evidence") in EVIDENCE_LEVELS:
         index[topic]["evidence"] = data["evidence"]
     save_index(index)
-    update_auto_themes(topic, layers, data.get("keywords", []))
+    if not bearish:      # 利空題材的受惠股只是「相對受惠」，不加進族群監控（監控會多出推播）
+        update_auto_themes(topic, layers, data.get("keywords", []))
     qfile = QUEUE_DIR / f"{slug(topic)}.json"
     try:
         depth = int(json.loads(qfile.read_text(encoding="utf-8")).get("depth", 0))
@@ -407,9 +451,10 @@ def _save_report(topic: str, data: dict, report: str, trigger: str, listings: di
              "global_players": l.get("global_players", []),
              "tw_stocks": [{k: s[k] for k in ("code", "name", "role", "impact")} for s in l["tw_stocks"]]}
             for l in layers]}, ensure_ascii=False, indent=1), encoding="utf-8")
-    try:  # 連動預研：看到 A 就把 B、C 和上下游先排進研究；失敗不影響這份研究
+    try:  # 連動預研：看到 A 就把 B、C 和上下游先排進研究；失敗不影響這份研究（利空題材不預研：預研排的是受惠股，會多出沒人要的研究工作）
         from . import prefetch
-        prefetch.expand(topic, layers, listings, depth=depth)
+        if not bearish:
+            prefetch.expand(topic, layers, listings, depth=depth)
     except Exception as e:  # noqa: BLE001
         log.warning("連動預研失敗：%s", e)
     return {"data": data, "layers": layers, "file": fname,
@@ -422,9 +467,12 @@ def research_topic(topic: str, trigger: str, listings: dict, futures: dict, auto
     usage = ai.research_usage()
     prompt = REPORT_TEMPLATE.format(topic=topic, trigger=trigger[:3000] or "（手動指定）",
                                     knowledge=relevant_knowledge(topic, load_index()))
+    system = SYSTEM
+    if is_bearish(topic):      # 利空題材：換成「誰受傷」的研究提示；一般題材的提示一個字都沒動
+        system, prompt = SYSTEM + BEARISH_SYSTEM, BEARISH_PROMPT + prompt
     log.info("開始研究題材：%s", topic)
     try:
-        report = ai.web_research(SYSTEM, prompt, usage)
+        report = ai.web_research(system, prompt, usage)
         data = ai.extract_json(EXTRACT_INSTRUCTION, report, REPORT_SCHEMA, usage)
     finally:
         if usage.calls:
@@ -552,22 +600,31 @@ def parse_command(text: str) -> str | None:
     m = COMMAND_RE.match(text or "")
     if not m:
         return None
-    topic = m.group(2).strip().splitlines()[0].strip()
-    return topic[:40] or None
+    topic = m.group(2).strip().splitlines()[0].strip()[:40]
+    if is_bearish(topic):      # 「研究 利空:XXX」（半形冒號）統一成「利空：XXX」，索引、檔名、去重才會是同一個名字
+        core = bearish_core(topic).strip(" 　:：")
+        return bearish_topic(core)[:40] if core else None
+    return topic or None
 
 
+BEARISH_RE = re.compile(r"^\s*/?(利空研究|空方研究|bearish)\s*[:：]?\s*(.+)$", re.I | re.S)      # 「利空研究 記憶體跌價」＝「研究 利空：記憶體跌價」
 CARD_RE = re.compile(r"^\s*/?(題材|族群|卡片?|目標價|card)\s*[:：]?\s*(.+)$", re.I)
 DIGEST_RE = re.compile(r"^\s*/?(研究日報|日報|摘要|digest)\s*$", re.I)      # 「日報」：立刻補發研究日報（要排在「研究 XXX」之前，免得「研究日報」被當成題材）
 INTEL_RE = re.compile(r"^\s*/?(情報|消息|傳聞|爆料|intel)\s*[:：]?\s*(.+)$", re.I | re.S)
 
 
 def parse_request(text: str) -> tuple[str, str] | None:
-    """「研究 XXX」→ ("research", XXX)；「題材 XXX」「族群 XXX」「目標價 XXX」→ ("card", XXX)；「日報」→ ("digest", "")。"""
+    """「研究 XXX」→ ("research", XXX)；「利空研究 XXX」→ ("research", "利空：XXX")；「題材 XXX」「族群 XXX」「目標價 XXX」→ ("card", XXX)；「日報」→ ("digest", "")。"""
     if DIGEST_RE.match(text or ""):
         return "digest", ""
     t = parse_command(text)
     if t:
         return "research", t
+    mb = BEARISH_RE.match(text or "")
+    if mb:
+        first = (mb.group(2).strip().splitlines() or [""])[0].strip()
+        core = bearish_core(first).strip(" 　:：")[:37]      # 題材名稱上限 40 字（加上「利空：」）；只剩標點或空白＝沒有題材，不當指令
+        return ("research", bearish_topic(core)) if core else None
     mi = INTEL_RE.match(text or "")
     if mi and len(mi.group(2).strip()) >= 4:
         return "intel", mi.group(2).strip()[:1500]  # 轉傳的情報（供應鏈換料、轉單…），整段文字交給早期訊號偵測

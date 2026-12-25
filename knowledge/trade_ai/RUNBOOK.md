@@ -6,11 +6,19 @@
 ## 你是誰、能決定什麼
 
 - 這是 2026-12-10 起試行的「進場由 Claude 判斷」：使用者只想在 Telegram 收到兩種訊息——**進場**，以及**停損／停利出場**。
-- 你只能決定：**要不要做、做幾口、不追高價（`max_entry`）**。
+- 你只能決定：**要不要做、做幾口、不追高價（`max_entry`，放空候選是不追低價 `min_entry`）**。
 - 你**改不了**：停損（進場價 −1.5×ATR）、+2R 先出一半並把停損移到成本、每筆最大虧損 2% 權益、最多 3 檔（含等開盤的計劃）、
   每口準備 3 倍原始保證金、逆大盤最多 1 檔。決策包裡每一檔的停損、+2R、口數上限都已經由程式算好；你寫的口數超過上限，程式會自動調低並說明。
 - 出場（停損、+2R、跌破 20 日線、10 天未達 +1R）全部由程式照策略 B 提醒，**你不提出場決策**。
 - 機器人只提醒、不下單。進場要不要真的下單、下多少，是使用者自己決定；他沒進場會回覆「沒進 名稱」。
+  **例外（2026-12-25 起，決策包 `account.sim` 為 true 時）**：AI 帳是獨立的 50 萬**純模擬帳**（見下一條），使用者不用回報成交、也沒有「沒進」。
+- **AI 帳是獨立的 50 萬純模擬帳（2026-12-25 使用者：做模擬交易；config `trade_ai.sim_account`）**：本金 50 萬、手續費單邊 20、期交稅十萬分之二、滑價 0.1%（和策略 B 的模擬帳 B 相同）。
+  決策包的 `account`（`equity`、`risk_cap`＝每筆最大虧損 2%、名額、準備金）**只看這個模擬帳**：實單帳的持倉不占你的名額、也不列在 `positions`；
+  同一檔實單帳有持有，你照樣可以判斷（兩個帳互不相干）。你的 `enter` 就是一筆模擬單：盤前與盤後的單用開盤價、收盤前（`mid`）的單用當天收盤價成交；
+  成績與每筆明細看「明細 AI」（`state/trade/statement_AI.md`）。**這是模擬，不是真錢**：照樣要認真判斷（成績是之後決定要不要採用的依據），但不必因為「要真的下單」而保守或激進。
+- **多空都做（2026-12-24 起）**：大盤空頭（加權收盤 < 60 日線，且 20 日線 < 60 日線）時，決策包會多列**放空候選**（候選有 `side: -1`、`direction: "放空"`）；
+  你對它寫 `enter` 就是放空。放空和做多共用同一套風險規則（每筆最大虧損 2%、最多 3 檔含等開盤的、每口 3 倍保證金），只是方向相反。
+  放空只記在 AI 模擬帳（實單帳 `real` 只記做多，使用者也不用回報放空的成交）；停損、+2R 的提醒照樣會推（用「回補」字眼）。
 - 這個功能是**試行**：每個決策都會同時記進「AI 模擬帳」（`state/trade/paper_AI.json`），和策略 B 的模擬帳對照，累積實績後才決定要不要正式採用。
   所以請認真、保守地判斷，**「今天不進場」是常見而且正確的答案**，不要為了有產出而湊一檔。
 
@@ -48,15 +56,21 @@
 
 ```
 id, slot, date, applies(進場時機), built_at, bar_date(日 K 最後一天), weekday(1=週一), market_open_today, deadline
-market   { ok(大盤多頭?), regime, index_close, ma20, ma60, overnight(隔夜環境文字), overnight_light(green/yellow/red) }
-rules    { risk_pct, max_pos, atr_mult, take_r, margin_mult, time_stop_days, counter_regime_max, exit_ma, note }
-account  { equity, risk_cap(每筆最大虧損), slots_used, slots_free, reserved, margin_free, counter_used, counter_max }
-positions[ 持倉（實單與 AI 帳，使用者說「沒進」的已排除）：code, name, qty, entry, stop, target, half_done, days, last, unrealized ]
-pending[   等開盤的 AI 計劃：code, name, contract, qty, ref, applies, counter, user_skipped ]
+market   { ok(大盤多頭?), ok_short(大盤空頭?，放空開著才有), regime(放空開著＝多頭／空頭／盤整三種；放空關掉＝只有「多頭」與「空頭／盤整」兩種),
+           index_close, ma20, ma60, overnight(隔夜環境文字), overnight_light(green/yellow/red) }
+rules    { risk_pct, max_pos, atr_mult, take_r, margin_mult, time_stop_days, counter_regime_max, exit_ma, note,
+           shorts／short_note(放空開著才有：放空的規則說明) }
+account  { equity, risk_cap(每筆最大虧損), slots_used, slots_free, reserved, margin_free, counter_used, counter_max,
+           sim／note(AI 模擬帳才有：sim＝true，數字只看 AI 模擬帳，不含實單帳) }
+positions[ 持倉（`account.sim` 為 true＝只有 AI 模擬帳的；否則含實單，使用者說「沒進」的已排除）：code, name, qty, entry, stop, target, half_done, days, last, unrealized
+           （放空的持倉多 side＝-1、direction＝"放空"：停損在 entry 上方、target 在下方、價格下跌 unrealized 為正） ]
+pending[   等開盤的 AI 計劃：code, name, contract, qty, ref, applies, counter, user_skipped（放空的多 side＝-1） ]
 candidates[ 候選（只有算得出 1 口的才列）：
-    code, name, setup(突破／拉回／接近突破／盤中突破), sources(從哪來的), themes, research, events, alerts(處置／注意股),
-    ref(參考價), close, pct(今日漲跌%), vr(量比), pace(盤中量能步調), gap_pct(離 20 日高還差幾 %), above_ma60, quality(品質分數 0～4),
-    atr, stop, target(+2R), one_lot_loss, sizing{contract,mult,qty(口數上限),risk,margin,reserve}, live(是否用即時價) ]
+    code, name, setup(突破／拉回／接近突破／盤中突破；放空候選是 跌破／反彈／接近跌破／盤中跌破), sources(從哪來的；選股組、研究組的放空名單寫成「放空名單·…」),
+    themes, research(做多候選是研究看好的題材；放空候選是研究判定「受傷」的題材), events, alerts(處置／注意股),
+    ref(參考價), close, pct(今日漲跌%), vr(量比), pace(盤中量能步調), gap_pct(離 20 日高還差幾 %；放空候選是離 20 日低還差幾 %), above_ma60,
+    quality(品質分數 0～4；放空候選固定 0，品質分數是看強勢的), atr, stop, target(+2R), one_lot_loss, sizing{contract,mult,qty(口數上限),risk,margin,reserve},
+    live(是否用即時價)；放空候選另有 side(-1)、direction("放空")：stop 在 ref 上方、target 在下方 ]
 blocked[  列出但算不出口數的（只供參考，不能選）：code, name, setup, why ]
 events_today  今天已推過的重大事件
 recent_reviews[ 最近幾天你自己寫過的檢討與教訓（舊→新）：date, text, lessons[] ]
@@ -67,7 +81,7 @@ review   （只有盤後的決策包有）今天的賺賠檢討資料，數字�
                   reason(出場原因：停損／保本出場／跌破20日線／時間停損／停利／自行出場；實單是用價位推斷的),
                   days, mfe_r／mae_r(持有期間最高／最深，單位 R，含進出場當天), capture(抓到最高點漲幅幾成，只有賺錢單),
                   flags[ 沒照計劃的地方：停損價早就碰到卻拖到後來才出、出場價比停損價差很多、還沒碰停損就先認賠 ],
-                  entry_reason(AI 單當初的進場理由), counter(逆大盤單) ]
+                  entry_reason(AI 單當初的進場理由), counter(逆大盤單)；放空單另有 side(-1)：mfe_r＝最低點帶來的最大浮盈、mae_r＝最高點帶來的最大浮虧 ]
       positions[ 持倉：label, qty, entry, close, today_pnl(今天賺賠), unreal／r_now(浮動損益), to_stop_r(離停損幾 R), to_target_r(離 +2R 幾 R), days ]
       stats{ 累計成績：n, win_rate, avg_win_r, avg_loss_r, expectancy_r(期望值), profit_factor(獲利因子), streak(連勝／連敗), by_reason{原因:{n,pnl}} }
 decision { path(決策檔要放哪), branch, runbook }
@@ -78,8 +92,15 @@ decision { path(決策檔要放哪), branch, runbook }
 
 ## 判斷原則
 
-- **大盤**：`market.ok` 為 false（空頭／盤整）時，策略 B 本來就不開新倉。你可以判斷、但這種單標示為「逆大盤」，**最多同時 1 檔**（含已進場與等開盤的），
-  而且要有明確的個股理由（突破帶量、題材與研究撐腰、相對強勢）。沒有把握就不做。
+- **大盤**：`market.ok` 為 false（空頭／盤整）時，策略 B 本來就不開新「做多」倉。你可以判斷、但這種做多單標示為「逆大盤」，**最多同時 1 檔**（含已進場與等開盤的），
+  而且要有明確的個股理由（突破帶量、題材與研究撐腰、相對強勢）。沒有把握就不做。放空反過來：大盤不是空頭時放空才算逆大盤（正常情況下決策包不會有放空候選）。
+- **放空（候選有 `side: -1`）**：只有大盤空頭才有，所以放空是**順大盤**（不占逆大盤名額）；`regime` 是「盤整」時兩邊都不開新倉，決策包沒有任何候選。
+  - 好的放空候選：`跌破`（收盤跌破前 20 日低、量比 ≥ 1.5、在 60 日線下）、`反彈`（空頭中反彈到 20 日線附近收不過去）；`接近跌破`、沒有量的優先 `wait`。
+  - 有依據更好：`research` 有東西＝研究判定這檔受傷；`sources` 有「放空名單·…」＝選股組／研究組點名它弱。**`themes`、`events` 對放空是風險、不是理由**：
+    題材正熱、有利多事件的股票，空單很容易被軋，除非 `research` 明確說它受傷，否則不要放空。
+  - 放空特有的風險：空頭反彈可以很兇（大盤一旦站回 60 日線，空單就是逆大盤）；跳空漲停鎖死時回補不到；處置股程式照樣擋。停損一律是進場價 +1.5×ATR，**不能拉寬**。
+  - 不追低：已經跌很多（`pct` ≤ −5%、盤前跳空大跌）時，用 `min_entry` 設一個願意放空的下限（通常 ≥ `ref` − 0.5×`atr`）；開盤低於它就放棄，AI 帳也會照做。
+    `min_entry` 高於 `ref` 會被程式擋掉；放空候選寫 `max_entry` 沒有作用。
 - **隔夜環境**（盤前）：`overnight_light` 是 red 時，除非有很強的理由，今天開盤不追；寧可 `wait` 等收盤前那一輪再看。
 - **訊號品質**：`setup` 是日線突破或拉回、`vr`（量比）≥ 1.5、`above_ma60` 為 true、`quality` ≥ 3 是加分；`gap_pct` 越小越接近突破點。
   只有「接近突破」而沒有成交量確認的，優先 `wait`。
@@ -135,6 +156,13 @@ decision { path(決策檔要放哪), branch, runbook }
 }
 ```
 
+放空的例子（大盤空頭時，候選 `side: -1`；`enter` 就是放空，不追低價用 `min_entry`）：
+
+```json
+{"code": "2368", "action": "enter", "qty": 1, "min_entry": 94.5,
+ "reason": "收盤放量跌破 20 日低、在 60 日線下；研究判定傳統 PCB 受傷。停損在進場價上方 1.5ATR，開盤低於 94.5 就不追。"}
+```
+
 盤後（`post`）的決策檔可以多兩個欄位（其他時段寫了也不收），沒有要進場時 `decisions` 留空陣列也可以：
 
 ```json
@@ -152,12 +180,13 @@ decision { path(決策檔要放哪), branch, runbook }
 - `summary`：最多 600 字（過長會截斷）。
 - `review`：今日賺賠檢討（只有盤後的檔有效），最多 900 字，隔天盤前結論開頭附上；`lessons`：最多 3 條、每條最多 120 字，之後的決策包會帶著給你讀。
 - `decisions[].action`：
-  - `enter` 進場（`qty`、`max_entry`、`contract` 可省略；省略＝用程式算的口數上限、不設不追高價、自動選契約）
+  - `enter` 進場（`qty`、`max_entry`、`min_entry`、`contract` 可省略；省略＝用程式算的口數上限、不設不追價、自動選契約）；
+    對放空候選（`side: -1`）寫 `enter` ＝ 放空，要設不追低價就寫 `min_entry`（做多候選寫 `max_entry`）
   - `wait` 先等（只記錄、盤前結論會列出）、`skip` 不做（只記錄）
   - `cancel` 取消先前還沒成交的 AI 計劃（`pending` 裡有的才有效）
 - `reason`：最多 300 字。`code`：4～8 碼英數字。每份最多 30 項。
 - 只能對 `candidates` 裡的代號寫 `enter`；其他的程式會擋下，並在訊息裡說明原因。
-- 格式不對（JSON 壞掉、`id` 格式錯、`action` 不在清單、`max_entry` 不是正數）整份會被略過，使用者收不到訊息。寫完用 `python3 -m json.tool 檔案` 檢查一次。
+- 格式不對（JSON 壞掉、`id` 格式錯、`action` 不在清單、`max_entry`／`min_entry` 不是正數）整份會被略過，使用者收不到訊息。寫完用 `python3 -m json.tool 檔案` 檢查一次。
 
 ## 輸出：推到 AI 分支
 

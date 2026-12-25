@@ -29,7 +29,8 @@ def levels(hist: dict[str, pd.DataFrame]) -> dict[str, dict]:
     for code, df in hist.items():
         if df is None or len(df) < 61:
             continue
-        out[code] = {"hh20": float(df["high"].tail(20).max()), "ma60": float(sma(df["close"], 60).iloc[-1]),
+        out[code] = {"hh20": float(df["high"].tail(20).max()), "ll20": float(df["low"].tail(20).min()),
+                     "ma60": float(sma(df["close"], 60).iloc[-1]),
                      "atr": float(atr(df).iloc[-1]), "avg_lots": float(df["volume"].tail(20).mean()) / 1000,
                      "ret20": float(df["close"].iloc[-1] / df["close"].iloc[-21] - 1) if len(df) >= 21 else None}
     return out
@@ -54,8 +55,23 @@ def check(quotes: dict, lv_map: dict, frac: float) -> list[dict]:
     return sorted(out, key=lambda s: s["pace"], reverse=True)
 
 
+def check_short(quotes: dict, lv_map: dict, frac: float) -> list[dict]:
+    """現在符合盤中跌破條件的標的（check 的鏡像）：現價 < 前 20 日最低、在 60 日線下，量能步調達標。
+    只給 AI 決策包的放空候選用（大盤空頭時），不單獨推播。levels 沒有 ll20（舊的存檔）的略過。"""
+    out = []
+    for code, lv in lv_map.items():
+        q = quotes.get(code)
+        if not q or not q.price or not lv.get("ll20"):
+            continue
+        pc = pace(q, lv, frac)
+        if q.price < lv["ll20"] and q.price < lv["ma60"] and pc is not None and pc >= PARAMS.vol_ratio:
+            out.append({"code": code, "name": q.name, "price": q.price, "pace": pc, "pct": q.change_pct, **lv})
+    return sorted(out, key=lambda s: s["pace"], reverse=True)
+
+
 def message(sig: dict, info: dict, theme: str, equity: float, rate: float, market_ok: bool, kind: str,
-            now: datetime) -> str:
+            now: datetime, regime: str | None = None) -> str:
+    """regime＝多頭／空頭／盤整（名單放空開著時）；沒給＝舊格式。盤中突破是做多訊號，空頭時只改那一行（多單不開新倉）。"""
     p = PARAMS
     price = sig["price"]
     stop = price - p.atr_mult * sig["atr"]
@@ -71,7 +87,8 @@ def message(sig: dict, info: dict, theme: str, equity: float, rate: float, marke
             fut.append(f"{label} {info[key]} 一口停損虧約 {dist * m:,.0f}")
     lines.append("｜".join(fut) if fut else "股票期貨：無")
     if not market_ok:
-        lines.append("🔴 大盤空頭／盤整：依規則不開新倉，先不要下單")
+        lines.append({"空頭": "🔴 大盤空頭：依規則多單不開新倉（模擬帳只放空），先不要下單",
+                      "盤整": "🟡 大盤盤整：多空都不開新倉，先不要下單"}.get(regime, "🔴 大盤空頭／盤整：依規則不開新倉，先不要下單"))
     elif qty:
         lines.append(f"🟢 2% 規則可做：{contract} {qty} 口（最大虧損約 {dist * mult * qty:,.0f}｜"
                      f"3 倍保證金約 {bt.reserve(price, mult, qty, rate, p):,.0f}）")

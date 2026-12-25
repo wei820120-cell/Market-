@@ -112,25 +112,28 @@ def _segment(d: pd.DataFrame | None, start, end) -> pd.DataFrame | None:
 def closed_row(x: dict, d: pd.DataFrame | None, p: bt.Params, src: str) -> dict:
     """一筆平倉的檢討資料。d＝這檔的日 K（要有 high／low）；沒有就只給價格、損益與原因，不給最高／最深。"""
     entry, r0, mult = float(x["entry"]), float(x["r0"]), x["mult"]
+    side = int(x.get("side", 1))          # 1＝做多（實單、舊的紀錄都沒有這個欄位）、-1＝放空（AI 帳的空單）
     qty0 = int(x.get("qty0") or 0) or None
-    stop0 = entry - r0
+    stop0 = entry - side * r0
     reason = exit_reason(x, p)
     ex = _n(x.get("exit"), 4)
     pnl = _n(x.get("pnl"), 0)
     row = {"src": src, "code": x["code"], "name": x["name"], "label": bt.label(x["name"], mult), "contract": x["contract"],
            "setup": x.get("setup") or "", "qty": qty0, "entry_date": x.get("entry_date"), "entry": _n(entry, 4),
            "exit_date": x.get("exit_date"), "exit": ex, "pnl": pnl, "r": r_multiple(x), "reason": reason,
-           "half_done": bool(x.get("half_done")), "stop0": _n(stop0, 4), "target": _n(entry + p.take_r * r0, 4),
+           "half_done": bool(x.get("half_done")), "stop0": _n(stop0, 4), "target": _n(entry + side * p.take_r * r0, 4),
            "days": x.get("days"), "counter": bool(x.get("counter")), "skipped": bool(x.get("user_skipped")),
-           "entry_reason": str(x.get("entry_reason") or "")[:120], "flags": []}
+           "entry_reason": str(x.get("entry_reason") or "")[:120], "flags": [], **({"side": -1} if side < 0 else {})}
     flags = row["flags"]
     seg = _segment(d, x.get("entry_date"), x.get("exit_date"))
     if seg is not None and r0 > 0:
         hi, lo = float(seg["high"].max()), float(seg["low"].min())
-        mfe, mae = (hi - entry) / r0, (lo - entry) / r0
+        fav = hi - entry if side > 0 else entry - lo                          # 持有期間最有利的價差（做多＝最高點漲幅、放空＝最低點跌幅）
+        adv = lo - entry if side > 0 else entry - hi                          # 最不利的價差（負數）
+        mfe, mae = fav / r0, adv / r0
         row.update(days=len(seg), mfe_r=_n(mfe), mae_r=_n(mae))
-        if qty0 and pnl is not None and hi > entry and mfe >= 1.0 and pnl > 0:
-            cap = pnl / (mult * qty0) / (hi - entry)                          # 每口平均賺到的，佔持有期間最高點漲幅的幾成
+        if qty0 and pnl is not None and fav > 0 and mfe >= 1.0 and pnl > 0:
+            cap = pnl / (mult * qty0) / fav                                   # 每口平均賺到的，佔持有期間最有利價差的幾成
             if cap <= 1.05:                                                   # 超過 100% 代表回報的價位在當天 K 棒範圍外（打錯價）：不顯示，免得誤導
                 row["capture"] = _n(min(cap, 1.0), 2)
         if src == "real" and not row["half_done"]:
@@ -142,8 +145,8 @@ def closed_row(x: dict, d: pd.DataFrame | None, p: bt.Params, src: str) -> dict:
                              f"到 {str(x.get('exit_date'))[5:].replace('-', '/')} 才出場，停損沒有照計劃執行")
     if ex is not None and r0 > 0:
         ref = {"停損": stop0, "保本出場": entry}.get(reason)
-        if ref is not None and (ex - ref) / r0 < -0.15:
-            flags.append(f"出場價 {ex:,.2f} 比{'停損價' if reason == '停損' else '成本'} {ref:,.2f} 差 {(ex - ref) / r0:+.1f}R（跳空或成交滑價）")
+        if ref is not None and side * (ex - ref) / r0 < -0.15:
+            flags.append(f"出場價 {ex:,.2f} 比{'停損價' if reason == '停損' else '成本'} {ref:,.2f} 差 {side * (ex - ref) / r0:+.1f}R（跳空或成交滑價）")
         if src == "real" and reason == "自行出場" and pnl is not None and pnl < 0 and ex > stop0 + 0.1 * r0:
             flags.append(f"還沒碰到停損價 {stop0:,.2f} 就先出場（提早認賠）")
     return row
@@ -152,8 +155,9 @@ def closed_row(x: dict, d: pd.DataFrame | None, p: bt.Params, src: str) -> dict:
 def open_row(x: dict, d: pd.DataFrame | None, day: pd.Timestamp, p: bt.Params, src: str) -> dict:
     """一筆持倉的檢討資料：今天賺賠（昨天收盤到今天收盤；今天才進場的從成本算）、浮動損益、離停損與 +2R 多遠。"""
     entry, r0, mult, qty = float(x["entry"]), float(x["r0"]), x["mult"], int(x["qty"])
+    side = int(x.get("side", 1))
     stop = float(x["stop"])
-    target = entry + p.take_r * r0
+    target = entry + side * p.take_r * r0
     close = prev = None
     if d is not None and day in d.index:
         close = float(d.loc[day, "close"])
@@ -164,16 +168,16 @@ def open_row(x: dict, d: pd.DataFrame | None, day: pd.Timestamp, p: bt.Params, s
            "setup": x.get("setup") or "", "qty": qty, "entry_date": x.get("entry_date"), "entry": _n(entry, 4), "stop": _n(stop, 4),
            "target": _n(target, 4), "close": _n(close, 4), "days": x.get("days"), "half_done": bool(x.get("half_done")),
            "counter": bool(x.get("counter")), "skipped": bool(x.get("user_skipped")),
-           "entry_reason": str(x.get("entry_reason") or "")[:120]}
+           "entry_reason": str(x.get("entry_reason") or "")[:120], **({"side": -1} if side < 0 else {})}
     if close is not None:
         held_before = str(x.get("entry_date") or "") < f"{day:%Y-%m-%d}"
         ref = prev if (held_before and prev is not None) else entry
-        row["today_pnl"] = _n((close - ref) * mult * qty, 0)
-        row["unreal"] = _n((close - entry) * mult * qty, 0)
+        row["today_pnl"] = _n(side * (close - ref) * mult * qty, 0)
+        row["unreal"] = _n(side * (close - entry) * mult * qty, 0)
         if r0 > 0:
-            row["r_now"] = _n((close - entry) / r0)
-            row["to_stop_r"] = _n((close - stop) / r0)
-            row["to_target_r"] = None if row["half_done"] else _n((target - close) / r0)
+            row["r_now"] = _n(side * (close - entry) / r0)
+            row["to_stop_r"] = _n(side * (close - stop) / r0)
+            row["to_target_r"] = None if row["half_done"] else _n(side * (target - close) / r0)
     return row
 
 
@@ -237,7 +241,7 @@ def account_total(kind: str, st: dict, closes: dict) -> tuple[float, float, floa
             continue
         c = closes.get(x["code"])
         c = x["entry"] if c is None else c
-        floating += (c - x["entry"]) * x["mult"] * x["qty"] + (float(x.get("realized") or 0) if kind == "ai" else 0.0)
+        floating += x.get("side", 1) * (c - x["entry"]) * x["mult"] * x["qty"] + (float(x.get("realized") or 0) if kind == "ai" else 0.0)
     return eq, floating, eq + floating
 
 
@@ -333,7 +337,8 @@ def _closed_lines(r: dict) -> list[str]:
     win = (r.get("pnl") or 0) > 0
     qty = f" {r['qty']} 口" if r.get("qty") else ""
     tag = "（逆大盤）" if r.get("counter") else ""
-    head = (f"{'✅' if win else '🔴'} 平倉 {r['label']}（{r['code']}）{r['contract']}{qty}{tag}｜"
+    short = r.get("side", 1) < 0
+    head = (f"{'✅' if win else '🔴'} {'回補（放空單）' if short else '平倉'} {r['label']}（{r['code']}）{r['contract']}{qty}{tag}｜"
             f"{_md(r.get('entry_date'))} @{_px(r.get('entry'))} → {_md(r.get('exit_date'))} @{_px(r.get('exit'))}"
             + (f"｜持有 {r['days']} 個交易日" if r.get("days") else ""))
     parts = [f"損益 {_money(r.get('pnl'))}" + (f"（{r['r']:+.1f}R）" if r.get("r") is not None else ""),
@@ -351,7 +356,9 @@ def _closed_lines(r: dict) -> list[str]:
 
 def _open_line(r: dict) -> str:
     tag = ("（逆大盤）" if r.get("counter") else "") + ("（你沒進場）" if r.get("skipped") else "")
-    head = f"📌 持倉 {r['label']}（{r['code']}）{r['contract']} {r['qty']} 口{tag}｜成本 {_px(r.get('entry'))}"
+    short = r.get("side", 1) < 0
+    head = (f"📌 持倉 {r['label']}（{r['code']}）{r['contract']} {r['qty']} 口{'（空單）' if short else ''}{tag}"
+            f"｜{'放空價' if short else '成本'} {_px(r.get('entry'))}")
     if r.get("close") is None:
         return head + "｜今天沒有收盤資料"
     s = (f"{head} → 收 {_px(r['close'])}｜今天 {_money(r.get('today_pnl'))}｜浮動 {_money(r.get('unreal'))}"

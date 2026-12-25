@@ -22,8 +22,9 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     from market_intel.fetchers import tw_daily
     monkeypatch.setattr(tw_daily, "load_alerts", lambda *a, **k: {})                    # 選股會標處置／注意股：測試不連網抓公告清單（要測的測試自己再覆蓋）
     # AI 進出場判斷（trade/ai_judge.py、exit_watch.py）和它用到的模擬帳、實單帳：存檔一律寫暫存，不碰真的 state/trade/
-    from market_intel.trade import ai_judge, exit_watch, paper, real, review
+    from market_intel.trade import ai_judge, exit_watch, paper, real, review, statement
     t = d / "trade"
+    monkeypatch.setattr(statement, "DIR", t)                                             # 成交明細檔（盤後結算會寫）
     monkeypatch.setattr(paper, "STATE", t / "paper.json")
     monkeypatch.setattr(real, "STATE", t / "real.json")
     monkeypatch.setattr(ai_judge, "TRADE_DIR", t)
@@ -34,7 +35,10 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(ai_judge, "PROCESSED_PATH", t / "ai_processed.json")
     monkeypatch.setattr(exit_watch, "STATE_PATH", t / "exit_alerts.json")
     monkeypatch.setattr(ai_judge, "REVIEW_PATH", t / "ai_review.json")                   # Claude 盤後寫的檢討
+    monkeypatch.setattr(paper, "ai_sim_account", lambda: False)                          # AI 帳是不是 50 萬純模擬帳：真的設定檔開著，測試預設不開（要測的測試自己再開）
     monkeypatch.setattr(review, "LOG_PATH", t / "review_log.json")                       # 每日賺賠快照
+    from market_intel.analysis import weakness
+    monkeypatch.setattr(weakness, "LOG_PATH", d / "weakness_log.json")                  # 弱勢標的的榜單記錄（前瞻追蹤）
 
 
 @pytest.fixture(autouse=True)

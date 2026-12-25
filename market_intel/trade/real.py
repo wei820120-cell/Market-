@@ -80,6 +80,9 @@ def parse(text: str) -> dict | None:
         return {"cmd": "positions"}
     if t in ("說明", "help", "/help", "/start"):
         return {"cmd": "help"}
+    m = re.match(r"^\s*/?(明細|成交明細|帳單|statement)\s*[:：]?\s*(AI|ai|B|b|全部|all)?\s*$", t)
+    if m:  # 模擬帳的逐筆成交明細：明細（B）、明細 AI、明細 全部
+        return {"cmd": "statement", "which": (m.group(2) or "").upper()}
     m = re.match(r"^\s*(檢查|為什麼|為何|check)\s*(.+)$", t)
     if m:
         return {"cmd": "explain", "query": m.group(2).strip().split()[0]}
@@ -317,9 +320,11 @@ HELP = """📖 進出場機器人指令
 ・賣出：賣 亞泥 36.5 1口
 ・持倉：查看持倉、損益、權益
 ・檢查：檢查 國巨（看今天有沒有訊號、停損距離、一口虧多少、為什麼能做或不能做）
+・明細：模擬帳逐筆成交明細（每一次進出的價位、口數、成本、損益；打「明細 AI」看 AI 帳）
 回報後機器人會算停損、+2R 目標、最大虧損，並在每天盤後提醒出場。機器人不會自動下單。"""
 
 HELP_AI = "\n・AI 推的進場你沒做：沒進 亞泥（之後不再提醒這檔的停損停利）"
+HELP_AI_SIM = "\n・AI 模擬帳（50 萬純模擬）：不用回報成交、也沒有「沒進」；看成績傳「明細 AI」"
 
 
 def explain(code: str, name: str, df: pd.DataFrame, info: dict, market_ok: bool, equity: float, rate: float) -> str:

@@ -304,10 +304,13 @@ def _r120(x: dict) -> str:
 
 
 def lead_message(day: str, moves: list[dict], picks: list[dict], rows: dict[str, dict], names: dict, market_ok: bool,
-                 limit: int = 10, note: str = "") -> str:
-    """盤前領先名單。rows：candidates.rows() 的結果（口數、停損），用代號查。"""
+                 limit: int = 10, note: str = "", regime: str | None = None) -> str:
+    """盤前領先名單。rows：candidates.rows() 的結果（口數、停損），用代號查。
+    regime＝多頭／空頭／盤整（名單放空開著時）；沒給＝舊格式。領先名單是美股大漲帶動的做多名單，空頭時只改大盤那一行（做多不開新倉）。"""
     lines = [f"🌎 盤前領先名單 {day}｜美股昨夜領先指標大漲，台股對應族群裡還沒跟上的",
-             "大盤：" + ("🟢 多頭" if market_ok else "🔴 空頭／盤整，依規則先不要下新單"),
+             "大盤：" + ("🟢 多頭" if market_ok else {
+                 "空頭": "🔴 空頭：依規則多單不開新倉（模擬帳只放空），這份做多名單只供觀察",
+                 "盤整": "🟡 盤整（不是多頭也不是空頭）：多空都先不要下新單"}.get(regime, "🔴 空頭／盤整，依規則先不要下新單")),
              "昨夜美股：" + "、".join(f"{m['name']} {m['sym']} {m['pct']:+.1f}%" for m in moves[:8])]
     if not picks:
         return "\n".join(lines + ["對應的台股都已經漲過頭、跌破 60 日線，或沒有股票期貨 → 今天沒有領先名單"])

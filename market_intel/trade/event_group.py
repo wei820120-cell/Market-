@@ -108,13 +108,17 @@ def size_text(r: dict, p=PARAMS) -> str:
     return f"🟡 一口虧約 {r['risk']:,.0f} 超過 2% 上限，需本金約 {r['need']:,.0f}"
 
 
-def message(group: dict, cands: list[dict], proof: list[str], market_ok: bool, now, limit: int = 8) -> str:
-    """進出場機器人的『事件族群』訊息。proof＝backing() 的結果。"""
+def message(group: dict, cands: list[dict], proof: list[str], market_ok: bool, now, limit: int = 8,
+            regime: str | None = None) -> str:
+    """進出場機器人的『事件族群』訊息。proof＝backing() 的結果。
+    regime＝多頭／空頭／盤整（名單放空開著時）；沒給＝舊格式。事件族群是『同日大漲』的做多名單，空頭時只改大盤那一行（多單不開新倉）。"""
     lines = [f"🧩 {now:%H:%M} 事件族群進場候選｜{group['theme']}",
              f"族群 {group['n_up']}/{group['n']} 檔同日漲 ≥{SURGE_PCT:g}%"
              + (f"（鎖死漲停 {group['n_locked']} 檔，買不到、不列）" if group["n_locked"] else ""),
              "撐腰：" + "；".join(proof),
-             "大盤：" + ("🟢 多頭" if market_ok else "🔴 空頭／盤整——依規則不開新倉，名單只供觀察，風險自負")]
+             "大盤：" + ("🟢 多頭" if market_ok else {
+                 "空頭": "🔴 空頭——依規則多單不開新倉（模擬帳只放空），名單只供觀察，風險自負",
+                 "盤整": "🟡 盤整——多空都不開新倉，名單只供觀察，風險自負"}.get(regime, "🔴 空頭／盤整——依規則不開新倉，名單只供觀察，風險自負"))]
     if not cands:
         return "\n".join(lines + ["族群裡沒有『有股期、沒鎖死漲停』的標的 → 今天沒有進場候選"])
     shown = 0
