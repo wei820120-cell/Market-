@@ -98,6 +98,9 @@ def test_group_message_lists_up_members_flags_and_sizing():
     assert "・2313 華通 +9.9% 🔒鎖死漲停｜股期FTF｜🟡" in text
     assert "・3491 昇達科" in text and "漲停有賣盤" in text and "無股期" in text and "股期未知" in text
     assert "還沒跟上：穩懋+3.4%" in text and "📚 研究：《SpaceX》11/26" in text and "大盤：加權 28,000" in text
+    # 結尾保留「不是進場訊號」，但不能叫人去看進出場機器人的『事件族群』訊息：AI 判斷開著（mute_lists）時那則只存檔、不推
+    assert text.splitlines()[-1] == "這是偵測不是進場訊號；補漲回測沒有優勢只列觀察。"
+    assert "事件族群" not in text and "進出場機器人" not in text
 
 
 # ---------------------------------------------------------------- 選股：價量確認與保留名額
