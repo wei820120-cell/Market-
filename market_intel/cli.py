@@ -3738,6 +3738,55 @@ def _backtest_picksgroup(data, range_: str) -> None:
     print(f"\n已寫入 {p}")
 
 
+def _cached_histories(codes: list[str], listings: dict[str, dict], range_: str, tag: str) -> dict[str, pd.DataFrame]:
+    """全市場日 K（約 1,800 檔）抓一次要十幾分鐘：存在 data/cache/<tag>_hist_<範圍>.pkl（不進版控），
+    24 小時內、標的一樣就直接讀，改分析程式重跑不必重抓。讀不了或寫不進去都只記警告、照樣往下跑。"""
+    range_tag = re.sub(r"[^0-9A-Za-z]+", "", range_) or "all"
+    path = CACHE_DIR / f"{tag}_hist_{range_tag}.pkl"
+    want = sorted(codes)
+    if path.exists() and time.time() - path.stat().st_mtime < 24 * 3600:
+        try:
+            saved = pd.read_pickle(path)
+            if saved.get("codes") == want:
+                log.info("日 K 讀快取：%s（%d 檔）", path.name, len(saved["data"]))
+                return saved["data"]
+        except Exception as e:  # noqa: BLE001
+            log.warning("日 K 快取讀不了，重抓：%s", e)
+    data = _yahoo_histories(codes, listings, range_=range_)
+    log.info("日 K 抓到 %d / %d 檔", len(data), len(codes))
+    if len(data) < 0.95 * len(codes):  # 被限流或網路不穩抓不全：不存，免得下一次重跑直接讀到殘缺的快取
+        log.warning("日 K 只抓到 %d / %d 檔（不到 95%%），不存快取", len(data), len(codes))
+        return data
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        pd.to_pickle({"codes": want, "data": data}, path)
+    except OSError as e:
+        log.warning("日 K 快取寫不進去：%s", e)
+    return data
+
+
+def _backtest_overheat(data, index_df, range_: str, requested: int | None = None) -> None:
+    """過熱標示（近 5 日漲幅 ≥30%、漲停鎖死）回測（analysis/overheat_backtest.py；使用者 2026-12-25：先回測，再決定要不要扣分或排除）。
+    寫到 research/overheat_backtest_<資料範圍>.md 與 research/backtest/overheat_<資料範圍>.json；
+    只是報告，不接進選股分數、推播、模擬帳或 AI 判斷。"""
+    from .analysis import overheat_backtest
+    tag = re.sub(r"[^0-9A-Za-z]+", "", range_) or "all"
+    theme_codes = {str(c) for v in (config.load("themes").get("tw") or {}).values() for c in v}
+    res = overheat_backtest.run(data, index_df, theme_codes, requested=requested)
+    for name, t in res["windows"].items():
+        for title, key in (("強勢日（候選池）", "main"), ("漲停日（候選池）", "limit"), ("差異（標示 − 沒標示）", "contrasts")):
+            print(f"\n【{name}｜{title}】")
+            print(pd.DataFrame(t[key]).to_string(index=False) if t[key] else "沒有資料")
+    md = overheat_backtest.markdown(res, range_, f"{now_tw():%Y-%m-%d %H:%M}", _md_table)
+    out = research.RESEARCH_DIR / "backtest"
+    out.mkdir(parents=True, exist_ok=True)
+    (out / f"overheat_{tag}.json").write_text(json.dumps(overheat_backtest.jsonable(res), ensure_ascii=False, indent=1), encoding="utf-8")
+    p = research.ROOT / "research" / f"overheat_backtest_{tag}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(md, encoding="utf-8")
+    print(f"\n已寫入 {p}")
+
+
 def _backtest_longshort(data, futures, index_df, rates, range_: str) -> None:
     """多空都做回測（trade/ls_backtest.py；使用者 2026-12-17 要求「多空都做、保證金提高到 50 萬」，上線前先回測）。
     同一批標的、同一段期間，比較：現行只做多 10 萬、只做多 50 萬、只做空、多空合計 3 檔、多空各 3 檔、多空合計 5 檔、10 萬多空、不處理漲停鎖死的樂觀對照。
@@ -4023,8 +4072,13 @@ def cmd_backtest(args) -> None:
         for e in research.load_index().values():
             extra.update(str(x) for x in e.get("codes", []))
         codes = sorted(set(codes) | {x for x in extra if x in listings and not x.startswith("00")})
+    if getattr(args, "overheat", False):  # 過熱標示：被標示的多半是沒有股票期貨的小型股，要涵蓋全市場的 4 碼個股
+        codes = sorted(c for c in listings if c.isdigit() and len(c) == 4 and not c.startswith("0"))
     log.info("回測標的：%d 檔（有股票期貨或小型股期%s）", len(codes), "；加上題材成分股與研究過的股票" if getattr(args, "volprice", False) else "")
-    data = _yahoo_histories(codes, listings, range_=args.range)
+    if getattr(args, "overheat", False):
+        data = _cached_histories(codes, listings, args.range, "overheat")
+    else:
+        data = _yahoo_histories(codes, listings, range_=args.range)
     index_df, _ = yahoo.fetch_chart("^TWII", range_=args.range)
     rates = {}
     try:
@@ -4066,6 +4120,9 @@ def cmd_backtest(args) -> None:
         return
     if getattr(args, "picksgroup", False):
         _backtest_picksgroup(data, args.range)
+        return
+    if getattr(args, "overheat", False):
+        _backtest_overheat(data, index_df, args.range, requested=len(codes))
         return
     if getattr(args, "longshort", False):
         _backtest_longshort(data, futures, index_df, rates, args.range)
@@ -4839,6 +4896,7 @@ def main(argv: list[str] | None = None) -> None:
     bk.add_argument("--early2", action="store_true", help="提前進場第二輪：專用名額、強度濾網、盤中突破強度門檻")
     bk.add_argument("--eventgroup", action="store_true", help="事件族群進場規則：族群同日 ≥3 檔漲 ≥5% 後的補漲／追價，訊號品質、組合回測、低軌衛星個案")
     bk.add_argument("--picksgroup", action="store_true", help="選股族群加權（A＋B）：加權前後的前 5／前 10 名，被加進來／被換掉的股票隔天開盤買進後的報酬")
+    bk.add_argument("--overheat", action="store_true", help="過熱標示（選股組，2026-12-25）：近 5 日漲幅 ≥30%、漲停鎖死的強勢股，隔天開盤買進後和沒標示的比差多少（全市場日 K）；寫到 research/overheat_backtest_<範圍>.md，不接進選股分數")
     bk.add_argument("--longshort", action="store_true", help="多空都做（使用者 2026-12-17）：只做多 10 萬／50 萬、只做空、多空合計 3 檔、多空各 3 檔等情境比較；寫到 research/longshort_backtest_<範圍>.md，不接進實際流程")
     bk.add_argument("--weakness", action="store_true", help="弱勢標的評分（選股組，2026-12-23）價量部分：分數高的股票之後是不是真的比全體弱；寫到 research/weakness_backtest_<範圍>.md")
     bk.add_argument("--speed", action="store_true", help="翻倍速度：不同風險／持倉數、不同起點，多久翻倍與回撤")

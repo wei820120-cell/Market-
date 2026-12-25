@@ -1,0 +1,67 @@
+# 過熱標示（選股訊息 ⚠「近 5 日 +30% 以上」、漲停鎖死）的回測（market_intel/analysis/overheat_backtest.py）；
+# 使用者 2026-12-25 要「回測過熱標示」：回測近 5 日漲幅 ≥30% 加上漲停鎖死的強勢股，隔天開盤買進後的表現，再決定要不要扣分或排除。
+# 回答的問題：選股名單裡被標示的強勢股，和沒被標示的相比，隔天以後差多少？差的是平均報酬，還是隔天直接跌停的機率？
+# 標的是全市場 4 碼個股（被標示的多半是沒有股票期貨的小型股），預設跑 5y，報表裡也會另外切出最近 2 年。
+# Yahoo 日 K 在雲端沙盒抓不到，所以在 GitHub 上跑，結果 commit 回去（research/overheat_backtest_5y.md、research/backtest/overheat_5y.json，也印在日誌裡）。
+# 全市場日 K 約 1,800 檔、抓一次要十幾到三十分鐘，所以抓到的資料存成 Actions 快取（data/cache/overheat_hist_*.pkl，24 小時內同一批標的直接讀），
+# 改分析程式重跑不必重抓；只抓到不到 95% 時不存快取。
+# 只是回測：不接進選股分數、推播、模擬帳、盤前計劃、盤中提醒、實單、AI 判斷。要不要扣分或排除，看過報表再決定。
+# 手動執行（workflow_dispatch，只在預設分支）；開發分支改這個檔時也會跑一次（push 觸發，方便檢查）。
+name: overheat-backtest
+on:
+  workflow_dispatch:
+    inputs:
+      ranges:
+        description: "回測資料範圍（Yahoo range，多個用空格隔開，例如 5y 或 5y 3y）"
+        default: "5y"
+  push:
+    branches: [claude/overheat-backtest]
+    paths: [".github/workflows/overheat-backtest.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: overheat-backtest
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 還原日 K 快取
+        uses: actions/cache/restore@v4
+        with:
+          path: data/cache/overheat_hist_*.pkl
+          key: overheat-hist-${{ github.run_id }}
+          restore-keys: overheat-hist-
+      - name: 回測
+        env:
+          RANGES: ${{ inputs.ranges || '5y' }}
+        run: |
+          set -o pipefail
+          for r in $RANGES; do
+            python -m market_intel backtest --overheat --range "$r" 2>&1 | tee "overheat_backtest_$r.log"
+          done
+      - name: 存日 K 快取
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: data/cache/overheat_hist_*.pkl
+          key: overheat-hist-${{ github.run_id }}
+      - name: 存檔
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/overheat_backtest_*.md research/backtest/overheat_*.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "過熱標示回測 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true; sleep 5
+          done
+          echo "存檔衝突，放棄這次記錄"
