@@ -38,13 +38,15 @@ def be_key(contract: str, entry: float) -> str:
     return f"{contract}|{entry:.4f}"
 
 
-def _row(src: str, x: dict, entry: float, stop: float, r0: float, qty: int, half_done: bool, be: dict, side: int = 1) -> dict:
+def _row(src: str, x: dict, entry: float, stop: float, r0: float, qty: int, half_done: bool, be: dict, side: int = 1,
+         sim: bool = False) -> dict:
     # 只有 1 口的部位沒辦法「先出一半」：策略 B 回測在 +2R 時照樣把停損移到成本，這裡用 be 記住這件事
     moved = be_key(x["contract"], entry) in be
     be_stop = (max(stop, entry) if side > 0 else min(stop, entry)) if moved else stop     # 放空：停損在上方，移到成本＝往下移
     return {"src": src, "code": x["code"], "name": x["name"], "label": bt.label(x["name"], x["mult"]), "contract": x["contract"],
             "qty": qty, "entry": entry, "stop": be_stop, "r0": r0,
-            "half_done": half_done or moved, "bkey": be_key(x["contract"], entry), **({"side": -1} if side < 0 else {})}
+            "half_done": half_done or moved, "bkey": be_key(x["contract"], entry), **({"side": -1} if side < 0 else {}),
+            **({"sim": True} if sim else {})}
 
 
 def rows(real_st: dict, ai_st: dict, quotes: dict, p: bt.Params | None = None, be: dict | None = None) -> list[dict]:
@@ -57,7 +59,8 @@ def rows(real_st: dict, ai_st: dict, quotes: dict, p: bt.Params | None = None, b
             seen.add(x["code"])
     for x in ai_st.get("positions", []):
         if x["qty"] > 0 and not x.get("user_skipped") and x["code"] not in seen:
-            out.append(_row("ai", x, x["entry"], x["stop"], x["r0"], x["qty"], bool(x.get("half_done")), be, int(x.get("side", 1))))
+            out.append(_row("ai", x, x["entry"], x["stop"], x["r0"], x["qty"], bool(x.get("half_done")), be, int(x.get("side", 1)),
+                            bool(ai_st.get("sim"))))
             seen.add(x["code"])
     for x in ai_st.get("plan", []):
         if x.get("user_skipped") or x["code"] in seen or x.get("fill") == "close":
@@ -72,7 +75,7 @@ def rows(real_st: dict, ai_st: dict, quotes: dict, p: bt.Params | None = None, b
         if side < 0 and x.get("min_entry") and o < x["min_entry"]:
             continue                                # 放空：開盤低過不追低價（AI 帳也會放棄）
         stop = o - side * p.atr_mult * x["atr"]
-        out.append(_row("plan", x, o, stop, (o - stop) * side, x["qty"], False, be, side))
+        out.append(_row("plan", x, o, stop, (o - stop) * side, x["qty"], False, be, side, bool(ai_st.get("sim"))))
     return out
 
 
@@ -86,6 +89,9 @@ def tracked_codes(real_st: dict, ai_st: dict) -> list[str]:
 
 def _tag(r: dict) -> str:
     short = r.get("side", 1) < 0
+    if r.get("sim"):    # AI 模擬帳是純模擬：不用回報、沒有「沒進」
+        return (f"（AI 模擬帳，依 AI 帳的{'放空價' if short else '進場價'} {r['entry']:,.2f} 計）" if r["src"] == "ai"
+                else f"（AI 模擬帳，{'放空' if short else '進場'}依今天開盤價 {r['entry']:,.2f} 計）")
     if r["src"] == "ai":
         return (f"（AI 進場追蹤，依 AI 帳的{'放空價' if short else '進場價'} {r['entry']:,.2f} 計；你沒進場請回覆：沒進 {r['name']}）")
     if r["src"] == "plan":
@@ -100,6 +106,7 @@ def stop_text(r: dict, price: float, now: datetime) -> str:
              f"{'保本價' if r['half_done'] else '停損'} {r['stop']:,.2f}"
              f"（{'放空價' if short else '成本'} {r['entry']:,.2f}）" + ("，+2R 已到過、停損已移到成本" if r["half_done"] else ""),
              (f"請回補 {r['qty']} 口（模擬空單；機器人不會下單，也不用回報）" if short
+              else f"請出場 {r['qty']} 口（AI 模擬帳；機器人不會下單，也不用回報）" if r.get("sim")
               else f"請出場 {r['qty']} 口｜出場後回報：賣 {r['name']} 價位 {r['qty']}口")]
     if _tag(r):
         lines.append(_tag(r))
@@ -119,7 +126,7 @@ def target_text(r: dict, price: float, now: datetime, take_r: float) -> str:
         act = (f"建議先出 {half} 口（共 {r['qty']} 口），剩下停損移到成本 {r['entry']:,.2f}" if r["qty"] >= 2
                else f"只有 1 口不分批，停損移到成本 {r['entry']:,.2f}")
         lines = [f"🎯 停利 {now:%H:%M}｜{r['label']} {r['contract']} 現價 {price:,.2f} 到 +2R {tgt:,.2f}（成本 {r['entry']:,.2f}）",
-                 f"{act}｜出場後回報：賣 {r['name']} 價位 {half}口"]
+                 f"{act}｜" + ("AI 模擬帳，機器人不會下單、也不用回報" if r.get("sim") else f"出場後回報：賣 {r['name']} 價位 {half}口")]
     if _tag(r):
         lines.append(_tag(r))
     return "\n".join(lines)

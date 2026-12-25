@@ -54,7 +54,7 @@ VARIANTS = {
 }
 
 
-SIM_NAMES = ("B", *VARIANTS)  # 純模擬帳：本金與交易成本照 config 的 trade_paper；其他帳戶（AI 帳 paper_AI.json）不在內
+SIM_NAMES = ("B", *VARIANTS)  # 純模擬帳：本金與交易成本照 config 的 trade_paper；AI 帳（paper_AI.json）只有 trade_ai.sim_account 開著才算（見 is_sim）
 SIM_DEFAULTS = {"capital": 500_000.0, "fee_per_side": 20.0, "tax_rate": 0.00002, "slippage": bt.SLIP}
 
 
@@ -78,7 +78,19 @@ def settings() -> dict:
     return out
 
 
+def ai_sim_account() -> bool:
+    """AI 帳（paper_AI.json）是不是獨立的純模擬帳（config trade_ai.sim_account，2026-12-25 使用者選「50 萬純模擬」）。
+    開著：本金與交易成本照 trade_paper（50 萬、手續費單邊 20、期交稅、滑價），決策包的口數、名額、準備金只看 AI 帳自己（trade/ai_judge.basis）。
+    沒設定或壞值＝False＝舊行為（AI 帳 10 萬、照回測預設成本、口數與名額跟實單帳共用）。"""
+    v = (config.settings().get("trade_ai") or {}).get("sim_account")
+    if isinstance(v, str):
+        return v.strip().lower() in ("1", "true", "yes", "on", "y")
+    return bool(v) if isinstance(v, (bool, int, float)) else False
+
+
 def is_sim(name: str = "B") -> bool:
+    if name == "AI":
+        return ai_sim_account()
     return name in SIM_NAMES
 
 
@@ -150,7 +162,7 @@ def _path(name: str = "B"):
 
 
 def new_ledger(name: str = "B") -> dict:
-    """全新的帳戶。純模擬帳（B、A、T3、Q3、L）用 trade_paper 的本金並標上 sim；其他帳戶（AI 帳）照回測預設本金。"""
+    """全新的帳戶。純模擬帳（B、A、T3、Q3、L，AI 帳開了 trade_ai.sim_account 也是）用 trade_paper 的本金並標上 sim；其他帳戶（AI 帳預設）照回測預設本金。"""
     cap = settings()["capital"] if is_sim(name) else PARAMS.capital
     st = {"start": f"{now_tw():%Y-%m-%d}", "capital": cap, "equity": cap,
           "positions": [], "closed": [], "plan": [], "last_date": None, "regime": None}

@@ -28,7 +28,7 @@ import math
 import os
 import re
 import subprocess
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 from pathlib import Path
 
@@ -64,6 +64,7 @@ PLAN_MAX_AGE_DAYS = 4                            # 等開盤的計劃超過幾�
 
 DEFAULTS = {
     "enabled": False, "mute_lists": True, "exit_alerts": True, "exit_refresh_sec": 90, "counter_regime_max": 1, "shorts": True,
+    "sim_account": False,
     "branch": "claude/trade-ai-decisions", "pending_dir": "state/trade/ai_pending",
     "pre_at": "08:20", "pre_deadline": "09:10", "mid_at": "13:00", "mid_until": "13:15", "max_candidates": 25,
 }
@@ -78,6 +79,7 @@ def settings() -> dict:
         if over.get(k) is None:
             continue
         out[k] = bool(over[k]) if isinstance(v, bool) else type(v)(over[k])
+    out["sim_account"] = paper.ai_sim_account()          # 和 paper.is_sim("AI") 同一個來源：決策包算口數的帳、和帳本本金／成本的判斷不會不一致
     return out
 
 
@@ -89,6 +91,20 @@ def muted() -> bool:
     """開著而且要把清單類推播改成存檔。"""
     cfg = settings()
     return bool(cfg["enabled"] and cfg["mute_lists"])
+
+
+def sim_account(cfg: dict | None = None) -> bool:
+    """AI 帳是不是獨立的純模擬帳（config trade_ai.sim_account；預設 False＝舊行為）。"""
+    return bool((cfg if cfg is not None else settings()).get("sim_account"))
+
+
+def basis(real_st: dict, ai_st: dict, cfg: dict | None = None) -> dict:
+    """決策包與驗證拿來算口數、名額、準備金的「實單帳」。
+    sim_account 關著＝真的實單帳（舊行為：AI 單當成你的單，跟實單共用名額與準備金）；
+    開著＝AI 帳自己是一個獨立的純模擬帳：權益用 AI 帳的，實單持倉不占 AI 的名額與準備金、也不列在 AI 的決策包裡。"""
+    if not sim_account(cfg):
+        return real_st
+    return {"equity": float(ai_st["equity"]), "capital": ai_st.get("capital"), "positions": []}
 
 
 def _hm(now: datetime) -> str:
@@ -344,6 +360,8 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
     放空名單的股票、收盤前盤中跌破），候選帶 side＝-1。"""
     cfg = cfg or settings()
     p = paper.PARAMS
+    sim = sim_account(cfg)
+    inp = replace(inp, real_st=basis(inp.real_st, inp.ai_st, cfg))      # sim_account：實單帳換成 AI 帳自己（權益是 AI 帳的、實單持倉不算）
     equity = float(inp.real_st["equity"])
     exp = exposure(inp.real_st, inp.ai_st, inp.rates, p)
     shorts_on = bool(cfg.get("shorts"))
@@ -446,7 +464,9 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
                                                     "只有大盤空頭才有放空候選，放空和做多共用 3 檔名額"} if shorts_on else {})},
         "account": {"equity": _num(equity, 0), "risk_cap": _num(cap, 0), "slots_used": exp["n"], "slots_free": max(0, p.max_pos - exp["n"]),
                     "reserved": _num(exp["reserved"], 0), "margin_free": _num(max(0.0, equity - exp["reserved"]), 0),
-                    "counter_used": exp["counter"], "counter_max": cfg["counter_regime_max"]},
+                    "counter_used": exp["counter"], "counter_max": cfg["counter_regime_max"],
+                    **({"sim": True, "note": "AI 模擬帳：獨立的純模擬帳（本金、成本照 trade_paper），口數、名額、準備金只看這個帳，不看實單持倉；機器人不下單、不用回報成交"}
+                       if sim else {})},
         "positions": _positions(inp), "pending": _pending(inp.ai_st),
         "candidates": cands, "blocked": blocked, "events_today": list(inp.events_today)[:8],
         "rates": {c["code"]: c["rate"] for c in cands} | {x["code"]: inp.rates.get(x["code"], p.margin_rate)
@@ -651,7 +671,7 @@ def validate(dec: dict, packet: dict, real_st: dict, ai_st: dict, cfg: dict | No
     p = paper.PARAMS
     res = Result()
     cands = {c["code"]: c for c in packet.get("candidates", [])}
-    exp = exposure(real_st, ai_st, packet.get("rates", {}), p)
+    exp = exposure(basis(real_st, ai_st, cfg), ai_st, packet.get("rates", {}), p)
     equity = float(packet["account"]["equity"])
     regime_ok = bool(packet["market"]["ok"])
     regime_short = bool(packet["market"].get("ok_short"))        # 大盤空頭（放空才算順大盤）；放空關掉的決策包沒有這個欄位
@@ -849,7 +869,9 @@ def format_message(packet: dict, dec: dict, res: Result, cfg: dict | None = None
         extra.append(_positions_line(packet))
     if extra:
         lines += [""] + extra
-    if res.accepted:
+    if res.accepted and (packet.get("account") or {}).get("sim"):
+        lines += ["", "🧪 AI 模擬帳（純模擬）的單：機器人不下單、不用回報成交；盤前、盤後的單用開盤價、收盤前的單用當天收盤價模擬成交｜明細請傳「明細 AI」"]
+    elif res.accepted:
         n_short = sum(1 for x in res.accepted if x.get("side", 1) < 0)
         tail = []
         if n_short < len(res.accepted):
@@ -1048,15 +1070,16 @@ def deadline_notice(now: datetime, send=None, is_open=None) -> str | None:
 
 # ---------------------------------------------------------------- AI 模擬帳（和 paper 的對照帳戶同一套成交與出場規則）
 
-def _new_position(x: dict, entry: float, qty: int, mult: int, contract: str, stop: float, day: pd.Timestamp) -> dict:
+def _new_position(x: dict, entry: float, qty: int, mult: int, contract: str, stop: float, day: pd.Timestamp,
+                  st: dict | None = None) -> dict:
     side = int(x.get("side", 1))       # 1＝做多、-1＝放空（做多的持倉不加 side 欄位，檔案格式和以前一樣）
-    c = bt.cost(entry, mult, qty)
+    c = paper._cost(entry, mult, qty, st)      # st＝AI 帳；純模擬帳（sim）照 trade_paper 的成本，不是 sim 就是回測預設（和以前一樣）
     return {"code": x["code"], "name": x["name"], "setup": x.get("setup") or "AI", "contract": contract, "mult": mult,
             "qty": qty, "qty0": qty, "entry_date": str(day.date()), "entry": entry, "stop": stop, "r0": (entry - stop) * side,
             "realized": -c, "half_done": False, "days": 0, "exit_next": "", "src": "AI", "decision": x.get("decision"),
             "reason": x.get("reason", ""), "entry_reason": x.get("reason", ""),      # 平倉時 reason 會被改成出場原因，進場理由另存給檢討用
             "counter": bool(x.get("counter")), "user_skipped": bool(x.get("user_skipped")), "rate": x.get("rate"),
-            "fills": [paper.fill_rec("in", day, entry, qty, mult, None, why=x.get("reason", ""))],      # 成交明細（trade/statement.py）
+            "fills": [paper.fill_rec("in", day, entry, qty, mult, st, why=x.get("reason", ""))],      # 成交明細（trade/statement.py）
             **({"side": -1} if side < 0 else {})}
 
 
@@ -1071,7 +1094,7 @@ def _fill(st: dict, x: dict, entry: float, day: pd.Timestamp, rates: dict, p: bt
     label = f"{x['code']} {x['name']}"
     if not qty:
         return None, f"⏭ {label} 成交價 {entry:,.1f}，風險或 3 倍保證金準備金不足、算不出 1 口，放棄"
-    pos = _new_position(x, entry, qty, mult, contract, stop, day)
+    pos = _new_position(x, entry, qty, mult, contract, stop, day, st)
     if side < 0:
         return pos, f"🟣 AI 帳放空 {label}｜{contract} {qty} 口 @ {entry:,.1f}｜停損 {stop:,.1f}（進場價上方）｜{x.get('setup') or 'AI'}"
     return pos, f"🟢 AI 帳進場 {label}｜{contract} {qty} 口 @ {entry:,.1f}｜停損 {stop:,.1f}｜{x.get('setup') or 'AI'}"
