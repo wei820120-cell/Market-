@@ -94,7 +94,8 @@ def _wire(monkeypatch, index_up: bool | None, shorts_on: bool, b_equity: float =
 def test_cli_bear_market_sizes_the_short_on_the_sim_account_not_the_real_account(monkeypatch):
     _wire(monkeypatch, index_up=False, shorts_on=True)
     msg = cli._trade_explain("國巨", {"2327": {"name": "國巨", "market": "tse"}}, {"2327": INFO}, 100_000.0)
-    assert "大盤：🔴 空頭" in msg and "權益 500,000" in msg and "每筆風險上限：權益 500,000 × 2% = 10,000" in msg
+    assert "大盤：🔴 空頭（模擬帳只放空、不做多）" in msg and "跌破訊號：" in msg and "在進場價上方" in msg          # 旗標有傳進 explain（舊版措辭裡也有「大盤：🔴 空頭」）
+    assert "權益 500,000" in msg and "每筆風險上限：權益 500,000 × 2% = 10,000" in msg
     assert "放空只有模擬帳執行：上面用模擬帳 B 的權益 500,000 算，不是實單帳的本金" in msg
 
 

@@ -64,6 +64,12 @@ def test_max_drawdown_follows_the_closed_pnl_curve_in_exit_order():
     assert performance.summarize(performance.rows_of(ledger(a_rows()), "B"))["max_dd_pct"] is None          # 沒給本金就不算比例
 
 
+def test_a_losing_start_is_a_drawdown_from_the_starting_capital():
+    """第一筆就賠：回撤要從起始本金算（100,000 → 97,000＝−3,000），不是從第一筆之後的 97,000 起算。"""
+    sm = performance.summarize(performance.rows_of(ledger([rec(-3000, -1.0, 1), rec(1000, 0.5, 2)]), "B"), 100_000.0)
+    assert sm["max_dd"] == pytest.approx(-3000) and sm["max_dd_pct"] == pytest.approx(-0.03)
+
+
 def test_rows_are_ordered_by_exit_date_not_by_record_order():
     shuffled = list(reversed(a_rows()))
     assert [r["exit_date"] for r in performance.rows_of(ledger(shuffled), "B")] == [f"2026-12-{d:02d}" for d in range(1, 11)]

@@ -157,6 +157,9 @@ def test_mid_slot_never_rebuilds(ai_on, monkeypatch):
     monkeypatch.setattr(cli.tw_realtime, "fetch_indices", lambda: {})
     pk = cli._ai_slot_packet("mid", now)
     assert "heal" not in pk and max(asked) < 60 and ai_judge.heal_note("2026-12-10") == ""
+    ai_judge.heal_record("2026-12-10", "候選池沒有存檔；已用 250 檔全市場日 K 當場重建")          # 早上盤前重建過：收盤前的決策包不帶這句（那是盤前的事）
+    pk = cli._ai_slot_packet("mid", now)
+    assert "heal" not in pk and ai_judge.heal_note("2026-12-10").startswith("候選池沒有存檔")
 
 
 # ---------------------------------------------------------------- 休市日行事曆的接線
@@ -240,6 +243,15 @@ def test_post_still_runs_when_live_quotes_show_the_market_opened(ai_on, monkeypa
     """行事曆萬一把真的有開的日子列成休市：報價日期是今天，盤後照常結算（不能漏掉一天的停損與出場）。"""
     now = datetime(2026, 12, 25, 15, 40, tzinfo=TZ)
     asked, sent = _post_day(monkeypatch, tmp_path, now, "20261225")
+    cli.cmd_trade(_trade_args())
+    assert asked and asked[0] >= 60
+
+
+def test_post_still_runs_on_an_unlisted_day_even_if_the_quote_date_looks_old(ai_on, monkeypatch, tmp_path):
+    """行事曆沒列的日子（颱風假事先列不出來）：不能只憑「加權報價的日期不是今天」就跳過盤後——報價資料落後時會漏掉當天的停損與出場。
+    要「報價不是今天」而且「行事曆列了休市」兩個都成立才略過。"""
+    now = datetime(2026, 12, 10, 15, 40, tzinfo=TZ)
+    asked, sent = _post_day(monkeypatch, tmp_path, now, "20261209")
     cli.cmd_trade(_trade_args())
     assert asked and asked[0] >= 60
 

@@ -409,7 +409,8 @@ def test_dryrun_catches_a_settlement_that_breaks_the_books(tmp_path, sim_on, mon
 def test_dryrun_catches_a_decision_that_never_reaches_the_ledger(tmp_path, sim_on, monkeypatch):
     monkeypatch.setattr(ai_judge, "publish_files", lambda files, now, send=None, cfg=None: [])   # 發布什麼都沒做
     d, rep = run_dry(tmp_path, days=8)
-    assert any("帳上沒有任何紀錄" in p or "盤前每天一定要有一則結論" in p for p in rep.problems), rep.problems[:5]
+    assert any("帳上沒有任何紀錄" in p for p in rep.problems), rep.problems[:5]                  # 這一項要自己被點名
+    assert any("盤前每天一定要有一則結論" in p for p in rep.problems), rep.problems[:5]            # 另一項檢查也各自抓得到
 
 
 def test_a_capped_decision_log_is_not_mistaken_for_decisions_that_never_arrived(tmp_path, sim_on, monkeypatch):

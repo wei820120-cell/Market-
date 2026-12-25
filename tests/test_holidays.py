@@ -73,6 +73,8 @@ def test_bad_entries_are_skipped_but_good_ones_stay(tmp_path):
     f = tmp_path / "h.yaml"
     f.write_text('2026-12-25: 行憲紀念日\n2026-12-26: 週六（不用列）\n"2026-13-45": 不是真的日期\nabc: 亂寫\n2026-12-28:\n', encoding="utf-8")
     assert hd.load(f) == {"2026-12-25": "行憲紀念日", "2026-12-28": "休市"}        # 原因空白＝「休市」；週六、假日期、亂鍵略過
+    f.write_text('2026-12-25: 行憲紀念日\n"2026-1-5": 月日沒補零（查詢時永遠對不上，不如略過）\n2026-1-6: 沒加引號也一樣是字串\n', encoding="utf-8")
+    assert hd.load(f) == {"2026-12-25": "行憲紀念日"}
 
 
 def test_previous_trading_day_skips_weekends_and_listed_closures():
