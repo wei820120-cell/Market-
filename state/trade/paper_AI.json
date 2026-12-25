@@ -1,0 +1,12 @@
+{
+ "start": "2026-12-25",
+ "capital": 500000.0,
+ "equity": 500000.0,
+ "positions": [],
+ "closed": [],
+ "plan": [],
+ "last_date": null,
+ "regime": null,
+ "sim": true,
+ "decisions": []
+}
