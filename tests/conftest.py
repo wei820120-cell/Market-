@@ -36,6 +36,8 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(exit_watch, "STATE_PATH", t / "exit_alerts.json")
     monkeypatch.setattr(ai_judge, "REVIEW_PATH", t / "ai_review.json")                   # Claude 盤後寫的檢討
     monkeypatch.setattr(paper, "ai_sim_account", lambda: False)                          # AI 帳是不是 50 萬純模擬帳：真的設定檔開著，測試預設不開（要測的測試自己再開）
+    _ai_settings = ai_judge.settings
+    monkeypatch.setattr(ai_judge, "settings", lambda: {**_ai_settings(), "enabled": False})   # AI 判斷：真的設定檔 2026-12-25 起開著（trade_ai.enabled: true），測試預設當成關（舊行為），要測的測試自己再開
     monkeypatch.setattr(review, "LOG_PATH", t / "review_log.json")                       # 每日賺賠快照
     from market_intel.analysis import weakness
     monkeypatch.setattr(weakness, "LOG_PATH", d / "weakness_log.json")                  # 弱勢標的的榜單記錄（前瞻追蹤）
