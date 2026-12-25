@@ -22,7 +22,7 @@ import pandas as pd
 
 from ..utils import ROOT, now_tw
 from . import backtest as bt
-from .paper import PARAMS, TARGET
+from .paper import PARAMS, TARGET, regime_of
 
 STATE = ROOT / "state" / "trade" / "real.json"
 SELL_WORDS = ("賣出", "賣", "平倉", "出場", "停損", "停利")
@@ -83,6 +83,8 @@ def parse(text: str) -> dict | None:
     m = re.match(r"^\s*/?(明細|成交明細|帳單|statement)\s*[:：]?\s*(AI|ai|B|b|全部|all)?\s*$", t)
     if m:  # 模擬帳的逐筆成交明細：明細（B）、明細 AI、明細 全部
         return {"cmd": "statement", "which": (m.group(2) or "").upper()}
+    if re.match(r"^\s*/?(績效|績效總覽|績效報告|成績|成績單|performance)\s*$", t, re.I):  # 三個帳的績效總覽（trade/performance.py）
+        return {"cmd": "performance"}
     m = re.match(r"^\s*(檢查|為什麼|為何|check)\s*(.+)$", t)
     if m:
         return {"cmd": "explain", "query": m.group(2).strip().split()[0]}
@@ -319,31 +321,46 @@ HELP = """📖 進出場機器人指令
 ・記錯了：取消 聚陽（刪掉最近一筆）、更正：小聚陽 206 1口（刪掉今天記錯的那筆，再記這筆）
 ・賣出：賣 亞泥 36.5 1口
 ・持倉：查看持倉、損益、權益
-・檢查：檢查 國巨（看今天有沒有訊號、停損距離、一口虧多少、為什麼能做或不能做）
+・檢查：檢查 國巨（看今天有沒有訊號、停損距離、一口虧多少、為什麼能做或不能做；大盤空頭時看放空的訊號）
 ・明細：模擬帳逐筆成交明細（每一次進出的價位、口數、成本、損益；打「明細 AI」看 AI 帳）
+・績效：實單、模擬帳 B、AI 帳的成績（勝率、平均 R、最大回撤、做多放空分開；筆數少時會直接說還不能下結論）
 回報後機器人會算停損、+2R 目標、最大虧損，並在每天盤後提醒出場。機器人不會自動下單。"""
 
 HELP_AI = "\n・AI 推的進場你沒做：沒進 亞泥（之後不再提醒這檔的停損停利）"
 HELP_AI_SIM = "\n・AI 模擬帳（50 萬純模擬）：不用回報成交、也沒有「沒進」；看成績傳「明細 AI」"
 
 
-def explain(code: str, name: str, df: pd.DataFrame, info: dict, market_ok: bool, equity: float, rate: float) -> str:
-    """說明某檔股票在最新一天的訊號與口數計算（能不能做、卡在哪條規則）。"""
+def explain(code: str, name: str, df: pd.DataFrame, info: dict, market_ok: bool, equity: float, rate: float,
+            market_ok_short: bool = False, shorts_on: bool = False) -> str:
+    """說明某檔股票在最新一天的訊號與口數計算（能不能做、卡在哪條規則）。
+    shorts_on（模擬帳 B、AI 帳放空開著）：大盤分多頭／空頭／盤整——多頭只看做多的訊號（突破、拉回）、空頭只看放空的訊號
+    （跌破、反彈；停損在進場價上方）、盤整兩邊都不開新倉；放空開關關著＝舊行為（只講做多，大盤不是多頭就一句「不開新倉」）。"""
     p = PARAMS
     d = bt.prepare(df, p)
     row = d.iloc[-1]
     day = d.index[-1]
     close, a = float(row["close"]), float(row["atr"])
-    stop = close - p.atr_mult * a
-    dist = close - stop
-    lines = [f"🔎 {name}（{code}）{day:%m/%d} 收盤 {close:,.2f}",
-             f"大盤：{'🟢 多頭' if market_ok else '🔴 空頭／盤整（不開新倉）'}"]
-    hh, vr, ma60 = float(row["hh"]), float(row["vr"]), float(row["ma60"])
-    a_ok = bool(row["sig_a"])
+    regime = regime_of(market_ok, market_ok_short, shorts_on)
+    short_side = regime == "空頭"
+    side = -1 if short_side else 1
+    stop = close - side * p.atr_mult * a
+    dist = abs(close - stop)
+    market_line = {"多頭": "🟢 多頭", "空頭": "🔴 空頭（模擬帳只放空、不做多）", "盤整": "🟡 盤整（多空都不開新倉）"}.get(regime, "🔴 空頭／盤整（不開新倉）")
+    if shorts_on and regime == "多頭":
+        market_line += "（只做多）"
+    lines = [f"🔎 {name}（{code}）{day:%m/%d} 收盤 {close:,.2f}", f"大盤：{market_line}"]
+    hh, vr, ma60, ma20 = float(row["hh"]), float(row["vr"]), float(row["ma60"]), float(row["ma20"])
+    a_ok, b_ok = bool(row["sig_a"]), bool(row["sig_b"])
     lines.append(f"突破訊號：{'✅' if a_ok else '❌'}（收盤 {close:,.1f} vs 前 20 日高 {hh:,.1f}｜量比 {vr:.1f}，需 ≥{p.vol_ratio}"
                  f"｜60 日線 {ma60:,.1f}）")
-    lines.append(f"拉回訊號：{'✅' if bool(row['sig_b']) else '❌'}（20 日線 {float(row['ma20']):,.1f}）")
-    lines.append(f"停損距離：1.5×ATR = 1.5×{a:,.1f} = {dist:,.1f}（停損約 {stop:,.1f}）")
+    lines.append(f"拉回訊號：{'✅' if b_ok else '❌'}（20 日線 {ma20:,.1f}）")
+    a_s, b_s = bool(row["sig_a_s"]), bool(row["sig_b_s"])
+    if shorts_on:
+        ll = float(row["ll"])
+        lines.append(f"跌破訊號：{'✅' if a_s else '❌'}（收盤 {close:,.1f} vs 前 20 日低 {ll:,.1f}｜量比 {vr:.1f}，需 ≥{p.vol_ratio}"
+                     f"｜60 日線 {ma60:,.1f}，收在{'下' if close < ma60 else '上'}方）")
+        lines.append(f"反彈訊號：{'✅' if b_s else '❌'}（20 日線 {ma20:,.1f}；反彈碰到 20 日線附近收不過去）")
+    lines.append(f"停損距離：1.5×ATR = 1.5×{a:,.1f} = {dist:,.1f}（停損約 {stop:,.1f}，在進場價{'上' if short_side else '下'}方）")
     risk_cap = equity * p.risk_pct
     lines.append(f"每筆風險上限：權益 {equity:,.0f} × 2% = {risk_cap:,.0f}")
     for key, mult, label in (("mini", bt.MINI, "小型"), ("std", bt.STD, "一般")):
@@ -356,10 +373,29 @@ def explain(code: str, name: str, df: pd.DataFrame, info: dict, market_ok: bool,
         ok = one <= risk_cap and res <= equity
         why = "可做 1 口以上" if ok else ("停損一口虧損超過上限" if one > risk_cap else "3 倍保證金超過權益")
         lines.append(f"{label}股期 {c}：一口停損約虧 {one:,.0f}｜3 倍保證金 {res:,.0f}｜{'✅' if ok else '❌'} {why}")
-    contract, mult, qty = bt.size(equity, close, stop, info, p, rate)
-    verdict = ("✅ 規則允許：" + f"{contract} {qty} 口") if qty and market_ok and (a_ok or bool(row["sig_b"])) else \
-        ("❌ 今天沒有進場訊號" if not (a_ok or bool(row["sig_b"])) else
-         ("❌ 大盤空頭，不開新倉" if not market_ok else
-          f"❌ 有訊號但 10 萬本金規則做不了，要做 1 口需本金約 {dist * (bt.MINI if info.get('mini') else bt.STD) / p.risk_pct:,.0f}"))
+    contract, mult, qty = bt.size(equity, close, stop, info, p, rate, side=side)
+    long_sig, short_sig = a_ok or b_ok, a_s or b_s
+    cap_text = f"{equity / 10000:g} 萬"
+    need = f"要做 1 口需本金約 {dist * (bt.MINI if info.get('mini') else bt.STD) / p.risk_pct:,.0f}"
+    if not shorts_on:                                                      # 放空沒開：和以前一樣
+        if qty and market_ok and long_sig:
+            verdict = f"✅ 規則允許：{contract} {qty} 口"
+        elif not long_sig:
+            verdict = "❌ 今天沒有進場訊號"
+        elif not market_ok:
+            verdict = "❌ 大盤空頭，不開新倉"
+        else:
+            verdict = f"❌ 有訊號但 {cap_text}本金規則做不了，{need}"
+    elif regime == "盤整":
+        verdict = "❌ 大盤盤整，多空都不開新倉" + ("（這檔今天有訊號也不做）" if long_sig or short_sig else "")
+    else:
+        want, other = (short_sig, long_sig) if short_side else (long_sig, short_sig)
+        word, other_word = ("放空", "做多") if short_side else ("做多", "放空")
+        if want and qty:
+            verdict = f"✅ 規則允許：{word} {contract} {qty} 口" + ("（只有模擬帳 B、AI 帳會放空，實單記帳只記做多）" if short_side else "")
+        elif want:
+            verdict = f"❌ 有{word}訊號但 {cap_text}本金規則做不了，{need}"
+        else:
+            verdict = f"❌ 今天沒有{word}進場訊號" + (f"（有{other_word}訊號，但大盤{regime}，不做逆勢單）" if other else "")
     lines += ["", verdict]
     return "\n".join(lines)

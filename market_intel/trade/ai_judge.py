@@ -37,7 +37,7 @@ import pandas as pd
 from .. import config, notify
 from ..utils import ROOT, now_tw
 from . import backtest as bt
-from . import paper
+from . import holidays, paper
 
 log = logging.getLogger(__name__)
 
@@ -61,12 +61,14 @@ SETUPS_WITH_SIGNAL = ("突破", "拉回", "盤中突破") + SHORT_SETUPS
 ACTIONS = ("enter", "wait", "skip", "cancel")
 MAX_ITEMS = 30
 PLAN_MAX_AGE_DAYS = 4                            # 等開盤的計劃超過幾個日曆天還沒成交就丟掉（遇連假）
+KEEP_DECISIONS = 400          # AI 帳的決策紀錄最多留幾筆（再多就丟最舊的）
 
 DEFAULTS = {
     "enabled": False, "mute_lists": True, "exit_alerts": True, "exit_refresh_sec": 90, "counter_regime_max": 1, "shorts": True,
     "sim_account": False,
     "branch": "claude/trade-ai-decisions", "pending_dir": "state/trade/ai_pending",
     "pre_at": "08:20", "pre_deadline": "09:10", "mid_at": "13:00", "mid_until": "13:15", "max_candidates": 25,
+    "late_notices": False, "mid_deadline": "13:20", "post_deadline": "17:30",
 }
 
 
@@ -268,6 +270,7 @@ class PacketInput:
     events_today: list = field(default_factory=list)
     review: dict | None = None                      # 盤後：今天的賺賠檢討資料（trade/review.py build() 的結果），Claude 據此寫檢討
     reviews: list = field(default_factory=list)     # 最近幾天 Claude 寫過的檢討與教訓（recent_reviews()），判斷前先讀
+    heal: str = ""                                  # 盤前：候選池／關卡昨晚沒存好，當場重建的說明（空＝沒事）；原樣放進決策包讓 Claude 知道名單來源
 
 
 def _market(index_df: pd.DataFrame | None, shorts_on: bool = False) -> dict:
@@ -453,7 +456,7 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
     packet = {
         "id": f"{date}-{slot}", "slot": slot, "slot_label": SLOT_LABEL[slot], "date": date, "applies": WHEN[slot],
         "built_at": f"{now:%Y-%m-%d %H:%M}", "bar_date": bar_date, "weekday": now.weekday() + 1,
-        "market_open_today": inp.market_open, "deadline": {"pre": cfg["pre_deadline"], "mid": "13:20"}.get(slot),
+        "market_open_today": inp.market_open, "deadline": {"pre": cfg["pre_deadline"], "mid": cfg["mid_deadline"]}.get(slot),
         "market": {**mk, "overnight": ov_text, "overnight_light": ov_light},
         "rules": {"risk_pct": p.risk_pct, "max_pos": p.max_pos, "atr_mult": p.atr_mult, "take_r": p.take_r,
                   "margin_mult": p.margin_mult, "time_stop_days": p.time_stop, "counter_regime_max": cfg["counter_regime_max"],
@@ -477,6 +480,8 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
     }
     if slot == "post" and inp.review:
         packet["review"] = inp.review
+    if inp.heal:
+        packet["heal"] = inp.heal
     return packet
 
 
@@ -568,10 +573,14 @@ def save_pool(packet: dict) -> None:
 
 
 def _fresh(d: dict, max_age_days: int) -> bool:
+    """存檔是不是還能用：資料日期在 max_age_days 天內；或者已經是行事曆算出的「前一個交易日」（春節等長假後第一天，
+    最新一根日 K 本來就在 9 天以前，不能因為放假就把候選池、關卡丟掉）。"""
     try:
-        return (now_tw().date() - datetime.strptime(d.get("asof", ""), "%Y-%m-%d").date()).days <= max_age_days
+        asof = datetime.strptime(d.get("asof", ""), "%Y-%m-%d").date()
     except ValueError:
         return False
+    today = now_tw().date()
+    return (today - asof).days <= max_age_days or asof.isoformat() >= holidays.previous_trading_day(today)
 
 
 def load_pool(max_age_days: int = 5) -> dict:
@@ -599,6 +608,35 @@ def save_levels(levels: dict, asof: str) -> None:
 def load_levels(max_age_days: int = 5) -> dict:
     d = _read_json(LEVELS_PATH, {})
     return d.get("levels", {}) if _fresh(d, max_age_days) else {}
+
+
+def heal_needed(now: datetime) -> list[str]:
+    """盤前：昨晚盤後存的候選池、關卡缺了、或不是最新（最新＝行事曆算出的前一個交易日）→ 說明清單；空清單＝沒事。
+    和 load_pool／load_levels 的差別：它們缺、舊、「昨晚真的沒有候選」都回空，分不出該不該重建；這裡看存檔裡的資料日期，
+    「新鮮但是空的」不用重建。今天已經修復過（不論成功與否）也回空：一天最多重建一次，失敗了也不在同一個盤前時段一直重抓。"""
+    today = f"{now:%Y-%m-%d}"
+    if f"heal:{today}" in _read_json(PROCESSED_PATH, {}):
+        return []
+    expect = holidays.previous_trading_day(today)
+    out = []
+    for label, path in (("候選池", POOL_PATH), ("關卡", LEVELS_PATH)):
+        asof = str(_read_json(path, {}).get("asof") or "")
+        if not asof:
+            out.append(f"{label}沒有存檔")
+        elif asof < expect:
+            out.append(f"{label}只到 {asof}（最新應該是 {expect}）")
+    return out
+
+
+def heal_note(today: str) -> str:
+    """今天盤前自我修復的說明（沒修復過是空字串）。決策包的 heal 欄用它；同一個盤前時段重試時沿用，不重複重建。"""
+    return str(_read_json(PROCESSED_PATH, {}).get(f"heal:{today}") or "")
+
+
+def heal_record(today: str, text: str) -> None:
+    processed = _read_json(PROCESSED_PATH, {})
+    processed[f"heal:{today}"] = text or "ok"
+    _write_json(PROCESSED_PATH, processed)
 
 
 # ---------------------------------------------------------------- 決策檔
@@ -784,7 +822,7 @@ def apply(ai_st: dict, res: Result, packet: dict, dec: dict, now: datetime) -> N
     for r in res.rejected:
         log_.append({"at": stamp, "id": dec["id"], "code": r["code"], "name": r["name"], "action": "rejected",
                      "reason": r.get("reason", ""), "why": r["why"]})
-    del log_[:-400]
+    del log_[:-KEEP_DECISIONS]
 
 
 # ---------------------------------------------------------------- 推播文字
@@ -1066,6 +1104,46 @@ def deadline_notice(now: datetime, send=None, is_open=None) -> str | None:
     processed[f"notice:{today}"] = _hm(now)
     _write_json(PROCESSED_PATH, processed)
     return text
+
+
+LATE_SLOTS = (
+    ("mid", "mid_deadline", "13:30",
+     "⏰ AI 收盤前判斷到 {t} 還沒有結論（排程的 Claude 工作階段可能還沒跑完或沒跑）\n"
+     "今天收盤前先不要依 AI 進場；已持有的停損、停利提醒照常。"),
+    ("post", "post_deadline", "23:59",
+     "⏰ AI 盤後檢討到 {t} 還沒有收到（排程的 Claude 工作階段可能沒跑）\n"
+     "明天盤前結論不會附今天的檢討；AI 帳的結算、停損停利提醒照常，不受影響。"),
+)
+
+
+def late_notices(now: datetime, send=None, is_open=None) -> list[str]:
+    """收盤前、盤後的 AI 判斷到截止時間還沒收到 → 各推一則說明（每個時段一天一次）。預設關閉（trade_ai.late_notices）：
+    多推的訊息要使用者同意才開。盤前那一則是 deadline_notice（一直都有）。
+    只在「決策包已經產生、Claude 的決策檔卻沒來」時提醒——決策包沒產生是系統的事、不是 Claude 沒跑，不在這裡說。
+    is_open：回傳今天有沒有開盤的函式（True／False／None＝不知道）；確定休市就不提醒。回傳這次推出去的文字。"""
+    cfg = settings()
+    if not cfg["enabled"] or not cfg["late_notices"] or now.weekday() >= 5:
+        return []
+    today, hm = f"{now:%Y-%m-%d}", _hm(now)
+    processed = _read_json(PROCESSED_PATH, {})
+    sent_texts, dirty = [], False
+    for slot, key, until, template in LATE_SLOTS:
+        marker = f"notice:{today}:{slot}"
+        if not (cfg[key] <= hm < until) or processed.get(f"{today}-{slot}") or processed.get(marker):
+            continue
+        if not load_packet(f"{today}-{slot}"):
+            continue
+        if is_open is not None and is_open() is False:
+            processed[marker], dirty = "休市", True            # 記下來，今天不再問
+            continue
+        text = template.format(t=cfg[key])
+        if (send or (lambda t: notify.send(t, channel="trade")))(text) is False:
+            continue                                               # 推播失敗：不記，下一輪再試
+        processed[marker], dirty = hm, True
+        sent_texts.append(text)
+    if dirty:
+        _write_json(PROCESSED_PATH, _prune_processed(processed, now))
+    return sent_texts
 
 
 # ---------------------------------------------------------------- AI 模擬帳（和 paper 的對照帳戶同一套成交與出場規則）
