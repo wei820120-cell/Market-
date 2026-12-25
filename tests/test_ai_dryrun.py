@@ -19,7 +19,7 @@ import yaml
 
 from market_intel import notify
 from market_intel.trade import ai_dryrun as dr
-from market_intel.trade import ai_judge, paper, real, statement
+from market_intel.trade import ai_judge, holidays, paper, real, statement
 from market_intel.trade import backtest as bt
 from market_intel.utils import TW_TZ
 
@@ -27,6 +27,7 @@ from test_trade_ai import ai_on, post_packet  # noqa: F401  ai_on 是 fixture
 
 ROOT = Path(__file__).resolve().parent.parent
 NOW = datetime(2026, 12, 25, 18, 0, tzinfo=TW_TZ)
+SHIPPED_CALENDAR = holidays.PATH                                  # 測試裡換掉 holidays.PATH 時，合成的加權指數還是照真的行事曆休市
 
 
 # ---------------------------------------------------------------- 合成資料
@@ -46,6 +47,8 @@ def series(seed: int, n: int = 320, end: str = "2026-12-24", first: float = 0.00
 
 class FakeSource(dr.Source):
     """前半年大盤多頭、後半年空頭；四分之一的股票後半年繼續漲（空頭裡的逆勢多單）、其他的下跌。"""
+
+    live_builders = False
 
     def __init__(self, n_codes: int = 36, n: int = 320):
         self.codes = [f"{1101 + i}" for i in range(n_codes)]
@@ -74,7 +77,9 @@ class FakeSource(dr.Source):
         idx = pd.bdate_range(end="2026-12-24", periods=self.n)
         drift = np.where(np.arange(self.n) < self.n * 0.5, 0.0016, -0.0030)
         close = 15000 * np.exp(np.cumsum(rng.normal(drift, 0.008)))
-        return pd.DataFrame({"open": close, "high": close * 1.004, "low": close * 0.996, "close": close, "volume": 1e9}, index=idx)
+        df = pd.DataFrame({"open": close, "high": close * 1.004, "low": close * 0.996, "close": close, "volume": 1e9}, index=idx)
+        cal = holidays.load(SHIPPED_CALENDAR)                   # 真的加權指數在休市日沒有 K 棒：合成的也不給（行事曆對日 K 的檢查才不會誤報）
+        return df[[f"{d:%Y-%m-%d}" not in cal for d in df.index]]
 
     def alerts(self):
         return {}
@@ -358,12 +363,12 @@ def test_dryrun_end_to_end_on_synthetic_data(tmp_path, sim_on):
     assert rep.ok, [(s.name, s.error) for s in rep.steps if not s.ok]
     assert rep.problems == [], rep.problems
     names = [s.name.split(" ")[0] for s in rep.steps]
-    assert names == ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨"]
+    assert names == ["①", "②", "③", "④", "⑤", "⑥", "⑦", "⑧", "⑨", "⑩"]
     out = tmp_path / "out"
     for f in ("report.md", "report.json", "post_packet_sample.json", "publish_message_sample.txt", "replay_AI.json", "replay_statement_AI.md"):
         assert (out / f).exists(), f
     report = json.loads((out / "report.json").read_text(encoding="utf-8"))
-    assert report["ok"] is True and len(report["steps"]) == 9
+    assert report["ok"] is True and len(report["steps"]) == 10
     replay = next(s for s in report["steps"] if s["name"].startswith("⑦"))
     assert len(replay["data"]["rows"]) == 20
     assert any("成交" in f or "進場" in f for f in replay["facts"])
@@ -382,7 +387,7 @@ def test_dryrun_reports_a_failing_source_and_keeps_going(tmp_path, sim_on):
     d, rep = run_dry(tmp_path, src)
     assert rep.ok is False
     by = {s.name.split(" ")[0]: s for s in rep.steps}
-    assert len(by) == 9 and by["①"].ok and not by["②"].ok and "連不上" in by["②"].error
+    assert len(by) == 10 and by["①"].ok and not by["②"].ok and "連不上" in by["②"].error
     assert not by["③"].ok and "前面的步驟失敗" in by["③"].error and not by["⑦"].ok and "前面的步驟失敗" in by["⑦"].error   # 說清楚是前面壞了，不是 KeyError
     assert (tmp_path / "out" / "report.md").exists() and "❌" in (tmp_path / "out" / "report.md").read_text(encoding="utf-8")
 
@@ -444,3 +449,122 @@ def test_workflow_is_safe_to_run_on_the_dev_branch():
         if "run" in s:
             script = re.sub(r"\$\{\{.*?\}\}", "X", s["run"])
             assert subprocess.run(["bash", "-n"], input=script, text=True, capture_output=True).returncode == 0
+
+
+# ---------------------------------------------------------------- 真資料乾跑第一輪抓到的誤報：要修的是檢查程式，不是產品
+
+def test_packet_risk_check_survives_price_rounding_on_cheap_stocks():
+    """農林 8.94 元、17 口：決策包的價格只留 2 位小數，用顯示的停損價乘上 34,000 股會差 1%（真資料乾跑踩過）。風險要用 ATR 算。"""
+    from test_trade_ai_short import short_packet
+    packet = short_packet()
+    c = next(x for x in packet["candidates"] if x.get("side", 1) < 0)
+    c.update(ref=8.94, close=8.94, atr=0.195, stop=9.23, target=8.35, rate=0.135)
+    c["sizing"] = {"contract": "IHF", "mult": 2000, "qty": 17, "risk": 9960.0, "margin": 41035.0, "reserve": 123104.0}
+    packet["account"]["equity"] = 500_000.0
+    cfg = ai_judge.settings()
+    assert dr.check_packet(packet, paper.PARAMS, cfg)[0] == []                          # 用顯示價算是 9,860：差 1%，不能報
+    c["sizing"]["risk"] = 9000.0                                                          # 真的算錯（少了 10%）還是要抓到
+    assert any("風險" in b and "1.5ATR" in b for b in dr.check_packet(packet, paper.PARAMS, cfg)[0])
+    c["sizing"]["risk"] = 10_700.0
+    assert any("風險" in b for b in dr.check_packet(packet, paper.PARAMS, cfg)[0])
+
+
+def test_the_exit_alert_check_does_not_expect_a_target_alert_from_a_half_closed_position(tmp_path, sim_on):
+    """已經在 +2R 出了一半的部位，停損已經移到成本，沒有「到 +2R」可以提醒（真資料乾跑第一輪的誤報）。"""
+    d = dr.DryRun(tmp_path / "out", source=FakeSource(), days=5, now=NOW)
+    frame = bt.prepare(series(1101), paper.PARAMS)
+    st = fresh_ledger()
+    half = {**pos_of("1102", side=1), "half_done": True, "stop": 100.0}
+    st["positions"] = [pos_of("1101", side=-1), half]
+    d.ctx.update(replay_state=st, last_day=pd.Timestamp("2026-12-24"), prepped={"1101": frame, "1102": frame})
+    d.step_tail()
+    step = d.rep.steps[-1]
+    assert step.ok and step.problems == [], step.problems
+    assert any("2 個部位各測停損、停利" in f for f in step.facts)
+
+
+def test_a_few_new_listings_or_jumpy_stocks_are_not_problems_but_many_are(tmp_path, sim_on):
+    class Thin(FakeSource):
+        short_codes: set = set()
+
+        def histories(self, codes, listings):
+            data = super().histories(codes, listings)
+            return {c: (df.tail(60) if c in self.short_codes else df) for c, df in data.items()}
+    few = Thin()
+    few.short_codes = set(few.codes[:2])
+    d, rep = run_dry(tmp_path / "a", few, days=5)
+    step = next(s for s in rep.steps if s.name.startswith("②"))
+    assert step.problems == [] and any("新上市" in f and "少數，不算問題" in f for f in step.facts)
+    many = Thin()
+    many.short_codes = set(many.codes[:6])
+    d, rep = run_dry(tmp_path / "b", many, days=5)
+    assert any("日 K 不足 81 根" in p for p in rep.problems)
+
+
+# ---------------------------------------------------------------- 休市日行事曆對真實日 K、盤前自我修復（步驟 ⑩）
+
+def test_calendar_is_checked_against_the_index_bars():
+    days = [f"{d:%Y-%m-%d}" for d in pd.bdate_range("2026-12-14", "2026-12-24") if f"{d:%Y-%m-%d}" != "2026-12-16"]
+    r = dr.calendar_problems(days, {"2026-12-18": "寫錯的", "2026-12-25": "行憲紀念日", "2026-12-16": "颱風假（有列）"})
+    assert r["phantom"] == ["2026-12-18"]                               # 列了休市，可是那天有 K 棒
+    assert r["unlisted"] == []                                           # 12/16 沒有 K 棒、行事曆有列：不是漏列
+    assert r["listed"] == 1 and r["first"] == "2026-12-14" and r["last"] == "2026-12-24" and r["bars"] == len(days)
+    r = dr.calendar_problems(days, {})
+    assert r["unlisted"] == ["2026-12-16"] and r["phantom"] == []        # 沒有 K 棒又沒列：颱風假或漏列
+    assert dr.calendar_problems([], {"2026-12-25": "x"})["bars"] == 0
+
+
+def test_next_open_day_skips_weekends_and_listed_closures():
+    cal = {"2026-12-25": "行憲紀念日"}
+    assert dr.next_open_day("2026-12-24", cal) == "2026-12-28"          # 週五休市、週末不算
+    assert dr.next_open_day("2026-12-28", cal) == "2026-12-29"
+    assert dr.next_open_day("2026-12-24", {}) == "2026-12-25"
+
+
+def test_the_shipped_calendar_agrees_with_the_synthetic_index_and_step_10_reports_it(tmp_path, sim_on):
+    d, rep = run_dry(tmp_path, days=5)
+    step = next(s for s in rep.steps if s.name.startswith("⑩"))
+    assert step.ok and step.problems == [], step.problems
+    assert any("行事曆" in f and "天休市" in f for f in step.facts)
+    assert any("下一個交易日 2026-12-28" in f and "前一個交易日是 2026-12-24" in f for f in step.facts)
+    assert any("此來源不提供" in f for f in step.facts)                  # 假來源沒有線上的決策包建構
+
+
+def test_a_wrong_calendar_is_called_out(tmp_path, sim_on, monkeypatch):
+    cal = tmp_path / "cal.yaml"
+    cal.write_text("2026-12-22: 寫錯的休市日\n2027-01-04: 之後的休市日\n", encoding="utf-8")       # 12/22 那天加權指數有 K 棒
+    monkeypatch.setattr(holidays, "PATH", cal)
+    d, rep = run_dry(tmp_path, days=5)
+    assert any("行事曆把 2026-12-22（寫錯的休市日）列成休市" in p for p in rep.problems), rep.problems
+    monkeypatch.setattr(holidays, "PATH", tmp_path / "missing.yaml")
+    d, rep = run_dry(tmp_path / "b", days=5)
+    assert any("行事曆" in p and "讀不到或是空的" in p for p in rep.problems)
+
+
+def test_step_10_runs_the_real_heal_and_the_closed_day_packet(tmp_path, sim_on, monkeypatch):
+    """線上用的決策包建構接在假資料上（網路函式換掉）：冷啟動重建、同一個早上不重建、隔天不重建、休市日標休市。"""
+    from market_intel import cli
+    src = FakeSource()
+    monkeypatch.setattr(cli, "_listings", src.listings)
+    monkeypatch.setattr(cli.stock_futures, "load_stock_futures", src.futures)
+    monkeypatch.setattr(cli, "_yahoo_histories", lambda want, listings, range_="1y": src.histories(want, listings))
+    monkeypatch.setattr(cli.yahoo, "fetch_chart", lambda sym, range_="1y": (src.index(), None))
+    monkeypatch.setattr(cli, "_margin_rates", src.rates)
+    monkeypatch.setattr(cli.overnight, "build", lambda *a, **k: src.overnight())
+    monkeypatch.setattr(cli.tw_realtime, "fetch_indices", lambda: {})                       # 步驟 ⑨ 會建收盤前的決策包：報價也不連網
+    monkeypatch.setattr(cli.tw_realtime, "fetch_quotes", src.quotes)
+    monkeypatch.setattr(cli.sector_flow, "expected_fraction", lambda n: 1.0)
+
+    class Wired(FakeSource):
+        live_builders = True
+
+        def slot_packet(self, slot, now):
+            return cli._ai_slot_packet(slot, now)
+    d, rep = run_dry(tmp_path, Wired(), days=5)
+    step = next(s for s in rep.steps if s.name.startswith("⑩"))
+    assert step.ok and step.problems == [], step.problems
+    text = "\n".join(step.facts)
+    assert "冷啟動（沒有候選池與關卡）" in text and "已用 36 檔全市場日 K（到 2026-12-24）當場重建" in text
+    assert "同一個早上再建一次" in text and "heal 說明相同" in text
+    assert "沒有 heal 欄（正確）" in text and "休市日 2027-01-01（開國紀念日）" in text
+    assert "今天有開盤=False" in text and "候選 0 檔" in text

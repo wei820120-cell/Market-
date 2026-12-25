@@ -37,7 +37,7 @@ import pandas as pd
 from .. import config, notify
 from ..utils import ROOT, now_tw
 from . import backtest as bt
-from . import paper
+from . import holidays, paper
 
 log = logging.getLogger(__name__)
 
@@ -268,6 +268,7 @@ class PacketInput:
     events_today: list = field(default_factory=list)
     review: dict | None = None                      # 盤後：今天的賺賠檢討資料（trade/review.py build() 的結果），Claude 據此寫檢討
     reviews: list = field(default_factory=list)     # 最近幾天 Claude 寫過的檢討與教訓（recent_reviews()），判斷前先讀
+    heal: str = ""                                  # 盤前：候選池／關卡昨晚沒存好，當場重建的說明（空＝沒事）；原樣放進決策包讓 Claude 知道名單來源
 
 
 def _market(index_df: pd.DataFrame | None, shorts_on: bool = False) -> dict:
@@ -477,6 +478,8 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
     }
     if slot == "post" and inp.review:
         packet["review"] = inp.review
+    if inp.heal:
+        packet["heal"] = inp.heal
     return packet
 
 
@@ -568,10 +571,14 @@ def save_pool(packet: dict) -> None:
 
 
 def _fresh(d: dict, max_age_days: int) -> bool:
+    """存檔是不是還能用：資料日期在 max_age_days 天內；或者已經是行事曆算出的「前一個交易日」（春節等長假後第一天，
+    最新一根日 K 本來就在 9 天以前，不能因為放假就把候選池、關卡丟掉）。"""
     try:
-        return (now_tw().date() - datetime.strptime(d.get("asof", ""), "%Y-%m-%d").date()).days <= max_age_days
+        asof = datetime.strptime(d.get("asof", ""), "%Y-%m-%d").date()
     except ValueError:
         return False
+    today = now_tw().date()
+    return (today - asof).days <= max_age_days or asof.isoformat() >= holidays.previous_trading_day(today)
 
 
 def load_pool(max_age_days: int = 5) -> dict:
@@ -599,6 +606,35 @@ def save_levels(levels: dict, asof: str) -> None:
 def load_levels(max_age_days: int = 5) -> dict:
     d = _read_json(LEVELS_PATH, {})
     return d.get("levels", {}) if _fresh(d, max_age_days) else {}
+
+
+def heal_needed(now: datetime) -> list[str]:
+    """盤前：昨晚盤後存的候選池、關卡缺了、或不是最新（最新＝行事曆算出的前一個交易日）→ 說明清單；空清單＝沒事。
+    和 load_pool／load_levels 的差別：它們缺、舊、「昨晚真的沒有候選」都回空，分不出該不該重建；這裡看存檔裡的資料日期，
+    「新鮮但是空的」不用重建。今天已經修復過（不論成功與否）也回空：一天最多重建一次，失敗了也不在同一個盤前時段一直重抓。"""
+    today = f"{now:%Y-%m-%d}"
+    if f"heal:{today}" in _read_json(PROCESSED_PATH, {}):
+        return []
+    expect = holidays.previous_trading_day(today)
+    out = []
+    for label, path in (("候選池", POOL_PATH), ("關卡", LEVELS_PATH)):
+        asof = str(_read_json(path, {}).get("asof") or "")
+        if not asof:
+            out.append(f"{label}沒有存檔")
+        elif asof < expect:
+            out.append(f"{label}只到 {asof}（最新應該是 {expect}）")
+    return out
+
+
+def heal_note(today: str) -> str:
+    """今天盤前自我修復的說明（沒修復過是空字串）。決策包的 heal 欄用它；同一個盤前時段重試時沿用，不重複重建。"""
+    return str(_read_json(PROCESSED_PATH, {}).get(f"heal:{today}") or "")
+
+
+def heal_record(today: str, text: str) -> None:
+    processed = _read_json(PROCESSED_PATH, {})
+    processed[f"heal:{today}"] = text or "ok"
+    _write_json(PROCESSED_PATH, processed)
 
 
 # ---------------------------------------------------------------- 決策檔

@@ -4277,13 +4277,25 @@ def _exit_watch_check(ew: dict, quotes: dict, codes: list[str], now: datetime) -
 
 
 def _market_open_today(now: datetime) -> bool | None:
-    """今天台股有沒有開盤：加權指數即時報價的日期是不是今天（盤中監控判斷休市也是這樣）。盤前還不準，連不上回 None。"""
+    """今天台股有沒有開盤：加權指數即時報價的日期是不是今天（盤中監控判斷休市也是這樣）。盤前還不準，連不上回 None。
+    休市日行事曆（config/market_holidays.yaml）有列的日子：報價日期不是今天（或連不上）就回 False；報價日期是今天，以報價為準
+    ——行事曆萬一寫錯，也不會害到真的有開的日子。"""
+    from .trade import holidays
+    live: bool | None = None
     try:
         taiex = tw_realtime.fetch_indices().get("加權指數")
+        live = (taiex.date == f"{now:%Y%m%d}") if taiex and taiex.date else None
     except Exception as e:  # noqa: BLE001
         log.warning("判斷今天有沒有開盤失敗：%s", e)
-        return None
-    return (taiex.date == f"{now:%Y%m%d}") if taiex and taiex.date else None
+    if live is not True and holidays.is_closed(now):
+        return False
+    return live
+
+
+def _calendar_closed(now: datetime) -> str | None:
+    """休市日行事曆（config/market_holidays.yaml）列的今天休市原因；沒列回 None。"""
+    from .trade import holidays
+    return holidays.closed(now)
 
 
 def _ai_context(today: str) -> dict:
@@ -4319,6 +4331,16 @@ def _ai_build(slot: str, now: datetime, listings: dict, futures: dict, hist: dic
               **extra) -> dict:
     """產生並存下一份決策包（trade/ai_judge.py）。hist＝{代號: 日 K}，已截到這個時段能用的最後一天；extra＝PacketInput 的其他欄位
     （notes＝清單來源；沒給就讀今天存檔的清單推播，盤前決策包另外帶昨晚收盤後存的）。"""
+    from .trade import ai_judge
+    packet = _ai_packet(slot, now, listings, futures, hist, index_df, rates, **extra)
+    path = ai_judge.save_packet(packet)
+    log.info("AI 決策包 %s：候選 %d 檔、持倉 %d 檔 → %s", packet["id"], len(packet["candidates"]), len(packet["positions"]), path)
+    return packet
+
+
+def _ai_packet(slot: str, now: datetime, listings: dict, futures: dict, hist: dict, index_df: pd.DataFrame, rates: dict,
+               **extra) -> dict:
+    """決策包（不存檔）：_ai_build 存檔前的那一半，盤前自我修復用它重建盤後的候選池與關卡（不能動 latest.json）。"""
     from .trade import ai_judge, paper, real
     from .trade import backtest as bt
     today = f"{now:%Y-%m-%d}"
@@ -4336,34 +4358,82 @@ def _ai_build(slot: str, now: datetime, listings: dict, futures: dict, hist: dic
         alerts=alerts, real_st=real.load(), ai_st=paper.load(ai_judge.LEDGER), index_df=index_df,
         day=index_df.index[-1] if index_df is not None and len(index_df) else None, notes=notes,
         reviews=ai_judge.recent_reviews(), **_ai_context(today), **extra)
-    packet = ai_judge.build_packet(slot, now, inp)
-    path = ai_judge.save_packet(packet)
-    log.info("AI 決策包 %s：候選 %d 檔、持倉 %d 檔 → %s", packet["id"], len(packet["candidates"]), len(packet["positions"]), path)
-    return packet
+    return ai_judge.build_packet(slot, now, inp)
+
+
+def _ai_universe(listings: dict, futures: dict) -> list[str]:
+    """AI 判斷的全市場範圍：上市櫃股票（不含 00 開頭的 ETF）而且有股票期貨契約（大型或小型）。"""
+    return sorted(c for c, v in futures.items() if c in listings and not c.startswith("00") and (v.get("std") or v.get("mini")))
+
+
+def _ai_heal(now: datetime, listings: dict, futures: dict, rates: dict) -> tuple[dict, str]:
+    """盤前自我修復：昨晚盤後存的候選池、關卡缺了或不是最新（週一冷啟動、長假後、盤後那輪漏跑或失敗），當場用全市場日 K（到昨天）
+    重建——和盤後那輪同一套算法，只是不存決策包、不推播。一天最多重建一次（結果記在 ai_processed.json）。
+    回傳（全市場日 K，盤前決策包不用再抓；說明文字，放進決策包的 heal 欄讓 Claude 知道名單怎麼來的）。沒事回（{}, ""）；
+    重建失敗只記警告，說明裡寫明名單不完整，盤前決策包照常產生。"""
+    from .trade import ai_judge, intraday
+    today = f"{now:%Y-%m-%d}"
+    why = ai_judge.heal_needed(now)
+    if not why:
+        return {}, ai_judge.heal_note(today)
+    problem = "、".join(why)
+    data: dict = {}
+    try:
+        for c, df in _yahoo_histories(_ai_universe(listings, futures), listings, range_="1y").items():
+            df = _upto_yesterday(df) if df is not None and len(df) else df
+            if df is not None and len(df):
+                data[c] = df
+        index_df = _upto_yesterday(yahoo.fetch_chart("^TWII", range_="1y")[0])
+        universe = _ai_universe(listings, futures)
+        if index_df is None or not len(index_df) or len(data) < max(5, int(0.2 * len(universe))):     # 抓到不到兩成就別拿來重建
+            raise RuntimeError(f"日 K 抓得太少（個股 {len(data)}/{len(universe)} 檔、加權指數 {0 if index_df is None else len(index_df)} 根）")
+        day = index_df.index[-1]
+        packet = _ai_packet("post", now, listings, futures, data, index_df, rates, notes=ai_judge.notes_for(f"{day:%Y-%m-%d}"))
+        ai_judge.save_pool(packet)
+        ai_judge.save_levels(intraday.levels(data), f"{day:%Y-%m-%d}")
+        text = f"{problem}；已用 {len(data)} 檔全市場日 K（到 {day:%Y-%m-%d}）當場重建，候選 {len(packet['candidates'])} 檔"
+        log.info("AI 盤前自我修復：%s", text)
+    except Exception as e:  # noqa: BLE001
+        data = {}
+        text = f"{problem}；當場重建失敗（{type(e).__name__}），候選只剩今天的清單推播與持倉"
+        log.warning("AI 盤前自我修復失敗：%s", e)
+    ai_judge.heal_record(today, text)
+    return data, text
 
 
 def _ai_slot_packet(slot: str, now: datetime) -> dict:
     """盤前（pre）、收盤前（mid）的決策包：只看候選池（昨晚盤後的候選）、今天被存檔的清單推播點名的股票和持倉，日 K 到昨天為止；
-    收盤前再加即時報價與盤中突破（關卡是昨晚盤後存的）。"""
-    from .trade import ai_judge, paper, real
+    收盤前再加即時報價與盤中突破（關卡是昨晚盤後存的）。盤前發現候選池、關卡缺或不是最新，當場重建（_ai_heal）。
+    休市日行事曆（config/market_holidays.yaml）列了今天休市：決策包標今天休市（沒有候選）、不做重建。"""
+    from .trade import ai_judge, holidays, paper, real
     listings = _listings()
     futures = stock_futures.load_stock_futures()
-    usable = {c for c, v in futures.items() if c in listings and not c.startswith("00") and (v.get("std") or v.get("mini"))}
+    usable = set(_ai_universe(listings, futures))
+    rates = _margin_rates()
+    closed = holidays.is_closed(now)
+    healed: dict = {}
+    heal = ai_judge.heal_note(f"{now:%Y-%m-%d}") if slot == "pre" else ""      # 同一個盤前時段重試：沿用今天的說明，不重複重建
+    if slot == "pre" and not closed:
+        healed, heal = _ai_heal(now, listings, futures, rates)
     pool = ai_judge.load_pool()
     sources, quality = ai_judge.split_pool(pool)
     notes = ai_judge.notes_for_pre(f"{now:%Y-%m-%d}") if slot == "pre" else ai_judge.notes_for(f"{now:%Y-%m-%d}")
     held = [x["code"] for x in real.load()["positions"] + paper.load(ai_judge.LEDGER)["positions"]]
     want = [c for c in dict.fromkeys(list(pool) + [str(c) for n in notes for c in n.get("codes", [])] + held) if c in usable]
-    hist = {c: _upto_yesterday(df) for c, df in _yahoo_histories(want, listings, range_="1y").items() if df is not None and len(df)}
+    todo = [c for c in want if c not in healed]
+    hist = {c: healed[c] for c in want if c in healed}
+    hist.update({c: _upto_yesterday(df) for c, df in _yahoo_histories(todo, listings, range_="1y").items() if df is not None and len(df)})
     index_df = _upto_yesterday(yahoo.fetch_chart("^TWII", range_="1y")[0])
-    extra: dict = {"pool": sources, "quality": quality, "pool_s": ai_judge.split_pool_short(pool), "notes": notes}
+    extra: dict = {"pool": sources, "quality": quality, "pool_s": ai_judge.split_pool_short(pool), "notes": notes, "heal": heal}
     if slot == "pre":
-        extra["overnight"] = overnight.build()      # 盤前還不知道今天開不開盤（market_open 留 None），Claude 自己判斷休市日
+        extra["overnight"] = overnight.build()      # 盤前還不知道今天開不開盤：行事曆有列休市才標 False，其餘 market_open 留 None（Claude 自己判斷）
+        if closed:
+            extra["market_open"] = False
     else:
         levels = ai_judge.load_levels()
         extra.update(levels=levels, frac=sector_flow.expected_fraction(now), market_open=_market_open_today(now),
                      quotes=tw_realtime.fetch_quotes(list(dict.fromkeys(list(levels) + want)), listings))
-    return _ai_build(slot, now, listings, futures, hist, index_df, _margin_rates(), **extra)
+    return _ai_build(slot, now, listings, futures, hist, index_df, rates, **extra)
 
 
 def _trade_ai_cycle(now: datetime, done: dict, mark, force: str | None = None) -> None:
@@ -4516,6 +4586,10 @@ def cmd_trade(args) -> None:
         except Exception as e:  # noqa: BLE001
             log.warning("盤前領先名單失敗：%s", e)
     if not want_post:
+        return
+    if not args.post and _market_open_today(now) is False and _calendar_closed(now):
+        log.info("今天休市（%s），盤後不抓全市場日 K、不結算", _calendar_closed(now))
+        mark("post")      # 不然休市日每一輪都重抓全市場日 K，一路等到 18:30 才放棄
         return
     listings = _listings()
     futures = stock_futures.load_stock_futures()

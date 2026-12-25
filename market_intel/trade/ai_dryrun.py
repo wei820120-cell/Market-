@@ -13,6 +13,8 @@
      （權益＝本金＋已實現損益、每筆平倉損益＝成交價差−成本、口數／名額／逆大盤名額／準備金都沒超過）
   ⑧ 出場提醒（exit_watch）、成交明細、賺賠檢討在重播結束時的帳上算得出來
   ⑨ 盤前、收盤前的決策包用「線上用的那支程式」建一次（真的報價與盤前環境）
+  ⑩ 休市日行事曆（config/market_holidays.yaml）對照加權指數真實的日 K 日期；盤前自我修復（冷啟動、同一個早上重試、隔天不重建）
+     與休市日的盤前決策包，用真資料各跑一遍
 
 重播用的「決策」是機械式的（取排名最前面的候選），目的只是驗證管線——成交、成本、權益、保證金對得起來——
 不是 AI 判斷的績效，也不是策略的回測；重播的帳不代表任何實際成績。
@@ -175,6 +177,8 @@ class Source:
         from .. import cli
         return cli._market_open_today(now)
 
+    live_builders = True      # slot_packet 是線上用的那支程式（假來源改成 False；步驟 ⑩ 的自我修復只在這種來源上測）
+
     def slot_packet(self, slot: str, now: datetime) -> dict | None:
         from .. import cli
         return cli._ai_slot_packet(slot, now)
@@ -249,6 +253,31 @@ def audit_history(data: dict, last_day, min_bars: int = 81, jump: float = 0.11, 
     return out
 
 
+def calendar_problems(bar_days: list[str], cal: dict) -> dict:
+    """休市日行事曆對加權指數真實的日 K 日期（Yahoo，只看日 K 涵蓋的區間）：
+    phantom＝行事曆列了休市、可是那天有 K 棒（行事曆寫錯）；unlisted＝週一到週五沒有 K 棒、行事曆也沒列（颱風假之類的臨時休市，或行事曆漏列）；
+    listed＝行事曆列了、也真的沒有 K 棒的天數。"""
+    days = sorted({str(d)[:10] for d in bar_days})
+    if not days:
+        return {"first": None, "last": None, "bars": 0, "phantom": [], "unlisted": [], "listed": 0}
+    first, last, have = days[0], days[-1], set(days)
+    weekdays = [f"{d:%Y-%m-%d}" for d in pd.bdate_range(first, last)]
+    return {"first": first, "last": last, "bars": len(days),
+            "phantom": [d for d in sorted(cal) if first <= d <= last and d in have],
+            "unlisted": [d for d in weekdays if d not in have and d not in cal],
+            "listed": sum(1 for d in cal if first <= d <= last and d not in have)}
+
+
+def next_open_day(day, cal: dict) -> str:
+    """day 之後第一個週一到週五、行事曆沒列休市的日子。"""
+    d = pd.Timestamp(day)
+    for _ in range(40):
+        d += pd.Timedelta(days=1)
+        if d.weekday() < 5 and f"{d:%Y-%m-%d}" not in cal:
+            break
+    return f"{d:%Y-%m-%d}"
+
+
 def _same(x, y) -> bool:
     if pd.isna(x) and pd.isna(y):
         return True
@@ -320,11 +349,14 @@ def check_packet(packet: dict, p, cfg: dict) -> tuple[list[str], int]:
             bad.append(f"{code} 列在候選裡卻算不出口數")
             continue
         qty, mult = int(z["qty"]), int(z["mult"])
-        risk = abs(ref - stop) * mult * qty
+        # 風險＝停損距離（ATR 倍數）× 股數 × 口數。決策包顯示的 ATR 只留 3 位小數、價格留 2 位，低價股乘上股數誤差會超過 1%（真資料乾跑踩過：
+        # 農林 8.94 元、17 口，用顯示的停損價算差 1%），所以拿 ATR 算，容許 ATR 四捨五入的誤差
+        risk = p.atr_mult * atr * mult * qty
+        slack = 1 + mult * qty * (p.atr_mult * 0.0005 + 0.0001)
         if qty < 1:
             bad.append(f"{code} 口數 {qty}")
-        if abs(risk - float(z["risk"])) > 1 + 0.01 * risk:
-            bad.append(f"{code} 風險 {z['risk']} 和 價差×股數×口數（{risk:,.0f}）對不上")
+        if abs(risk - float(z["risk"])) > slack:
+            bad.append(f"{code} 風險 {z['risk']} 和 {p.atr_mult}ATR×股數×口數（{risk:,.0f}）對不上")
         if float(z["risk"]) > cap * 1.0001 + 1:
             bad.append(f"{code} 風險 {z['risk']} 超過每筆上限 {cap:,.0f}")
         rate = c.get("rate")
@@ -493,7 +525,7 @@ class DryRun:
         self.rep.meta = {"執行時間": f"{self.now:%Y-%m-%d %H:%M} 台北", "Python": platform.python_version(), "pandas": pd.__version__,
                          "重播天數": self.days}
         for step in (self.step_env, self.step_history, self.step_causal, self.step_post_packet, self.step_publish, self.step_regimes,
-                     self.step_replay, self.step_tail, self.step_live_builders):
+                     self.step_replay, self.step_tail, self.step_live_builders, self.step_calendar_heal):
             try:
                 step()
             except Exception:  # noqa: BLE001  步驟自己已經記錄；這裡只防漏網
@@ -507,16 +539,24 @@ class DryRun:
     def step_env(self) -> None:
         with self.rep.step("① 環境與資料來源") as s:
             src, c = self.src, self.ctx
-            listings = src.listings()
+            took: dict[str, float] = {}
+
+            def timed(label, fn, *a):
+                t0 = time.time()
+                try:
+                    return fn(*a)
+                finally:
+                    took[label] = time.time() - t0
+            listings = timed("上市櫃清單", src.listings)
             s.fact(f"上市櫃清單 {len(listings)} 檔")
             if len(listings) < self.min_listings:
                 s.problem(f"上市櫃清單只有 {len(listings)} 檔（正常約 2000 檔以上），可能抓不全")
-            futures = src.futures()
+            futures = timed("股票期貨名單", src.futures)
             usable = sorted(k for k, v in futures.items() if k in listings and not k.startswith("00") and (v.get("std") or v.get("mini")))
             s.fact(f"股票期貨名單 {len(futures)} 檔；上市櫃股票且有契約 {len(usable)} 檔（決策包的全市場範圍）")
             if len(usable) < self.min_usable:
                 s.problem(f"可做股票期貨的標的只有 {len(usable)} 檔，偏少")
-            rates = src.rates()
+            rates = timed("保證金比例", src.rates)
             covered = sum(1 for k in usable if k in rates)
             s.fact(f"保證金比例 {len(rates)} 檔，涵蓋可做標的 {covered}/{len(usable)}")
             if usable and covered < 0.9 * len(usable):
@@ -526,26 +566,30 @@ class DryRun:
                 s.fact(f"比例範圍 {min(vals):.3f}～{max(vals):.3f}")
                 if min(vals) <= 0 or max(vals) >= 1:
                     s.problem(f"保證金比例範圍不合理：{min(vals)}～{max(vals)}")
-            index_df = src.index()
+            index_df = timed("加權指數日K", src.index)
             s.fact(f"加權指數日 K {len(index_df)} 根，最後一根 {_ds(index_df.index[-1])}，收盤 {float(index_df['close'].iloc[-1]):,.2f}")
             if len(index_df) < 200:
                 s.problem(f"加權指數只有 {len(index_df)} 根日 K（要 200 根以上才夠算 60 日線與重播）")
-            alerts = src.alerts()
+            alerts = timed("處置注意股", src.alerts)
             s.fact(f"處置／注意股 {len(alerts)} 檔" + (f"，例：{next(iter(alerts.items()))}" if alerts else ""))
-            ov = src.overnight()
+            ov = timed("盤前環境", src.overnight)
             ok_ov = isinstance(ov, tuple) and len(ov) == 2 and all(isinstance(x, str) for x in ov)
             s.fact(f"盤前環境：{'有資料' if ok_ov and ov[0] else '沒有資料'}（燈號 {ov[1] if ok_ov else '?'}）")
             if not ok_ov:
                 s.problem(f"overnight.build() 回傳的型別不是（文字, 燈號）：{type(ov)}")
             try:
-                q = src.quotes(usable[:30], listings)
+                q = timed("即時報價", src.quotes, usable[:30], listings)
                 dates = sorted({getattr(x, 'date', '') for x in q.values()})
                 s.fact(f"即時報價（前 30 檔）{len(q)} 檔，報價日期 {dates}")
                 if usable and not q:
                     s.problem("即時報價一檔都沒抓到")
             except Exception as e:  # noqa: BLE001
                 s.problem(f"即時報價失敗：{type(e).__name__}: {e}")
-            s.fact(f"今天有沒有開盤（加權即時報價的日期）：{src.market_open(self.now)}")
+            s.fact(f"今天有沒有開盤（加權即時報價的日期）：{timed('是否開盤', src.market_open, self.now)}")
+            s.fact("各來源耗時：" + "、".join(f"{k} {v:.0f} 秒" for k, v in took.items()))
+            slow = [f"{k} {v:.0f} 秒" for k, v in took.items() if v > 120]
+            if slow:
+                s.problem("有來源慢到超過 2 分鐘（盤前決策包 08:20 起算，會拖到排程的 Claude 讀不到）：" + "、".join(slow))
             c.update(listings=listings, futures=futures, usable=usable, rates=rates, index_df=index_df, alerts=alerts,
                      names={k: (v.get("name") or k) for k, v in listings.items()})
 
@@ -566,11 +610,13 @@ class DryRun:
                 s.problem(f"日 K 只回 {len(data)}/{len(c['usable'])} 檔（缺 {len(missing)} 檔）")
             last = c["index_df"].index[-1]
             a = audit_history(data, last)
-            for key, label, limit in (("short", "日 K 不足 81 根（不會進決策包）", 0), ("stale", "最後一根比加權指數舊", 3),
-                                      ("nan", "最近 90 根有 NaN", 0), ("zero_vol", "最近 20 天有零量", 8), ("bad_bar", "K 棒不合理（高<低、收盤在高低之外、價≤0）", 0),
-                                      ("jump", "最近 120 根有單日漲跌超過 11%", 3), ("unsorted", "日期沒排序", 0), ("dup", "日期重複", 0)):
+            few = max(3, int(0.03 * len(data)))            # 新上市（日 K 不夠）、還原權值或資料錯造成的單日大跳動，少數幾檔是資料的特性，超過 3% 才當問題
+            for key, label, limit in (("short", "日 K 不足 81 根（新上市，不會進決策包）", few), ("stale", "最後一根比加權指數舊", few),
+                                      ("nan", "最近 90 根有 NaN", 0), ("zero_vol", "最近 20 天有零量", few), ("bad_bar", "K 棒不合理（高<低、收盤在高低之外、價≤0）", 0),
+                                      ("jump", "最近 120 根有單日漲跌超過 11%（台股漲跌幅 10%，多半是還原權值或資料錯）", few),
+                                      ("unsorted", "日期沒排序", 0), ("dup", "日期重複", 0)):
                 if a[key]:
-                    s.fact(f"{label}：{len(a[key])} 檔，例：{'、'.join(a[key][:6])}")
+                    s.fact(f"{label}：{len(a[key])} 檔，例：{'、'.join(a[key][:6])}" + ("" if len(a[key]) > limit else "（少數，不算問題）"))
                     if len(a[key]) > limit:
                         s.problem(f"{label}：{len(a[key])} 檔（{'、'.join(a[key][:5])}…）")
             bars = pd.Series([len(df) for df in data.values()])
@@ -877,8 +923,9 @@ class DryRun:
                     w.check(rs, qs, now)
                     due = w.check(rs, qs, now + pd.Timedelta(seconds=20))
                     word = "停損" if kind == "stop" else "停利"
-                    if len(due) != len(rs):
-                        s.problem(f"出場提醒（{word}）：{len(rs)} 個部位只觸發 {len(due)} 則")
+                    want = len(rs) if kind == "stop" else sum(1 for x in pos if not x.get("half_done"))      # 已經出一半的部位沒有「+2R 先出一半」可提醒
+                    if len(due) != want:
+                        s.problem(f"出場提醒（{word}）：{len(rs)} 個部位應該觸發 {want} 則，實際 {len(due)} 則")
                     for a in due:
                         if word not in a["text"].split("\n")[0]:
                             s.problem(f"{word}提醒的標題不對：{a['text'].splitlines()[0][:60]}")
@@ -928,6 +975,90 @@ class DryRun:
                     s.problem(f"{slot}：{b}")
                 self.rep.samples[f"{slot}_packet_sample.json"] = json.dumps({**packet, "candidates": packet["candidates"][:SAMPLE_CANDIDATES]},
                                                                             ensure_ascii=False, indent=1)
+
+    # -------- ⑩ 休市日行事曆對真實日 K、盤前自我修復
+    def step_calendar_heal(self) -> None:
+        from .. import cli
+        from . import ai_judge, holidays, paper
+        c = self.ctx
+        with self.rep.step("⑩ 休市日行事曆（對照加權指數的真實日 K）與盤前自我修復（真資料）") as s:
+            self.need("index_df", "last_day", "usable")
+            cal = holidays.load()
+            if not cal:
+                s.problem("休市日行事曆（config/market_holidays.yaml）讀不到或是空的")
+            r = calendar_problems([_ds(d) for d in c["index_df"].index], cal)
+            s.fact(f"行事曆 {len(cal)} 天休市；加權指數日 K {r['bars']} 根（{r['first']} → {r['last']}），區間內行事曆列的 {r['listed']} 天都沒有 K 棒")
+            for d in r["phantom"]:
+                s.problem(f"行事曆把 {d}（{cal[d]}）列成休市，可是加權指數那天有 K 棒：行事曆寫錯了")
+            if r["unlisted"]:
+                s.fact(f"週一到週五沒有 K 棒、行事曆也沒列：{'、'.join(r['unlisted'])}（颱風假等臨時休市，或行事曆漏列；請對一下證交所公告）")
+                if len(r["unlisted"]) > 3:
+                    s.problem(f"行事曆沒列的無 K 棒平日有 {len(r['unlisted'])} 天，可能漏列：{'、'.join(r['unlisted'][:6])}…")
+            last = _ds(c["last_day"])
+            sim_day = next_open_day(last, cal)
+            expect = holidays.previous_trading_day(sim_day, None)
+            s.fact(f"下一個交易日 {sim_day}；行事曆算出它的前一個交易日是 {expect}，加權指數最後一根日 K 是 {last}")
+            if expect != last:
+                s.problem(f"行事曆算出的前一個交易日（{expect}）和加權指數最後一根日 K（{last}）不同：盤前會誤判候選池過舊、或漏判")
+            if not getattr(self.src, "live_builders", False):
+                s.fact("此來源不提供線上的決策包建構，自我修復沒有測（離線測試另外覆蓋）")
+                return
+            sim_now = at(sim_day, 8, 35)
+            clock = {"now": sim_now}
+            with isolated(self.tmp / "heal", self.outbox, clock), mock.patch.object(cli, "now_tw", lambda: sim_now):
+                paper.save(paper.new_ledger(ai_judge.LEDGER), ai_judge.LEDGER)
+                # (a) 冷啟動：候選池、關卡都沒有 → 盤前當場用全市場日 K 重建
+                t0 = time.time()
+                pk = self.src.slot_packet("pre", sim_now)
+                took = time.time() - t0
+                heal = pk.get("heal", "")
+                s.fact(f"冷啟動（沒有候選池與關卡）：盤前決策包 {took:.0f} 秒；heal＝{heal[:140] or '（空）'}")
+                if "當場重建" not in heal or "失敗" in heal:
+                    s.problem(f"冷啟動沒有重建成功：{heal or '決策包沒有 heal 欄'}")
+                pool = json.loads(ai_judge.POOL_PATH.read_text(encoding="utf-8")) if ai_judge.POOL_PATH.exists() else {}
+                lv = json.loads(ai_judge.LEVELS_PATH.read_text(encoding="utf-8")) if ai_judge.LEVELS_PATH.exists() else {}
+                s.fact(f"重建後：候選池 {len(pool.get('codes', {}))} 檔（資料到 {pool.get('asof')}）、關卡 {len(lv.get('levels', {}))} 檔（資料到 {lv.get('asof')}）")
+                if pool.get("asof") != last or lv.get("asof") != last:
+                    s.problem(f"重建的候選池／關卡資料日期不是最後一根日 K（{last}）：池 {pool.get('asof')}、關卡 {lv.get('asof')}")
+                if len(lv.get("levels", {})) < 0.9 * len(c["usable"]):
+                    s.problem(f"重建的關卡只有 {len(lv.get('levels', {}))} 檔（全市場 {len(c['usable'])} 檔）")
+                bad, size = check_packet(pk, paper.PARAMS, ai_judge.settings())
+                for b in bad[:8]:
+                    s.problem(f"冷啟動盤前：{b}")
+                s.fact(f"盤前決策包 {pk['id']}：候選 {len(pk['candidates'])} 檔、{size / 1024:.1f} KB、大盤 {pk['market'].get('regime')}")
+                if any(x["code"] not in pool.get("codes", {}) for x in pk["candidates"]):
+                    s.fact("有候選不在重建的候選池裡（來自今天的清單推播或持倉，正常）")
+                if (ai_judge.PACKET_DIR / f"{last}-post.json").exists():
+                    s.problem("重建用的盤後決策包被存了檔（Claude 會讀到不該讀的檔）")
+                # (b) 同一個早上重試：不重抓全市場
+                t0 = time.time()
+                again = self.src.slot_packet("pre", sim_now)
+                s.fact(f"同一個早上再建一次：{time.time() - t0:.0f} 秒、heal 說明{'相同' if again.get('heal') == heal else '不同'}")
+                if again.get("heal") != heal:
+                    s.problem("同一個早上重試，heal 說明變了（應該沿用，不重建）")
+                # (c) 隔天：存檔都是新的 → 不重建
+                processed = json.loads(ai_judge.PROCESSED_PATH.read_text(encoding="utf-8"))
+                processed.pop(f"heal:{sim_day}", None)
+                ai_judge.PROCESSED_PATH.write_text(json.dumps(processed, ensure_ascii=False), encoding="utf-8")
+                t0 = time.time()
+                fresh = self.src.slot_packet("pre", sim_now)
+                s.fact(f"候選池、關卡都是新的：{time.time() - t0:.0f} 秒、{'沒有 heal 欄（正確）' if 'heal' not in fresh else 'heal＝' + fresh['heal']}")
+                if "heal" in fresh:
+                    s.problem(f"候選池、關卡都是最新的卻又重建了：{fresh['heal']}")
+            # (d) 休市日：行事曆列了休市 → 標今天休市、沒有候選、不重建
+            closed = next((d for d in sorted(cal) if d > sim_day), None)
+            if closed:
+                cnow = at(closed, 8, 35)
+                with isolated(self.tmp / "heal_closed", self.outbox, {"now": cnow}), mock.patch.object(cli, "now_tw", lambda: cnow):
+                    paper.save(paper.new_ledger(ai_judge.LEDGER), ai_judge.LEDGER)
+                    t0 = time.time()
+                    cp = self.src.slot_packet("pre", cnow)
+                    s.fact(f"休市日 {closed}（{cal[closed]}）：盤前決策包 {time.time() - t0:.0f} 秒、今天有開盤={cp.get('market_open_today')}、"
+                           f"候選 {len(cp['candidates'])} 檔、{'沒有 heal 欄（正確）' if 'heal' not in cp else 'heal＝' + cp['heal']}")
+                    if cp.get("market_open_today") is not False or cp["candidates"] or "heal" in cp:
+                        s.problem(f"休市日 {closed} 的盤前決策包應該標休市、沒有候選、也不重建")
+            else:
+                s.fact("行事曆裡沒有之後的休市日，休市日的盤前決策包沒測")
 
     # -------- 輸出
     def write(self) -> None:
