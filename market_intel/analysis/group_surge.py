@@ -168,5 +168,6 @@ def message(g: dict, now: datetime, fut_labels: dict | None = None, sizing: dict
     for extra in (research_line, market_line):
         if extra:
             lines.append(extra)
-    lines.append("這是偵測不是進場訊號；進場候選（站上 60 日線的追價、2% 口數）看進出場機器人的『事件族群』訊息，補漲回測沒有優勢只列觀察。")
+    # 不再指向進出場機器人的『事件族群』訊息：開了 AI 進出場判斷（trade_ai.enabled＋mute_lists，2026-12-25 起）那則改成只存檔、不推，叫人去看會撲空
+    lines.append("這是偵測不是進場訊號；補漲回測沒有優勢只列觀察。")
     return "\n".join(lines)
