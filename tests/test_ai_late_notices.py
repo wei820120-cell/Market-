@@ -60,6 +60,14 @@ def test_nothing_is_sent_while_the_switch_is_off_even_when_everything_is_missing
     assert notices(day("2026-12-10", "13:25")) == [] and notices(day("2026-12-09", "18:00")) == []
 
 
+def test_the_mid_packet_tells_claude_the_same_deadline_the_notice_uses(on):
+    """決策包的 deadline.mid 就是逾時提醒的 mid_deadline：改設定檔兩邊一起變，不會變成一個說 13:20、一個 13:25 才提醒。"""
+    assert ai_judge.build_packet("mid", at("13:05:00"), make_inp(market_open=True))["deadline"] == "13:20"
+    on["mid_deadline"] = "13:25"
+    assert ai_judge.build_packet("mid", at("13:05:00"), make_inp(market_open=True))["deadline"] == "13:25"
+    assert ai_judge.build_packet("pre", at("08:20:00"), make_inp())["deadline"] == ai_judge.DEFAULTS["pre_deadline"]
+
+
 def test_the_switch_needs_the_ai_judge_to_be_on_too(on):
     mid_packet()
     on["enabled"] = False

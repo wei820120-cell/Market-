@@ -456,7 +456,7 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
     packet = {
         "id": f"{date}-{slot}", "slot": slot, "slot_label": SLOT_LABEL[slot], "date": date, "applies": WHEN[slot],
         "built_at": f"{now:%Y-%m-%d %H:%M}", "bar_date": bar_date, "weekday": now.weekday() + 1,
-        "market_open_today": inp.market_open, "deadline": {"pre": cfg["pre_deadline"], "mid": "13:20"}.get(slot),
+        "market_open_today": inp.market_open, "deadline": {"pre": cfg["pre_deadline"], "mid": cfg["mid_deadline"]}.get(slot),
         "market": {**mk, "overnight": ov_text, "overnight_light": ov_light},
         "rules": {"risk_pct": p.risk_pct, "max_pos": p.max_pos, "atr_mult": p.atr_mult, "take_r": p.take_r,
                   "margin_mult": p.margin_mult, "time_stop_days": p.time_stop, "counter_regime_max": cfg["counter_regime_max"],
