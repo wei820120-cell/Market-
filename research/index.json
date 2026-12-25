@@ -19601,6 +19601,10 @@
   "status": "混合",
   "usd": 0.0,
   "auto": false,
+  "hurt_codes": [
+   "2357",
+   "2353"
+  ],
   "evidence": "數據報告"
  },
  "供需事件：雲端四大廠積壓訂單約一半來自OpenAI與Anthropic、當期營收占比遠低於此（Threads說法求證）": {
