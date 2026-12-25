@@ -4441,6 +4441,14 @@ def _trade_ai_post(now: datetime, today: str, data: dict, index_df: pd.DataFrame
     return text
 
 
+def _ai_help() -> str:
+    """「說明」指令後面接的 AI 那一行：AI 判斷關著不附；AI 帳是純模擬帳就說不用回報（沒有「沒進」）。"""
+    from .trade import ai_judge, real
+    if not ai_judge.enabled():
+        return ""
+    return real.HELP_AI_SIM if ai_judge.sim_account() else real.HELP_AI
+
+
 def _trade_skip(query: str, rst: dict, listings: dict, futures: dict) -> str:
     """使用者回覆「沒進 名稱」：AI 推的進場他沒做 → AI 帳標成沒進（不再提醒停損停利、不占名額；AI 帳照樣記錄供對照）。"""
     from .trade import ai_judge, paper, real
@@ -4450,6 +4458,9 @@ def _trade_skip(query: str, rst: dict, listings: dict, futures: dict) -> str:
     code, name = hit[0], hit[1]
     if not ai_judge.enabled():
         return "AI 進場判斷目前沒有開啟，沒有需要取消的追蹤"
+    if ai_judge.sim_account():     # AI 帳是純模擬帳：模擬照規則一路記，沒有「沒進」（標了會讓它的停損停利不再提醒、不占名額，帳就不準了）
+        return ("AI 帳是 50 萬純模擬帳，不用回報成交、也沒有「沒進」（模擬單照規則一路記到出場）。"
+                f"如果是你自己的實單要刪掉記錄，請打「取消 {name}」")
     if any(x["code"] == code for x in rst["positions"]):
         return f"{name} 在你的實單持倉裡（有回報過成交），要刪掉那筆記錄請打「取消 {name}」"
     st = paper.load(ai_judge.LEDGER)
@@ -4682,8 +4693,7 @@ def _trade_commands() -> None:
                         f"例如：{cmd['query']} {cmd['price']:,g} 1口", channel="trade")
             continue
         if cmd["cmd"] == "help":
-            from .trade import ai_judge
-            notify.send(real.HELP + (real.HELP_AI if ai_judge.enabled() else ""), channel="trade")
+            notify.send(real.HELP + _ai_help(), channel="trade")
             continue
         if cmd["cmd"] == "skip":
             notify.send(_trade_skip(cmd["query"], st, listings, futures), channel="trade")

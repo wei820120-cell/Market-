@@ -397,3 +397,31 @@ def test_real_positions_in_the_exit_rows_are_never_marked_sim():
     rows = exit_watch.rows({"positions": [pos("2330", "台積電", contract="CDF", mult=2000, entry=1000.0, stop=950.0)]}, _sim_ledger(positions=[]), {})
     assert rows[0]["src"] == "real" and "sim" not in rows[0]
     assert "出場後回報" in exit_watch.stop_text(rows[0], 940.0, datetime(2026, 12, 10, 10, 0, tzinfo=TZ))
+
+
+# ---------------------------------------------------------------- 指令：「沒進」「說明」
+
+def test_skip_command_is_refused_for_the_sim_ledger_and_leaves_it_untouched(ai_sim):
+    from market_intel import cli
+    from test_trade_ai import _listings
+    ast = paper.load(ai_judge.LEDGER)
+    ast["positions"] = [pos("8046", "南電", qty=1, entry=150.0, stop=140.0, src="AI")]
+    paper.save(ast, ai_judge.LEDGER)
+    before = paper._path(ai_judge.LEDGER).read_text(encoding="utf-8")
+    msg = cli._trade_skip("南電", real.load(), _listings(), FUT)
+    assert "純模擬帳" in msg and "沒有「沒進」" in msg and "取消 南電" in msg
+    assert paper._path(ai_judge.LEDGER).read_text(encoding="utf-8") == before            # 沒有標成 user_skipped、檔案沒被改
+    assert not paper.load(ai_judge.LEDGER)["positions"][0].get("user_skipped")
+
+
+def test_help_text_lists_the_right_ai_line(monkeypatch):
+    from market_intel import cli
+    assert "沒進 亞泥" not in real.HELP_AI_SIM and "不用回報成交" in real.HELP_AI_SIM and "明細 AI" in real.HELP_AI_SIM
+    assert "沒進 亞泥" in real.HELP_AI
+    cfg = {**ai_judge.DEFAULTS, "enabled": False, "sim_account": True}
+    monkeypatch.setattr(ai_judge, "settings", lambda: cfg)
+    assert cli._ai_help() == ""                                                  # AI 判斷關著：說明不提 AI
+    cfg["enabled"] = True
+    assert cli._ai_help() == real.HELP_AI_SIM                                    # 純模擬帳：不用回報、沒有「沒進」
+    cfg["sim_account"] = False
+    assert cli._ai_help() == real.HELP_AI                                        # 舊行為

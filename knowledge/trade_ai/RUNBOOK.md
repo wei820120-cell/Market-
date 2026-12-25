@@ -11,6 +11,11 @@
   每口準備 3 倍原始保證金、逆大盤最多 1 檔。決策包裡每一檔的停損、+2R、口數上限都已經由程式算好；你寫的口數超過上限，程式會自動調低並說明。
 - 出場（停損、+2R、跌破 20 日線、10 天未達 +1R）全部由程式照策略 B 提醒，**你不提出場決策**。
 - 機器人只提醒、不下單。進場要不要真的下單、下多少，是使用者自己決定；他沒進場會回覆「沒進 名稱」。
+  **例外（2026-12-25 起，決策包 `account.sim` 為 true 時）**：AI 帳是獨立的 50 萬**純模擬帳**（見下一條），使用者不用回報成交、也沒有「沒進」。
+- **AI 帳是獨立的 50 萬純模擬帳（2026-12-25 使用者：做模擬交易；config `trade_ai.sim_account`）**：本金 50 萬、手續費單邊 20、期交稅十萬分之二、滑價 0.1%（和策略 B 的模擬帳 B 相同）。
+  決策包的 `account`（`equity`、`risk_cap`＝每筆最大虧損 2%、名額、準備金）**只看這個模擬帳**：實單帳的持倉不占你的名額、也不列在 `positions`；
+  同一檔實單帳有持有，你照樣可以判斷（兩個帳互不相干）。你的 `enter` 就是一筆模擬單：盤前與盤後的單用開盤價、收盤前（`mid`）的單用當天收盤價成交；
+  成績與每筆明細看「明細 AI」（`state/trade/statement_AI.md`）。**這是模擬，不是真錢**：照樣要認真判斷（成績是之後決定要不要採用的依據），但不必因為「要真的下單」而保守或激進。
 - **多空都做（2026-12-24 起）**：大盤空頭（加權收盤 < 60 日線，且 20 日線 < 60 日線）時，決策包會多列**放空候選**（候選有 `side: -1`、`direction: "放空"`）；
   你對它寫 `enter` 就是放空。放空和做多共用同一套風險規則（每筆最大虧損 2%、最多 3 檔含等開盤的、每口 3 倍保證金），只是方向相反。
   放空只記在 AI 模擬帳（實單帳 `real` 只記做多，使用者也不用回報放空的成交）；停損、+2R 的提醒照樣會推（用「回補」字眼）。
@@ -55,8 +60,9 @@ market   { ok(大盤多頭?), ok_short(大盤空頭?，放空開著才有), regi
            index_close, ma20, ma60, overnight(隔夜環境文字), overnight_light(green/yellow/red) }
 rules    { risk_pct, max_pos, atr_mult, take_r, margin_mult, time_stop_days, counter_regime_max, exit_ma, note,
            shorts／short_note(放空開著才有：放空的規則說明) }
-account  { equity, risk_cap(每筆最大虧損), slots_used, slots_free, reserved, margin_free, counter_used, counter_max }
-positions[ 持倉（實單與 AI 帳，使用者說「沒進」的已排除）：code, name, qty, entry, stop, target, half_done, days, last, unrealized
+account  { equity, risk_cap(每筆最大虧損), slots_used, slots_free, reserved, margin_free, counter_used, counter_max,
+           sim／note(AI 模擬帳才有：sim＝true，數字只看 AI 模擬帳，不含實單帳) }
+positions[ 持倉（`account.sim` 為 true＝只有 AI 模擬帳的；否則含實單，使用者說「沒進」的已排除）：code, name, qty, entry, stop, target, half_done, days, last, unrealized
            （放空的持倉多 side＝-1、direction＝"放空"：停損在 entry 上方、target 在下方、價格下跌 unrealized 為正） ]
 pending[   等開盤的 AI 計劃：code, name, contract, qty, ref, applies, counter, user_skipped（放空的多 side＝-1） ]
 candidates[ 候選（只有算得出 1 口的才列）：

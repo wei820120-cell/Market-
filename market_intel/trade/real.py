@@ -324,6 +324,7 @@ HELP = """📖 進出場機器人指令
 回報後機器人會算停損、+2R 目標、最大虧損，並在每天盤後提醒出場。機器人不會自動下單。"""
 
 HELP_AI = "\n・AI 推的進場你沒做：沒進 亞泥（之後不再提醒這檔的停損停利）"
+HELP_AI_SIM = "\n・AI 模擬帳（50 萬純模擬）：不用回報成交、也沒有「沒進」；看成績傳「明細 AI」"
 
 
 def explain(code: str, name: str, df: pd.DataFrame, info: dict, market_ok: bool, equity: float, rate: float) -> str:
