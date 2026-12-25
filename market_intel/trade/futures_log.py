@@ -166,6 +166,51 @@ def trade_stats(data: dict) -> dict:
             "hold_win": avg([t["hold_min"] for t in win if "hold_min" in t]), "hold_lose": avg([t["hold_min"] for t in lose if "hold_min" in t])}
 
 
+# ---------------------------------------------------------------- 影子記帳（A1 一口版）
+
+def shadow_sync(cfg: dict, state_path: Path | None = None, log_path: Path | None = None) -> int:
+    """影子帳：拿 state/futures_ticks 存的每個日盤報價，用「同樣規則、最多 1 口」重播一遍，記成 session＝day1 的場次（不推播、不下單）。
+    已經記過的日期不重做，所以收盤時呼叫一次就會把還沒記的日子（含上線前存好的歷史報價）補齊。回傳這次新增幾天。
+    前幾天日收盤用存檔裡更早幾天的最後一筆報價（沒有更早的存檔就少幾筆，『連漲／連跌』判斷會比實盤少資料）。"""
+    base = (state_path or futures_day.STATE_PATH).parent / "futures_ticks"
+    if not base.is_dir():
+        return 0
+    cfg1 = {**cfg, "max_lots": 1}
+    data = load(log_path)
+    have = {x["date"] for x in data["sessions"] if x["session"] == "day1"}
+    closes: list[float] = []
+    added = 0
+    for f in sorted(base.glob("*.json")):
+        if f.stem.endswith("N"):
+            continue
+        try:
+            d = json.loads(f.read_text(encoding="utf-8"))
+            ticks = [(datetime.fromisoformat(t), float(p)) for t, p in d["ticks"]]
+        except (OSError, ValueError, KeyError, TypeError):
+            continue
+        if not ticks:
+            continue
+        day = d.get("date") or f.stem
+        if day not in have:
+            exch = d.get("exch")
+            exch = exch if exch and len(exch) == len(ticks) else None
+            st1 = futures_day.new_day(f"{ticks[0][0]:%Y-%m-%d}")
+            for i, (ts, p) in enumerate(ticks):                  # 一筆筆餵、一有訊號就記（事件裡的口數、累計點數才是當下的）
+                sigs = futures_day.step(st1, ts, p, cfg1, closes[-10:], *(exch[i] if exch else (None, None)))
+                if sigs:
+                    record(st1, sigs, cfg1, "day1", log_path)
+            refresh(st1, cfg1, "day1", True, log_path)
+            data = load(log_path)
+            for x in data["sessions"]:
+                if x["date"] == day and x["session"] == "day1":
+                    x["source"] = "影子重播"
+            save(data, log_path)
+            added += 1
+        if ticks[-1][0].hour * 60 + ticks[-1][0].minute >= 13 * 60 + 15:
+            closes.append(ticks[-1][1])
+    return added
+
+
 # ---------------------------------------------------------------- 即時記錄
 
 def record(st: dict, sigs: list[dict], cfg: dict, session: str = "day", path: Path | None = None) -> None:
@@ -269,8 +314,8 @@ def backfill(st: dict, cfg: dict, session: str = "day", path: Path | None = None
 
 # ---------------------------------------------------------------- 排成人看的
 
-KINDS = ("day", "night")
-STRAT = {"day": "日盤", "night": "夜盤策略N1"}      # 日盤、夜盤各自獨立記帳（2026-12-24 起）：累計、勝率、月結、年度都分開算，不再加在一起
+KINDS = ("day", "day1", "night")
+STRAT = {"day": "日盤", "day1": "A1 一口版（影子）", "night": "夜盤策略N1"}      # 日盤、夜盤各自獨立記帳（2026-12-24 起）：累計、勝率、月結、年度都分開算，不再加在一起
 
 
 def only(data: dict, kind: str) -> dict:
@@ -283,7 +328,7 @@ def _has(data: dict, kind: str) -> bool:
 
 
 def _name(s: dict) -> str:
-    return "夜盤" if s["session"] == "night" else "日盤"
+    return {"night": "夜盤", "day1": "一口版"}.get(s["session"], "日盤")
 
 
 def _day_label(s: dict) -> str:
@@ -476,7 +521,8 @@ def _performance_one(data: dict, now: datetime, live: list[dict] | None, last_n:
     done = [s for s in with_entry if _is_done(s, now)]
     running = [s for s in with_entry if not _is_done(s, now)]
     st = stats({"sessions": done})
-    head = "📊 微台計畫帳績效（模擬、不下單）" if kind == "day" else f"📊 {STRAT[kind]} 績效（獨立記帳，模擬、不下單）"
+    head = ("📊 微台計畫帳績效（模擬、不下單）" if kind == "day" else
+            "📊 A1 一口版（影子）績效：同樣的進場條件，最多只持 1 口、不加碼；只記帳，不推訊號" if kind == "day1" else f"📊 {STRAT[kind]} 績效（獨立記帳，模擬、不下單）")
     if not st["n"]:
         return head + "\n還沒有已結束且有進場的場次。"
     twd = [s["summary"]["twd"] for s in done]
@@ -650,7 +696,7 @@ def settle(data: dict, now: datetime) -> list[str]:
     日盤、夜盤各結各的。夜盤第一次結算（沒有 settled_night）時，本月以前的月份視為已結（它們是合併記帳時期、已經在合併的月結推過），只從之後的月份開始單獨結。"""
     texts = []
     cur = f"{now:%Y-%m}"
-    for kind in KINDS:
+    for kind in ("day", "night"):                        # 影子帳（day1）不推月結，要看用「月結」「年度」指令或 state/futures_yearly.md
         key = "settled" if kind == "day" else "settled_night"
         d = only(data, kind)
         if kind == "night" and key not in data:
@@ -711,6 +757,7 @@ def yearly_text(data: dict, now: datetime, session: str | None = None) -> str:
 HELP = """微台機器人指令（直接傳文字）：
 績效（或：微台）：日盤、夜盤（夜盤策略N1）各自的累計損益、勝率、平均賺賠、最近 8 場（兩邊分開記帳，不加總）
 日盤／夜盤：只看那一邊的績效
+一口版：A1 一口版（影子帳，只記帳不推訊號）的績效
 今天（或：進行中）：今天各場次的損益
 明細（或：紀錄）：最近一場的觸發紀錄（時間、價格、訊號）
 月結（或：月報）：每月結算（最近 6 個月）
@@ -727,6 +774,7 @@ _MONTH = {"月結", "月報", "月結算", "每月", "本月", "月績效"}
 _YEAR = {"年度", "年報", "年度績效", "今年", "年績效", "年表"}
 _NIGHT = {"夜盤", "夜盤績效", "n1", "夜盤策略n1"}
 _DAYK = {"日盤", "日盤績效"}
+_ONE = {"一口版", "一口", "影子", "影子帳", "a1一口版"}
 _HELP = {"說明", "help", "/help", "/start", "start", "?", "？", "指令", "怎麼用"}
 
 
@@ -739,6 +787,8 @@ def reply(text: str, data: dict, now: datetime, live: list[dict] | None = None) 
         return performance_text(data, now, live, session="night")
     if t in _DAYK:
         return performance_text(data, now, live, session="day")
+    if t in _ONE:
+        return performance_text(data, now, live, session="day1")
     if t in _PERF:
         return performance_text(data, now, live)
     if t in _MONTH:

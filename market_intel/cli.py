@@ -1477,6 +1477,7 @@ def _futures_day_close(fd: dict) -> None:
     elif note:          # 沒跑到收盤附近、沒有彙總，但有訊號曾推播失敗：至少講一聲
         futures_day.outbox_push(st, f"📈 台指期日內訊號推播狀況\n{note}", stamp, _futures_send)
     futures_day.save_state(st)                           # 收盤彙總若也沒送出，排隊狀態留在存檔裡
+    futures_log.safe(futures_log.shadow_sync, cfg)       # 影子帳（A1 一口版）：用今天存好的報價重播、記帳，不推播
     _futures_settle()          # 當天沒進場也檢查：月初第一個收盤就把上個月結算掉
 
 
