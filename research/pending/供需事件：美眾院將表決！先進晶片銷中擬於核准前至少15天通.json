@@ -1,0 +1,367 @@
+{
+  "topic": "供需事件：美眾院將表決！先進晶片銷中擬於核准前至少15天通",
+  "one_line": "鉅亨網 12/22 01:02 的快訊（眾院表決前）說：商務部核准先進晶片銷中等受關注國家前，須提前 15 天向國會報告晶片數量、最終收貨方及國內供應情況；一年內建立晶片查證機制防非法轉運；並與盟國收緊先進製晶設備對中銷售。核對：『15 天』在 Sigma、superpowerdaily 等多個來源一致，但適用範圍是『部分 covered 級許可』還是所有受關注國家摘要不一，通報內容三項只有鉅亨網一家；一年內位置查證（現場稽核或盤點、美國總部實體聲明、ping 查證）與盟國對齊（BIS 90 天內列清單、荷蘭日本對齊，150 天只出現在部分來源）方向屬實；受限級（Blackwell 級）是禁止、不是通報。15 天是疊加在 BIS 2026/1/15 規則（第三方檢測、美國需求先滿足、對中 TPP 低於美國 50%、關稅）之上的一步程序延遲，不是新的禁止（舉例：1/4 通報，最早 1/19 核准，算術）。台股沒有可標示的個股；全是標題與搜尋摘要。",
+  "status": "混合",
+  "horizon": "短期（3個月內）",
+  "layers": [
+    {
+      "layer": "許可與監督（瓶頸：通報與審查程序；不適用產能）",
+      "description": "部分 covered 級許可核准前至少 15 天通報國會；一年內位置查證；受限級禁止；BIS 1/15 規則的檢測、需求證明、50% 上限與關稅已生效。",
+      "global_players": [
+        "美國商務部 BIS",
+        "美國國會",
+        "輝達（Nvidia）",
+        "超微（AMD）"
+      ],
+      "tw_stocks": []
+    },
+    {
+      "layer": "台灣供應鏈（沒有直接證據）",
+      "description": "沒有台廠被點名；位置查證對資料中心稽核的影響沒有資料。",
+      "global_players": [],
+      "tw_stocks": []
+    }
+  ],
+  "keywords": [
+    "15 天通報國會",
+    "covered 級",
+    "restricted 級",
+    "位置查證",
+    "H200",
+    "BIS 1/15 規則",
+    "50% 上限",
+    "出口管制現代化法案",
+    "S. 6088"
+  ],
+  "catalysts": [
+    "S. 6088 登記版文本",
+    "BIS 位置查證實施規則",
+    "川普簽署、否決或放滿十天",
+    "輝達與超微財報對中國營收的說明"
+  ],
+  "risks": [
+    "全是標題與搜尋摘要；法案文本沒讀到",
+    "通報內容三項為單一來源",
+    "15 天適用範圍口徑不一",
+    "審查時間的實際影響沒有資料",
+    "沒有任何台廠證據"
+  ],
+  "spec_tables": [
+    {
+      "title": "表一：『核准前至少 15 天通報國會』與相關條款逐項核對（法案文本沒讀到；全是媒體與律所摘要）",
+      "columns": [
+        "項目",
+        "鉅亨網佇列摘要說",
+        "其他來源查到",
+        "判斷與限制"
+      ],
+      "rows": [
+        [
+          "通報時點與對象",
+          "商務部核准先進晶片銷中等受關注國家前，須提前 15 天向國會報告",
+          "搜尋摘要（結果含 Sigma、superpowerdaily 等）：部分 covered 級晶片的出口許可須至少提前 15 天通知國會；另一次搜尋沒找到『15 天』",
+          "『15 天』多源一致；適用範圍是『部分 covered 級許可』或『所有受關注國家』摘要不一，逐字條文沒讀到"
+        ],
+        [
+          "報告內容",
+          "晶片數量、最終收貨方及國內供應情況",
+          "其他摘要沒有逐項列出；superpowerdaily 標題只寫國會取得中國銷售的事前通知",
+          "三項內容只有鉅亨網一家（單一來源）"
+        ],
+        [
+          "受限級（restricted）晶片",
+          "摘要沒有寫",
+          "搜尋摘要（結果含 Sigma 等）：不得對中國境內公司發受限級許可；ABC 把 Blackwell 對應受限級、H200 對應 covered 級",
+          "受限級是禁止、不是通報；15 天通報只對 covered 級（產品對應是媒體整理，法案不點名）"
+        ],
+        [
+          "一年內建立位置查證機制",
+          "法案要求一年內建立晶片查證機制防非法轉運",
+          "搜尋摘要（結果含 Sigma、shattered.io 等）：商務部一年內建立位置查證規則；機制含現場稽核或盤點、美國總部實體聲明、經可信地標伺服器的 ping 查證；禁止 kill switch 與地理圍欄",
+          "屬實；實際規則要等 BIS"
+        ],
+        [
+          "與盟國收緊先進製晶設備對中銷售",
+          "與盟國收緊先進製晶設備對中銷售",
+          "vlsi.kr 與搜尋摘要：BIS 須在 90 天內列出關鍵設備與設施，並與荷蘭、日本談對齊；150 天只出現在部分來源",
+          "方向屬實；時限口徑不一"
+        ],
+        [
+          "表決狀態",
+          "眾院周一表決、參院已一致通過、法案可送川普簽署",
+          "ABC、Roll Call：參院 12/20 一致同意、眾院 12/21 331 比 0 通過",
+          "屬實"
+        ]
+      ],
+      "note": "核對結果：『15 天通報』『一年內位置查證』『盟國對齊』方向屬實；通報內容三項與適用範圍只有單一來源或口徑不一；受限級是禁止、通報只針對 covered 級。"
+    },
+    {
+      "title": "表二：H200 級晶片對中出口的流程——現行 BIS 規則（已生效）與法案新增的步驟（尚未簽署）",
+      "columns": [
+        "順序",
+        "步驟",
+        "出處",
+        "核對與限制"
+      ],
+      "rows": [
+        [
+          "1",
+          "出口商向 BIS 申請許可；H200 與 MI325X 等級以逐案審查處理",
+          "BIS 2026/1/15 規則（Federal Register、Tom's Hardware、NBC）",
+          "行政規則，已生效"
+        ],
+        [
+          "2",
+          "第三方實驗室檢測晶片的技術能力",
+          "NBC、Tom's Hardware（搜尋摘要）",
+          "已生效"
+        ],
+        [
+          "3",
+          "證明美國國內需求已滿足",
+          "NBC、Tom's Hardware（搜尋摘要）",
+          "已生效"
+        ],
+        [
+          "4",
+          "證明對中國與澳門的加總處理效能（TPP）低於供美國客戶、美國終端使用加總 TPP 的 50%",
+          "NBC、Tom's Hardware、The Register；主檔",
+          "已生效；以 TPP 計、不是顆數"
+        ],
+        [
+          "5",
+          "25% 關稅（主檔記錄的規則條件之一）",
+          "主檔（搜尋摘要）",
+          "已生效；細節見主檔"
+        ],
+        [
+          "6",
+          "法案新增：部分 covered 級許可，核准前至少 15 天向國會通報",
+          "鉅亨網、Sigma、superpowerdaily",
+          "尚未簽署、尚未生效"
+        ],
+        [
+          "7",
+          "法案新增：受限級（Blackwell 級）至少 18 個月不得銷中",
+          "搜尋摘要（單一來源措辭；見相鄰檔）",
+          "尚未簽署、尚未生效"
+        ]
+      ],
+      "note": "時間算術（舉例，假設）：『至少 15 天』是通報到核准之間的最短等待；若某筆許可在 2027/1/4 通報，最早核准日是 1/19（算術：1/4 加 15 天）；實際審查時間沒有資料。步驟 1～5 已讓出口流程很長，通報 15 天是疊加的一步，不是新的禁止。"
+    },
+    {
+      "title": "表：擴產與稼動檢核（政策與市場事件，沒有廠商層級資料；寫沒有資料或不適用）",
+      "columns": [
+        "公司",
+        "瓶頸環節",
+        "現況稼動",
+        "擴產與資本支出",
+        "投產或放量時點",
+        "主要限制",
+        "證據等級"
+      ],
+      "rows": [
+        [
+          "輝達（H200 級對中出貨）",
+          "出口許可流程（BIS 規則加法案通報）",
+          "沒有資料；實際對中出貨量見主檔 H200 列",
+          "沒有資料",
+          "法案若簽署；通報 15 天為最短等待",
+          "『通報』是否延長整體審查時間沒有資料",
+          "媒體報導（摘要）"
+        ],
+        [
+          "超微（MI325X 級對中出貨）",
+          "同上",
+          "沒有資料",
+          "沒有資料",
+          "同上",
+          "同上",
+          "媒體報導（摘要）"
+        ]
+      ],
+      "note": "逐列檢查：①稼動：沒有資料；②擴產：不適用；③單一客戶專供：不適用；④設計產能不等於可出貨：許可流程越長，『可出貨』不等於『已核准』，但實際影響沒有資料。"
+    },
+    {
+      "title": "表：台股與庫內對照",
+      "columns": [
+        "對象",
+        "查到什麼",
+        "判斷",
+        "標示"
+      ],
+      "rows": [
+        [
+          "AI 伺服器代工與零組件台廠",
+          "15 天通報與位置查證是出口商的合規流程，沒有台廠被點名；位置查證若要求資料中心稽核，對台灣伺服器廠的影響沒有資料",
+          "沒有證據",
+          "不標個股"
+        ],
+        [
+          "半導體設備與材料台廠（盟國收緊設備對中銷售）",
+          "沒有台廠被點名；最終版細節沒讀到",
+          "沒有證據",
+          "不標個股"
+        ]
+      ],
+      "note": "只標有證據的：本檔沒有可標示的個股；既有檔的標示不因本檔而改。"
+    },
+    {
+      "title": "表：後續時程與待查",
+      "columns": [
+        "日期",
+        "事件",
+        "狀態",
+        "來源"
+      ],
+      "rows": [
+        [
+          "待查",
+          "S. 6088 登記版文本：15 天的適用範圍、報告內容、受關注國家清單",
+          "沒有資料",
+          "congress.gov"
+        ],
+        [
+          "待查",
+          "BIS 對位置查證的實施規則（一年內）",
+          "沒有資料",
+          "BIS"
+        ],
+        [
+          "待查",
+          "川普簽署、否決或放滿十天（見《辯論落幕》與《川普擬動用否決權》檔）",
+          "沒有資料",
+          "白宮"
+        ],
+        [
+          "待查",
+          "H200 對中實際出貨與許可數量",
+          "沒有資料",
+          "BIS、國會報告"
+        ]
+      ],
+      "note": "本檔寫成時 12/25 下午；以上都沒有資料。"
+    }
+  ],
+  "evolution": [
+    {
+      "name": "2026/1/15：BIS 對 H200／MI325X 對中出口的最終規則生效",
+      "composition": "逐案審查；第三方檢測；證明美國需求已滿足；對中 TPP 低於美國 50%；關稅",
+      "spec": "Federal Register、Tom's Hardware、NBC",
+      "application": "行政規則（已生效）"
+    },
+    {
+      "name": "12/20～12/21：S. 6088 通過國會",
+      "composition": "新增 15 天通報、位置查證、盟國對齊；受限級禁止",
+      "spec": "ABC、Roll Call、Sigma",
+      "application": "待簽署"
+    },
+    {
+      "name": "簽署後 90 天～1 年",
+      "composition": "BIS 列設備清單（90 天）、位置查證規則（一年）",
+      "spec": "搜尋摘要",
+      "application": "待實施"
+    }
+  ],
+  "concepts": [
+    {
+      "title": "產業鏈因果（垂直）",
+      "points": [
+        "法案簽署 → covered 級對中許可核准前須通報國會至少 15 天 → 出口商對中出貨時程變長 → 美國晶片廠對中營收預期",
+        "供需缺口怎麼來的：不是供需缺口，是許可程序事件；受限級才是禁止"
+      ]
+    },
+    {
+      "title": "相關推進力（水平）",
+      "points": [
+        "**行政規則已經很繁瑣**：BIS 1/15 規則已要求第三方檢測、美國需求先滿足、50% 上限與關稅；15 天通報是疊加的一步。",
+        "**國會監督**：法案重點是讓國會看到許可申請的資訊（Lawfare、ABC），不是改變誰能出口。",
+        "**盟國**：荷蘭、日本被要求對齊設備管制（150 天只出現在部分來源）。"
+      ]
+    },
+    {
+      "title": "慣性、痛點與限制（思辯）",
+      "points": [
+        "資金與市場為什麼這樣看（推論）：市場把『通報國會 15 天』讀成出貨流程被拖長、不確定性升高；實際影響要看哪些許可算 covered、通報後國會是否有否決權（摘要只寫『通報』，沒有寫否決權）。",
+        "慣性：把通報當批准或否決、把 BIS 規則條件當法案內容、把單一來源當條文、把程序延遲當需求消失",
+        "痛點與解法：讀登記版條文、看 BIS 實施規則",
+        "限制：全是標題與搜尋摘要；通報內容三項為單一來源"
+      ]
+    },
+    {
+      "title": "誰受惠、誰受傷",
+      "points": [
+        "**受惠**：沒有證據標示個股。",
+        "**受傷**：沒有證據標示個股。",
+        "**中性**：不標示。",
+        "**條件式反轉**：BIS 實施規則點名台灣資料中心或台廠的合規義務、或台廠公告訂單變動 → 才有個股可標。"
+      ]
+    },
+    {
+      "title": "怎麼驗證",
+      "points": [
+        "congress.gov 登記版文本：15 天的適用範圍、報告內容、受關注國家清單",
+        "BIS 位置查證實施規則",
+        "H200 對中實際許可與出貨數量（BIS、國會報告）"
+      ]
+    }
+  ],
+  "conclusion": [
+    "可確認：『核准前至少 15 天通報國會』在多個來源一致；一年內位置查證（三種機制）與盟國對齊的方向屬實；受限級是禁止、通報只針對 covered 級；BIS 1/15 規則的檢測、需求證明、50% 上限與關稅已生效。",
+    "要分開：通報內容三項（晶片數量、最終收貨方、國內供應）只有鉅亨網一家；15 天的適用範圍口徑不一；150 天只出現在部分來源；15 天是程序延遲、不是禁止；時間算術（1/4 通報、1/19 最早核准）是舉例。",
+    "台股：沒有可標示的個股；要補：登記版文本、BIS 實施規則、H200 實際許可與出貨。"
+  ],
+  "sources": [
+    {
+      "title": "佇列觸發（鉅亨網 12/22 01:02；僅標題與佇列摘要）：美眾院將表決！先進晶片銷中擬於核准前至少15天通報國會",
+      "url": "https://news.cnyes.com/news/id/6700925"
+    },
+    {
+      "title": "法案①ABC News：House unanimously passes chip export control package after Nvidia chip-smuggling hearings - ABC News（僅標題與搜尋摘要）",
+      "url": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"
+    },
+    {
+      "title": "法案②Roll Call：Chips export package cleared for Trump's signature（僅標題與搜尋摘要）",
+      "url": "https://rollcall.com/2026/12/21/chips-export-package-cleared-for-trumps-signature"
+    },
+    {
+      "title": "法案③Sigma Law Group：Congress Passes Chip Export Bill With Location Checks and Cloud Access Limits（僅標題與搜尋摘要）",
+      "url": "https://sigmalawgroup.com/blog/2026-12-22-congress-passes-chip-export-controls-modernization-act/"
+    },
+    {
+      "title": "法案④superpowerdaily：Congress passes chip-export bill that would give lawmakers advance notice of China sales（僅標題與搜尋摘要）",
+      "url": "https://superpowerdaily.com/posts/congress-passes-chip-export-bill-that-would-give-lawmakers-advance-notice-of-china-sales"
+    },
+    {
+      "title": "法案⑤vlsi.kr（七件事）：US Senate Passes Export Controls Modernization Act S.6088: NVIDIA, Samsung and SK hynix in 7 Facts（僅標題與搜尋摘要）",
+      "url": "https://www.vlsi.kr/en/senate-chip-export-controls-s6088-7-facts-en/"
+    },
+    {
+      "title": "法案⑥shattered.io：Chip Location Verification: House Passes S. 6088 331-0（僅標題與搜尋摘要）",
+      "url": "https://shattered.io/chip-location-verification-s-6088-house-331-0-awaits-trump-dec-22/"
+    },
+    {
+      "title": "法案⑦Lawfare（搜尋結果標題只有分類名『Congress Cybersecurity & Tech』，網址寫 congress-enters-the-chip-wars；僅標題與搜尋摘要）",
+      "url": "https://www.lawfaremedia.org/article/congress-enters-the-chip-wars"
+    },
+    {
+      "title": "BIS 規則①Federal Register（2026/1/15）：[Federal Register Volume 91, Number 10 (Thursday, January 15, 2026)]（僅標題與搜尋摘要）",
+      "url": "https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm"
+    },
+    {
+      "title": "BIS 規則②Tom's Hardware：u s posts official h200 and mi325x ai gpu export rules to china but with plenty of caveats a string of requirments greatly limits the total number of gpus that can be shipped to china（僅標題與搜尋摘要）",
+      "url": "https://www.tomshardware.com/tech-industry/artificial-intelligence/u-s-posts-official-h200-and-mi325x-ai-gpu-export-rules-to-china-but-with-plenty-of-caveats-a-string-of-requirments-greatly-limits-the-total-number-of-gpus-that-can-be-shipped-to-china"
+    },
+    {
+      "title": "BIS 規則③NBC News：us approves nvidia h200 chip exports china conditions rcna253948（僅標題與搜尋摘要）",
+      "url": "https://www.nbcnews.com/world/asia/us-approves-nvidia-h200-chip-exports-china-conditions-rcna253948"
+    },
+    {
+      "title": "BIS 規則④The Register：Trump administration sets GPU export rules that put Chinese buyers at the back of the queue（僅標題與搜尋摘要）",
+      "url": "https://www.theregister.com/2026/01/14/us_gpu_export_rules/"
+    }
+  ],
+  "evidence": "媒體報導",
+  "report": "# 供需事件：美眾院將表決！先進晶片銷中擬於核准前至少15天通｜『核准前至少 15 天通報國會』多源一致，但適用範圍（部分 covered 級）與報告內容三項（晶片數量、最終收貨方、國內供應）口徑不一；15 天是疊加在 BIS 1/15 規則（第三方檢測、美國需求先滿足、對中 50% 上限、關稅）之上的程序延遲，不是禁止；受限級（Blackwell 級）才是禁止（2026-12-25）\n\n> 資料說明：寫於 **2026-12-25（週五）台北時間下午（補做佇列留下的題材）**，來源是研究佇列的題材（鉅亨網 12/22 01:02）與搜尋摘要。**全是標題與搜尋摘要；法案文本與各報導原文沒讀到**；標明『推算』『算術』或『推論』的是本檔的計算與判斷。不是投資建議。\n\n## 0. 一句話\n**一句話**：**鉅亨網 12/22 01:02 的快訊（眾院表決前）說：商務部核准先進晶片銷中等受關注國家前，須提前 15 天向國會報告晶片數量、最終收貨方及國內供應情況；一年內建立晶片查證機制防非法轉運；並與盟國收緊先進製晶設備對中銷售。核對：『15 天』在 Sigma、superpowerdaily 等多個來源一致，但適用範圍是『部分 covered 級許可』還是所有受關注國家摘要不一，通報內容三項只有鉅亨網一家；一年內位置查證（現場稽核或盤點、美國總部實體聲明、ping 查證）與盟國對齊（BIS 90 天內列清單、荷蘭日本對齊，150 天只出現在部分來源）方向屬實；受限級（Blackwell 級）是禁止、不是通報。15 天是疊加在 BIS 2026/1/15 規則（第三方檢測、美國需求先滿足、對中 TPP 低於美國 50%、關稅）之上的一步程序延遲，不是新的禁止（舉例：1/4 通報，最早 1/19 核准，算術）。台股沒有可標示的個股；全是標題與搜尋摘要。**\n\n## 1. 觸發與核對\n- **觸發**：研究佇列題材（鉅亨網 12/22 01:02 美眾院將表決！先進晶片銷中擬於核准前至少15天通報國會）；佇列留下的重複報導，本輪補做，角度是『15 天通報條款與 H200 許可流程』。\n- **庫內現況**：主檔《供需事件：美通過AI晶片禁令法案 川普保留簽署態度憂重創美》表一已記錄『國會知情』與 H200 的 50% 規則；《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》是遠端算力的行政規則。本檔補 **條款逐項核對與許可流程的時間算術**。\n- **核對方向**：①15 天通報與相關條款；②H200 許可流程（行政規則加法案）；③擴產與稼動（不適用）；④台股標示；⑤後續。\n\n## 2. 15 天通報國會與相關條款逐項核對\n**表一：『核准前至少 15 天通報國會』與相關條款逐項核對（法案文本沒讀到；全是媒體與律所摘要）**\n\n| 項目 | 鉅亨網佇列摘要說 | 其他來源查到 | 判斷與限制 |\n|---|---|---|---|\n| 通報時點與對象 | 商務部核准先進晶片銷中等受關注國家前，須提前 15 天向國會報告 | 搜尋摘要（結果含 Sigma、superpowerdaily 等）：部分 covered 級晶片的出口許可須至少提前 15 天通知國會；另一次搜尋沒找到『15 天』 | 『15 天』多源一致；適用範圍是『部分 covered 級許可』或『所有受關注國家』摘要不一，逐字條文沒讀到 |\n| 報告內容 | 晶片數量、最終收貨方及國內供應情況 | 其他摘要沒有逐項列出；superpowerdaily 標題只寫國會取得中國銷售的事前通知 | 三項內容只有鉅亨網一家（單一來源） |\n| 受限級（restricted）晶片 | 摘要沒有寫 | 搜尋摘要（結果含 Sigma 等）：不得對中國境內公司發受限級許可；ABC 把 Blackwell 對應受限級、H200 對應 covered 級 | 受限級是禁止、不是通報；15 天通報只對 covered 級（產品對應是媒體整理，法案不點名） |\n| 一年內建立位置查證機制 | 法案要求一年內建立晶片查證機制防非法轉運 | 搜尋摘要（結果含 Sigma、shattered.io 等）：商務部一年內建立位置查證規則；機制含現場稽核或盤點、美國總部實體聲明、經可信地標伺服器的 ping 查證；禁止 kill switch 與地理圍欄 | 屬實；實際規則要等 BIS |\n| 與盟國收緊先進製晶設備對中銷售 | 與盟國收緊先進製晶設備對中銷售 | vlsi.kr 與搜尋摘要：BIS 須在 90 天內列出關鍵設備與設施，並與荷蘭、日本談對齊；150 天只出現在部分來源 | 方向屬實；時限口徑不一 |\n| 表決狀態 | 眾院周一表決、參院已一致通過、法案可送川普簽署 | ABC、Roll Call：參院 12/20 一致同意、眾院 12/21 331 比 0 通過 | 屬實 |\n\n> 註：核對結果：『15 天通報』『一年內位置查證』『盟國對齊』方向屬實；通報內容三項與適用範圍只有單一來源或口徑不一；受限級是禁止、通報只針對 covered 級。\n\n## 3. H200 級晶片對中出口流程與時間算術\n**表二：H200 級晶片對中出口的流程——現行 BIS 規則（已生效）與法案新增的步驟（尚未簽署）**\n\n| 順序 | 步驟 | 出處 | 核對與限制 |\n|---|---|---|---|\n| 1 | 出口商向 BIS 申請許可；H200 與 MI325X 等級以逐案審查處理 | BIS 2026/1/15 規則（Federal Register、Tom's Hardware、NBC） | 行政規則，已生效 |\n| 2 | 第三方實驗室檢測晶片的技術能力 | NBC、Tom's Hardware（搜尋摘要） | 已生效 |\n| 3 | 證明美國國內需求已滿足 | NBC、Tom's Hardware（搜尋摘要） | 已生效 |\n| 4 | 證明對中國與澳門的加總處理效能（TPP）低於供美國客戶、美國終端使用加總 TPP 的 50% | NBC、Tom's Hardware、The Register；主檔 | 已生效；以 TPP 計、不是顆數 |\n| 5 | 25% 關稅（主檔記錄的規則條件之一） | 主檔（搜尋摘要） | 已生效；細節見主檔 |\n| 6 | 法案新增：部分 covered 級許可，核准前至少 15 天向國會通報 | 鉅亨網、Sigma、superpowerdaily | 尚未簽署、尚未生效 |\n| 7 | 法案新增：受限級（Blackwell 級）至少 18 個月不得銷中 | 搜尋摘要（單一來源措辭；見相鄰檔） | 尚未簽署、尚未生效 |\n\n> 註：時間算術（舉例，假設）：『至少 15 天』是通報到核准之間的最短等待；若某筆許可在 2027/1/4 通報，最早核准日是 1/19（算術：1/4 加 15 天）；實際審查時間沒有資料。步驟 1～5 已讓出口流程很長，通報 15 天是疊加的一步，不是新的禁止。\n\n## 4. 擴產與稼動檢核\n**表：擴產與稼動檢核（政策與市場事件，沒有廠商層級資料；寫沒有資料或不適用）**\n\n| 公司 | 瓶頸環節 | 現況稼動 | 擴產與資本支出 | 投產或放量時點 | 主要限制 | 證據等級 |\n|---|---|---|---|---|---|---|\n| 輝達（H200 級對中出貨） | 出口許可流程（BIS 規則加法案通報） | 沒有資料；實際對中出貨量見主檔 H200 列 | 沒有資料 | 法案若簽署；通報 15 天為最短等待 | 『通報』是否延長整體審查時間沒有資料 | 媒體報導（摘要） |\n| 超微（MI325X 級對中出貨） | 同上 | 沒有資料 | 沒有資料 | 同上 | 同上 | 媒體報導（摘要） |\n\n> 註：逐列檢查：①稼動：沒有資料；②擴產：不適用；③單一客戶專供：不適用；④設計產能不等於可出貨：許可流程越長，『可出貨』不等於『已核准』，但實際影響沒有資料。\n\n## 5. 台股與庫內對照\n**表：台股與庫內對照**\n\n| 對象 | 查到什麼 | 判斷 | 標示 |\n|---|---|---|---|\n| AI 伺服器代工與零組件台廠 | 15 天通報與位置查證是出口商的合規流程，沒有台廠被點名；位置查證若要求資料中心稽核，對台灣伺服器廠的影響沒有資料 | 沒有證據 | 不標個股 |\n| 半導體設備與材料台廠（盟國收緊設備對中銷售） | 沒有台廠被點名；最終版細節沒讀到 | 沒有證據 | 不標個股 |\n\n> 註：只標有證據的：本檔沒有可標示的個股；既有檔的標示不因本檔而改。\n\n## 6. 後續時程與待查\n**表：後續時程與待查**\n\n| 日期 | 事件 | 狀態 | 來源 |\n|---|---|---|---|\n| 待查 | S. 6088 登記版文本：15 天的適用範圍、報告內容、受關注國家清單 | 沒有資料 | congress.gov |\n| 待查 | BIS 對位置查證的實施規則（一年內） | 沒有資料 | BIS |\n| 待查 | 川普簽署、否決或放滿十天（見《辯論落幕》與《川普擬動用否決權》檔） | 沒有資料 | 白宮 |\n| 待查 | H200 對中實際出貨與許可數量 | 沒有資料 | BIS、國會報告 |\n\n> 註：本檔寫成時 12/25 下午；以上都沒有資料。\n\n## 7. 產業鏈因果（垂直）\n\n**傳導路徑**：法案簽署 → 商務部對 covered 級對中許可須先通報國會（至少 15 天）→ 輝達、超微等出口商的對中出貨時程變長、不確定性升高 → 美國晶片廠對中營收的預期（主檔）。15 天通報是『程序延遲』，不是『禁止』；受限級（Blackwell 級）才是禁止。\n\n**哪一環是瓶頸**：不適用（政策事件）；審查時間沒有資料。\n\n## 8. 相關推進力（水平）\n- **行政規則已經很繁瑣**：BIS 1/15 規則已要求第三方檢測、美國需求先滿足、50% 上限與關稅；15 天通報是疊加的一步。\n- **國會監督**：法案重點是讓國會看到許可申請的資訊（Lawfare、ABC），不是改變誰能出口。\n- **盟國**：荷蘭、日本被要求對齊設備管制（150 天只出現在部分來源）。\n\n## 9. 慣性、痛點與限制（思辯）\n\n**資金為什麼這樣看（推論）**：市場把『通報國會 15 天』讀成出貨流程被拖長、不確定性升高；實際影響要看哪些許可算 covered、通報後國會是否有否決權（摘要只寫『通報』，沒有寫否決權）。\n\n**慣性**：\n1. 把『通報』當成『批准』或『否決』\n2. 把 50% 上限、關稅等 BIS 規則條件當成法案內容\n3. 把單一來源的『報告內容三項』當成條文\n4. 把程序延遲當成需求消失\n\n**痛點與最快的解法**（標時點與卡點）：\n- **讀登記版條文**：15 天的適用範圍與報告內容；卡點是文本沒讀到。\n- **看 BIS 實施規則**：一年內的位置查證與許可細節。\n\n**限制**：全是標題與搜尋摘要；通報內容三項為單一來源；時間算術是舉例。\n\n**擴產與稼動檢核**：見第 4 節（不適用）。\n\n**敘事陷阱自查**：\n1. **通報≠批准或否決**。\n2. **行政規則條件≠法案內容**。\n3. **單一來源≠條文**。\n4. **程序延遲≠需求消失**。\n\n## 10. 誰受惠、誰受傷\n- **受惠**：沒有證據標示個股。\n- **受傷**：沒有證據標示個股。\n- **中性**：不標示。\n- **條件式反轉**：BIS 實施規則點名台灣資料中心或台廠的合規義務、或台廠公告訂單變動 → 才有個股可標。\n\n## 11. 怎麼驗證\n1. congress.gov 登記版文本：15 天的適用範圍、報告內容、受關注國家清單\n2. BIS 位置查證實施規則\n3. H200 對中實際許可與出貨數量（BIS、國會報告）\n4. 輝達、超微財報對中國營收的說明\n\n## 12. 舉一反三：和研究庫相鄰題材對照\n- 《供需事件：美通過AI晶片禁令法案 川普保留簽署態度憂重創美》：主檔，含條文表與 H200 的 50% 規則。\n- 《供需事件：BIS 暫行最終規則：中國企業海外租用算力須許可（11/16 發布）》：遠端算力的行政規則。\n- 《供需事件：美眾院辯論落幕！對中晶片管制案預計台灣周二清晨5》：表決程序與簽署期限。\n- 《供需事件：美國會通過晶片禁令法案 川普擬動用否決權憂引爆全》：否決與貿易戰情境。\n- 《供需事件：〈美股盤後〉美眾院通過晶片管制法案！費半逆勢收黑》：表決前後的美股。\n\n## 13. 傳聞與未證實\n- **『國會對許可有否決權』**：摘要只寫『通報』，沒有找到否決權。\n- **『通報內容是晶片數量、最終收貨方、國內供應』**：只有鉅亨網一家。\n\n## 14. 風險與矛盾\n- 全是標題與搜尋摘要；法案文本沒讀到。\n- **矛盾**：『15 天』適用範圍（部分 covered 級許可對所有受關注國家）；150 天只出現在部分來源。\n- **缺口**：通報內容的條文、審查時間的實際影響。\n- **與既有研究**：不衝突；補條款逐項核對與流程算術。\n\n## 資料來源\n- [佇列觸發（鉅亨網 12/22 01:02；僅標題與佇列摘要）：美眾院將表決！先進晶片銷中擬於核准前至少15天通報國會](https://news.cnyes.com/news/id/6700925)\n- [法案①ABC News：House unanimously passes chip export control package after Nvidia chip-smuggling hearings - ABC News（僅標題與搜尋摘要）](https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252)\n- [法案②Roll Call：Chips export package cleared for Trump's signature（僅標題與搜尋摘要）](https://rollcall.com/2026/12/21/chips-export-package-cleared-for-trumps-signature)\n- [法案③Sigma Law Group：Congress Passes Chip Export Bill With Location Checks and Cloud Access Limits（僅標題與搜尋摘要）](https://sigmalawgroup.com/blog/2026-12-22-congress-passes-chip-export-controls-modernization-act/)\n- [法案④superpowerdaily：Congress passes chip-export bill that would give lawmakers advance notice of China sales（僅標題與搜尋摘要）](https://superpowerdaily.com/posts/congress-passes-chip-export-bill-that-would-give-lawmakers-advance-notice-of-china-sales)\n- [法案⑤vlsi.kr（七件事）：US Senate Passes Export Controls Modernization Act S.6088: NVIDIA, Samsung and SK hynix in 7 Facts（僅標題與搜尋摘要）](https://www.vlsi.kr/en/senate-chip-export-controls-s6088-7-facts-en/)\n- [法案⑥shattered.io：Chip Location Verification: House Passes S. 6088 331-0（僅標題與搜尋摘要）](https://shattered.io/chip-location-verification-s-6088-house-331-0-awaits-trump-dec-22/)\n- [法案⑦Lawfare（搜尋結果標題只有分類名『Congress Cybersecurity & Tech』，網址寫 congress-enters-the-chip-wars；僅標題與搜尋摘要）](https://www.lawfaremedia.org/article/congress-enters-the-chip-wars)\n- [BIS 規則①Federal Register（2026/1/15）：[Federal Register Volume 91, Number 10 (Thursday, January 15, 2026)]（僅標題與搜尋摘要）](https://www.govinfo.gov/content/pkg/FR-2026-01-15/html/2026-00789.htm)\n- [BIS 規則②Tom's Hardware：u s posts official h200 and mi325x ai gpu export rules to china but with plenty of caveats a string of requirments greatly limits the total number of gpus that can be shipped to china（僅標題與搜尋摘要）](https://www.tomshardware.com/tech-industry/artificial-intelligence/u-s-posts-official-h200-and-mi325x-ai-gpu-export-rules-to-china-but-with-plenty-of-caveats-a-string-of-requirments-greatly-limits-the-total-number-of-gpus-that-can-be-shipped-to-china)\n- [BIS 規則③NBC News：us approves nvidia h200 chip exports china conditions rcna253948（僅標題與搜尋摘要）](https://www.nbcnews.com/world/asia/us-approves-nvidia-h200-chip-exports-china-conditions-rcna253948)\n- [BIS 規則④The Register：Trump administration sets GPU export rules that put Chinese buyers at the back of the queue（僅標題與搜尋摘要）](https://www.theregister.com/2026/01/14/us_gpu_export_rules/)\n",
+  "trigger": "2026-12-22 供需失衡（政策管制）：美眾院將表決！先進晶片銷中擬於核准前至少15天通報國會\n美眾院周一表決《2026年出口管制現代化法案》，參院已一致通過，法案可送川普簽署。&#10;商務部核准先進晶片銷中等受關注國家前，須提前15天向國會報告晶片數量、最終收貨方及國內供應情況。&#10;法案要求一年內建立晶片查證機制防非法轉運，並與盟國收緊先進製晶設備對中銷售。\nhttps://news.cnyes.com/news/id/6700925"
+}
