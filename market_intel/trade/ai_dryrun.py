@@ -255,16 +255,17 @@ def audit_history(data: dict, last_day, min_bars: int = 81, jump: float = 0.11, 
 
 def calendar_problems(bar_days: list[str], cal: dict) -> dict:
     """休市日行事曆對加權指數真實的日 K 日期（Yahoo，只看日 K 涵蓋的區間）：
-    phantom＝行事曆列了休市、可是那天有 K 棒（行事曆寫錯）；unlisted＝週一到週五沒有 K 棒、行事曆也沒列（颱風假之類的臨時休市，或行事曆漏列）；
-    listed＝行事曆列了、也真的沒有 K 棒的天數。"""
+    phantom＝行事曆列了休市、可是那天有 K 棒（行事曆寫錯）；unlisted＝週一到週五沒有 K 棒、行事曆也沒列（颱風假之類的臨時休市，或行事曆漏列；
+    只看行事曆涵蓋的年份，start＝從哪天起算）；listed＝行事曆列了、也真的沒有 K 棒的天數。"""
     days = sorted({str(d)[:10] for d in bar_days})
     if not days:
-        return {"first": None, "last": None, "bars": 0, "phantom": [], "unlisted": [], "listed": 0}
+        return {"first": None, "last": None, "bars": 0, "start": None, "phantom": [], "unlisted": [], "listed": 0}
     first, last, have = days[0], days[-1], set(days)
+    start = max(first, f"{min(cal)[:4]}-01-01") if cal else first      # 行事曆從它最早那一年的 1/1 起才算有負責；更早的日子不判漏列
     weekdays = [f"{d:%Y-%m-%d}" for d in pd.bdate_range(first, last)]
-    return {"first": first, "last": last, "bars": len(days),
+    return {"first": first, "last": last, "bars": len(days), "start": start,
             "phantom": [d for d in sorted(cal) if first <= d <= last and d in have],
-            "unlisted": [d for d in weekdays if d not in have and d not in cal],
+            "unlisted": [d for d in weekdays if d >= start and d not in have and d not in cal],
             "listed": sum(1 for d in cal if first <= d <= last and d not in have)}
 
 
@@ -794,10 +795,9 @@ class DryRun:
         acc["bad"].extend(f"{packet['id']} {b}" for b in bad)
         dec = mech_decision(packet, i)
         clock["now"] = now_pub
-        before = len(paper.load(ai_judge.LEDGER).get("decisions", []))
         sent = ai_judge.publish_files({f"{cfg['pending_dir']}/{packet['id']}.json": json.dumps(dec, ensure_ascii=False)},
                                       now_pub, send=lambda x: self.outbox.append(x) or True)
-        log_ = paper.load(ai_judge.LEDGER).get("decisions", [])[before:]
+        log_ = [r for r in paper.load(ai_judge.LEDGER).get("decisions", []) if r.get("id") == packet["id"]]   # 用決策編號對：決策紀錄有筆數上限，前後筆數相減到上限就永遠是 0
         acc["msgs"][name] += len(sent)
         acc["longest"] = max([acc["longest"]] + [len(x) for x in sent])
         acc["enter"] += sum(1 for r in log_ if r["action"] == "enter")
@@ -987,7 +987,8 @@ class DryRun:
             if not cal:
                 s.problem("休市日行事曆（config/market_holidays.yaml）讀不到或是空的")
             r = calendar_problems([_ds(d) for d in c["index_df"].index], cal)
-            s.fact(f"行事曆 {len(cal)} 天休市；加權指數日 K {r['bars']} 根（{r['first']} → {r['last']}），區間內行事曆列的 {r['listed']} 天都沒有 K 棒")
+            s.fact(f"行事曆 {len(cal)} 天休市；加權指數日 K {r['bars']} 根（{r['first']} → {r['last']}），區間內行事曆列的 {r['listed']} 天都沒有 K 棒"
+                   + (f"；行事曆從 {r['start']} 起才有資料，更早的平日不判漏列" if r["start"] and r["start"] > r["first"] else ""))
             for d in r["phantom"]:
                 s.problem(f"行事曆把 {d}（{cal[d]}）列成休市，可是加權指數那天有 K 棒：行事曆寫錯了")
             if r["unlisted"]:

@@ -412,6 +412,18 @@ def test_dryrun_catches_a_decision_that_never_reaches_the_ledger(tmp_path, sim_o
     assert any("帳上沒有任何紀錄" in p or "盤前每天一定要有一則結論" in p for p in rep.problems), rep.problems[:5]
 
 
+def test_a_capped_decision_log_is_not_mistaken_for_decisions_that_never_arrived(tmp_path, sim_on, monkeypatch):
+    """AI 帳的決策紀錄有筆數上限（線上是 400 筆）。重播到後面，紀錄滿了、每多一筆就丟一筆最舊的，
+    「發布前後筆數相減」會永遠是 0 → 誤報「決策沒進帳」（真資料乾跑 2026-12-25 的 8 項警告就是這樣來的）。改用決策編號對。"""
+    monkeypatch.setattr(ai_judge, "KEEP_DECISIONS", 5)
+    d, rep = run_dry(tmp_path, days=8)
+    assert not any("帳上沒有任何紀錄" in p for p in rep.problems), rep.problems[:5]
+    st = json.loads((tmp_path / "out" / "replay_AI.json").read_text(encoding="utf-8"))
+    assert len(st["decisions"]) == 5                                    # 上限真的有碰到（這個測試才有意義）
+    step = next(s for s in rep.steps if s.name.startswith("⑦"))
+    assert any("進場決策" in f for f in step.facts)
+
+
 def test_dryrun_flags_thin_data(tmp_path, sim_on):
     src = FakeSource(n_codes=12)
     d = dr.DryRun(tmp_path / "out", source=src, days=8, now=NOW)                  # 沒調低門檻：只有 12 檔 → 提醒資料太少
@@ -512,6 +524,17 @@ def test_calendar_is_checked_against_the_index_bars():
     r = dr.calendar_problems(days, {})
     assert r["unlisted"] == ["2026-12-16"] and r["phantom"] == []        # 沒有 K 棒又沒列：颱風假或漏列
     assert dr.calendar_problems([], {"2026-12-25": "x"})["bars"] == 0
+
+
+def test_the_calendar_is_only_judged_over_the_years_it_covers():
+    """行事曆從最早那一年的 1/1 起才算有負責：更早的平日沒有 K 棒不判漏列（真資料的視窗從 2025-12 起，行事曆從 2026 起）。"""
+    days = [f"{d:%Y-%m-%d}" for d in pd.bdate_range("2025-12-22", "2026-01-09") if f"{d:%Y-%m-%d}" not in ("2025-12-25", "2026-01-01", "2026-01-06")]
+    r = dr.calendar_problems(days, {"2026-01-01": "開國紀念日"})
+    assert r["start"] == "2026-01-01" and r["unlisted"] == ["2026-01-06"]       # 2025-12-25 在行事曆之前不判；2026-01-06 沒列
+    assert r["listed"] == 1 and r["phantom"] == []
+    r = dr.calendar_problems(days, {})
+    assert r["start"] == "2025-12-22" and r["unlisted"] == ["2025-12-25", "2026-01-01", "2026-01-06"]   # 沒有行事曆：全部都要點名
+    assert dr.calendar_problems([], {})["start"] is None
 
 
 def test_next_open_day_skips_weekends_and_listed_closures():

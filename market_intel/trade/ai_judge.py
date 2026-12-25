@@ -61,12 +61,14 @@ SETUPS_WITH_SIGNAL = ("突破", "拉回", "盤中突破") + SHORT_SETUPS
 ACTIONS = ("enter", "wait", "skip", "cancel")
 MAX_ITEMS = 30
 PLAN_MAX_AGE_DAYS = 4                            # 等開盤的計劃超過幾個日曆天還沒成交就丟掉（遇連假）
+KEEP_DECISIONS = 400          # AI 帳的決策紀錄最多留幾筆（再多就丟最舊的）
 
 DEFAULTS = {
     "enabled": False, "mute_lists": True, "exit_alerts": True, "exit_refresh_sec": 90, "counter_regime_max": 1, "shorts": True,
     "sim_account": False,
     "branch": "claude/trade-ai-decisions", "pending_dir": "state/trade/ai_pending",
     "pre_at": "08:20", "pre_deadline": "09:10", "mid_at": "13:00", "mid_until": "13:15", "max_candidates": 25,
+    "late_notices": False, "mid_deadline": "13:20", "post_deadline": "17:30",
 }
 
 
@@ -820,7 +822,7 @@ def apply(ai_st: dict, res: Result, packet: dict, dec: dict, now: datetime) -> N
     for r in res.rejected:
         log_.append({"at": stamp, "id": dec["id"], "code": r["code"], "name": r["name"], "action": "rejected",
                      "reason": r.get("reason", ""), "why": r["why"]})
-    del log_[:-400]
+    del log_[:-KEEP_DECISIONS]
 
 
 # ---------------------------------------------------------------- 推播文字
@@ -1102,6 +1104,46 @@ def deadline_notice(now: datetime, send=None, is_open=None) -> str | None:
     processed[f"notice:{today}"] = _hm(now)
     _write_json(PROCESSED_PATH, processed)
     return text
+
+
+LATE_SLOTS = (
+    ("mid", "mid_deadline", "13:30",
+     "⏰ AI 收盤前判斷到 {t} 還沒有結論（排程的 Claude 工作階段可能還沒跑完或沒跑）\n"
+     "今天收盤前先不要依 AI 進場；已持有的停損、停利提醒照常。"),
+    ("post", "post_deadline", "23:59",
+     "⏰ AI 盤後檢討到 {t} 還沒有收到（排程的 Claude 工作階段可能沒跑）\n"
+     "明天盤前結論不會附今天的檢討；AI 帳的結算、停損停利提醒照常，不受影響。"),
+)
+
+
+def late_notices(now: datetime, send=None, is_open=None) -> list[str]:
+    """收盤前、盤後的 AI 判斷到截止時間還沒收到 → 各推一則說明（每個時段一天一次）。預設關閉（trade_ai.late_notices）：
+    多推的訊息要使用者同意才開。盤前那一則是 deadline_notice（一直都有）。
+    只在「決策包已經產生、Claude 的決策檔卻沒來」時提醒——決策包沒產生是系統的事、不是 Claude 沒跑，不在這裡說。
+    is_open：回傳今天有沒有開盤的函式（True／False／None＝不知道）；確定休市就不提醒。回傳這次推出去的文字。"""
+    cfg = settings()
+    if not cfg["enabled"] or not cfg["late_notices"] or now.weekday() >= 5:
+        return []
+    today, hm = f"{now:%Y-%m-%d}", _hm(now)
+    processed = _read_json(PROCESSED_PATH, {})
+    sent_texts, dirty = [], False
+    for slot, key, until, template in LATE_SLOTS:
+        marker = f"notice:{today}:{slot}"
+        if not (cfg[key] <= hm < until) or processed.get(f"{today}-{slot}") or processed.get(marker):
+            continue
+        if not load_packet(f"{today}-{slot}"):
+            continue
+        if is_open is not None and is_open() is False:
+            processed[marker], dirty = "休市", True            # 記下來，今天不再問
+            continue
+        text = template.format(t=cfg[key])
+        if (send or (lambda t: notify.send(t, channel="trade")))(text) is False:
+            continue                                               # 推播失敗：不記，下一輪再試
+        processed[marker], dirty = hm, True
+        sent_texts.append(text)
+    if dirty:
+        _write_json(PROCESSED_PATH, _prune_processed(processed, now))
+    return sent_texts
 
 
 # ---------------------------------------------------------------- AI 模擬帳（和 paper 的對照帳戶同一套成交與出場規則）

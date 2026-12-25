@@ -4470,6 +4470,10 @@ def _trade_ai_cycle(now: datetime, done: dict, mark, force: str | None = None) -
             ai_judge.deadline_notice(now, is_open=lambda: _market_open_today(now))
         except Exception as e:  # noqa: BLE001
             log.warning("AI 盤前結論逾時提醒失敗：%s", e)
+        try:
+            ai_judge.late_notices(now, is_open=lambda: _market_open_today(now))    # 收盤前、盤後的逾時提醒：預設關閉（trade_ai.late_notices）
+        except Exception as e:  # noqa: BLE001
+            log.warning("AI 收盤前／盤後逾時提醒失敗：%s", e)
 
 
 def _trade_review(day: pd.Timestamp, rst: dict, data: dict) -> dict | None:
@@ -4636,6 +4640,7 @@ def cmd_trade(args) -> None:
                 memo["rv"] = _trade_review(day, rst, data)
             return memo["rv"]
         ai_text = _trade_ai_post(now, today, data, index_df, futures, listings, rates, review_fn)   # AI 判斷關閉時是空字串
+        _trade_performance_file(rst)                           # 三個帳都結算完才寫：績效總覽檔（不推播）
         from .trade import review as trade_review
         rv_text = trade_review.text(review_fn())               # 今日賺賠檢討（逐筆、累計成績）；關閉或失敗是空字串
         msg = section + ("\n\n" + rv_text if rv_text else "") + "\n\n━━━━ 以下為模擬帳戶（對照用）━━━━\n" + (msg or "")
@@ -4687,7 +4692,13 @@ def _trade_explain(query: str, listings: dict, futures: dict, equity: float) -> 
                 break
     except Exception as e:  # noqa: BLE001
         log.warning("保證金比例抓取失敗：%s", e)
-    return real.explain(code, name, hist, futures.get(code, {}), bool(bt.market_ok(index_df).iloc[-1]), equity, rate)
+    from .trade import paper
+    mkt, mkt_s, shorts_on = bool(bt.market_ok(index_df).iloc[-1]), bool(bt.market_ok_short(index_df).iloc[-1]), paper.shorts_enabled()
+    note = ""
+    if shorts_on and mkt_s and not mkt:        # 大盤空頭：放空只有模擬帳（B、AI 帳）會做，口數用模擬帳 B 的權益算，不是你實單帳的本金
+        equity = float(paper.load()["equity"])
+        note = f"\n（放空只有模擬帳執行：上面用模擬帳 B 的權益 {equity:,.0f} 算，不是實單帳的本金）"
+    return real.explain(code, name, hist, futures.get(code, {}), mkt, equity, rate, mkt_s, shorts_on) + note
 
 
 def _futures_live() -> list[dict]:
@@ -4730,6 +4741,28 @@ def _futures_commands() -> None:
     data, now, live = futures_log.load(), now_tw(), _futures_live()
     for text in texts:
         notify.send(futures_log.reply(text, data, now, live), channel=FUTURES_CHANNEL)
+
+
+def _trade_performance_reply(real_st: dict) -> str:
+    """「績效」指令的回覆：實單（用已讀進來的帳）、模擬帳 B、AI 帳。只讀；失敗回一句說明，不影響其他指令。"""
+    from .trade import performance
+    if not performance.enabled():
+        return "績效總覽目前關閉（設定 trade_performance.enabled）"
+    try:
+        return performance.reply(accts=performance.accounts(real_st=real_st))
+    except Exception as e:  # noqa: BLE001
+        log.warning("績效總覽產生失敗：%s", e)
+        return "績效總覽暫時算不出來（讀帳戶檔失敗），稍後再試"
+
+
+def _trade_performance_file(real_st: dict | None = None) -> None:
+    """盤後把完整績效寫成 state/trade/performance.md（只多一個檔案，不多推播；失敗只記警告，不影響盤後報告）。"""
+    from .trade import performance
+    try:
+        if performance.enabled():
+            performance.write(accts=performance.accounts(real_st=real_st))
+    except Exception as e:  # noqa: BLE001
+        log.warning("績效檔寫入失敗：%s", e)
 
 
 def _trade_commands() -> None:
@@ -4778,6 +4811,9 @@ def _trade_commands() -> None:
         if cmd["cmd"] == "statement":
             from .trade import ai_judge, statement
             notify.send(statement.reply(cmd.get("which"), ai_on=ai_judge.enabled()), channel="trade")
+            continue
+        if cmd["cmd"] == "performance":
+            notify.send(_trade_performance_reply(st), channel="trade")
             continue
         if cmd["cmd"] == "explain":
             notify.send(_trade_explain(cmd["query"], listings, futures, st["equity"]), channel="trade")

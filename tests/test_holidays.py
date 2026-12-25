@@ -25,11 +25,15 @@ def test_the_shipped_calendar_is_clean():
 
 
 def test_2026_matches_the_published_trading_day_count():
-    """證交所公告 2026 全年交易日 243 天：261 個平日 − 18 個休市日（含春節前兩天只辦理結算交割、沒有交易的日子）。"""
+    """證交所公告 2026 全年交易日 243 天：261 個平日 − 18 個排定的休市日（含春節前兩天只辦理結算交割、沒有交易的日子）。
+    颱風臨時休市（2026-07-10 巴威、2026-10-23 薔琵）不在公告的 243 天裡，事後補列，所以分開對帳。"""
     weekdays = sum(1 for d in pd.bdate_range("2026-01-01", "2026-12-31"))
-    closed_2026 = [d for d in hd.load() if d.startswith("2026-")]
-    assert weekdays == 261 and len(closed_2026) == 18
-    assert weekdays - len(closed_2026) == 243
+    closed_2026 = {d: why for d, why in hd.load().items() if d.startswith("2026-")}
+    typhoon = {d for d, why in closed_2026.items() if "颱風" in why}
+    scheduled = [d for d in closed_2026 if d not in typhoon]
+    assert weekdays == 261 and len(scheduled) == 18
+    assert weekdays - len(scheduled) == 243
+    assert typhoon == {"2026-07-10", "2026-10-23"} and weekdays - len(closed_2026) == 241
 
 
 def test_known_closures_and_open_days():
@@ -40,6 +44,12 @@ def test_known_closures_and_open_days():
     assert not hd.is_closed("2026-02-11") and not hd.is_closed("2026-02-23")    # 春節前最後交易日、春節後開紅盤
     assert not hd.is_closed("2027-02-01") and not hd.is_closed("2027-02-11")
     assert hd.closed("2031-01-01") is None                                   # 沒列的年份＝不知道（None），不是開市也不是休市
+
+
+def test_typhoon_closures_are_listed_and_move_the_previous_trading_day():
+    assert "颱風" in hd.closed("2026-07-10") and "颱風" in hd.closed("2026-10-23")
+    assert hd.previous_trading_day("2026-07-13") == "2026-07-09"            # 7/10（週五）颱風休市
+    assert hd.previous_trading_day("2026-10-27") == "2026-10-22"            # 10/23 颱風、10/24～25 週末、10/26 光復節補假
 
 
 def test_all_the_date_types_are_accepted():
