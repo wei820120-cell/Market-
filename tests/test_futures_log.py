@@ -343,3 +343,35 @@ def test_trade_details_mfe_mae_hold_and_stats(tmp_path):
     assert ts_["n"] == 1 and ts_["win"] == 1 and ts_["lose"] == 0
     md = fl.render_md(d)
     assert "逐筆交易" in md and "最大浮盈" in md
+
+
+def test_shadow_one_lot_ledger_replays_archived_days_once(tmp_path):
+    import json as _json
+    from market_intel.trade import futures_day as _fd
+    state = tmp_path / "futures_day.json"
+    arch = tmp_path / "futures_ticks"
+    arch.mkdir()
+    for day in ("2026-12-21", "2026-12-22"):
+        ticks = [[ts.replace(year=2026, month=12, day=int(day[-2:])).isoformat(timespec="seconds"), p] for ts, p in TREND]
+        (arch / f"{day}.json").write_text(_json.dumps({"date": day, "ticks": ticks, "exch": None}), encoding="utf-8")
+    (arch / "2026-12-22N.json").write_text(_json.dumps({"date": "2026-12-22N", "ticks": [], "exch": None}), encoding="utf-8")   # 夜盤存檔不處理
+    cfg = dict(CFG, max_lots=4)
+    lp = tmp_path / "log" / "futures_log.json"
+    n = fl.shadow_sync(cfg, state, lp)
+    assert n == 2
+    d = fl.load(lp)
+    s1 = [s for s in d["sessions"] if s["session"] == "day1"]
+    assert len(s1) == 2 and all(s["source"] == "影子重播" and s["summary"]["entries"] for s in s1)
+    assert all(e["lots_after"] <= 1 for s in s1 for e in s["events"])                          # 最多 1 口、不加碼
+    assert not any(e["kind"] == "加碼" for s in s1 for e in s["events"])
+    assert s1[0]["trades"] and s1[0]["trades"][0]["lots_max"] == 1
+    assert fl.shadow_sync(cfg, state, lp) == 0                                                  # 再跑一次不重複
+    assert len([s for s in fl.load(lp)["sessions"] if s["session"] == "day1"]) == 2
+    assert "A1 一口版（影子）" in fl.performance_text(d, now_tw_for_test()) and "一口版" in fl.reply("一口版", d, now_tw_for_test())
+    assert not any("一口版" in t for t in fl.settle({"sessions": d["sessions"]}, now_tw_for_test()))      # 影子帳不推月結
+
+
+def now_tw_for_test():
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    return datetime(2026, 12, 30, 15, 0, tzinfo=ZoneInfo("Asia/Taipei"))
