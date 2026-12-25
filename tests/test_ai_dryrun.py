@@ -424,6 +424,17 @@ def test_a_capped_decision_log_is_not_mistaken_for_decisions_that_never_arrived(
     assert any("進場決策" in f for f in step.facts)
 
 
+def test_replay_decision_counts_come_from_the_ledger_records_of_each_decision_id(tmp_path, sim_on):
+    """報告裡的「進場決策／被擋下／取消」要和重播結束時帳上同一批紀錄的筆數一樣（沒有被筆數上限丟掉任何一筆時）。"""
+    d, rep = run_dry(tmp_path, days=8)
+    st = json.loads((tmp_path / "out" / "replay_AI.json").read_text(encoding="utf-8"))
+    by = {a: sum(1 for r in st["decisions"] if r["action"] == a) for a in ("enter", "rejected", "cancel")}
+    step = next(s for s in rep.steps if s.name.startswith("⑦"))
+    fact = next(f for f in step.facts if "進場決策" in f)
+    got = tuple(int(x) for x in re.search(r"進場決策 (\d+)、被擋下 (\d+)、取消 (\d+)", fact).groups())
+    assert got == (by["enter"], by["rejected"], by["cancel"]) and sum(got) > 0
+
+
 def test_dryrun_flags_thin_data(tmp_path, sim_on):
     src = FakeSource(n_codes=12)
     d = dr.DryRun(tmp_path / "out", source=src, days=8, now=NOW)                  # 沒調低門檻：只有 12 檔 → 提醒資料太少

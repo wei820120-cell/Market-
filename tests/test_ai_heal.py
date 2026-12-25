@@ -212,12 +212,12 @@ def test_the_deadline_notice_stays_quiet_on_a_calendar_holiday_even_if_quotes_fa
     assert len(sent) == 1
 
 
-def _post_day(monkeypatch, tmp_path, now, quote_date):
+def _post_day(monkeypatch, tmp_path, now, quote_date, bars_end=LAST_BAR):
     from market_intel import net, research
     monkeypatch.setenv("TELEGRAM_TRADE_BOT_TOKEN", "x")
     monkeypatch.setattr(research, "ROOT", tmp_path)
     monkeypatch.setattr(net, "get_json", lambda *a, **k: [])
-    asked = wire(monkeypatch, now=now)
+    asked = wire(monkeypatch, now=now, bars_end=bars_end)
     monkeypatch.setattr(cli.tw_realtime, "fetch_indices", _indices(quote_date))
     monkeypatch.setattr(ai_judge, "fetch_pending", lambda *a, **k: {})
     monkeypatch.setattr(cli, "_market_stress_section", lambda *a, **k: "")
@@ -242,6 +242,18 @@ def test_post_still_runs_when_live_quotes_show_the_market_opened(ai_on, monkeypa
     asked, sent = _post_day(monkeypatch, tmp_path, now, "20261225")
     cli.cmd_trade(_trade_args())
     assert asked and asked[0] >= 60
+
+
+def test_post_close_writes_the_performance_file_without_an_extra_push(ai_on, monkeypatch, tmp_path):
+    """盤後結算完（日 K 到今天）：績效總覽檔寫出來；它只是 state/ 底下多一個檔，不多推一則訊息。"""
+    from market_intel.trade import performance
+    now = datetime(2026, 12, 24, 15, 40, tzinfo=TZ)
+    asked, sent = _post_day(monkeypatch, tmp_path, now, "20261224", bars_end="2026-12-24")
+    assert not performance.PATH.exists()
+    cli.cmd_trade(_trade_args())
+    text = performance.PATH.read_text(encoding="utf-8")
+    assert text.startswith("# 📊 績效總覽") and "### 實單（你回報的成交）" in text and "### 模擬帳 B" in text
+    assert sent and all("績效總覽" not in body for _, body in sent)                                   # 盤後報告照推，但沒有多出績效的訊息
 
 
 def test_manual_post_is_never_skipped_by_the_calendar(ai_on, monkeypatch, tmp_path):

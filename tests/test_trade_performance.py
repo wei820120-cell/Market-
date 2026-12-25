@@ -76,6 +76,16 @@ def test_all_wins_has_no_loss_instead_of_a_division_error():
     assert "沒有虧損" in performance._pf(sm)
 
 
+def test_a_break_even_trade_counts_as_a_loss_like_the_review_stats_do():
+    """和 review.stats 同一個慣例：損益 > 0 才算賺，剛好 0 算沒賺到（勝率不灌水）。"""
+    rows = performance.rows_of(ledger([rec(1000, 1.0, 1), rec(0, 0.0, 2), rec(-500, -1.0, 3)]), "B")
+    sm = performance.summarize(rows)
+    assert sm["wins"] == 1 and sm["win_rate"] == pytest.approx(1 / 3) and sm["avg_loss"] == pytest.approx(-250)
+    assert sm["profit_factor"] == pytest.approx(1000 / 500)
+    rs = review.stats(rows)
+    assert rs["wins"] == sm["wins"] and rs["profit_factor"] == pytest.approx(sm["profit_factor"])
+
+
 def test_a_single_trade_has_no_standard_error():
     sm = performance.summarize(performance.rows_of(ledger([rec(500, 1.0, 1)]), "B"))
     assert sm["n"] == 1 and sm["avg_r"] == 1.0 and sm["se_r"] is None and performance.interval(sm) is None
