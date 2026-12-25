@@ -1,0 +1,66 @@
+{
+ "id": "2026-12-25-mid",
+ "slot": "mid",
+ "slot_label": "收盤前",
+ "date": "2026-12-25",
+ "applies": "收盤前（現價附近）",
+ "built_at": "2026-12-25 13:02",
+ "bar_date": "2026-12-24",
+ "weekday": 5,
+ "market_open_today": false,
+ "deadline": "13:20",
+ "market": {
+  "ok": false,
+  "ok_short": true,
+  "regime": "空頭",
+  "index_close": 38040.02,
+  "ma20": 38930.89,
+  "ma60": 42644.99,
+  "rule": "加權收盤 > 60 日線，且 20 日線 > 60 日線 ＝ 多頭（做多）；加權收盤 < 60 日線，且 20 日線 < 60 日線 ＝ 空頭（可以放空）；其他＝盤整（不開新倉）",
+  "overnight": "",
+  "overnight_light": ""
+ },
+ "rules": {
+  "risk_pct": 0.02,
+  "max_pos": 3,
+  "atr_mult": 1.5,
+  "take_r": 2.0,
+  "margin_mult": 3.0,
+  "time_stop_days": 10,
+  "counter_regime_max": 1,
+  "exit_ma": "ma20",
+  "note": "停損＝進場價−1.5ATR、+2R 先出一半並把停損移到成本、收盤跌破 20 日線隔天出場、10 天未達 +1R 出場；口數與停損由程式算，決策只能決定要不要做、做幾口、不追高價",
+  "shorts": true,
+  "short_note": "放空（候選有 side＝-1）：停損＝進場價＋1.5ATR（在上方）、+2R 在下方先補一半並把停損移到成本、收盤站回 20 日線隔天開盤回補、10 天未達 +1R 回補；不追低價用 min_entry（做多是 max_entry）；只有大盤空頭才有放空候選，放空和做多共用 3 檔名額"
+ },
+ "account": {
+  "equity": 500000.0,
+  "risk_cap": 10000.0,
+  "slots_used": 0,
+  "slots_free": 3,
+  "reserved": 0.0,
+  "margin_free": 500000.0,
+  "counter_used": 0,
+  "counter_max": 1,
+  "sim": true,
+  "note": "AI 模擬帳：獨立的純模擬帳（本金、成本照 trade_paper），口數、名額、準備金只看這個帳，不看實單持倉；機器人不下單、不用回報成交"
+ },
+ "positions": [],
+ "pending": [],
+ "candidates": [],
+ "blocked": [],
+ "events_today": [
+  "俄烏停火與能源",
+  "中東與航道",
+  "聯準會與利率",
+  "關稅與晶片管制",
+  "低軌衛星與SpaceX"
+ ],
+ "rates": {},
+ "decision": {
+  "path": "state/trade/ai_pending/2026-12-25-mid.json",
+  "branch": "claude/trade-ai-decisions",
+  "runbook": "knowledge/trade_ai/RUNBOOK.md"
+ },
+ "recent_reviews": []
+}
