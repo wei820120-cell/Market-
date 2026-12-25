@@ -310,6 +310,7 @@ GitHub 的排程常常延遲 30 分鐘以上，所以 `.github/workflows/watch.y
 **上線狀態（2026-12-25）**：使用者選「合併並啟動 Claude 模擬」，原本要使用者決定的四件事都做了：① 排程的 Claude 工作階段＝一個專用的工作階段「AI 進出場判斷（模擬交易）」，
 平日台北 08:33（盤前）、13:08（收盤前）、16:10（盤後）被排程叫醒，照 `knowledge/trade_ai/RUNBOOK.md` 做一輪（用的是使用者的 Claude 用量）；② AI 分支 `claude/trade-ai-decisions` 已建立、推送 dry-run 通過；
 ③ `trade_ai.enabled: true`（`sim_account: true`、`mute_lists: true`）；④ 已合併進 main。**第一次在開盤日跑是 2026-12-28（一）**：12-25 行憲紀念日休市，當天的收盤前那一輪只是演練（休市不列候選、不會推進場訊息）。
+**第一天（12-28）是冷啟動**：候選池（`ai_pool.json`）與盤中關卡（`ai_levels.json`）都是盤後那一輪存的，12-24 盤後 AI 還沒開、12-25 休市沒有盤後，所以 12-28 的盤前、收盤前兩輪只看得到「那天被存檔的清單推播點名的股票」與持倉，候選會很少（盤前常常是「今天不進場」）；12-28 盤後那一輪起（候選池、關卡、AI 帳結算都有了）才完整，第一批完整判斷的進場在 12-29 開盤。
 要停掉：把 `trade_ai.enabled` 改回 `false`（整套不動作、清單類推播恢復照推），再停用那三個排程。
 
 手動指令：`python -m market_intel trade --ai-packet pre|mid`（立即產生決策包）、`trade --ai-publish`（立即處理 AI 分支上的決策檔）、`trade --post`（盤後結算，含 AI 帳與盤後決策包）；都需要 `trade_ai.enabled: true`。
