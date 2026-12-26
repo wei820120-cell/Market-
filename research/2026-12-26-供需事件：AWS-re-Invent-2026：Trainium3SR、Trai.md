@@ -1,6 +1,6 @@
 # 題材研究：供需事件：AWS re:Invent 2026：Trainium3SR、Trainium4上修10倍、Ergo開放權重模型與Claude進企業機房（M觀點 EP359 56:13）
 
-> 🤖 AI 研究（2026-12-26 21:18），僅供參考，台股代號已和上市櫃清單核對。
+> 🤖 AI 研究（2026-12-26 21:44），僅供參考，台股代號已和上市櫃清單核對。
 > 狀態：**混合**｜時間軸：**中期（3-12個月）**
 
 **一句話**：主持人說的 AWS re:Invent 四項發表大致屬實（Amazon 官網與多家報導，12/1 前後）：①Amazon Ergo 開放權重模型（1.1 兆參數 MoE、Artificial Analysis 指數 38，美國開放權重第一、世界仍落後 Kimi K3.1 Pro 的 47）；②Trainium3SR 不是『把 HBM 換成 SRAM』，而是 Trainium3 做 prefill、搭配新的 SRAM 晶片做 decode，有限預覽，Ergo 最高 2,200 tokens/s（只用 Trainium3 為 400 多，約 5.5 倍），SRAM 容量與頻寬沒公布、沒有獨立基準；③Trainium4 2027 下半年，算力目標由至少 6 倍上修到 10 倍（5 倍記憶體頻寬、2 倍容量）；④AWS AI Factory 讓 Claude 進企業機房（首次本地部署，即將推出，價格與規模未公布）。客戶承諾：Anthropic 最多 5 GW、OpenAI 2027 起 2 GW 的 Trainium 容量（Amazon 說法）。沒查到：『FP4 效能 10 倍』（摘要只說整體算力 10 倍）、『3SR 價格約兩倍』、Inkling 2 的 31 分；『Trainium 慢輝達一年』是主持人觀點。對台股：世芯-KY、緯穎、台積電是庫內與較早外資報導的受惠名單，但這次發表沒有新的訂單或設計案公告，SRAM 晶片的設計與製造夥伴沒查到——是路線圖與目標上修，不是新訂單。廠商發表與開放模型事件，不是供需缺口；全是標題與搜尋摘要。
