@@ -7,9 +7,9 @@
  "duration_min": 49,
  "paras": 24,
  "ad_paras": 0,
- "chars": 19191,
- "market_start": "12:30",
- "qa_start": "28:54",
+ "chars": 19150,
+ "market_start": "12:29",
+ "qa_start": "28:56",
  "tags": {
   "輝達": 2,
   "長榮（2603）": 1,
@@ -44,6 +44,6 @@
   "供應鏈": 2
  },
  "model": "medium",
- "transcribed_at": "2026-12-26T10:06:15+00:00",
+ "transcribed_at": "2026-12-26T18:03:57+00:00",
  "archive_key": "a245ba719986"
 }
