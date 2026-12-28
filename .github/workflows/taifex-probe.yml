@@ -1,0 +1,54 @@
+# 期交所官方 OpenAPI 的原始欄位檢查（暫時的診斷用，只印出、不推播、不存檔、不碰 state/）：
+# 期交所「股票期貨標的」網頁在雲端回 403，程式退回 OpenAPI /SSFLists，卻把小型契約代碼寫進一般契約欄位。
+# 這裡只讀官方 OpenAPI（程式本來就在讀的那個介面），印出它的欄位定義與樣本列，用來把解析寫對。
+# 不去繞網頁的 403（那是對方網站的存取限制，不碰）。只在開發分支改這個檔時跑一次（push 觸發）。
+name: taifex-probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/trade-mini-futures-fix]
+    paths: [".github/workflows/taifex-probe.yml"]
+permissions:
+  contents: read
+concurrency:
+  group: taifex-probe
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: OpenAPI 原始資料
+        run: |
+          python3 - <<'PY'
+          import json
+          from collections import Counter
+          import requests
+          H = {"User-Agent": "market-intel research (github actions)"}
+          sw = requests.get("https://openapi.taifex.com.tw/swagger.json", headers=H, timeout=30).json()
+          print("== swagger 裡跟股票／小型／契約有關的端點 ==")
+          for p, ops in sw.get("paths", {}).items():
+              g = (ops or {}).get("get") or {}
+              s = f"{g.get('summary', '')} {g.get('description', '')}"
+              if any(k in s for k in ("股票", "小型", "契約規格", "每口")):
+                  print(p, "|", g.get("summary"), "|", (g.get("description") or "")[:80])
+          path = "/SSFLists"
+          g = sw["paths"][path]["get"]
+          print("\n== /SSFLists 的回傳欄位定義 ==")
+          print(json.dumps(g.get("responses", {}), ensure_ascii=False)[:400])
+          for name, d in sw.get("definitions", {}).items():
+              if "SSF" in name or "股票" in json.dumps(d, ensure_ascii=False)[:200]:
+                  print(name, json.dumps(d, ensure_ascii=False)[:900])
+          rows = requests.get("https://openapi.taifex.com.tw/v1" + path, headers=H, timeout=30).json()
+          print("\n== /SSFLists：", len(rows), "列；欄位", list(rows[0].keys()))
+          print("前 3 列：", json.dumps(rows[:3], ensure_ascii=False))
+          for k in rows[0].keys():
+              vals = Counter(str(r.get(k)) for r in rows)
+              if len(vals) <= 20:
+                  print("欄位", k, "的值分布：", dict(vals))
+          for code in ("2330", "2376", "8046", "3017", "3653", "2883", "9904", "0050", "00631L"):
+              hit = [r for r in rows if code in json.dumps(r, ensure_ascii=False)]
+              print(code, len(hit), "列：", json.dumps(hit[:4], ensure_ascii=False))
+          sc = Counter(str(r.get("StockCode")) for r in rows)
+          print("同一個證券代號出現多列的有", sum(1 for v in sc.values() if v > 1), "檔；只出現一列的有", sum(1 for v in sc.values() if v == 1), "檔")
+          PY
