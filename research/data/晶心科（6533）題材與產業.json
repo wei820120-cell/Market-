@@ -432,6 +432,12 @@
    "global_players": [],
    "tw_stocks": [
     {
+     "code": "3529",
+     "name": "力旺",
+     "role": "NVM 與 PUF 矽智財授權；權利金 63.6%（同業對照，沿用庫內）",
+     "impact": "中性"
+    },
+    {
      "code": "3035",
      "name": "智原",
      "role": "聯電集團 ASIC 設計服務與 IP（同業對照，沿用庫內）",
