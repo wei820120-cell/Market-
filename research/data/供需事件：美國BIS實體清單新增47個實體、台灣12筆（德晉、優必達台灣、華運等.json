@@ -513,6 +513,12 @@
    ],
    "tw_stocks": [
     {
+     "code": "3466",
+     "name": "德晉",
+     "role": "上櫃公司，12/18 被 BIS 列入實體清單（Skardin Industrial）；取得受管制物項需許可且推定拒絕；營收基數小、仍虧損；列入理由與公司回應沒有資料",
+     "impact": "受傷"
+    },
+    {
      "code": "2345",
      "name": "智邦",
      "role": "BIS 把與智邦英文名相同的 Accton Technology Corporation 列為華運國際物流別名；智邦未被列入；與華運的租倉關係沒讀到",
