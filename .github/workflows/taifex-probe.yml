@@ -62,8 +62,10 @@ jobs:
               print("網頁這次抓不到：", str(e)[:120])
 
           real_get = sf.net.get                      # ② 備援：把網頁那一步換成 403，走官方 OpenAPI＋保證金表
-          def blocked(url, **kw):
-              raise requests.HTTPError("403 Client Error: Forbidden for url: " + url)
+          def blocked(url, *a, **kw):                # 只擋期交所網頁那個網址；官方 OpenAPI（get_json 底層也走 get）照常
+              if "www.taifex.com.tw" in url:
+                  raise requests.HTTPError("403 Client Error: Forbidden for url: " + url)
+              return real_get(url, *a, **kw)
           sf.net.get = blocked
           sf.CACHE = Path("/tmp/stock_futures_probe.json")      # 不沿用任何快取
           new = sf.load_stock_futures()
