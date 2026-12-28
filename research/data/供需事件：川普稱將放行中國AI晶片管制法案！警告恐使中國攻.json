@@ -1,0 +1,700 @@
+{
+ "topic": "供需事件：川普稱將放行中國AI晶片管制法案！警告恐使中國攻",
+ "one_line": "佇列標題（鉅亨網 12/28）屬實但要拆開：川普 12/27（週日，美東）在 Truth Social 發長文，說**不會簽署**《2026 年出口管制現代化法案》（S.6088）、**也不否決**，『允許這項被誤導的立法往前走』，法案在 10 天期限（週日不算）後自動成為法律，多家報導 1/1 生效（另一則 1/2）；這和他 12/24 說『會簽』相反，隔 3 天改口（算術）。理由是法案沒必要、嚴重損害美中關係、傷害美國農民（稱中國原本準備把美國農產品採購增加一倍、這張訂單告吹）。標題後半『警告恐使中國攻擊台灣成「不可避免」結果、引發第三次世界大戰』**不是他公開貼文的明確原文**，而是 Axios 報導的**白宮在聖誕假期代川普發給共和黨議員的簡訊**（要求緊急會議；稱法案使中國攻台『不可避免』、可能引發第三次世界大戰，並把台灣稱為中國一部分）；簡訊原文沒公開、只有知情人士描述，白宮官員另給較溫和說法（法案『大致把總統已做的政策寫成法律』）。**放行不等於管制不上路**：法案仍會生效，但實施有彈性（Bloomberg 轉述：MATCH 條款最長 90 天國安豁免、『得採取』措辭、商務部 150 天規則期限；算術：1/1 生效則 5/31、再延 90 天為 8/29，美中休戰到期日 7/10 夾在中間），郭明錤認為籌碼從『要不要管制』轉為『怎麼執行』。口袋否決有兩種分析、但川普已說不否決；中國只有威脅（外交部 12/25：法案落地必反制），沒有已公布措施。台股不標個股（沒有公司層級的新證據）；12/28 是最早反應日。全是標題與搜尋摘要。",
+ "status": "混合",
+ "horizon": "中期（3-12個月）",
+ "keywords": [
+  "川普",
+  "出口管制現代化法案",
+  "S.6088",
+  "不簽署",
+  "不否決",
+  "自動成法",
+  "十天期限",
+  "口袋否決",
+  "Axios",
+  "攻台",
+  "農產品",
+  "稀土反制",
+  "晶片管制",
+  "執行彈性"
+ ],
+ "catalysts": [
+  "法案 1/1～1/2 自動成為法律（或口袋否決爭議）",
+  "商務部實施規則與 90 天國安豁免（150 天內）",
+  "中國具體反制（稀土等）與外交部、商務部回應",
+  "12/28 起台股、費半與 AI 供應鏈反應",
+  "白宮或共和黨議員對 Axios 簡訊的回應"
+ ],
+ "risks": [
+  "中國實質反制（稀土、材料、審查）使供應鏈摩擦擴大",
+  "實施規則比預期嚴（不動用豁免）或比預期鬆（動用 90 天豁免）",
+  "民主黨 2027/1 接掌國會後再立法限縮總統裁量（郭明錤），管制更嚴",
+  "地緣風險敘事（簡訊）升溫，影響台股風險偏好（推論；沒有證據）",
+  "全是標題與搜尋摘要；貼文、簡訊與法案原文沒讀到"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：事件經過與說法核對（搜尋摘要；貼文與法案全文沒讀到）",
+   "columns": [
+    "日期",
+    "事件",
+    "口徑與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "12/20～12/21",
+     "S.6088《2026 年出口管制現代化法案》參議院 12/20 一致同意、眾議院 12/21 以 331 比 0 通過，送交總統",
+     "庫內《供需事件：出口禁令引爆晶片股大逃殺！這檔慘遭錯殺 分析師喊》《供需事件：美通過AI晶片禁令法案 川普保留簽署態度憂重創美》已記；官方送達日沒查到",
+     "期限③Radar、期限⑦TechTimes（搜尋摘要）"
+    ],
+    [
+     "12/22～12/23",
+     "川普被問簽署只說『We'll see』（庫內）；標題：『再看看，警告將傷害產業並引發貿易戰』",
+     "口頭表態",
+     "前情 12/22、庫內《供需事件：晶片禁令重擊科技股 美股卻逆勢走揚原因「大公開」》（搜尋摘要）"
+    ],
+    [
+     "12/24（週四）",
+     "川普說會簽（NBC、ABC、UPI；庫內《供需事件：晶片禁令重擊科技股 美股卻逆勢走揚原因「大公開」》）；一則英文摘要稱他在 NBC 電話訪問中說這是『可能造成很多問題的法案』、但不會否決",
+     "『會簽』與『不會否決』是兩種寫法；口頭表態不是簽署",
+     "事件④NBC、庫內（搜尋摘要）"
+    ],
+    [
+     "12/25",
+     "中國外交部發言人郭嘉昆說法案若落地，中方必將堅決反制",
+     "沒有已公布的反制措施；原文沒讀到",
+     "搜尋摘要（未標明哪一篇）"
+    ],
+    [
+     "聖誕假期（日期沒標）",
+     "Axios 報導：白宮代川普向共和黨籍議員發出簡訊，要求召開緊急會議（內容見表二）",
+     "簡訊原文沒公開，只有知情人士描述",
+     "簡訊①StockAna、簡訊②LetsData、簡訊③AIWeekly（搜尋摘要）"
+    ],
+    [
+     "12/27（週日，美東）",
+     "川普在 Truth Social 發長文：不會簽署，『允許這項被誤導的立法往前走』（不否決），法案在期限後自動成為法律；理由：沒必要、嚴重損害美中關係、傷害美國農民；稱中國原本準備把美國農產品採購增加一倍（大豆、小麥、玉米、豬肉），法案讓這張訂單告吹",
+     "CBS、PBS、Fox Business、NBC、The Hill 一致；英文引句與『增加一倍』來自搜尋摘要；貼文全文沒讀到；12/24 到 12/27 只隔 3 天（算術）；NBC 標題寫 In a reversal（改口）",
+     "事件①CBS、事件②PBS、事件③Fox Biz、事件④NBC、事件⑤The Hill、事件⑧StockAna（搜尋摘要）"
+    ],
+    [
+     "12/27",
+     "白宮官員向 Axios 說法案『大致把總統已做的政策寫成法律』，並以貿易休戰延長作為美中會談有進展的證據",
+     "匿名官員；比簡訊溫和",
+     "簡訊①StockAna（搜尋摘要）"
+    ],
+    [
+     "12/28（週一，台北）",
+     "鉅亨網 08:18 等中文媒體報導；多數稱法案 1/1 起自動生效（另一則稱 1/2）；台股 12/25 休市後第一個交易日、封關週剩四個交易日",
+     "台股尚未開盤；沒有 12/28 價量",
+     "觸發文鉅亨網、中文②自由財經、中文⑥經濟日報、中文⑪vocus盤前（搜尋摘要）"
+    ]
+   ],
+   "note": "核對結果：標題前半（放行）屬實：川普 12/27 說不簽、不否決，推翻 12/24 的『會簽』；法案在 10 天期限（週日不算）後自動成為法律，多家報導 1/1 生效。標題後半見表二。"
+  },
+  {
+   "title": "表二：『攻台不可避免、第三次世界大戰』說法核對（搜尋摘要）",
+   "columns": [
+    "項目",
+    "查到什麼",
+    "口徑與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "出處",
+     "Axios 12/27 報導：白宮在聖誕假期代川普向共和黨籍國會議員發出的簡訊（不是川普公開貼文），要求召開緊急會議",
+     "簡訊原文沒公開，只有知情人士描述；沒有官方證實措辭",
+     "簡訊①StockAna、簡訊②LetsData、簡訊③AIWeekly、簡訊⑥Zubiqo（搜尋摘要）"
+    ],
+    [
+     "引句",
+     "英文摘要引簡訊：『There was no way they [were] ever going to consider, as long as I am President, an attack on Taiwan—Now that attack is inevitable!』；另一則摘要稱簡訊警告該法案恐引發『World War III』（中文標題：第三次世界大戰）",
+     "中括號是摘要加的；兩個引句來自不同摘要，沒有同一篇同時有；原文沒讀到",
+     "簡訊①～⑥、中文①自由時報（搜尋摘要；未標明哪一篇）"
+    ],
+    [
+     "台灣的說法",
+     "報導稱簡訊把台灣稱為中國的一部分",
+     "stockanalysis 標題寫 calls island part of China；原文沒讀到",
+     "簡訊①StockAna（搜尋摘要）"
+    ],
+    [
+     "簡訊的理由（報導）",
+     "切斷中國取得晶片沒道理，因為晶片是在台灣製造",
+     "只是簡訊的論述；法案實際內容（限制向中國出口最先進 AI 晶片、設備與維修）與『攻台』的因果沒有獨立證據（推論）",
+     "簡訊①～⑥（搜尋摘要；未標明哪一篇）"
+    ],
+    [
+     "公開貼文有沒有提",
+     "較窄：一則報導稱他沒提台灣衝突；CBS 稱他似乎暗示類似擔憂；wpnews 標題寫他警告『危險傷害』包括對台灣",
+     "各報導口徑不一；貼文全文沒讀到",
+     "事件①CBS、事件⑥日本時報、事件⑩wpnews（搜尋摘要）"
+    ],
+    [
+     "媒體解讀",
+     "ZeroHedge：白宮『預先把責任推給國會』，若法案引發中國行動；Yahoo Finance 標題：中國攻台如何衝擊美股",
+     "解讀與標題，不是事實；內文沒讀到",
+     "事件⑪ZeroHedge、簡訊④YahooFin（搜尋摘要）"
+    ]
+   ],
+   "note": "核對結果：標題後半『中國攻擊台灣成不可避免、引發第三次世界大戰』是 Axios 報導的白宮簡訊內容，不是川普公開貼文的明確原文；簡訊原文沒公開、只有知情人士描述，白宮官員另給較溫和說法；沒有公司層級證據顯示台灣供應鏈有新影響。"
+  },
+  {
+   "title": "表三：十天期限、生效日與實施時程（算術；送達日沒有官方資料）",
+   "columns": [
+    "項目",
+    "查到什麼與算術",
+    "假設與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "規則",
+     "總統收到法案後 10 天（週日不算）不簽也不否決，法案自動成為法律；若國會休會致無法退回，則可能構成口袋否決（法案作廢）",
+     "多篇轉述；憲法與判例原文沒讀到",
+     "事件②PBS、期限①vlsi.kr、期限⑥RightSide（搜尋摘要）"
+    ],
+    [
+     "報導的生效日",
+     "多家（AP 轉述、世界日報、Radar、Regulating AI、Traverse）寫 1/1；另有報導寫最晚 1/2（議員會開簡短形式會議）",
+     "兩種日期；官方送達日沒有",
+     "期限③Radar、期限④Traverse、期限⑤RegAI、中文⑦世界日報、中文②自由財經（搜尋摘要）"
+    ],
+    [
+     "送達日與期限算術",
+     "算術（送達日次日起算、週日不算）：12/21 送達 → 1/1；12/22 → 1/2；12/23 → 1/4；12/24 → 1/5（庫內《供需事件：美眾院辯論落幕！對中晶片管制案預計台灣周二清晨5》舉例）",
+     "報導的『1/1』對應 12/21 送達（推論）；1/3 中午第 119 屆國會結束（庫內），12/23 以後送達的期限會超過 1/3",
+     "算術；期限⑦TechTimes（標題：12/22 週二之後才送達可能作廢）"
+    ],
+    [
+     "口袋否決",
+     "一說：參院排了 12/21、24、28、31 與 1/3 的 pro forma 會議（眾院 12/24），國會仍可收到否決訊息，所以沒有口袋否決，沉默就在 1/1 成為法律；另一說：最高法院沒裁決過兩院短暫開會期間的口袋否決，問題未決，Politico 稱川普可能走口袋否決",
+     "分析性文章；Politico 原文沒讀到；川普 12/27 公開說不簽、放行（口袋否決是否算否決他沒表態；推論：他的說法偏向讓法案生效）",
+     "期限④Traverse、期限③Radar、期限①vlsi.kr、期限⑥RightSide（搜尋摘要）"
+    ],
+    [
+     "生效後時程（算術）",
+     "若 2027/1/1 生效：＋150 天 ＝ 5/31（商務部實施規則期限，草案報導）；再延 90 天 ＝ 8/29（MATCH 國安豁免期上限）；美中休戰到期日 2027/7/10 夾在兩者之間；郭明錤的『5 月底到 8 月下旬』與此吻合",
+     "150 天與 90 天是搜尋摘要對草案與 Bloomberg 的轉述，最終法案原文沒讀到；若 1/2 生效則各加 1 天",
+     "郭明錤①財訊、郭明錤②風傳媒、實施①三立、實施④Yahoo（搜尋摘要）；算術"
+    ]
+   ],
+   "note": "核對結果：多數來源說 1/1 成為法律（算術上對應 12/21 送達），另有 1/2 說法；口袋否決有爭議、但川普已說不簽也不否決；實施規則最早約 5/31、最晚約 8/29（算術，條件是 1/1 生效）。"
+  },
+  {
+   "title": "表四：理由、執行彈性與市場解讀（搜尋摘要；多為轉述與分析師看法）",
+   "columns": [
+    "項目",
+    "查到什麼",
+    "口徑與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "川普的理由",
+     "法案沒必要；嚴重損害美中關係；對美國農民的傷害『超過任何其他立法』；主張新管制會迫使中國大幅加快晶片製造進程；Yahoo 標題引他稱法案『荒謬』（Ridiculous）、『敵意且侮辱性的立法』（Hostile and Insulting）；OANN 標題：引『關稅與現有權限』",
+     "貼文全文沒讀到；『現有權限』只有標題",
+     "事件③Fox Biz、事件⑫Yahoo、事件⑨OANN、中文①自由時報（搜尋摘要）"
+    ],
+    [
+     "農產品訂單",
+     "中國原本準備把美國農產品採購增加一倍（大豆、小麥、玉米、豬肉），他稱法案讓這張訂單告吹；財訊快報標題：『中國史上最大農產品訂單告吹』",
+     "是川普的說法；中方沒有證實；金額沒有",
+     "事件⑧StockAna、中文⑩財訊農產（搜尋摘要）"
+    ],
+    [
+     "CNN 解讀",
+     "聯合報轉載標題：川普批美中『最好的關係毀了』；『CNN 揭盤算』",
+     "只有標題；內文沒讀到",
+     "中文④聯合報CNN（搜尋摘要）"
+    ],
+    [
+     "執行彈性（Bloomberg 轉述）",
+     "MATCH 條款設最長 90 天的國安豁免期；晶片安全條款官員認定無礙國安可豁免；防堵蒸餾的制裁條文用語為『得採取』，總統有不執行的裁量權",
+     "多為草案階段報導；最終文本沒讀到",
+     "實施①三立、實施④Yahoo（搜尋摘要）"
+    ],
+    [
+     "國會審查",
+     "商務部逐案核發次一級 AI 晶片出口許可，核准前需至少提前 15 天通知國會相關委員會；新法賦予國會審查與否決特定許可變更的權力",
+     "搜尋摘要；庫內有專檔《供需事件：美眾院將表決！先進晶片銷中擬於核准前至少15天通》",
+     "郭明錤①財訊、實施①三立、實施④Yahoo（搜尋摘要）"
+    ],
+    [
+     "郭明錤",
+     "川普的籌碼從『要不要管制』轉為『怎麼執行』；未來兩年市場炒作『川普最終退縮』（TACO）的空間比過去兩年小；民主黨 2027/1 接掌國會後可能再立法限縮總統裁量；三個變數：實施力道、2027/1 可能更嚴的法案、中國是否反制；若中國在法案成法後沒有立即實質反制，短期股市衝擊可望暫告一段落",
+     "個人看法；原文沒讀到",
+     "郭明錤①財訊、郭明錤②風傳媒（搜尋摘要）"
+    ],
+    [
+     "市場看法",
+     "經濟學者：對輝達與台股其實是好消息，因為不確定性落地；分析師：法案可能傷及輝達、重燃美中貿易戰；12/24 川普說會簽後費半由紅翻黑（庫內）",
+     "看法分歧；多為法案通過後、川普改口前的報導；12/28 沒有價量資料",
+     "實施④Yahoo、實施③鉅亨網（搜尋摘要）"
+    ],
+    [
+     "中國",
+     "12/25 外交部發言人：法案落地必堅決反制；觸發文稱稀土出口管制被視為關鍵工具；川普 12/27 後中方回應沒查到",
+     "搜尋摘要；沒有已公布的反制措施",
+     "觸發文鉅亨網（搜尋摘要）"
+    ]
+   ],
+   "note": "核對結果：『放行』不等於管制不上路——法律會生效，但力道取決於總統與商務部的執行（豁免、『得採取』、規則期限；推論）；反彈與衝擊要看中國是否實質反制。"
+  },
+  {
+   "title": "表：擴產與稼動檢核（政策與市場事件，沒有廠商層級資料；寫沒有資料或不適用）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "輝達與台積電（最先進 AI 晶片）",
+     "出口許可與位置查證（法案），不是產能",
+     "沒有資料",
+     "沒有資料",
+     "法律 1/1～1/2 生效後；商務部規則 150 天內（草案報導）",
+     "對中國的最強 AI 晶片一律拒發許可（搜尋摘要，未標明哪一篇）；實施有 90 天國安豁免等彈性",
+     "媒體轉述（法案原文沒讀到）"
+    ],
+    [
+     "ASML、東京威力科創、應材等設備商",
+     "設備與維修許可（庫內）",
+     "見庫內《供需事件：美國最新出口禁令 , 將傷及全球半導體產業》",
+     "沒有資料",
+     "盟友 150 天（可延 90 天）跟進（庫內）",
+     "見庫內",
+     "見庫內"
+    ],
+    [
+     "台灣供應鏈（台積電、聯電、設備、伺服器）",
+     "沒有新證據",
+     "沒有資料",
+     "沒有資料",
+     "沒有資料",
+     "『攻台不可避免』是 Axios 報導的簡訊，不是供應鏈證據",
+     "不適用"
+    ]
+   ],
+   "note": "逐列檢查：①稼動滿載卻沒擴廠：不適用（政策事件，沒有廠商層級資料）；②擴產但上游沒擴：不適用；③產能被單一客戶專供：不適用；④設計產能不等於可出貨：能不能出貨取決於出口許可與實施規則，不是工廠產能；這裡的瓶頸是政策裁量與時程。"
+  },
+  {
+   "title": "表：台股與庫內對照",
+   "columns": [
+    "對象",
+    "查到什麼",
+    "判斷",
+    "標示"
+   ],
+   "rows": [
+    [
+     "台積電（2330）",
+     "沒有新的公司層級證據；庫內法案系列專檔已有；12/24 ADR −0.50%（庫內）",
+     "不新增判斷",
+     "不標示（沿用庫內《供需事件：晶片禁令重擊科技股 美股卻逆勢走揚原因「大公開」》）"
+    ],
+    [
+     "聯電（2303）、力積電（6770）、設備股（弘塑、辛耘、帆宣、家登等）",
+     "庫內 12/10 與 12/27 檔：聯電、力積電轉單題材標受惠（條件式、推論）；設備股中性；本輪沒有新證據",
+     "不新增判斷",
+     "沿用庫內《供需事件：美晶片禁令擴大輸中半導體設備、維修納管》《供需事件：美國最新出口禁令 , 將傷及全球半導體產業》"
+    ],
+    [
+     "台股大盤（12/28）",
+     "台股 12/25 休市後第一個交易日、封關週剩四個交易日；沒有盤中資料；『攻台不可避免』的地緣風險敘事是否影響大盤，沒有證據",
+     "不判斷",
+     "不標示"
+    ]
+   ],
+   "note": "只標有證據的：本檔沒有可標示的個股；既有檔的標示不因本檔而改。"
+  },
+  {
+   "title": "表：後續時程與待查",
+   "columns": [
+    "日期",
+    "事件",
+    "狀態",
+    "來源"
+   ],
+   "rows": [
+    [
+     "12/28（週一）",
+     "台股 12/25 休市後第一個交易日；美股 12/28 盤：看費半、台積電 ADR、AI 供應鏈反應",
+     "沒有資料",
+     "中文⑪vocus盤前（搜尋摘要）"
+    ],
+    [
+     "12/28～12/31",
+     "白宮或川普是否再表態；中國外交部與商務部回應；Axios 簡訊的後續報導或更正",
+     "沒有資料",
+     "搜尋摘要"
+    ],
+    [
+     "12/31（週四）",
+     "參議院 pro forma 會議（一說）",
+     "單一分析說法",
+     "期限④Traverse（搜尋摘要）"
+    ],
+    [
+     "2027/1/1（週五）～1/2（週六）",
+     "10 天期限屆滿、法案自動成為法律（多家報導 1/1；另一則 1/2）",
+     "預計；口袋否決有爭議",
+     "中文②自由財經、中文⑥經濟日報、期限③Radar（搜尋摘要）"
+    ],
+    [
+     "2027/1/3（週日）",
+     "第 119 屆國會結束；民主黨接掌國會後可能再立法限縮總統裁量（郭明錤）",
+     "預計",
+     "郭明錤①財訊（搜尋摘要）；庫內《供需事件：美眾院辯論落幕！對中晶片管制案預計台灣周二清晨5》"
+    ],
+    [
+     "2027/5/31（算術）",
+     "商務部實施規則 150 天期限（草案報導）；可延 90 天至 8/29",
+     "預計；若 1/1 生效",
+     "算術"
+    ],
+    [
+     "2027/7/10",
+     "美中貿易休戰到期（庫內）",
+     "已公布",
+     "庫內《供需事件：晶片禁令重擊科技股 美股卻逆勢走揚原因「大公開」》"
+    ],
+    [
+     "待定",
+     "中國具體反制（稀土、材料、審查等）",
+     "只有威脅與庫存申報",
+     "觸發文鉅亨網（搜尋摘要）"
+    ]
+   ],
+   "note": "12/25（週五）台股休市，12/28 是最早的反應日；官方送達日、貼文全文、Axios 簡訊原文都沒讀到。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2026/12/20～12/21：S.6088 過關",
+   "composition": "參議院一致同意、眾議院 331 比 0",
+   "spec": "庫內、Radar、TechTimes（搜尋摘要）",
+   "application": "立法"
+  },
+  {
+   "name": "2026/12/22～12/23：『再看看』",
+   "composition": "川普說 We'll see、警告將傷害產業並引發貿易戰；晶片股重挫（庫內）",
+   "spec": "聯合報、庫內（搜尋摘要）",
+   "application": "態度"
+  },
+  {
+   "name": "2026/12/24：口頭說會簽",
+   "composition": "NBC、ABC、UPI：會簽、不否決；費半由紅翻黑（庫內）",
+   "spec": "NBC、庫內（搜尋摘要）",
+   "application": "態度"
+  },
+  {
+   "name": "2026/12/25：中國外交部",
+   "composition": "發言人：法案若落地，中方必將堅決反制",
+   "spec": "搜尋摘要（未標明哪一篇）",
+   "application": "中國反應"
+  },
+  {
+   "name": "聖誕假期：白宮簡訊",
+   "composition": "Axios 報導白宮代川普向共和黨議員發簡訊，稱法案使攻台『不可避免』、可能引發第三次世界大戰",
+   "spec": "Axios 轉述（搜尋摘要）",
+   "application": "地緣敘事"
+  },
+  {
+   "name": "2026/12/27：Truth Social 長文",
+   "composition": "不簽署、不否決、允許法案往前走；理由：沒必要、傷美中關係、傷農民",
+   "spec": "CBS、PBS、Fox Business、NBC（搜尋摘要）",
+   "application": "改口"
+  },
+  {
+   "name": "2026/12/28：中文媒體與盤前",
+   "composition": "鉅亨網等報導；多數稱 1/1 自動生效；台股封關週",
+   "spec": "自由財經、經濟日報、vocus（搜尋摘要）",
+   "application": "市場"
+  },
+  {
+   "name": "2027/1/1～1/2：期限屆滿（預計）",
+   "composition": "10 天（週日不算）期限屆滿，法案自動成為法律",
+   "spec": "Radar、Traverse（搜尋摘要）",
+   "application": "生效"
+  },
+  {
+   "name": "2027/5/31～8/29：規則期限（算術）",
+   "composition": "商務部規則 150 天（可延 90 天）；美中休戰 7/10 到期",
+   "spec": "郭明錤、三立（搜尋摘要）；算術",
+   "application": "實施"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "川普 12/27 不簽不否決 → 10 天期限後成為法律（1/1 或 1/2）→ 商務部規則（約 5/31，可延至 8/29）→ 出口許可與設備維修管制",
+    "瓶頸：實施裁量與時程（90 天豁免、『得採取』、15 天通報）；口袋否決有爭議但川普已說不否決",
+    "地緣：『攻台不可避免』是 Axios 報導的簡訊；中國反制只有威脅"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "**美中休戰與農產品**：休戰到 2027/7/10（庫內）；川普稱農產品訂單告吹，是他不簽的政治理由之一。",
+    "**國會換屆**：1/3 第 119 屆國會結束，民主黨接掌後可能再立法限縮總統裁量（郭明錤）。",
+    "**中國反制工具**：稀土被視為關鍵工具（觸發文）；外交部 12/25 說必反制；目前沒有已公布措施。"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "資金與市場為什麼這樣看（推論）：『川普放行』容易被讀成兩個極端：不是『管制鬆綁』也不是『管制必然上路』，而是『法律會生效、但執行靠總統與商務部裁量』——Bloomberg 轉述的 90 天國安豁免、『得採取』措辭、15 天通報與 150 天規則期限（草案報導），都讓影響取決於執行（推論）；而標題的『攻台不可避免、第三次世界大戰』是 Axios 報導的簡訊、不是公開貼文，容易被當成已確認的川普原話。市場在 12/24 的『會簽』後已經反應過一次（費半由紅翻黑，庫內），12/27 的改口是否再反應，12/28 才看得到。",
+    "慣性：把不簽當否決、把 12/24 當最新立場、把簡訊當貼文、把放行當鬆綁、把口袋否決當定論",
+    "痛點與解法：1/1～1/2 是否成為法律、商務部規則與豁免、中國實質反制、Axios 簡訊原文；限制：全是搜尋摘要；擴產與稼動檢核見表（政策事件，瓶頸是裁量與時程）"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "**不標受惠**：沒有台廠訂單、產能或曝險的新證據；川普稱法案會迫使中國加速晶片製造，是他的主張（推論：長期對中國自主化有利，與台股個股無直接對應）。",
+    "**不標受傷**：同上；『攻台』風險是地緣政治敘事、來自 Axios 報導的簡訊，不是公司層級證據。",
+    "**沿用庫內**：聯電（2303）、力積電（6770）轉單題材標受惠（條件式、推論）；台積電、設備股中性（庫內 12/10、12/27 檔）。",
+    "**海外（不在台股標示範圍）**：輝達、ASML 等見庫內；中國是被限制的一方。"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "**法案是否 1/1～1/2 成為法律**：白宮、congress.gov 的送達與生效公告；口袋否決爭議是否出現。",
+    "**商務部實施規則與 90 天豁免**：150 天內是否公布、是否動用豁免。",
+    "**中國回應**：外交部、商務部對 12/27 改口與成法的具體措施（稀土、材料、審查）。"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：川普 12/27（週日，美東）在 Truth Social 說不簽署《出口管制現代化法案》（S.6088）、不否決、允許它往前走，法案在 10 天期限（週日不算）後自動成為法律，多家報導 1/1（另一則 1/2）；理由：沒必要、損害美中關係、傷害美國農民（稱中國農產品增購訂單告吹）；12/24 他才說會簽，隔 3 天改口（算術）；參議院 12/20、眾議院 12/21 以 331 比 0 通過。",
+  "矛盾與限制：『中國攻擊台灣成不可避免、第三次世界大戰』是 Axios 報導的白宮代發簡訊，不是公開貼文原文，簡訊原文沒公開、白宮官員另有溫和說法；口袋否決有兩種分析、官方送達日沒有（算術：1/1 對應 12/21 送達）；『唯一理性聲音』『一切都已死』另一輪搜尋找不到；實施彈性（90 天豁免、『得採取』、150 天規則）多為草案階段報導；貼文、簡訊、CNN、法案原文沒讀到。",
+  "台股：不標個股（沒有公司層級新證據）；聯電、力積電沿用庫內（條件式受惠）；台積電、設備股中性；放行不等於管制不上路，力道看商務部執行（郭明錤：籌碼轉為『怎麼執行』）；中國只有威脅、沒有已公布措施；12/25 休市，最早反應日 12/28。要補：官方送達與生效公告、商務部規則與豁免、中國反制、Axios 簡訊原文與白宮說法。"
+ ],
+ "sources": [
+  {
+   "title": "觸發文鉅亨網：川普稱將放行中國AI晶片管制法案！警告恐使中國攻擊台灣成「不可避免」結果、引發第三次世界大戰（僅佇列觸發文標題與摘要）",
+   "url": "https://news.cnyes.com/news/id/6706049"
+  },
+  {
+   "title": "事件①CBS：Trump says he won't sign chip export control bill, but will allow it to move forward - CBS News（僅標題與搜尋摘要）",
+   "url": "https://www.cbsnews.com/news/trump-chip-export-bill-will-not-sign-allow-to-move-forward/"
+  },
+  {
+   "title": "事件②PBS：Trump says he won't sign AI chips export control bill but it will become law without him（僅標題與搜尋摘要）",
+   "url": "https://www.pbs.org/newshour/politics/trump-says-he-wont-sign-ai-chips-export-control-bill-but-it-can-become-law-without-him"
+  },
+  {
+   "title": "事件③Fox Biz：Trump says he won't sign AI chip export bill, cites damage to farmers and China ties（僅標題與搜尋摘要）",
+   "url": "https://www.foxbusiness.com/politics/trump-says-he-wont-sign-ai-chip-export-bill-cites-damage-farmers-china-ties"
+  },
+  {
+   "title": "事件④NBC：In a reversal, Trump says he will not sign export control bill but will allow it to become law（僅標題與搜尋摘要）",
+   "url": "https://www.nbcnews.com/politics/white-house/trump-wont-sign-ai-chip-export-bill-unanimously-passed-cong-rcna616142"
+  },
+  {
+   "title": "事件⑤The Hill：Trump says he will not sign AI chip export bill（僅標題與搜尋摘要）",
+   "url": "https://thehill.com/homenews/administration/6303235-trump-refuses-sign-export-controll-bill/"
+  },
+  {
+   "title": "事件⑥日本時報：Trump says he won’t sign chip export control bill, but will allow it to become law - The Japan Times（僅標題與搜尋摘要）",
+   "url": "https://www.japantimes.co.jp/business/2026/12/28/tech/trump-china-chips-bill-taiwan/"
+  },
+  {
+   "title": "事件⑦France24：Trump says he won't sign chip export control bill, but will allow it to become law（僅標題與搜尋摘要）",
+   "url": "https://www.france24.com/en/live-news/20261227-trump-says-he-won-t-sign-chip-export-control-bill-but-will-allow-it-to-become-law"
+  },
+  {
+   "title": "事件⑧StockAna：Trump won't sign China chip export bill but will let it become law（僅標題與搜尋摘要）",
+   "url": "https://stockanalysis.com/news/trump-lets-chip-export-bill-become-law/"
+  },
+  {
+   "title": "事件⑨OANN：Trump declines to sign ‘unnecessary’ chip bill, citing tariffs and existing authority（僅標題與搜尋摘要）",
+   "url": "https://www.oann.com/newsroom/trump-declines-to-sign-unnecessary-chip-bill-citing-tariffs-and-existing-authority/"
+  },
+  {
+   "title": "事件⑩wpnews：Trump says he won’t veto China chip ban — despite warning of ‘dangerous harms,’ including to Taiwan — wpnews（僅標題與搜尋摘要）",
+   "url": "https://wpnews.pro/news/trump-says-he-wont-veto-china-chip-ban-despite-warning-of-dangerous-harms-to"
+  },
+  {
+   "title": "事件⑪ZeroHedge：Trump Won't Sign Or Veto The Chip Bill, Pre-Blames Congress For Everything That Happens Next（僅標題與搜尋摘要）",
+   "url": "https://www.zerohedge.com/geopolitical/white-house-preemptively-sets-stage-blame-congress-if-chip-bill-sparks-chinese"
+  },
+  {
+   "title": "事件⑫Yahoo：Trump Says Won’t Sign ‘Ridiculous’ Bill Restricting Chip Exports to China, Calling It ‘Hostile and Insulting Legislation’（僅標題與搜尋摘要）",
+   "url": "https://www.yahoo.com/news/politics/articles/trump-says-won-t-sign-223816985.html"
+  },
+  {
+   "title": "簡訊①StockAna：White House text tells GOP lawmakers chip bill will lead to Chinese attack on Taiwan, calls island part of China（僅標題與搜尋摘要）",
+   "url": "https://stockanalysis.com/news/white-house-chip-bill-taiwan-attack-warning/"
+  },
+  {
+   "title": "簡訊②LetsData：White House reportedly warns Republicans chip bill makes Chinese attack on Taiwan inevitable（僅標題與搜尋摘要）",
+   "url": "https://letsdatascience.com/news/white-house-reportedly-warns-republicans-chip-bill-makes-chi-f1166858"
+  },
+  {
+   "title": "簡訊③AIWeekly：Trump Text: Chip Bill Makes China Attack on Taiwan 'Inevitable'（僅標題與搜尋摘要）",
+   "url": "https://aiweekly.co/alerts/trump-text-chip-bill-makes-china-attack-on-taiwan-inevitable"
+  },
+  {
+   "title": "簡訊④YahooFin：How a Chinese Attack on Taiwan Could Hit US Stocks as White House Sounds Alarm（僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/chinese-attack-taiwan-could-hit-214500826.html"
+  },
+  {
+   "title": "簡訊⑤CASRAI：White House Attacks AI Chip Bill as Deadline Nears — CASRAI（僅標題與搜尋摘要）",
+   "url": "https://casrai.org/news/white-house-ai-chip-bill-taiwan-warning-1-january-deadline-2026"
+  },
+  {
+   "title": "簡訊⑥Zubiqo：White House Warns Chip Export Bill Makes Chinese Attack on Taiwan \"Inevitable,\" Axios Reports（僅標題與搜尋摘要）",
+   "url": "https://zubiqo.com/news/white-house-warns-chip-export-bill-makes-chinese-attack-on-taiwan-inevitable-axios-reports-7iac4e"
+  },
+  {
+   "title": "中文①自由時報：川普改口拒簽晶片管制法案 稱傷美中關係與美農民 - 國際 - 自由時報電子報（僅標題與搜尋摘要）",
+   "url": "https://news.ltn.com.tw/news/world/breakingnews/5685389"
+  },
+  {
+   "title": "中文②自由財經：川普不簽署也不否決 晶片管制法案逾「10天期限」將自動生效 - 自由財經（僅標題與搜尋摘要）",
+   "url": "https://ec.ltn.com.tw/article/breakingnews/5685406"
+  },
+  {
+   "title": "中文③聯合報：川普改口拒簽晶片管制法案 稱傷美中關係與美農民（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/6813/9965407"
+  },
+  {
+   "title": "中文④聯合報CNN：川普又變了！不簽不否決晶片管制法案、批美中最好關係毀了 CNN揭盤算（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/6813/9965418"
+  },
+  {
+   "title": "中文⑤國際頭條：今晨國際頭條一次看／川普拒簽對中晶片管制法案但也不否決讓其生效（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/7269/9965459"
+  },
+  {
+   "title": "中文⑥經濟日報：川普不簽也不否決 AI晶片管制法案元月生效（僅標題與搜尋摘要）",
+   "url": "https://money.udn.com/money/story/5599/9965454"
+  },
+  {
+   "title": "中文⑦世界日報：川普發長文：我不會簽署晶片管制法案 但會放行（僅標題與搜尋摘要）",
+   "url": "https://www.worldjournal.com/wj/story/121468/9965414"
+  },
+  {
+   "title": "中文⑧中時：川普改口拒簽晶片管制法案 憂嚴重破壞美中關係 - 國際 - 中時新聞網（僅標題與搜尋摘要）",
+   "url": "https://www.chinatimes.com/realtimenews/20261228000807-260408"
+  },
+  {
+   "title": "中文⑨MoneyDJ：川普大轉彎拒簽晶片管制法案 仍將自動成法 - MoneyDJ理財網（僅標題與搜尋摘要）",
+   "url": "https://www.moneydj.com/kmdj/news/newsviewer.aspx?a=06897729-1750-4cd2-a57b-94f6fddf9ba6"
+  },
+  {
+   "title": "中文⑩財訊農產：川普拒簽晶片管制法但任其成法，稱中國史上最大農產品訂單告吹（僅標題與搜尋摘要）",
+   "url": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E6%8B%92%E7%B0%BD%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E6%B3%95%E4%BD%86%E4%BB%BB%E5%85%B6%E6%88%90%E6%B3%95-%E7%A8%B1%E4%B8%AD%E5%9C%8B%E5%8F%B2%E4%B8%8A%E6%9C%80%E5%A4%A7%E8%BE%B2%E7%94%A2%E5%93%81%E8%A8%82%E5%96%AE%E5%91%8A%E5%90%B9-230442275.html"
+  },
+  {
+   "title": "中文⑪vocus盤前：【1228盤前新聞】川普改口不簽晶片管制法案，但1/1起仍自動生效；SK海力士開始生產HBM4E，台股封關週剩四個交易日｜Miller的投資沙龍（僅標題與搜尋摘要）",
+   "url": "https://vocus.cc/article/6b31a518fd89780001372d25"
+  },
+  {
+   "title": "中文⑫開盤前：本周開盤前 五件國際事不可不知（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/6811/9965417"
+  },
+  {
+   "title": "期限①vlsi.kr：Will Trump Sign the Chip Export Bill S.6088? Sign, Veto and No-Signature Scenarios（僅標題與搜尋摘要）",
+   "url": "https://www.vlsi.kr/en/will-trump-sign-chip-export-bill-s6088-en/"
+  },
+  {
+   "title": "期限②sotkn：Trump will not sign the chip bill. A licence still starts if it becomes law.（僅標題與搜尋摘要）",
+   "url": "https://sotkn.com/p/trump-will-not-sign-chip-export-bill-s-6088"
+  },
+  {
+   "title": "期限③Radar：S.6088: Trump has until January 1 to sign or veto - Radar Digital（僅標題與搜尋摘要）",
+   "url": "https://www.radardigital.ai/en/articles/s6088-trump-deadline-january-1-pocket-veto/"
+  },
+  {
+   "title": "期限④Traverse：S. 6088 Likely Becomes Law if Trump Stays Silent Through January 1（僅標題與搜尋摘要）",
+   "url": "https://traverseintel.com/analysis/s-6088-pocket-veto-119th-congress-export-controls-bill"
+  },
+  {
+   "title": "期限⑤RegAI：The Clock, the Truce and the Rare Earths: S. 6088 Now Becomes Law by Default on January 1 — Unless the President Vetoes It - Regulating AI（僅標題與搜尋摘要）",
+   "url": "https://regulatingai.org/the-clock-the-truce-and-the-rare-earths-s-6088-now-becomes-law-by-default-on-january-1-unless-the-president-vetoes-it/"
+  },
+  {
+   "title": "期限⑥RightSide：Chip Export Bill Passed 331-0: Can Trump Pocket Veto It?（僅標題與搜尋摘要）",
+   "url": "https://rightsidenews.com/world/national-security/chip-export-bill-trump-pocket-veto-331-0-nvidia-china-lenovo-s-6088/"
+  },
+  {
+   "title": "期限⑦TechTimes：Chip Export Bill Passed 331-0 Can Die Unsigned if Donald Trump Gets It After Tuesday（僅標題與搜尋摘要）",
+   "url": "https://www.techtimes.com/articles/332842/20261222/chip-export-bill-passed-331-0-can-die-unsigned-if-donald-trump-gets-it-after-tuesday.htm"
+  },
+  {
+   "title": "實施①三立：美晶片管制法川普喊簽署！暗藏「執行巧門」防衝擊 輝達、台廠受關注（僅標題與搜尋摘要）",
+   "url": "https://inews.setn.com/news/1961483"
+  },
+  {
+   "title": "實施②聯合報：美晶片管制法案分析／黃仁勳這仗沒全輸、管制力道縮水 但考驗在後頭（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/125066/9954508"
+  },
+  {
+   "title": "實施③鉅亨網：對中先進晶片禁令拚入法 輝達短期扛得住？分析師：明年恐更嚴（僅標題與搜尋摘要）",
+   "url": "https://news.cnyes.com/news/id/6694653"
+  },
+  {
+   "title": "實施④Yahoo：AI晶片管制升級 對台廠反而是利多？總經專家曝2027年關鍵轉機（僅標題與搜尋摘要）",
+   "url": "https://tw.stock.yahoo.com/news/ai%E6%99%B6%E7%89%87%E7%AE%A1%E5%88%B6%E5%8D%87%E7%B4%9A-%E5%B0%8D%E5%8F%B0%E5%BB%A0%E5%8F%8D%E8%80%8C%E6%98%AF%E5%88%A9%E5%A4%9A-%E7%B8%BD%E7%B6%93%E5%B0%88%E5%AE%B6%E6%9B%9D2027%E5%B9%B4%E9%97%9C%E9%8D%B5%E8%BD%89%E6%A9%9F-083601873.html"
+  },
+  {
+   "title": "郭明錤①財訊：川普任由出口管制法案自動生效，郭明錤示警對中TACO交易空間大縮（僅標題與搜尋摘要）",
+   "url": "https://tw.stock.yahoo.com/news/%E5%B7%9D%E6%99%AE%E4%BB%BB%E7%94%B1%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6%E6%B3%95%E6%A1%88%E8%87%AA%E5%8B%95%E7%94%9F%E6%95%88-%E9%83%AD%E6%98%8E%E9%8C%A4%E7%A4%BA%E8%AD%A6%E5%B0%8D%E4%B8%ADtaco%E4%BA%A4%E6%98%93%E7%A9%BA%E9%96%93%E5%A4%A7%E7%B8%AE-232718812.html"
+  },
+  {
+   "title": "郭明錤②風傳媒：郭明錤示警「股市2大未爆彈」！美中AI晶片管制危機升高 明年1月恐有新變數（僅標題與搜尋摘要）",
+   "url": "https://www.storm.mg/article/11194871"
+  },
+  {
+   "title": "前情 12/22：管制科技出口 川普：再看看 警告將傷害產業並引發貿易戰（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/6809/9959013"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "規則與政治端：總統與國會（瓶頸：10 天期限、口袋否決爭議、實施規則）",
+   "description": "川普 12/27 說不簽、不否決，法案在 10 天期限（週日不算）後自動成為法律，多家報導 1/1（另一則 1/2）；12/24 他才說會簽；算術：期限 1/1 對應 12/21 送達；口袋否決在 pro forma 會議下是否成立有兩種分析；實施有 90 天國安豁免、『得採取』措辭與 150 天規則期限（草案報導）。",
+   "global_players": [
+    "美國白宮",
+    "美國國會",
+    "美國商務部"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "地緣政治敘事：『攻台不可避免』說法（瓶頸：簡訊原文與白宮說法）",
+   "description": "Axios 報導白宮代川普向共和黨議員發的假日簡訊，稱法案使中國攻台『不可避免』、可能引發第三次世界大戰、並把台灣稱為中國一部分；簡訊原文沒公開，白宮官員說法案『大致把總統已做的政策寫成法律』；川普公開貼文較窄。",
+   "global_players": [],
+   "tw_stocks": []
+  },
+  {
+   "layer": "中國與貿易：反制與美中休戰（瓶頸：中國是否實質反制）",
+   "description": "中國外交部 12/25 說法案落地必堅決反制，觸發文稱稀土出口管制是關鍵工具；川普稱中國原本準備把美國農產品採購增加一倍、法案讓訂單告吹；美中休戰到 2027/7/10；中方對 12/27 的回應沒查到。",
+   "global_players": [
+    "中國外交部",
+    "中國商務部"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "供應鏈：AI 晶片與設備（庫內專檔，本檔不新增標示）",
+   "description": "法案限制向中國出口最先進 AI 晶片、設備與維修（庫內）；『放行』不改變法案內容，改變的是簽署與政治訊號；實施彈性讓衝擊取決於商務部執行；沒有台廠新證據。",
+   "global_players": [],
+   "tw_stocks": []
+  }
+ ]
+}
