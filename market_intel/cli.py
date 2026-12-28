@@ -4405,6 +4405,7 @@ def _ai_packet(slot: str, now: datetime, listings: dict, futures: dict, hist: di
     notes = extra.pop("notes", None)
     if notes is None:
         notes = ai_judge.notes_for(today)
+    extra["futures_note"] = ai_judge.futures_note(futures)      # 股票期貨清單缺小型契約：決策包帶一句說明（候選偏少的原因）
     prepped = {c: bt.prepare(df, paper.PARAMS) for c, df in hist.items() if df is not None and len(df) > 80}
     try:
         alerts = tw_daily.load_alerts()

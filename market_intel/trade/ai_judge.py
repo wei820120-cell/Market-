@@ -271,6 +271,7 @@ class PacketInput:
     review: dict | None = None                      # 盤後：今天的賺賠檢討資料（trade/review.py build() 的結果），Claude 據此寫檢討
     reviews: list = field(default_factory=list)     # 最近幾天 Claude 寫過的檢討與教訓（recent_reviews()），判斷前先讀
     heal: str = ""                                  # 盤前：候選池／關卡昨晚沒存好，當場重建的說明（空＝沒事）；原樣放進決策包讓 Claude 知道名單來源
+    futures_note: str = ""                          # 股票期貨清單看起來不對的說明（futures_note()；空＝沒事），原樣放進決策包
 
 
 def _market(index_df: pd.DataFrame | None, shorts_on: bool = False) -> dict:
@@ -482,7 +483,19 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
         packet["review"] = inp.review
     if inp.heal:
         packet["heal"] = inp.heal
+    if inp.futures_note:
+        packet["futures_note"] = inp.futures_note
     return packet
+
+
+def futures_note(futures: dict) -> str:
+    """股票期貨清單看起來不對的說明（沒事＝空字串）。正常時約五分之一的標的有小型契約；清單有一百檔以上卻一檔小型都沒有，
+    多半是期交所清單抓不到、備援又缺小型資訊（2026-12-25～28 就是這樣，沒人發現）：一口風險一律用一般契約（2,000 股）算，
+    被高估，候選比平常少、被擋下的比平常多。這個說明放進決策包，讓 Claude 知道少的原因不是行情。"""
+    if len(futures) >= 100 and not any(v.get("mini") for v in futures.values()):
+        return ("股票期貨清單裡沒有任何小型契約（正常時約五分之一的標的有）：一口風險一律用一般契約（2,000 股）算，會被高估，"
+                "候選比平常少、被擋下（blocked）的比平常多，這是資料的問題，不是行情")
+    return ""
 
 
 def _rank_key(c: dict):

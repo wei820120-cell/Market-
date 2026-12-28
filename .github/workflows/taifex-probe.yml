@@ -1,85 +1,94 @@
-# 期交所官方 OpenAPI 的原始欄位檢查（暫時的診斷用，只印出、不推播、不存檔、不碰 state/）：
-# 期交所「股票期貨標的」網頁在雲端回 403，程式退回 OpenAPI /SSFLists，卻把小型契約代碼寫進一般契約欄位。
-# 這裡只讀官方 OpenAPI（程式本來就在讀的那個介面），印出它的欄位定義與樣本列，用來把解析寫對。
-# 第二步：找哪個官方端點能分辨「一般股票期貨」和「小型股票期貨」（每口股數、保證金、契約名稱）。
-# 不去繞網頁的 403（那是對方網站的存取限制，不碰）。只在開發分支改這個檔時跑一次（push 觸發）。
+# 股票期貨清單修正的真實資料驗證（暫時的，驗完就刪；只印出、不推播、不存檔、不碰 state/）：
+# 期交所股票期貨標的網頁在雲端回 403，備援改用官方 OpenAPI（/SSFLists＋保證金表的契約中文簡稱）。
+# 這裡在雲端用真的官方 OpenAPI 跑新的 load_stock_futures()，對照 ① 修正前的解析在同一份資料上的結果、
+# ② 網頁還正常時（2026-12-24 以前）留下的已知答案（盤後報告的「股票期貨」欄、B 帳 12/24 排的技嘉單）。
+# 不去繞網頁的 403。只在開發分支改這個檔或 stock_futures.py 時跑一次（push 觸發）。
 name: taifex-probe
 on:
   workflow_dispatch:
   push:
     branches: [claude/trade-mini-futures-fix]
-    paths: [".github/workflows/taifex-probe.yml"]
+    paths:
+      - ".github/workflows/taifex-probe.yml"
+      - "market_intel/fetchers/stock_futures.py"
 permissions:
   contents: read
 concurrency:
   group: taifex-probe
   cancel-in-progress: true
 jobs:
-  probe:
+  verify:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: OpenAPI 原始資料
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 新的載入程式 vs 修正前 vs 網頁時期的已知答案
         run: |
-          python3 - <<'PY'
-          import json
-          from collections import Counter
-          import requests
-          H = {"User-Agent": "market-intel research (github actions)"}
-          sw = requests.get("https://openapi.taifex.com.tw/swagger.json", headers=H, timeout=30).json()
-          print("== swagger 裡跟股票／小型／契約有關的端點 ==")
-          for p, ops in sw.get("paths", {}).items():
-              g = (ops or {}).get("get") or {}
-              s = f"{g.get('summary', '')} {g.get('description', '')}"
-              if any(k in s for k in ("股票", "小型", "契約規格", "每口")):
-                  print(p, "|", g.get("summary"), "|", (g.get("description") or "")[:80])
-          path = "/SSFLists"
-          g = sw["paths"][path]["get"]
-          print("\n== /SSFLists 的回傳欄位定義 ==")
-          print(json.dumps(g.get("responses", {}), ensure_ascii=False)[:400])
-          for name, d in sw.get("definitions", {}).items():
-              if "SSF" in name or "股票" in json.dumps(d, ensure_ascii=False)[:200]:
-                  print(name, json.dumps(d, ensure_ascii=False)[:900])
-          rows = requests.get("https://openapi.taifex.com.tw/v1" + path, headers=H, timeout=30).json()
-          print("\n== /SSFLists：", len(rows), "列；欄位", list(rows[0].keys()))
-          print("前 3 列：", json.dumps(rows[:3], ensure_ascii=False))
-          for k in rows[0].keys():
-              vals = Counter(str(r.get(k)) for r in rows)
-              if len(vals) <= 20:
-                  print("欄位", k, "的值分布：", dict(vals))
-          for code in ("2330", "2376", "8046", "3017", "3653", "2883", "9904", "0050", "00631L"):
-              hit = [r for r in rows if code in json.dumps(r, ensure_ascii=False)]
-              print(code, len(hit), "列：", json.dumps(hit[:4], ensure_ascii=False))
-          sc = Counter(str(r.get("StockCode")) for r in rows)
-          print("同一個證券代號出現多列的有", sum(1 for v in sc.values() if v > 1), "檔；只出現一列的有", sum(1 for v in sc.values() if v == 1), "檔")
-          PY
-      - name: OpenAPI 哪個端點分得出小型
-        run: |
-          python3 - <<'PY'
-          import json
-          import requests
-          H = {"User-Agent": "market-intel research (github actions)"}
-          sw = requests.get("https://openapi.taifex.com.tw/swagger.json", headers=H, timeout=30).json()
-          schemas = (sw.get("components") or {}).get("schemas") or sw.get("definitions") or {}
-          print("schema 名稱前 8 個：", list(schemas)[:8])
-          rows0 = requests.get("https://openapi.taifex.com.tw/v1/SSFLists", headers=H, timeout=30).json()
-          print("\n== SSFLists 裡 Type 是空字串的列 ==")
-          print(json.dumps([r for r in rows0 if not r.get("Type")], ensure_ascii=False))
-          print("SSFLists schema：", json.dumps(schemas.get("SSFLists"), ensure_ascii=False)[:700])
-          KEYS = ("CDF", "QFF", "GHF", "SLF", "NYF", "SRF", "LRF", "KLF")
-          for path in ("/SingleStockFuturesMargining", "/SingleStockFuturesETFMargining", "/SSFAdjustedInfo", "/ContractAdj",
-                       "/SSFRefferedOpeningPrice", "/va12", "/STFTop10", "/DailyMarketReportFut"):
-              print("\n=====", path, "=====")
-              try:
-                  ref = sw["paths"][path]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
-                  name = (ref.get("$ref") or (ref.get("items") or {}).get("$ref") or "").split("/")[-1]
-                  print("schema", name, json.dumps(schemas.get(name), ensure_ascii=False)[:900])
-                  r = requests.get("https://openapi.taifex.com.tw/v1" + path, headers=H, timeout=40)
-                  rows = r.json()
-                  print("列數", len(rows) if isinstance(rows, list) else type(rows).__name__, "；欄位", list(rows[0].keys()) if rows else None)
-                  print("前 2 列：", json.dumps(rows[:2], ensure_ascii=False)[:700])
-                  hit = [x for x in rows if any(k in json.dumps(x, ensure_ascii=False) for k in KEYS)]
-                  print("含上面這些契約代碼的列 %d 列；前 6 列：" % len(hit), json.dumps(hit[:6], ensure_ascii=False)[:1800])
-              except Exception as e:  # noqa: BLE001
-                  print("失敗", type(e).__name__, str(e)[:150])
+          python - <<'PY'
+          import logging, re, sys
+          from pathlib import Path
+          from market_intel import net
+          from market_intel.fetchers import stock_futures as sf
+          from market_intel.trade import backtest as bt, paper
+
+          class Grab(logging.Handler):
+              def __init__(self):
+                  super().__init__(logging.INFO)
+                  self.msgs = []
+              def emit(self, rec):
+                  self.msgs.append(f"{rec.levelname} {rec.getMessage()}")
+          grab = Grab()
+          logging.getLogger("market_intel").addHandler(grab)
+          logging.getLogger("market_intel").setLevel(logging.INFO)
+
+          rows = net.get_json(sf.TAIFEX_OPENAPI + "/SSFLists")
+          old = {}                                   # 修正前的解析（同一份資料）：同一個證券代號後面那列蓋掉前面
+          for r in rows:
+              code, fut = str(r.get("StockCode") or "").strip(), str(r.get("Contract") or "").strip()
+              if re.fullmatch(r"\d{4,6}[A-Z]?", code) and re.fullmatch(r"[A-Z0-9]{2,4}", fut):
+                  old.setdefault(code, {"std": None, "mini": None, "night": False})["std"] = fut
+
+          sf.CACHE = Path("/tmp/stock_futures_probe.json")      # 不沿用任何快取
+          new = sf.load_stock_futures()
+          print("== 載入時的記錄 ==")
+          for m in grab.msgs:
+              print("  ", m[:200])
+          n_mini = sum(1 for v in new.values() if v["mini"])
+          print(f"\n新：{len(new)} 檔，其中 {n_mini} 檔有小型；舊（修正前）：{len(old)} 檔，小型 {sum(1 for v in old.values() if v['mini'])} 檔")
+          wrong = sorted(c for c in old if c in new and new[c]["mini"] and old[c]["std"] == new[c]["mini"])
+          print(f"修正前一般契約欄位裝的是小型契約代碼的有 {len(wrong)} 檔，例如：", [(c, old[c]["std"], new[c]["std"]) for c in wrong[:6]])
+
+          bad = []
+          def check(cond, text):
+              print(("OK   " if cond else "FAIL ") + text)
+              if not cond:
+                  bad.append(text)
+          check(len(new) == 274 and n_mini == 53, "總數 274 檔、其中 53 檔有小型（網頁時期 12/22～12/24 的數字）")
+          check(not any("分不出" in m or "抓取失敗" in m and "保證金表" in m for m in grab.msgs), "沒有『分不出一般／小型』或保證金表抓取失敗的警告")
+          check(not any("一檔小型契約都沒有" in m for m in grab.msgs), "沒有『一檔小型契約都沒有』的警告")
+          # 網頁時期的已知答案：2026-12-24 盤後報告的「股票期貨」欄（有小型的寫成「一般／小型xx」）與 B 帳 12/24 排的單
+          known = {"2330": ("CDF", "QFF"), "8046": ("LYF", "QSF"), "3017": ("RAF", "UHF"), "3653": ("JMF", "RGF"),
+                   "2383": ("PJF", "SFF"), "6669": ("PVF", "PWF"), "2376": ("GHF", "SLF"),
+                   "5388": ("RBF", None), "2301": ("FQF", None), "2474": ("GXF", None), "1101": ("DFF", None),
+                   "6274": ("OVF", None), "2382": ("DKF", None), "3037": ("IRF", None), "9904": ("KLF", None), "2883": ("LRF", None)}
+          for code, (std, mini) in known.items():
+              got = new.get(code) or {}
+              check(got.get("std") == std and got.get("mini") == mini, f"{code}：期望 {std}／{mini}，新 {got.get('std')}／{got.get('mini')}（修正前 {old.get(code, {}).get('std')}）")
+          print("\n標籤：", {c: sf.label(new[c]) for c in ("2330", "2376", "2883", "0050")})
+          # 技嘉：B 帳 12/24 用網頁資料排的空單是小型 SLF 4 口（參考價 241、停損 261.51）；週一決策包用備援資料算成「一口停損虧損約 41,020」而被擋下
+          p = paper.PARAMS
+          got_new = bt.size(500000, 241.0, 261.51, new["2376"], p, 0.2025, side=-1)
+          got_old = bt.size(500000, 241.0, 261.51, old["2376"], p, 0.2025, side=-1)
+          print("技嘉 2376 放空 500,000 權益的口數：新", got_new, "｜修正前", got_old)
+          check(got_new == ("SLF", 100, 4), "技嘉：新的算出小型 SLF 每口 100 股 4 口（和 B 帳 12/24 排的單一樣）")
+          check(got_old == ("", 0, 0), "技嘉：修正前的資料算不出口數（被擋下，重現週一的情形）")
+          if bad:
+              print(f"\n{len(bad)} 項不符")
+              sys.exit(1)
+          print("\n全部符合")
           PY
