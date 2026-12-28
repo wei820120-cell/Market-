@@ -1,6 +1,7 @@
 # 期交所官方 OpenAPI 的原始欄位檢查（暫時的診斷用，只印出、不推播、不存檔、不碰 state/）：
 # 期交所「股票期貨標的」網頁在雲端回 403，程式退回 OpenAPI /SSFLists，卻把小型契約代碼寫進一般契約欄位。
 # 這裡只讀官方 OpenAPI（程式本來就在讀的那個介面），印出它的欄位定義與樣本列，用來把解析寫對。
+# 第二步：找哪個官方端點能分辨「一般股票期貨」和「小型股票期貨」（每口股數、保證金、契約名稱）。
 # 不去繞網頁的 403（那是對方網站的存取限制，不碰）。只在開發分支改這個檔時跑一次（push 觸發）。
 name: taifex-probe
 on:
@@ -51,4 +52,34 @@ jobs:
               print(code, len(hit), "列：", json.dumps(hit[:4], ensure_ascii=False))
           sc = Counter(str(r.get("StockCode")) for r in rows)
           print("同一個證券代號出現多列的有", sum(1 for v in sc.values() if v > 1), "檔；只出現一列的有", sum(1 for v in sc.values() if v == 1), "檔")
+          PY
+      - name: OpenAPI 哪個端點分得出小型
+        run: |
+          python3 - <<'PY'
+          import json
+          import requests
+          H = {"User-Agent": "market-intel research (github actions)"}
+          sw = requests.get("https://openapi.taifex.com.tw/swagger.json", headers=H, timeout=30).json()
+          schemas = (sw.get("components") or {}).get("schemas") or sw.get("definitions") or {}
+          print("schema 名稱前 8 個：", list(schemas)[:8])
+          rows0 = requests.get("https://openapi.taifex.com.tw/v1/SSFLists", headers=H, timeout=30).json()
+          print("\n== SSFLists 裡 Type 是空字串的列 ==")
+          print(json.dumps([r for r in rows0 if not r.get("Type")], ensure_ascii=False))
+          print("SSFLists schema：", json.dumps(schemas.get("SSFLists"), ensure_ascii=False)[:700])
+          KEYS = ("CDF", "QFF", "GHF", "SLF", "NYF", "SRF", "LRF", "KLF")
+          for path in ("/SingleStockFuturesMargining", "/SingleStockFuturesETFMargining", "/SSFAdjustedInfo", "/ContractAdj",
+                       "/SSFRefferedOpeningPrice", "/va12", "/STFTop10", "/DailyMarketReportFut"):
+              print("\n=====", path, "=====")
+              try:
+                  ref = sw["paths"][path]["get"]["responses"]["200"]["content"]["application/json"]["schema"]
+                  name = (ref.get("$ref") or (ref.get("items") or {}).get("$ref") or "").split("/")[-1]
+                  print("schema", name, json.dumps(schemas.get(name), ensure_ascii=False)[:900])
+                  r = requests.get("https://openapi.taifex.com.tw/v1" + path, headers=H, timeout=40)
+                  rows = r.json()
+                  print("列數", len(rows) if isinstance(rows, list) else type(rows).__name__, "；欄位", list(rows[0].keys()) if rows else None)
+                  print("前 2 列：", json.dumps(rows[:2], ensure_ascii=False)[:700])
+                  hit = [x for x in rows if any(k in json.dumps(x, ensure_ascii=False) for k in KEYS)]
+                  print("含上面這些契約代碼的列 %d 列；前 6 列：" % len(hit), json.dumps(hit[:6], ensure_ascii=False)[:1800])
+              except Exception as e:  # noqa: BLE001
+                  print("失敗", type(e).__name__, str(e)[:150])
           PY
