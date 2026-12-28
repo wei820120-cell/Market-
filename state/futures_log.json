@@ -1417,6 +1417,102 @@
    "finished": true
   },
   {
+   "date": "2026-11-20",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-11-20T09:08:17+08:00",
+     "time": "09:08",
+     "kind": "盤面",
+     "price": 37485.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.26% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-20T09:08:17+08:00",
+     "time": "09:08",
+     "kind": "進場",
+     "price": 37485.0,
+     "text": "🔺 做多試單 1 口微台 37,485：突破今日高點 37,372。停損 37,428.8（平均成本外 56 點，0.15%；這一單停損約虧 616 元（含手續費 40 元、期交稅 14 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-20T09:09:12+08:00",
+     "time": "09:09",
+     "kind": "停損",
+     "price": 37424.0,
+     "text": "🛑 停損全出 37,424：跌破平均成本 37,485.0 的停損 37,428.8。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -61 點）",
+     "lots_after": 0,
+     "pts_after": -61.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -61.0,
+    "open_pts": 0.0,
+    "pts": -61.0,
+    "gross_twd": -610,
+    "fee": 40,
+    "tax": 14,
+    "twd": -664,
+    "open": 37228.0,
+    "high": 37485.0,
+    "low": 35592.0,
+    "close": 35759.0,
+    "range_pct": 5.08,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-11-20T09:08:17+08:00",
+     "entry": 37485.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-11-20T09:09:12+08:00",
+     "exit": 37424.0,
+     "why": "停損",
+     "pts": -61.0,
+     "mfe": 0.0,
+     "mae": -61.0,
+     "hold_min": 0.9
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-11-20N",
    "session": "night",
    "source": "即時",
@@ -1577,6 +1673,133 @@
     "fee": 120,
     "tax": 42
    },
+   "finished": true
+  },
+  {
+   "date": "2026-11-23",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-11-23T09:03:13+08:00",
+     "time": "09:03",
+     "kind": "盤面",
+     "price": 35941.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.00% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-23T09:03:13+08:00",
+     "time": "09:03",
+     "kind": "進場",
+     "price": 35941.0,
+     "text": "🔺 做多試單 1 口微台 35,941：突破今日高點 35,874。停損 35,887.1（平均成本外 54 點，0.15%；這一單停損約虧 593 元（含手續費 40 元、期交稅 14 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-23T09:10:17+08:00",
+     "time": "09:10",
+     "kind": "停損",
+     "price": 35837.0,
+     "text": "🛑 停損全出 35,837：跌破平均成本 35,941.0 的停損 35,887.1，比停損價多滑 50 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -104 點）",
+     "lots_after": 0,
+     "pts_after": -104.0
+    },
+    {
+     "ts": "2026-11-23T11:23:46+08:00",
+     "time": "11:23",
+     "kind": "進場",
+     "price": 36774.0,
+     "text": "🔺 做多試單 1 口微台 36,774：突破今日高點 36,701。停損 36,718.8（平均成本外 55 點，0.15%；這一單停損約虧 606 元（含手續費 40 元、期交稅 14 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -104.0
+    },
+    {
+     "ts": "2026-11-23T11:52:55+08:00",
+     "time": "11:52",
+     "kind": "停損",
+     "price": 36711.0,
+     "text": "🛑 停損全出 36,711：跌破平均成本 36,774.0 的停損 36,718.8。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -63 點）",
+     "lots_after": 0,
+     "pts_after": -167.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 2,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -167.0,
+    "open_pts": 0.0,
+    "pts": -167.0,
+    "gross_twd": -1670,
+    "fee": 80,
+    "tax": 28,
+    "twd": -1778,
+    "open": 35584.0,
+    "high": 37092.0,
+    "low": 35584.0,
+    "close": 36675.0,
+    "range_pct": 4.24,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-11-23T09:03:13+08:00",
+     "entry": 35941.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-11-23T09:10:17+08:00",
+     "exit": 35837.0,
+     "why": "停損",
+     "pts": -104.0,
+     "mfe": 760.0,
+     "mae": -104.0,
+     "hold_min": 7.1
+    },
+    {
+     "entry_ts": "2026-11-23T11:23:46+08:00",
+     "entry": 36774.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-11-23T11:52:55+08:00",
+     "exit": 36711.0,
+     "why": "停損",
+     "pts": -63.0,
+     "mfe": 318.0,
+     "mae": -63.0,
+     "hold_min": 29.1
+    }
+   ],
    "finished": true
   },
   {
@@ -1927,6 +2150,133 @@
    "finished": true
   },
   {
+   "date": "2026-11-25",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-11-25T08:59:13+08:00",
+     "time": "08:59",
+     "kind": "盤面",
+     "price": 38533.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.55% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-25T09:04:16+08:00",
+     "time": "09:04",
+     "kind": "進場",
+     "price": 38030.0,
+     "text": "🔻 做空試單 1 口微台 38,030：跌破今日低點 38,145。停損 38,087.0（平均成本外 57 點，0.15%；這一單停損約虧 626 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-25T09:08:33+08:00",
+     "time": "09:08",
+     "kind": "停損",
+     "price": 38277.0,
+     "text": "🛑 停損全出 38,277：突破平均成本 38,030.0 的停損 38,087.0，比停損價多滑 190 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -247 點）",
+     "lots_after": 0,
+     "pts_after": -247.0
+    },
+    {
+     "ts": "2026-11-25T09:48:59+08:00",
+     "time": "09:48",
+     "kind": "進場",
+     "price": 37821.0,
+     "text": "🔻 做空試單 1 口微台 37,821：跌破今日低點 37,921。停損 37,877.7（平均成本外 57 點，0.15%；這一單停損約虧 623 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -247.0
+    },
+    {
+     "ts": "2026-11-25T11:32:23+08:00",
+     "time": "11:32",
+     "kind": "停損",
+     "price": 37890.0,
+     "text": "🛑 停損全出 37,890：突破平均成本 37,821.0 的停損 37,877.7，比停損價多滑 12 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -69 點）",
+     "lots_after": 0,
+     "pts_after": -316.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 2,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -316.0,
+    "open_pts": 0.0,
+    "pts": -316.0,
+    "gross_twd": -3160,
+    "fee": 80,
+    "tax": 32,
+    "twd": -3272,
+    "open": 38533.0,
+    "high": 38890.0,
+    "low": 36500.0,
+    "close": 37901.0,
+    "range_pct": 6.2,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-11-25T09:04:16+08:00",
+     "entry": 38030.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-11-25T09:08:33+08:00",
+     "exit": 38277.0,
+     "why": "停損",
+     "pts": -247.0,
+     "mfe": 0.0,
+     "mae": -247.0,
+     "hold_min": 4.3
+    },
+    {
+     "entry_ts": "2026-11-25T09:48:59+08:00",
+     "entry": 37821.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-11-25T11:32:23+08:00",
+     "exit": 37890.0,
+     "why": "停損",
+     "pts": -69.0,
+     "mfe": 1168.0,
+     "mae": -69.0,
+     "hold_min": 103.4
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-11-25N",
    "session": "night",
    "source": "即時",
@@ -2165,6 +2515,133 @@
    "finished": true
   },
   {
+   "date": "2026-11-26",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-11-26T08:59:03+08:00",
+     "time": "08:59",
+     "kind": "盤面",
+     "price": 38820.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.40% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-26T09:19:45+08:00",
+     "time": "09:19",
+     "kind": "進場",
+     "price": 39469.0,
+     "text": "🔺 做多試單 1 口微台 39,469：突破今日高點 39,305。停損 39,409.8（平均成本外 59 點，0.15%；這一單停損約虧 648 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-26T09:20:23+08:00",
+     "time": "09:20",
+     "kind": "停損",
+     "price": 39387.0,
+     "text": "🛑 停損全出 39,387：跌破平均成本 39,469.0 的停損 39,409.8，比停損價多滑 23 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -82 點）",
+     "lots_after": 0,
+     "pts_after": -82.0
+    },
+    {
+     "ts": "2026-11-26T12:22:15+08:00",
+     "time": "12:22",
+     "kind": "進場",
+     "price": 39552.0,
+     "text": "🔺 做多試單 1 口微台 39,552：突破今日高點 39,517。停損 39,492.7（平均成本外 59 點，0.15%；這一單停損約虧 649 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -82.0
+    },
+    {
+     "ts": "2026-11-26T12:50:22+08:00",
+     "time": "12:50",
+     "kind": "停損",
+     "price": 39435.0,
+     "text": "🛑 停損全出 39,435：跌破平均成本 39,552.0 的停損 39,492.7，比停損價多滑 58 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -117 點）",
+     "lots_after": 0,
+     "pts_after": -199.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 2,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -199.0,
+    "open_pts": 0.0,
+    "pts": -199.0,
+    "gross_twd": -1990,
+    "fee": 80,
+    "tax": 32,
+    "twd": -2102,
+    "open": 38820.0,
+    "high": 39688.0,
+    "low": 38473.0,
+    "close": 39440.0,
+    "range_pct": 3.13,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-11-26T09:19:45+08:00",
+     "entry": 39469.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-11-26T09:20:23+08:00",
+     "exit": 39387.0,
+     "why": "停損",
+     "pts": -82.0,
+     "mfe": 0.0,
+     "mae": -82.0,
+     "hold_min": 0.6
+    },
+    {
+     "entry_ts": "2026-11-26T12:22:15+08:00",
+     "entry": 39552.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-11-26T12:50:22+08:00",
+     "exit": 39435.0,
+     "why": "停損",
+     "pts": -117.0,
+     "mfe": 120.0,
+     "mae": -117.0,
+     "hold_min": 28.1
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-11-26N",
    "session": "night",
    "source": "即時",
@@ -2382,6 +2859,133 @@
     "contract_multiplier": 10,
     "capital": 1000000
    },
+   "finished": true
+  },
+  {
+   "date": "2026-11-27",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-11-27T09:06:31+08:00",
+     "time": "09:06",
+     "kind": "盤面",
+     "price": 39327.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.00% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-27T09:07:50+08:00",
+     "time": "09:07",
+     "kind": "進場",
+     "price": 39165.0,
+     "text": "🔻 做空試單 1 口微台 39,165：跌破今日低點 39,181。停損 39,223.7（平均成本外 59 點，0.15%；這一單停損約虧 643 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-27T09:10:02+08:00",
+     "time": "09:10",
+     "kind": "停損",
+     "price": 39331.0,
+     "text": "🛑 停損全出 39,331：突破平均成本 39,165.0 的停損 39,223.7，比停損價多滑 107 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -166 點）",
+     "lots_after": 0,
+     "pts_after": -166.0
+    },
+    {
+     "ts": "2026-11-27T09:24:09+08:00",
+     "time": "09:24",
+     "kind": "進場",
+     "price": 39081.0,
+     "text": "🔻 做空試單 1 口微台 39,081：跌破今日低點 39,103。停損 39,139.6（平均成本外 59 點，0.15%；這一單停損約虧 642 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -166.0
+    },
+    {
+     "ts": "2026-11-27T09:26:42+08:00",
+     "time": "09:26",
+     "kind": "停損",
+     "price": 39186.0,
+     "text": "🛑 停損全出 39,186：突破平均成本 39,081.0 的停損 39,139.6，比停損價多滑 46 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -105 點）",
+     "lots_after": 0,
+     "pts_after": -271.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 2,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -271.0,
+    "open_pts": 0.0,
+    "pts": -271.0,
+    "gross_twd": -2710,
+    "fee": 80,
+    "tax": 32,
+    "twd": -2822,
+    "open": 39440.0,
+    "high": 39652.0,
+    "low": 39050.0,
+    "close": 39400.0,
+    "range_pct": 1.53,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-11-27T09:07:50+08:00",
+     "entry": 39165.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-11-27T09:10:02+08:00",
+     "exit": 39331.0,
+     "why": "停損",
+     "pts": -166.0,
+     "mfe": 36.0,
+     "mae": -166.0,
+     "hold_min": 2.2
+    },
+    {
+     "entry_ts": "2026-11-27T09:24:09+08:00",
+     "entry": 39081.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-11-27T09:26:42+08:00",
+     "exit": 39186.0,
+     "why": "停損",
+     "pts": -105.0,
+     "mfe": 0.0,
+     "mae": -105.0,
+     "hold_min": 2.5
+    }
+   ],
    "finished": true
   },
   {
@@ -2623,6 +3227,102 @@
    "finished": true
   },
   {
+   "date": "2026-11-30",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-11-30T08:59:09+08:00",
+     "time": "08:59",
+     "kind": "盤面",
+     "price": 40600.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.55% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-30T11:21:44+08:00",
+     "time": "11:21",
+     "kind": "進場",
+     "price": 40926.0,
+     "text": "🔺 做多試單 1 口微台 40,926：突破今日高點 40,855。停損 40,864.6（平均成本外 61 點，0.15%；這一單停損約虧 670 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-11-30T13:25:39+08:00",
+     "time": "13:25",
+     "kind": "出場",
+     "price": 40978.0,
+     "text": "⏰ 收盤前出場 40,978：剩下的全部出場（抱到快收盤、獲利與持有時間成正比）。用市價（範圍市價）。（1 口，約 +52 點）",
+     "lots_after": 0,
+     "pts_after": 52.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": 52.0,
+    "open_pts": 0.0,
+    "pts": 52.0,
+    "gross_twd": 520,
+    "fee": 40,
+    "tax": 16,
+    "twd": 464,
+    "open": 40600.0,
+    "high": 41305.0,
+    "low": 40000.0,
+    "close": 41086.0,
+    "range_pct": 3.21,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-11-30T11:21:44+08:00",
+     "entry": 40926.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-11-30T13:25:39+08:00",
+     "exit": 40978.0,
+     "why": "收盤出場",
+     "pts": 52.0,
+     "mfe": 364.0,
+     "mae": -51.0,
+     "hold_min": 123.9
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-11-30N",
    "session": "night",
    "source": "即時",
@@ -2852,6 +3552,102 @@
    "finished": true
   },
   {
+   "date": "2026-12-01",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-01T09:03:11+08:00",
+     "time": "09:03",
+     "kind": "盤面",
+     "price": 41266.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.15% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-01T09:22:14+08:00",
+     "time": "09:22",
+     "kind": "進場",
+     "price": 41477.0,
+     "text": "🔺 做多試單 1 口微台 41,477：突破今日高點 41,466。停損 41,414.8（平均成本外 62 點，0.15%；這一單停損約虧 678 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-01T13:25:00+08:00",
+     "time": "13:25",
+     "kind": "出場",
+     "price": 41655.0,
+     "text": "⏰ 收盤前出場 41,655：剩下的全部出場（抱到快收盤、獲利與持有時間成正比）。用市價（範圍市價）。（1 口，約 +178 點）",
+     "lots_after": 0,
+     "pts_after": 178.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": 178.0,
+    "open_pts": 0.0,
+    "pts": 178.0,
+    "gross_twd": 1780,
+    "fee": 40,
+    "tax": 16,
+    "twd": 1724,
+    "open": 41212.0,
+    "high": 42343.0,
+    "low": 40965.0,
+    "close": 41594.0,
+    "range_pct": 3.34,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-01T09:22:14+08:00",
+     "entry": 41477.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-01T13:25:00+08:00",
+     "exit": 41655.0,
+     "why": "收盤出場",
+     "pts": 178.0,
+     "mfe": 856.0,
+     "mae": 0.0,
+     "hold_min": 242.8
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-12-01N",
    "session": "night",
    "source": "即時",
@@ -3078,6 +3874,102 @@
     "contract_multiplier": 10,
     "capital": 1000000
    },
+   "finished": true
+  },
+  {
+   "date": "2026-12-02",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-02T09:09:56+08:00",
+     "time": "09:09",
+     "kind": "盤面",
+     "price": 42129.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.01% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-02T09:09:56+08:00",
+     "time": "09:09",
+     "kind": "進場",
+     "price": 42129.0,
+     "text": "🔻 做空試單 1 口微台 42,129：跌破今日低點 42,150。停損 42,192.2（平均成本外 63 點，0.15%；這一單停損約虧 688 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-02T13:26:01+08:00",
+     "time": "13:26",
+     "kind": "出場",
+     "price": 41180.0,
+     "text": "⏰ 收盤前出場 41,180：剩下的全部出場（抱到快收盤、獲利與持有時間成正比）。用市價（範圍市價）。（1 口，約 +949 點）",
+     "lots_after": 0,
+     "pts_after": 949.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": 949.0,
+    "open_pts": 0.0,
+    "pts": 949.0,
+    "gross_twd": 9490,
+    "fee": 40,
+    "tax": 16,
+    "twd": 9434,
+    "open": 42320.0,
+    "high": 42541.0,
+    "low": 41004.0,
+    "close": 41278.0,
+    "range_pct": 3.63,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-02T09:09:56+08:00",
+     "entry": 42129.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-02T13:26:01+08:00",
+     "exit": 41180.0,
+     "why": "收盤出場",
+     "pts": 949.0,
+     "mfe": 1114.0,
+     "mae": 0.0,
+     "hold_min": 256.1
+    }
+   ],
    "finished": true
   },
   {
@@ -3319,6 +4211,102 @@
    "finished": true
   },
   {
+   "date": "2026-12-03",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-03T09:21:38+08:00",
+     "time": "09:21",
+     "kind": "盤面",
+     "price": 41486.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.03% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-03T09:25:55+08:00",
+     "time": "09:25",
+     "kind": "進場",
+     "price": 41567.0,
+     "text": "🔺 做多試單 1 口微台 41,567：突破今日高點 41,557。停損 41,504.6（平均成本外 62 點，0.15%；這一單停損約虧 680 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-03T13:26:12+08:00",
+     "time": "13:26",
+     "kind": "出場",
+     "price": 42153.0,
+     "text": "⏰ 收盤前出場 42,153：剩下的全部出場（抱到快收盤、獲利與持有時間成正比）。用市價（範圍市價）。（1 口，約 +586 點）",
+     "lots_after": 0,
+     "pts_after": 586.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": 586.0,
+    "open_pts": 0.0,
+    "pts": 586.0,
+    "gross_twd": 5860,
+    "fee": 40,
+    "tax": 16,
+    "twd": 5804,
+    "open": 41299.0,
+    "high": 42295.0,
+    "low": 41130.0,
+    "close": 42112.0,
+    "range_pct": 2.82,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-03T09:25:55+08:00",
+     "entry": 41567.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-03T13:26:12+08:00",
+     "exit": 42153.0,
+     "why": "收盤出場",
+     "pts": 586.0,
+     "mfe": 715.0,
+     "mae": -47.0,
+     "hold_min": 240.3
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-12-03N",
    "session": "night",
    "source": "即時",
@@ -3518,6 +4506,164 @@
     "contract_multiplier": 10,
     "capital": 1000000
    },
+   "finished": true
+  },
+  {
+   "date": "2026-12-04",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-04T09:13:41+08:00",
+     "time": "09:13",
+     "kind": "盤面",
+     "price": 42172.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.01% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-04T09:13:41+08:00",
+     "time": "09:13",
+     "kind": "進場",
+     "price": 42172.0,
+     "text": "🔻 做空試單 1 口微台 42,172：跌破今日低點 42,201。停損 42,235.3（平均成本外 63 點，0.15%；這一單停損約虧 689 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-04T09:54:20+08:00",
+     "time": "09:54",
+     "kind": "停損",
+     "price": 42259.0,
+     "text": "🛑 停損全出 42,259：突破平均成本 42,172.0 的停損 42,235.3，比停損價多滑 24 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -87 點）",
+     "lots_after": 0,
+     "pts_after": -87.0
+    },
+    {
+     "ts": "2026-12-04T10:22:36+08:00",
+     "time": "10:22",
+     "kind": "進場",
+     "price": 41909.0,
+     "text": "🔻 做空試單 1 口微台 41,909：跌破今日低點 41,911。停損 41,971.9（平均成本外 63 點，0.15%；這一單停損約虧 685 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -87.0
+    },
+    {
+     "ts": "2026-12-04T10:24:20+08:00",
+     "time": "10:24",
+     "kind": "停損",
+     "price": 42002.0,
+     "text": "🛑 停損全出 42,002：突破平均成本 41,909.0 的停損 41,971.9，比停損價多滑 30 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -93 點）",
+     "lots_after": 0,
+     "pts_after": -180.0
+    },
+    {
+     "ts": "2026-12-04T10:26:20+08:00",
+     "time": "10:26",
+     "kind": "進場",
+     "price": 41889.0,
+     "text": "🔻 做空試單 1 口微台 41,889：跌破今日低點 41,900。停損 41,951.8（平均成本外 63 點，0.15%；這一單停損約虧 684 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -180.0
+    },
+    {
+     "ts": "2026-12-04T13:25:29+08:00",
+     "time": "13:25",
+     "kind": "出場",
+     "price": 40964.0,
+     "text": "⏰ 收盤前出場 40,964：剩下的全部出場（抱到快收盤、獲利與持有時間成正比）。用市價（範圍市價）。（1 口，約 +925 點）",
+     "lots_after": 0,
+     "pts_after": 745.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 3,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": 745.0,
+    "open_pts": 0.0,
+    "pts": 745.0,
+    "gross_twd": 7450,
+    "fee": 120,
+    "tax": 48,
+    "twd": 7282,
+    "open": 42473.0,
+    "high": 42587.0,
+    "low": 40863.0,
+    "close": 40883.0,
+    "range_pct": 4.06,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-04T09:13:41+08:00",
+     "entry": 42172.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-04T09:54:20+08:00",
+     "exit": 42259.0,
+     "why": "停損",
+     "pts": -87.0,
+     "mfe": 247.0,
+     "mae": -87.0,
+     "hold_min": 40.6
+    },
+    {
+     "entry_ts": "2026-12-04T10:22:36+08:00",
+     "entry": 41909.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-04T10:24:20+08:00",
+     "exit": 42002.0,
+     "why": "停損",
+     "pts": -93.0,
+     "mfe": 0.0,
+     "mae": -93.0,
+     "hold_min": 1.7
+    },
+    {
+     "entry_ts": "2026-12-04T10:26:20+08:00",
+     "entry": 41889.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-04T13:25:29+08:00",
+     "exit": 40964.0,
+     "why": "收盤出場",
+     "pts": 925.0,
+     "mfe": 925.0,
+     "mae": 0.0,
+     "hold_min": 179.2
+    }
+   ],
    "finished": true
   },
   {
@@ -3741,6 +4887,102 @@
    "finished": true
   },
   {
+   "date": "2026-12-07",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-07T08:59:01+08:00",
+     "time": "08:59",
+     "kind": "盤面",
+     "price": 40222.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.07% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-07T09:00:10+08:00",
+     "time": "09:00",
+     "kind": "進場",
+     "price": 40056.0,
+     "text": "🔻 做空試單 1 口微台 40,056：跌破今日低點 40,076。停損 40,116.1（平均成本外 60 點，0.15%；這一單停損約虧 657 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-07T13:25:59+08:00",
+     "time": "13:25",
+     "kind": "出場",
+     "price": 39005.0,
+     "text": "⏰ 收盤前出場 39,005：剩下的全部出場（抱到快收盤、獲利與持有時間成正比）。用市價（範圍市價）。（1 口，約 +1,051 點）",
+     "lots_after": 0,
+     "pts_after": 1051.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": 1051.0,
+    "open_pts": 0.0,
+    "pts": 1051.0,
+    "gross_twd": 10510,
+    "fee": 40,
+    "tax": 16,
+    "twd": 10454,
+    "open": 40222.0,
+    "high": 40508.0,
+    "low": 38881.0,
+    "close": 38931.0,
+    "range_pct": 4.05,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-07T09:00:10+08:00",
+     "entry": 40056.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-07T13:25:59+08:00",
+     "exit": 39005.0,
+     "why": "收盤出場",
+     "pts": 1051.0,
+     "mfe": 1081.0,
+     "mae": 0.0,
+     "hold_min": 265.8
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-12-07N",
    "session": "night",
    "source": "即時",
@@ -3925,6 +5167,102 @@
    "finished": true
   },
   {
+   "date": "2026-12-08",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-08T09:01:35+08:00",
+     "time": "09:01",
+     "kind": "盤面",
+     "price": 38483.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.10% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-08T09:01:35+08:00",
+     "time": "09:01",
+     "kind": "進場",
+     "price": 38483.0,
+     "text": "🔻 做空試單 1 口微台 38,483：跌破今日低點 38,572。停損 38,540.7（平均成本外 58 點，0.15%；這一單停損約虧 633 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-08T09:05:34+08:00",
+     "time": "09:05",
+     "kind": "停損",
+     "price": 38582.0,
+     "text": "🛑 停損全出 38,582：突破平均成本 38,483.0 的停損 38,540.7，比停損價多滑 41 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -99 點）",
+     "lots_after": 0,
+     "pts_after": -99.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -99.0,
+    "open_pts": 0.0,
+    "pts": -99.0,
+    "gross_twd": -990,
+    "fee": 40,
+    "tax": 16,
+    "twd": -1046,
+    "open": 38647.0,
+    "high": 39267.0,
+    "low": 38337.0,
+    "close": 39005.0,
+    "range_pct": 2.41,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-08T09:01:35+08:00",
+     "entry": 38483.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-08T09:05:34+08:00",
+     "exit": 38582.0,
+     "why": "停損",
+     "pts": -99.0,
+     "mfe": 0.0,
+     "mae": -99.0,
+     "hold_min": 4.0
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-12-08N",
    "session": "night",
    "source": "即時",
@@ -4097,6 +5435,102 @@
     "contract_multiplier": 10,
     "capital": 1000000
    },
+   "finished": true
+  },
+  {
+   "date": "2026-12-09",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-09T08:59:12+08:00",
+     "time": "08:59",
+     "kind": "盤面",
+     "price": 38500.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.32% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-09T10:56:23+08:00",
+     "time": "10:56",
+     "kind": "進場",
+     "price": 38347.0,
+     "text": "🔻 做空試單 1 口微台 38,347：跌破今日低點 38,382。停損 38,404.5（平均成本外 58 點，0.15%；這一單停損約虧 631 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-09T11:03:47+08:00",
+     "time": "11:03",
+     "kind": "停損",
+     "price": 38405.0,
+     "text": "🛑 停損全出 38,405：突破平均成本 38,347.0 的停損 38,404.5。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -58 點）",
+     "lots_after": 0,
+     "pts_after": -58.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -58.0,
+    "open_pts": 0.0,
+    "pts": -58.0,
+    "gross_twd": -580,
+    "fee": 40,
+    "tax": 16,
+    "twd": -636,
+    "open": 38500.0,
+    "high": 38981.0,
+    "low": 38281.0,
+    "close": 38579.0,
+    "range_pct": 1.82,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-09T10:56:23+08:00",
+     "entry": 38347.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-09T11:03:47+08:00",
+     "exit": 38405.0,
+     "why": "停損",
+     "pts": -58.0,
+     "mfe": 0.0,
+     "mae": -58.0,
+     "hold_min": 7.4
+    }
+   ],
    "finished": true
   },
   {
@@ -4326,6 +5760,102 @@
     "contract_multiplier": 10,
     "capital": 1000000
    },
+   "finished": true
+  },
+  {
+   "date": "2026-12-10",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-10T08:59:08+08:00",
+     "time": "08:59",
+     "kind": "盤面",
+     "price": 39392.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.04% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-10T09:35:35+08:00",
+     "time": "09:35",
+     "kind": "進場",
+     "price": 39220.0,
+     "text": "🔻 做空試單 1 口微台 39,220：跌破今日低點 39,228。停損 39,278.8（平均成本外 59 點，0.15%；這一單停損約虧 644 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-10T13:25:35+08:00",
+     "time": "13:25",
+     "kind": "出場",
+     "price": 39065.0,
+     "text": "⏰ 收盤前出場 39,065：剩下的全部出場（抱到快收盤、獲利與持有時間成正比）。用市價（範圍市價）。（1 口，約 +155 點）",
+     "lots_after": 0,
+     "pts_after": 155.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": 155.0,
+    "open_pts": 0.0,
+    "pts": 155.0,
+    "gross_twd": 1550,
+    "fee": 40,
+    "tax": 16,
+    "twd": 1494,
+    "open": 39392.0,
+    "high": 39736.0,
+    "low": 38668.0,
+    "close": 38967.0,
+    "range_pct": 2.71,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-10T09:35:35+08:00",
+     "entry": 39220.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-10T13:25:35+08:00",
+     "exit": 39065.0,
+     "why": "收盤出場",
+     "pts": 155.0,
+     "mfe": 510.0,
+     "mae": -19.0,
+     "hold_min": 230.0
+    }
+   ],
    "finished": true
   },
   {
@@ -4586,6 +6116,133 @@
    "finished": true
   },
   {
+   "date": "2026-12-11",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-11T09:05:12+08:00",
+     "time": "09:05",
+     "kind": "盤面",
+     "price": 37222.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.01% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-11T09:05:12+08:00",
+     "time": "09:05",
+     "kind": "進場",
+     "price": 37222.0,
+     "text": "🔻 做空試單 1 口微台 37,222：跌破今日低點 37,276。停損 37,277.8（平均成本外 56 點，0.15%；這一單停損約虧 612 元（含手續費 40 元、期交稅 14 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-11T09:14:38+08:00",
+     "time": "09:14",
+     "kind": "停損",
+     "price": 37288.0,
+     "text": "🛑 停損全出 37,288：突破平均成本 37,222.0 的停損 37,277.8。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -66 點）",
+     "lots_after": 0,
+     "pts_after": -66.0
+    },
+    {
+     "ts": "2026-12-11T09:23:00+08:00",
+     "time": "09:23",
+     "kind": "進場",
+     "price": 37111.0,
+     "text": "🔻 做空試單 1 口微台 37,111：跌破今日低點 37,117。停損 37,166.7（平均成本外 56 點，0.15%；這一單停損約虧 611 元（含手續費 40 元、期交稅 14 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -66.0
+    },
+    {
+     "ts": "2026-12-11T13:25:27+08:00",
+     "time": "13:25",
+     "kind": "出場",
+     "price": 36533.0,
+     "text": "⏰ 收盤前出場 36,533：剩下的全部出場（抱到快收盤、獲利與持有時間成正比）。用市價（範圍市價）。（1 口，約 +578 點）",
+     "lots_after": 0,
+     "pts_after": 512.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 2,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": 512.0,
+    "open_pts": 0.0,
+    "pts": 512.0,
+    "gross_twd": 5120,
+    "fee": 80,
+    "tax": 28,
+    "twd": 5012,
+    "open": 37378.0,
+    "high": 37584.0,
+    "low": 36493.0,
+    "close": 36512.0,
+    "range_pct": 2.92,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-11T09:05:12+08:00",
+     "entry": 37222.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-11T09:14:38+08:00",
+     "exit": 37288.0,
+     "why": "停損",
+     "pts": -66.0,
+     "mfe": 82.0,
+     "mae": -66.0,
+     "hold_min": 9.4
+    },
+    {
+     "entry_ts": "2026-12-11T09:23:00+08:00",
+     "entry": 37111.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-11T13:25:27+08:00",
+     "exit": 36533.0,
+     "why": "收盤出場",
+     "pts": 578.0,
+     "mfe": 582.0,
+     "mae": -10.0,
+     "hold_min": 242.4
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-12-14",
    "session": "day",
    "source": "即時",
@@ -4663,6 +6320,102 @@
     "contract_multiplier": 10,
     "capital": 1000000
    },
+   "finished": true
+  },
+  {
+   "date": "2026-12-14",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-14T09:04:24+08:00",
+     "time": "09:04",
+     "kind": "盤面",
+     "price": 37780.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.15% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-14T09:04:24+08:00",
+     "time": "09:04",
+     "kind": "進場",
+     "price": 37780.0,
+     "text": "🔺 做多試單 1 口微台 37,780：突破今日高點 37,626。停損 37,723.3（平均成本外 57 點，0.15%；這一單停損約虧 623 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-14T09:06:47+08:00",
+     "time": "09:06",
+     "kind": "停損",
+     "price": 37637.0,
+     "text": "🛑 停損全出 37,637：跌破平均成本 37,780.0 的停損 37,723.3，比停損價多滑 86 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -143 點）",
+     "lots_after": 0,
+     "pts_after": -143.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -143.0,
+    "open_pts": 0.0,
+    "pts": -143.0,
+    "gross_twd": -1430,
+    "fee": 40,
+    "tax": 14,
+    "twd": -1484,
+    "open": 37466.0,
+    "high": 37829.0,
+    "low": 36987.0,
+    "close": 37035.0,
+    "range_pct": 2.25,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-14T09:04:24+08:00",
+     "entry": 37780.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-14T09:06:47+08:00",
+     "exit": 37637.0,
+     "why": "停損",
+     "pts": -143.0,
+     "mfe": 0.0,
+     "mae": -143.0,
+     "hold_min": 2.4
+    }
+   ],
    "finished": true
   },
   {
@@ -4782,6 +6535,164 @@
    "finished": true
   },
   {
+   "date": "2026-12-15",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-15T09:00:24+08:00",
+     "time": "09:00",
+     "kind": "盤面",
+     "price": 36250.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.47% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-15T09:00:24+08:00",
+     "time": "09:00",
+     "kind": "進場",
+     "price": 36250.0,
+     "text": "🔻 做空試單 1 口微台 36,250：跌破今日低點 36,434。停損 36,304.4（平均成本外 54 點，0.15%；這一單停損約虧 598 元（含手續費 40 元、期交稅 14 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-15T09:03:33+08:00",
+     "time": "09:03",
+     "kind": "停損",
+     "price": 36565.0,
+     "text": "🛑 停損全出 36,565：突破平均成本 36,250.0 的停損 36,304.4，比停損價多滑 261 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -315 點）",
+     "lots_after": 0,
+     "pts_after": -315.0
+    },
+    {
+     "ts": "2026-12-15T09:36:07+08:00",
+     "time": "09:36",
+     "kind": "進場",
+     "price": 36237.0,
+     "text": "🔻 做空試單 1 口微台 36,237：跌破今日低點 36,250。停損 36,291.4（平均成本外 54 點，0.15%；這一單停損約虧 598 元（含手續費 40 元、期交稅 14 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -315.0
+    },
+    {
+     "ts": "2026-12-15T09:38:32+08:00",
+     "time": "09:38",
+     "kind": "停損",
+     "price": 36329.0,
+     "text": "🛑 停損全出 36,329：突破平均成本 36,237.0 的停損 36,291.4，比停損價多滑 38 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -92 點）",
+     "lots_after": 0,
+     "pts_after": -407.0
+    },
+    {
+     "ts": "2026-12-15T12:11:53+08:00",
+     "time": "12:11",
+     "kind": "進場",
+     "price": 36006.0,
+     "text": "🔻 做空試單 1 口微台 36,006：跌破今日低點 36,013。停損 36,060.0（平均成本外 54 點，0.15%；這一單停損約虧 594 元（含手續費 40 元、期交稅 14 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -407.0
+    },
+    {
+     "ts": "2026-12-15T12:31:54+08:00",
+     "time": "12:31",
+     "kind": "停損",
+     "price": 36089.0,
+     "text": "🛑 停損全出 36,089：突破平均成本 36,006.0 的停損 36,060.0，比停損價多滑 29 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -83 點）",
+     "lots_after": 0,
+     "pts_after": -490.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 3,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -490.0,
+    "open_pts": 0.0,
+    "pts": -490.0,
+    "gross_twd": -4900,
+    "fee": 120,
+    "tax": 42,
+    "twd": -5062,
+    "open": 36528.0,
+    "high": 36786.0,
+    "low": 35967.0,
+    "close": 36030.0,
+    "range_pct": 2.24,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-15T09:00:24+08:00",
+     "entry": 36250.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-15T09:03:33+08:00",
+     "exit": 36565.0,
+     "why": "停損",
+     "pts": -315.0,
+     "mfe": 0.0,
+     "mae": -315.0,
+     "hold_min": 3.1
+    },
+    {
+     "entry_ts": "2026-12-15T09:36:07+08:00",
+     "entry": 36237.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-15T09:38:32+08:00",
+     "exit": 36329.0,
+     "why": "停損",
+     "pts": -92.0,
+     "mfe": 0.0,
+     "mae": -92.0,
+     "hold_min": 2.4
+    },
+    {
+     "entry_ts": "2026-12-15T12:11:53+08:00",
+     "entry": 36006.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-15T12:31:54+08:00",
+     "exit": 36089.0,
+     "why": "停損",
+     "pts": -83.0,
+     "mfe": 26.0,
+     "mae": -83.0,
+     "hold_min": 20.0
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-12-16",
    "session": "day",
    "source": "即時",
@@ -4877,6 +6788,102 @@
     "contract_multiplier": 10,
     "capital": 1000000
    },
+   "finished": true
+  },
+  {
+   "date": "2026-12-16",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-16T09:03:58+08:00",
+     "time": "09:03",
+     "kind": "盤面",
+     "price": 35602.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.11% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-16T09:10:32+08:00",
+     "time": "09:10",
+     "kind": "進場",
+     "price": 35415.0,
+     "text": "🔻 做空試單 1 口微台 35,415：跌破今日低點 35,437。停損 35,468.1（平均成本外 53 點，0.15%；這一單停損約虧 585 元（含手續費 40 元、期交稅 14 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-16T10:09:12+08:00",
+     "time": "10:09",
+     "kind": "停損",
+     "price": 35481.0,
+     "text": "🛑 停損全出 35,481：突破平均成本 35,415.0 的停損 35,468.1，比停損價多滑 13 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -66 點）",
+     "lots_after": 0,
+     "pts_after": -66.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -66.0,
+    "open_pts": 0.0,
+    "pts": -66.0,
+    "gross_twd": -660,
+    "fee": 40,
+    "tax": 14,
+    "twd": -714,
+    "open": 35610.0,
+    "high": 37080.0,
+    "low": 34982.0,
+    "close": 36938.0,
+    "range_pct": 5.89,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-16T09:10:32+08:00",
+     "entry": 35415.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-16T10:09:12+08:00",
+     "exit": 35481.0,
+     "why": "停損",
+     "pts": -66.0,
+     "mfe": 417.0,
+     "mae": -66.0,
+     "hold_min": 58.7
+    }
+   ],
    "finished": true
   },
   {
@@ -4984,6 +6991,133 @@
     "contract_multiplier": 10,
     "capital": 1000000
    },
+   "finished": true
+  },
+  {
+   "date": "2026-12-17",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-17T08:59:01+08:00",
+     "time": "08:59",
+     "kind": "盤面",
+     "price": 37770.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.17% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-17T09:04:41+08:00",
+     "time": "09:04",
+     "kind": "進場",
+     "price": 38159.0,
+     "text": "🔺 做多試單 1 口微台 38,159：突破今日高點 38,092。停損 38,101.8（平均成本外 57 點，0.15%；這一單停損約虧 628 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-17T09:20:53+08:00",
+     "time": "09:20",
+     "kind": "停損",
+     "price": 38006.0,
+     "text": "🛑 停損全出 38,006：跌破平均成本 38,159.0 的停損 38,101.8，比停損價多滑 96 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -153 點）",
+     "lots_after": 0,
+     "pts_after": -153.0
+    },
+    {
+     "ts": "2026-12-17T09:41:08+08:00",
+     "time": "09:41",
+     "kind": "進場",
+     "price": 38291.0,
+     "text": "🔺 做多試單 1 口微台 38,291：突破今日高點 38,287。停損 38,233.6（平均成本外 57 點，0.15%；這一單停損約虧 630 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -153.0
+    },
+    {
+     "ts": "2026-12-17T10:12:48+08:00",
+     "time": "10:12",
+     "kind": "停損",
+     "price": 38170.0,
+     "text": "🛑 停損全出 38,170：跌破平均成本 38,291.0 的停損 38,233.6，比停損價多滑 64 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -121 點）",
+     "lots_after": 0,
+     "pts_after": -274.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 2,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -274.0,
+    "open_pts": 0.0,
+    "pts": -274.0,
+    "gross_twd": -2740,
+    "fee": 80,
+    "tax": 32,
+    "twd": -2852,
+    "open": 37770.0,
+    "high": 38566.0,
+    "low": 37651.0,
+    "close": 38506.0,
+    "range_pct": 2.42,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-17T09:04:41+08:00",
+     "entry": 38159.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-17T09:20:53+08:00",
+     "exit": 38006.0,
+     "why": "停損",
+     "pts": -153.0,
+     "mfe": 0.0,
+     "mae": -153.0,
+     "hold_min": 16.2
+    },
+    {
+     "entry_ts": "2026-12-17T09:41:08+08:00",
+     "entry": 38291.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-17T10:12:48+08:00",
+     "exit": 38170.0,
+     "why": "停損",
+     "pts": -121.0,
+     "mfe": 83.0,
+     "mae": -121.0,
+     "hold_min": 31.7
+    }
+   ],
    "finished": true
   },
   {
@@ -5139,6 +7273,102 @@
    "finished": true
   },
   {
+   "date": "2026-12-18",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-18T09:02:29+08:00",
+     "time": "09:02",
+     "kind": "盤面",
+     "price": 39288.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.28% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-18T09:02:29+08:00",
+     "time": "09:02",
+     "kind": "進場",
+     "price": 39288.0,
+     "text": "🔻 做空試單 1 口微台 39,288：跌破今日低點 39,350。停損 39,346.9（平均成本外 59 點，0.15%；這一單停損約虧 645 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-18T13:25:42+08:00",
+     "time": "13:25",
+     "kind": "出場",
+     "price": 38547.0,
+     "text": "⏰ 收盤前出場 38,547：剩下的全部出場（抱到快收盤、獲利與持有時間成正比）。用市價（範圍市價）。（1 口，約 +741 點）",
+     "lots_after": 0,
+     "pts_after": 741.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": 741.0,
+    "open_pts": 0.0,
+    "pts": 741.0,
+    "gross_twd": 7410,
+    "fee": 40,
+    "tax": 16,
+    "twd": 7354,
+    "open": 39438.0,
+    "high": 39667.0,
+    "low": 38400.0,
+    "close": 38512.0,
+    "range_pct": 3.21,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-18T09:02:29+08:00",
+     "entry": 39288.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-18T13:25:42+08:00",
+     "exit": 38547.0,
+     "why": "收盤出場",
+     "pts": 741.0,
+     "mfe": 863.0,
+     "mae": 0.0,
+     "hold_min": 263.2
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-12-21",
    "session": "day",
    "source": "即時",
@@ -5225,6 +7455,102 @@
     "contract_multiplier": 10,
     "capital": 1000000
    },
+   "finished": true
+  },
+  {
+   "date": "2026-12-21",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-21T09:12:06+08:00",
+     "time": "09:12",
+     "kind": "盤面",
+     "price": 39311.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.63% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-21T10:12:25+08:00",
+     "time": "10:12",
+     "kind": "進場",
+     "price": 39782.0,
+     "text": "🔺 做多試單 1 口微台 39,782：突破今日高點 39,750。停損 39,722.3（平均成本外 60 點，0.15%；這一單停損約虧 653 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-21T10:37:09+08:00",
+     "time": "10:37",
+     "kind": "停損",
+     "price": 39587.0,
+     "text": "🛑 停損全出 39,587：跌破平均成本 39,782.0 的停損 39,722.3，比停損價多滑 135 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -195 點）",
+     "lots_after": 0,
+     "pts_after": -195.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -195.0,
+    "open_pts": 0.0,
+    "pts": -195.0,
+    "gross_twd": -1950,
+    "fee": 40,
+    "tax": 16,
+    "twd": -2006,
+    "open": 39311.0,
+    "high": 39965.0,
+    "low": 39056.0,
+    "close": 39831.0,
+    "range_pct": 2.31,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-21T10:12:25+08:00",
+     "entry": 39782.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-21T10:37:09+08:00",
+     "exit": 39587.0,
+     "why": "停損",
+     "pts": -195.0,
+     "mfe": 109.0,
+     "mae": -195.0,
+     "hold_min": 24.7
+    }
+   ],
    "finished": true
   },
   {
@@ -5341,6 +7667,133 @@
     "contract_multiplier": 10,
     "capital": 1000000
    },
+   "finished": true
+  },
+  {
+   "date": "2026-12-22",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-22T09:02:41+08:00",
+     "time": "09:02",
+     "kind": "盤面",
+     "price": 39311.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.11% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-22T09:02:41+08:00",
+     "time": "09:02",
+     "kind": "進場",
+     "price": 39311.0,
+     "text": "🔻 做空試單 1 口微台 39,311：跌破今日低點 39,376。停損 39,370.0（平均成本外 59 點，0.15%；這一單停損約虧 646 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-22T09:05:52+08:00",
+     "time": "09:05",
+     "kind": "停損",
+     "price": 39387.0,
+     "text": "🛑 停損全出 39,387：突破平均成本 39,311.0 的停損 39,370.0，比停損價多滑 17 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -76 點）",
+     "lots_after": 0,
+     "pts_after": -76.0
+    },
+    {
+     "ts": "2026-12-22T11:59:57+08:00",
+     "time": "11:59",
+     "kind": "進場",
+     "price": 39206.0,
+     "text": "🔻 做空試單 1 口微台 39,206：跌破今日低點 39,276。停損 39,264.8（平均成本外 59 點，0.15%；這一單停損約虧 644 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -76.0
+    },
+    {
+     "ts": "2026-12-22T12:03:16+08:00",
+     "time": "12:03",
+     "kind": "出場",
+     "price": 39095.0,
+     "text": "⚠️ 提早出場 39,095：日線已連漲 4 天（期貨商容易斷頭的日型），現在單筆跳動過大（0.28%）、行情亂跳，這通常是出場點。用市價（範圍市價），千萬不要掛限價，因為常常成交不了。今天不再進場。（1 口，約 +111 點）",
+     "lots_after": 0,
+     "pts_after": 35.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 2,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": 35.0,
+    "open_pts": 0.0,
+    "pts": 35.0,
+    "gross_twd": 350,
+    "fee": 80,
+    "tax": 32,
+    "twd": 238,
+    "open": 39547.0,
+    "high": 39850.0,
+    "low": 38743.0,
+    "close": 38820.0,
+    "range_pct": 2.8,
+    "qualified": true,
+    "halted": true
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-22T09:02:41+08:00",
+     "entry": 39311.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-22T09:05:52+08:00",
+     "exit": 39387.0,
+     "why": "停損",
+     "pts": -76.0,
+     "mfe": 0.0,
+     "mae": -76.0,
+     "hold_min": 3.2
+    },
+    {
+     "entry_ts": "2026-12-22T11:59:57+08:00",
+     "entry": 39206.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-22T12:03:16+08:00",
+     "exit": 39095.0,
+     "why": "提早出場",
+     "pts": 111.0,
+     "mfe": 111.0,
+     "mae": 0.0,
+     "hold_min": 3.3
+    }
+   ],
    "finished": true
   },
   {
@@ -5475,6 +7928,133 @@
     "contract_multiplier": 10,
     "capital": 1000000
    },
+   "finished": true
+  },
+  {
+   "date": "2026-12-23",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-23T08:59:51+08:00",
+     "time": "08:59",
+     "kind": "盤面",
+     "price": 38771.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.02% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-23T09:04:48+08:00",
+     "time": "09:04",
+     "kind": "進場",
+     "price": 38554.0,
+     "text": "🔻 做空試單 1 口微台 38,554：跌破今日低點 38,631。停損 38,611.8（平均成本外 58 點，0.15%；這一單停損約虧 634 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-23T09:10:07+08:00",
+     "time": "09:10",
+     "kind": "停損",
+     "price": 38716.0,
+     "text": "🛑 停損全出 38,716：突破平均成本 38,554.0 的停損 38,611.8，比停損價多滑 104 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -162 點）",
+     "lots_after": 0,
+     "pts_after": -162.0
+    },
+    {
+     "ts": "2026-12-23T09:25:57+08:00",
+     "time": "09:25",
+     "kind": "進場",
+     "price": 38381.0,
+     "text": "🔻 做空試單 1 口微台 38,381：跌破今日低點 38,440。停損 38,438.6（平均成本外 58 點，0.15%；這一單停損約虧 632 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -162.0
+    },
+    {
+     "ts": "2026-12-23T13:25:21+08:00",
+     "time": "13:25",
+     "kind": "出場",
+     "price": 37383.0,
+     "text": "⏰ 收盤前出場 37,383：剩下的全部出場（抱到快收盤、獲利與持有時間成正比）。用市價（範圍市價）。（1 口，約 +998 點）",
+     "lots_after": 0,
+     "pts_after": 836.0
+    }
+   ],
+   "summary": {
+    "dir": "short",
+    "entries": 2,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": 836.0,
+    "open_pts": 0.0,
+    "pts": 836.0,
+    "gross_twd": 8360,
+    "fee": 80,
+    "tax": 32,
+    "twd": 8248,
+    "open": 38775.0,
+    "high": 39094.0,
+    "low": 37306.0,
+    "close": 37322.0,
+    "range_pct": 4.61,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-23T09:04:48+08:00",
+     "entry": 38554.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-23T09:10:07+08:00",
+     "exit": 38716.0,
+     "why": "停損",
+     "pts": -162.0,
+     "mfe": 0.0,
+     "mae": -162.0,
+     "hold_min": 5.3
+    },
+    {
+     "entry_ts": "2026-12-23T09:25:57+08:00",
+     "entry": 38381.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-23T13:25:21+08:00",
+     "exit": 37383.0,
+     "why": "收盤出場",
+     "pts": 998.0,
+     "mfe": 1009.0,
+     "mae": 0.0,
+     "hold_min": 239.4
+    }
+   ],
    "finished": true
   },
   {
@@ -5737,6 +8317,133 @@
    "finished": true
   },
   {
+   "date": "2026-12-24",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-24T09:43:48+08:00",
+     "time": "09:43",
+     "kind": "盤面",
+     "price": 38166.0,
+     "text": "🟢 盤面合格：日內振幅 1.05% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-24T09:43:48+08:00",
+     "time": "09:43",
+     "kind": "進場",
+     "price": 38166.0,
+     "text": "🔺 做多試單 1 口微台 38,166：突破今日高點 38,154。停損 38,108.8（平均成本外 57 點，0.15%；這一單停損約虧 628 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-24T09:59:03+08:00",
+     "time": "09:59",
+     "kind": "停損",
+     "price": 38107.0,
+     "text": "🛑 停損全出 38,107：跌破平均成本 38,166.0 的停損 38,108.8。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -59 點）",
+     "lots_after": 0,
+     "pts_after": -59.0
+    },
+    {
+     "ts": "2026-12-24T10:46:03+08:00",
+     "time": "10:46",
+     "kind": "進場",
+     "price": 38290.0,
+     "text": "🔺 做多試單 1 口微台 38,290：突破今日高點 38,265。停損 38,232.6（平均成本外 57 點，0.15%；這一單停損約虧 630 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": -59.0
+    },
+    {
+     "ts": "2026-12-24T11:02:28+08:00",
+     "time": "11:02",
+     "kind": "停損",
+     "price": 38231.0,
+     "text": "🛑 停損全出 38,231：跌破平均成本 38,290.0 的停損 38,232.6。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -59 點）",
+     "lots_after": 0,
+     "pts_after": -118.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 2,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -118.0,
+    "open_pts": 0.0,
+    "pts": -118.0,
+    "gross_twd": -1180,
+    "fee": 80,
+    "tax": 32,
+    "twd": -1292,
+    "open": 37955.0,
+    "high": 38471.0,
+    "low": 37777.0,
+    "close": 38182.0,
+    "range_pct": 1.83,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-24T09:43:48+08:00",
+     "entry": 38166.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-24T09:59:03+08:00",
+     "exit": 38107.0,
+     "why": "停損",
+     "pts": -59.0,
+     "mfe": 94.0,
+     "mae": -59.0,
+     "hold_min": 15.2
+    },
+    {
+     "entry_ts": "2026-12-24T10:46:03+08:00",
+     "entry": 38290.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-24T11:02:28+08:00",
+     "exit": 38231.0,
+     "why": "停損",
+     "pts": -59.0,
+     "mfe": 176.0,
+     "mae": -59.0,
+     "hold_min": 16.4
+    }
+   ],
+   "finished": true
+  },
+  {
    "date": "2026-12-24N",
    "session": "night",
    "source": "即時",
@@ -5864,6 +8571,256 @@
      "why": "停損",
      "pts": -135.0,
      "hold_min": 70.8
+    }
+   ],
+   "finished": true
+  },
+  {
+   "date": "2026-12-28",
+   "session": "day",
+   "source": "即時",
+   "events": [
+    {
+     "ts": "2026-12-28T08:59:02+08:00",
+     "time": "08:59",
+     "kind": "盤面",
+     "price": 37787.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.03% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-28T09:00:52+08:00",
+     "time": "09:00",
+     "kind": "進場",
+     "price": 38045.0,
+     "text": "🔺 做多試單 1 口微台 38,045：突破今日高點 38,001。停損 37,987.9（平均成本外 57 點，0.15%；這一單停損約虧 627 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-28T09:03:52+08:00",
+     "time": "09:03",
+     "kind": "加碼",
+     "price": 38290.0,
+     "text": "➕ 順勢加碼 1 口微台（多）38,290：創日內新高，比上一筆成交 38,045 又多走 245 點、目前獲利。累計 2 口，平均成本 38,167.5（上限 4 口）。",
+     "lots_after": 2,
+     "pts_after": 245.0
+    },
+    {
+     "ts": "2026-12-28T09:04:07+08:00",
+     "time": "09:04",
+     "kind": "加碼",
+     "price": 38380.0,
+     "text": "➕ 順勢加碼 1 口微台（多）38,380：創日內新高，比上一筆成交 38,290 又多走 90 點、目前獲利。累計 3 口，平均成本 38,238.3（上限 4 口）。",
+     "lots_after": 3,
+     "pts_after": 425.0
+    },
+    {
+     "ts": "2026-12-28T09:04:12+08:00",
+     "time": "09:04",
+     "kind": "停損",
+     "price": 38380.0,
+     "text": "🛑 停損全出 38,380：跌破最後一次成交價 38,380（已加到 3 口，停損移到最後加碼價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（3 口，約 +425 點）",
+     "lots_after": 0,
+     "pts_after": 425.0
+    },
+    {
+     "ts": "2026-12-28T09:04:27+08:00",
+     "time": "09:04",
+     "kind": "進場",
+     "price": 38394.0,
+     "text": "🔺 做多試單 1 口微台 38,394：突破今日高點 38,380。停損 38,336.4（平均成本外 58 點，0.15%；這一單停損約虧 632 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 425.0
+    },
+    {
+     "ts": "2026-12-28T09:04:47+08:00",
+     "time": "09:04",
+     "kind": "加碼",
+     "price": 38424.0,
+     "text": "➕ 順勢加碼 1 口微台（多）38,424：創日內新高，比上一筆成交 38,394 又多走 30 點、目前獲利。累計 2 口，平均成本 38,409.0（上限 4 口）。",
+     "lots_after": 2,
+     "pts_after": 455.0
+    },
+    {
+     "ts": "2026-12-28T09:05:37+08:00",
+     "time": "09:05",
+     "kind": "停損",
+     "price": 38343.0,
+     "text": "🛑 停損全出 38,343：跌破平均成本 38,409.0 的停損 38,351.4。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（2 口，約 -132 點）",
+     "lots_after": 0,
+     "pts_after": 293.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 2,
+    "adds": 1,
+    "lots_left": 0,
+    "realized_pts": 293.0,
+    "open_pts": 0.0,
+    "pts": 293.0,
+    "gross_twd": 2930,
+    "fee": 200,
+    "tax": 80,
+    "twd": 2650,
+    "open": 37787.0,
+    "high": 38500.0,
+    "low": 37309.0,
+    "close": 37903.0,
+    "range_pct": 3.15,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 4,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-28T09:00:52+08:00",
+     "entry": 38045.0,
+     "adds": 2,
+     "lots_max": 3,
+     "exit_ts": "2026-12-28T09:04:12+08:00",
+     "exit": 38380.0,
+     "why": "停損",
+     "pts": 425.0,
+     "mfe": 335.0,
+     "mae": 0.0,
+     "hold_min": 3.3
+    },
+    {
+     "entry_ts": "2026-12-28T09:04:27+08:00",
+     "entry": 38394.0,
+     "adds": 1,
+     "lots_max": 2,
+     "exit_ts": "2026-12-28T09:05:37+08:00",
+     "exit": 38343.0,
+     "why": "停損",
+     "pts": -132.0,
+     "mfe": 95.0,
+     "mae": -51.0,
+     "hold_min": 1.2
+    }
+   ],
+   "finished": true
+  },
+  {
+   "date": "2026-12-28",
+   "session": "day1",
+   "source": "影子重播",
+   "events": [
+    {
+     "ts": "2026-12-28T08:59:02+08:00",
+     "time": "08:59",
+     "kind": "盤面",
+     "price": 37787.0,
+     "text": "🟢 盤面合格，早盤動能強：日內振幅 1.03% ≥ 1.0%（真正行情），之後依訊號進場／加碼。",
+     "lots_after": 0,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-28T09:00:52+08:00",
+     "time": "09:00",
+     "kind": "進場",
+     "price": 38045.0,
+     "text": "🔺 做多試單 1 口微台 38,045：突破今日高點 38,001。停損 37,987.9（平均成本外 57 點，0.15%；這一單停損約虧 627 元（含手續費 40 元、期交稅 16 元），快市場會滑價、實際可能更大）。盤面已合格，後續拉回可依訊號加碼。今天只做這個方向。",
+     "lots_after": 1,
+     "pts_after": 0.0
+    },
+    {
+     "ts": "2026-12-28T09:12:47+08:00",
+     "time": "09:12",
+     "kind": "停損",
+     "price": 37970.0,
+     "text": "🛑 停損全出 37,970：跌破平均成本 38,045.0 的停損 37,987.9，比停損價多滑 18 點（報價約每 20～60 秒一筆，快市場會直接跳過停損價）。寧可小賠、不要小賺或打平出場；出場用市價（範圍市價），不要掛限價。（1 口，約 -75 點）",
+     "lots_after": 0,
+     "pts_after": -75.0
+    }
+   ],
+   "summary": {
+    "dir": "long",
+    "entries": 1,
+    "adds": 0,
+    "lots_left": 0,
+    "realized_pts": -75.0,
+    "open_pts": 0.0,
+    "pts": -75.0,
+    "gross_twd": -750,
+    "fee": 40,
+    "tax": 16,
+    "twd": -806,
+    "open": 37787.0,
+    "high": 38500.0,
+    "low": 37309.0,
+    "close": 37903.0,
+    "range_pct": 3.15,
+    "qualified": true,
+    "halted": false
+   },
+   "rules": {
+    "stop_pct": 0.15,
+    "lf_lots": 3,
+    "stop_noise_mult": 0.0,
+    "stop_noise_window": 60,
+    "active_range_pct": 1.0,
+    "early_trend_pct": 0.9,
+    "ext_add_pct": 0.04,
+    "ext_add_gap_sec": 15,
+    "bar_range_pct": 1.07,
+    "tick_jump_pct": 0.27,
+    "daily_loss_pct": 3.0,
+    "entry_start": "09:00",
+    "entry_until": "12:30",
+    "exit_times": [
+     "13:10",
+     "13:25"
+    ],
+    "max_entries": 3,
+    "min_open_range_pct": 1.0,
+    "halt_after_blowoff": true,
+    "unit_lots": 1,
+    "max_lots": 1,
+    "contract_multiplier": 10,
+    "capital": 1000000
+   },
+   "trades": [
+    {
+     "entry_ts": "2026-12-28T09:00:52+08:00",
+     "entry": 38045.0,
+     "adds": 0,
+     "lots_max": 1,
+     "exit_ts": "2026-12-28T09:12:47+08:00",
+     "exit": 37970.0,
+     "why": "停損",
+     "pts": -75.0,
+     "mfe": 444.0,
+     "mae": -75.0,
+     "hold_min": 11.9
     }
    ],
    "finished": true
