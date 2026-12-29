@@ -1,24 +1,24 @@
 {
- "id": "2026-12-29-pre",
- "slot": "pre",
- "slot_label": "盤前",
+ "id": "2026-12-29-mid",
+ "slot": "mid",
+ "slot_label": "收盤前",
  "date": "2026-12-29",
- "applies": "今天開盤",
- "built_at": "2026-12-29 08:24",
- "bar_date": "2026-12-24",
+ "applies": "收盤前（現價附近）",
+ "built_at": "2026-12-29 13:03",
+ "bar_date": "2026-12-28",
  "weekday": 2,
- "market_open_today": null,
- "deadline": "09:10",
+ "market_open_today": true,
+ "deadline": "13:20",
  "market": {
   "ok": false,
   "ok_short": true,
   "regime": "空頭",
-  "index_close": 38040.02,
-  "ma20": 38930.89,
-  "ma60": 42644.99,
+  "index_close": 37870.34,
+  "ma20": 38859.0,
+  "ma60": 42482.3,
   "rule": "加權收盤 > 60 日線，且 20 日線 > 60 日線 ＝ 多頭（做多）；加權收盤 < 60 日線，且 20 日線 < 60 日線 ＝ 空頭（可以放空）；其他＝盤整（不開新倉）",
-  "overnight": "🌙 開盤前環境｜🟢 風險不高\n  台指期夜盤：資料時間 12/28 04:59 不是最近一場夜盤（預期 20261229 交易日），未採用（可能還沒更新）\n  美股收盤：那指 -0.4%｜費半 +0.8%｜標普 -0.2%｜VIX 15.4（12/29 06:15）\n  那指期貨 -0.3%｜日經 +0.3%｜韓國 -0.9%\n  沒有明顯的隔夜風險。",
-  "overnight_light": "green"
+  "overnight": "",
+  "overnight_light": ""
  },
  "rules": {
   "risk_pct": 0.02,
@@ -49,79 +49,66 @@
  "pending": [],
  "candidates": [
   {
-   "code": "2376",
-   "name": "技嘉",
-   "setup": "反彈",
+   "code": "2379",
+   "name": "瑞昱",
+   "setup": "突破",
    "sources": [
-    "日線反彈",
-    "放空名單·可卡位標的：供需事件：從未授權、也未僱用（研究完成）",
-    "放空名單·可卡位標的：供需事件：把賺錢擺在國安前面（研究完成）",
-    "放空名單·可卡位標的：供需事件：為婚外情道歉、承認晶片轉運中國、提防走私新計畫（研",
-    "放空名單·可卡位標的：供需事件：輝達調查燒向川普政府！國會追查盧特尼克、盧比歐等（",
-    "放空名單·可卡位標的：樺漢（6414）題材與產業（研究完成）",
-    "放空名單·可卡位標的：磐儀（3594）題材與產業（研究完成）",
-    "放空名單·可卡位標的：供需事件：惠普拿下蘋果訂單或認證（傳聞求證）（研究完成）",
-    "放空名單·可卡位標的：仁寶（2324）題材與產業（研究完成）",
-    "放空名單·可卡位標的：供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me（",
-    "放空名單·可卡位標的：青雲（5386）題材與產業（研究完成）"
+    "日線突破",
+    "可卡位標的：研究:供需事件：關稅與晶片出口管制",
+    "盤中突破：2379 盤中突破",
+    "昨晚候選池"
    ],
    "themes": [
-    "鴻海（2317）題材與產業",
-    "技嘉（2376）題材與產業",
-    "緯創（3231）題材與產業"
+    "瑞昱（2379）題材與產業",
+    "IC設計"
    ],
    "research": [
     {
-     "topic": "供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴 Me",
-     "date": "2026-12-29",
-     "file": "2026-12-29-供需事件：黃仁勳風暴再擴大！3人涉偷運輝達晶片遭起訴-Me.md"
+     "topic": "供需事件：義隆PC動能3Q26卡關 缺料、客戶去庫存雙面夾",
+     "date": "2026-11-09",
+     "file": "2026-11-09-供需事件：義隆PC動能3Q26卡關-缺料、客戶去庫存雙面夾.md"
     },
     {
-     "topic": "供需事件：從未授權、也未僱用",
-     "date": "2026-12-29",
-     "file": "2026-12-29-供需事件：從未授權、也未僱用.md"
+     "topic": "供需事件：關稅與晶片出口管制",
+     "date": "2026-10-12",
+     "file": "2026-10-12-供需事件：關稅與晶片出口管制.md"
     },
     {
-     "topic": "青雲（5386）題材與產業",
-     "date": "2026-12-29",
-     "file": "2026-12-29-青雲（5386）題材與產業.md"
+     "topic": "達發（6526）題材與產業",
+     "date": "2026-11-21",
+     "file": "2026-11-21-達發（6526）題材與產業.md"
     }
    ],
-   "events": [
-    "聯準會與利率",
-    "關稅與晶片管制"
-   ],
+   "events": [],
    "alerts": [],
-   "ref": 241.0,
-   "close": 241.0,
-   "pct": 1.9,
-   "vr": 1.1,
+   "ref": 890.0,
+   "close": 890.0,
+   "pct": 7.2,
+   "vr": 2.0,
    "pace": null,
-   "gap_pct": 20.2,
-   "above_ma60": false,
-   "quality": 0,
+   "gap_pct": -2.6,
+   "above_ma60": true,
+   "quality": 3,
    "live": false,
-   "atr": 13.673,
-   "stop": 261.51,
-   "target": 199.98,
-   "one_lot_loss": 2051.0,
+   "atr": 49.101,
+   "stop": 816.35,
+   "target": 1037.3,
+   "one_lot_loss": 7365.0,
    "info": {
-    "std": "GHF",
-    "mini": "SLF"
+    "std": "GJF",
+    "mini": "QGF"
    },
-   "rate": 0.2025,
+   "rate": 0.162,
    "doable": true,
    "blocked": "",
    "sizing": {
-    "contract": "SLF",
+    "contract": "QGF",
     "mult": 100,
-    "qty": 4,
-    "risk": 8204.0,
-    "margin": 19521.0,
-    "reserve": 58563.0
-   },
-   "side": -1,
-   "direction": "放空"
+    "qty": 1,
+    "risk": 7365.0,
+    "margin": 14418.0,
+    "reserve": 43254.0
+   }
   },
   {
    "code": "2883",
@@ -131,26 +118,25 @@
     "日線反彈",
     "放空名單·可卡位標的：供需事件：央行利率決策對台股的影響（研究完成）",
     "放空名單·可卡位標的：供需事件：國安基金擴編案卡關（立院財委會12月7日未通過、1",
-    "昨晚候選池",
-    "放空名單·選股組放空候選：盤後放空候選 12/28"
+    "昨晚候選池"
    ],
    "themes": [],
    "research": [],
    "events": [],
    "alerts": [],
-   "ref": 28.65,
-   "close": 28.65,
-   "pct": 2.1,
-   "vr": 0.8,
-   "pace": null,
-   "gap_pct": 17.4,
+   "ref": 28.77,
+   "close": 28.4,
+   "pct": 1.3,
+   "vr": 0.5,
+   "pace": 0.4,
+   "gap_pct": 16.4,
    "above_ma60": false,
    "quality": 0,
-   "live": false,
-   "atr": 1.188,
-   "stop": 30.43,
-   "target": 25.09,
-   "one_lot_loss": 3565.0,
+   "live": true,
+   "atr": 1.143,
+   "stop": 30.48,
+   "target": 25.34,
+   "one_lot_loss": 3429.0,
    "info": {
     "std": "LRF",
     "mini": null
@@ -162,99 +148,9 @@
     "contract": "LRF",
     "mult": 2000,
     "qty": 2,
-    "risk": 7129.0,
-    "margin": 15471.0,
-    "reserve": 46413.0
-   },
-   "side": -1,
-   "direction": "放空"
-  },
-  {
-   "code": "9904",
-   "name": "寶成",
-   "setup": "反彈",
-   "sources": [
-    "日線反彈",
-    "昨晚候選池",
-    "放空名單·選股組放空候選：盤後放空候選 12/28"
-   ],
-   "themes": [
-    "寶成（9904）題材與產業"
-   ],
-   "research": [],
-   "events": [],
-   "alerts": [],
-   "ref": 24.05,
-   "close": 24.05,
-   "pct": 0.4,
-   "vr": 0.8,
-   "pace": null,
-   "gap_pct": 1.7,
-   "above_ma60": false,
-   "quality": 0,
-   "live": false,
-   "atr": 0.534,
-   "stop": 24.85,
-   "target": 22.45,
-   "one_lot_loss": 1603.0,
-   "info": {
-    "std": "KLF",
-    "mini": null
-   },
-   "rate": 0.135,
-   "doable": true,
-   "blocked": "",
-   "sizing": {
-    "contract": "KLF",
-    "mult": 2000,
-    "qty": 6,
-    "risk": 9619.0,
-    "margin": 38961.0,
-    "reserve": 116883.0
-   },
-   "side": -1,
-   "direction": "放空"
-  },
-  {
-   "code": "2915",
-   "name": "潤泰全",
-   "setup": "反彈",
-   "sources": [
-    "日線反彈",
-    "昨晚候選池",
-    "放空名單·選股組放空候選：盤後放空候選 12/28"
-   ],
-   "themes": [],
-   "research": [],
-   "events": [],
-   "alerts": [],
-   "ref": 49.1,
-   "close": 49.1,
-   "pct": 0.7,
-   "vr": 0.7,
-   "pace": null,
-   "gap_pct": 6.7,
-   "above_ma60": false,
-   "quality": 0,
-   "live": false,
-   "atr": 1.329,
-   "stop": 51.09,
-   "target": 45.11,
-   "one_lot_loss": 3989.0,
-   "info": {
-    "std": "DWF",
-    "mini": null
-   },
-   "rate": 0.135,
-   "doable": true,
-   "blocked": "",
-   "sizing": {
-    "contract": "DWF",
-    "mult": 2000,
-    "qty": 2,
-    "risk": 7977.0,
-    "margin": 26514.0,
-    "reserve": 79542.0
+    "risk": 6858.0,
+    "margin": 15536.0,
+    "reserve": 46607.0
    },
    "side": -1,
    "direction": "放空"
@@ -266,26 +162,25 @@
    "sources": [
     "日線反彈",
     "放空名單·可卡位標的：冠德（2520）題材與產業（研究完成）",
-    "昨晚候選池",
-    "放空名單·選股組放空候選：盤後放空候選 12/28"
+    "昨晚候選池"
    ],
    "themes": [],
    "research": [],
    "events": [],
    "alerts": [],
-   "ref": 30.75,
-   "close": 30.75,
-   "pct": 2.2,
-   "vr": 0.6,
+   "ref": 30.25,
+   "close": 30.25,
+   "pct": -1.6,
+   "vr": 0.4,
    "pace": null,
-   "gap_pct": 6.8,
+   "gap_pct": 5.0,
    "above_ma60": false,
    "quality": 0,
    "live": false,
-   "atr": 1.058,
-   "stop": 32.34,
-   "target": 27.58,
-   "one_lot_loss": 3174.0,
+   "atr": 1.04,
+   "stop": 31.81,
+   "target": 27.13,
+   "one_lot_loss": 3118.0,
    "info": {
     "std": "HIF",
     "mini": null
@@ -297,9 +192,95 @@
     "contract": "HIF",
     "mult": 2000,
     "qty": 3,
-    "risk": 9521.0,
-    "margin": 24908.0,
-    "reserve": 74722.0
+    "risk": 9355.0,
+    "margin": 24502.0,
+    "reserve": 73508.0
+   },
+   "side": -1,
+   "direction": "放空"
+  },
+  {
+   "code": "1536",
+   "name": "和大",
+   "setup": "突破",
+   "sources": [
+    "日線突破",
+    "選股組強勢標的：13:26 強勢標的",
+    "昨晚候選池",
+    "盤中突破"
+   ],
+   "themes": [],
+   "research": [],
+   "events": [],
+   "alerts": [],
+   "ref": 46.77,
+   "close": 46.35,
+   "pct": 0.9,
+   "vr": 3.5,
+   "pace": 17.1,
+   "gap_pct": -7.9,
+   "above_ma60": true,
+   "quality": 0,
+   "live": true,
+   "atr": 2.535,
+   "stop": 42.97,
+   "target": 54.38,
+   "one_lot_loss": 7605.0,
+   "info": {
+    "std": "ORF",
+    "mini": null
+   },
+   "rate": 0.162,
+   "doable": true,
+   "blocked": "",
+   "sizing": {
+    "contract": "ORF",
+    "mult": 2000,
+    "qty": 1,
+    "risk": 7605.0,
+    "margin": 15153.0,
+    "reserve": 45460.0
+   }
+  },
+  {
+   "code": "1608",
+   "name": "華榮",
+   "setup": "反彈",
+   "sources": [
+    "日線反彈",
+    "昨晚候選池"
+   ],
+   "themes": [],
+   "research": [],
+   "events": [],
+   "alerts": [],
+   "ref": 25.52,
+   "close": 25.3,
+   "pct": 0.9,
+   "vr": 0.8,
+   "pace": 1.3,
+   "gap_pct": 6.8,
+   "above_ma60": false,
+   "quality": 0,
+   "live": true,
+   "atr": 0.861,
+   "stop": 26.81,
+   "target": 22.94,
+   "one_lot_loss": 2583.0,
+   "info": {
+    "std": "VAF",
+    "mini": null
+   },
+   "rate": 0.162,
+   "doable": true,
+   "blocked": "",
+   "sizing": {
+    "contract": "VAF",
+    "mult": 2000,
+    "qty": 3,
+    "risk": 7749.0,
+    "margin": 24805.0,
+    "reserve": 74416.0
    },
    "side": -1,
    "direction": "放空"
@@ -310,26 +291,25 @@
    "setup": "反彈",
    "sources": [
     "日線反彈",
-    "昨晚候選池",
-    "放空名單·選股組放空候選：盤後放空候選 12/28"
+    "昨晚候選池"
    ],
    "themes": [],
    "research": [],
    "events": [],
    "alerts": [],
-   "ref": 36.05,
-   "close": 36.05,
-   "pct": 0.4,
-   "vr": 0.6,
+   "ref": 35.5,
+   "close": 35.5,
+   "pct": -1.5,
+   "vr": 1.1,
    "pace": null,
-   "gap_pct": 2.9,
+   "gap_pct": 1.3,
    "above_ma60": false,
    "quality": 0,
    "live": false,
-   "atr": 0.743,
-   "stop": 37.16,
-   "target": 33.82,
-   "one_lot_loss": 2228.0,
+   "atr": 0.732,
+   "stop": 36.6,
+   "target": 33.3,
+   "one_lot_loss": 2197.0,
    "info": {
     "std": "EZF",
     "mini": null
@@ -341,53 +321,98 @@
     "contract": "EZF",
     "mult": 2000,
     "qty": 4,
-    "risk": 8910.0,
-    "margin": 38934.0,
-    "reserve": 116802.0
+    "risk": 8789.0,
+    "margin": 38340.0,
+    "reserve": 115020.0
    },
    "side": -1,
    "direction": "放空"
   },
   {
-   "code": "2913",
-   "name": "農林",
+   "code": "1101",
+   "name": "台泥",
    "setup": "反彈",
    "sources": [
     "日線反彈",
-    "昨晚候選池",
-    "放空名單·選股組放空候選：盤後放空候選 12/28"
+    "昨晚候選池"
    ],
-   "themes": [],
+   "themes": [
+    "供需事件：台泥拿下台積電訂單或認證",
+    "台泥（1101）題材與產業"
+   ],
    "research": [],
    "events": [],
    "alerts": [],
-   "ref": 8.94,
-   "close": 8.94,
-   "pct": 0.1,
-   "vr": 0.6,
+   "ref": 24.1,
+   "close": 24.1,
+   "pct": -0.6,
+   "vr": 0.8,
    "pace": null,
-   "gap_pct": 5.4,
+   "gap_pct": 7.8,
    "above_ma60": false,
    "quality": 0,
    "live": false,
-   "atr": 0.195,
-   "stop": 9.23,
-   "target": 8.35,
-   "one_lot_loss": 586.0,
+   "atr": 0.634,
+   "stop": 25.05,
+   "target": 22.2,
+   "one_lot_loss": 1904.0,
    "info": {
-    "std": "IHF",
+    "std": "DFF",
     "mini": null
    },
    "rate": 0.135,
    "doable": true,
    "blocked": "",
    "sizing": {
-    "contract": "IHF",
+    "contract": "DFF",
     "mult": 2000,
-    "qty": 17,
-    "risk": 9960.0,
-    "margin": 41035.0,
-    "reserve": 123104.0
+    "qty": 5,
+    "risk": 9518.0,
+    "margin": 32535.0,
+    "reserve": 97605.0
+   },
+   "side": -1,
+   "direction": "放空"
+  },
+  {
+   "code": "2887",
+   "name": "台新新光金",
+   "setup": "反彈",
+   "sources": [
+    "日線反彈",
+    "昨晚候選池"
+   ],
+   "themes": [],
+   "research": [],
+   "events": [],
+   "alerts": [],
+   "ref": 31.35,
+   "close": 31.35,
+   "pct": -2.3,
+   "vr": 0.7,
+   "pace": null,
+   "gap_pct": 14.8,
+   "above_ma60": false,
+   "quality": 0,
+   "live": false,
+   "atr": 1.358,
+   "stop": 33.39,
+   "target": 27.28,
+   "one_lot_loss": 4073.0,
+   "info": {
+    "std": "CMF",
+    "mini": null
+   },
+   "rate": 0.135,
+   "doable": true,
+   "blocked": "",
+   "sizing": {
+    "contract": "CMF",
+    "mult": 2000,
+    "qty": 2,
+    "risk": 8146.0,
+    "margin": 16929.0,
+    "reserve": 50787.0
    },
    "side": -1,
    "direction": "放空"
@@ -398,26 +423,25 @@
    "setup": "反彈",
    "sources": [
     "日線反彈",
-    "昨晚候選池",
-    "放空名單·選股組放空候選：盤後放空候選 12/28"
+    "昨晚候選池"
    ],
    "themes": [],
    "research": [],
    "events": [],
    "alerts": [],
-   "ref": 24.2,
-   "close": 24.2,
-   "pct": 0.8,
-   "vr": 0.6,
-   "pace": null,
-   "gap_pct": 2.1,
+   "ref": 24.02,
+   "close": 24.05,
+   "pct": -0.1,
+   "vr": 0.5,
+   "pace": 0.7,
+   "gap_pct": 1.5,
    "above_ma60": false,
    "quality": 0,
-   "live": false,
-   "atr": 0.595,
-   "stop": 25.09,
-   "target": 22.42,
-   "one_lot_loss": 1783.0,
+   "live": true,
+   "atr": 0.577,
+   "stop": 24.89,
+   "target": 22.29,
+   "one_lot_loss": 1731.0,
    "info": {
     "std": "QKF",
     "mini": null
@@ -429,98 +453,226 @@
     "contract": "QKF",
     "mult": 2000,
     "qty": 5,
-    "risk": 8917.0,
-    "margin": 32670.0,
-    "reserve": 98010.0
+    "risk": 8655.0,
+    "margin": 32427.0,
+    "reserve": 97281.0
    },
    "side": -1,
    "direction": "放空"
   },
   {
-   "code": "1102",
-   "name": "亞泥",
+   "code": "2915",
+   "name": "潤泰全",
    "setup": "反彈",
    "sources": [
     "日線反彈",
-    "放空名單·選股組放空候選：盤後放空候選 12/28",
-    "放空名單·可卡位標的：台泥（1101）題材與產業（研究完成）",
-    "放空名單·可卡位標的：亞泥（1102）題材與產業（研究完成）",
-    "放空名單·可卡位標的：供需事件：台泥拿下台積電訂單或認證（傳聞求證）（研究完成）"
+    "昨晚候選池"
    ],
    "themes": [],
    "research": [],
    "events": [],
    "alerts": [],
-   "ref": 31.85,
-   "close": 31.85,
-   "pct": -0.0,
-   "vr": 0.5,
+   "ref": 49.1,
+   "close": 49.1,
+   "pct": 0.0,
+   "vr": 0.6,
    "pace": null,
-   "gap_pct": 0.6,
+   "gap_pct": 6.7,
    "above_ma60": false,
    "quality": 0,
    "live": false,
-   "atr": 0.576,
-   "stop": 32.71,
-   "target": 30.12,
-   "one_lot_loss": 1727.0,
+   "atr": 1.295,
+   "stop": 51.04,
+   "target": 45.21,
+   "one_lot_loss": 3886.0,
    "info": {
-    "std": "DYF",
+    "std": "DWF",
     "mini": null
    },
    "rate": 0.135,
    "doable": true,
    "blocked": "",
    "sizing": {
-    "contract": "DYF",
+    "contract": "DWF",
+    "mult": 2000,
+    "qty": 2,
+    "risk": 7772.0,
+    "margin": 26514.0,
+    "reserve": 79542.0
+   },
+   "side": -1,
+   "direction": "放空"
+  },
+  {
+   "code": "9904",
+   "name": "寶成",
+   "setup": "反彈",
+   "sources": [
+    "日線反彈",
+    "昨晚候選池"
+   ],
+   "themes": [
+    "寶成（9904）題材與產業"
+   ],
+   "research": [],
+   "events": [],
+   "alerts": [],
+   "ref": 24.17,
+   "close": 23.9,
+   "pct": 1.1,
+   "vr": 0.8,
+   "pace": 0.4,
+   "gap_pct": 1.1,
+   "above_ma60": false,
+   "quality": 0,
+   "live": true,
+   "atr": 0.521,
+   "stop": 24.95,
+   "target": 22.61,
+   "one_lot_loss": 1563.0,
+   "info": {
+    "std": "KLF",
+    "mini": null
+   },
+   "rate": 0.135,
+   "doable": true,
+   "blocked": "",
+   "sizing": {
+    "contract": "KLF",
+    "mult": 2000,
+    "qty": 6,
+    "risk": 9378.0,
+    "margin": 39155.0,
+    "reserve": 117466.0
+   },
+   "side": -1,
+   "direction": "放空"
+  },
+  {
+   "code": "2913",
+   "name": "農林",
+   "setup": "反彈",
+   "sources": [
+    "日線反彈",
+    "昨晚候選池"
+   ],
+   "themes": [],
+   "research": [],
+   "events": [],
+   "alerts": [],
+   "ref": 8.89,
+   "close": 8.89,
+   "pct": -0.6,
+   "vr": 0.4,
+   "pace": null,
+   "gap_pct": 4.8,
+   "above_ma60": false,
+   "quality": 0,
+   "live": false,
+   "atr": 0.192,
+   "stop": 9.18,
+   "target": 8.31,
+   "one_lot_loss": 576.0,
+   "info": {
+    "std": "IHF",
+    "mini": null
+   },
+   "rate": 0.135,
+   "doable": true,
+   "blocked": "",
+   "sizing": {
+    "contract": "IHF",
+    "mult": 2000,
+    "qty": 17,
+    "risk": 9792.0,
+    "margin": 40805.0,
+    "reserve": 122415.0
+   },
+   "side": -1,
+   "direction": "放空"
+  },
+  {
+   "code": "2323",
+   "name": "中環",
+   "setup": "反彈",
+   "sources": [
+    "日線反彈",
+    "昨晚候選池"
+   ],
+   "themes": [],
+   "research": [],
+   "events": [],
+   "alerts": [],
+   "ref": 10.45,
+   "close": 10.45,
+   "pct": -3.7,
+   "vr": 0.4,
+   "pace": null,
+   "gap_pct": 11.8,
+   "above_ma60": false,
+   "quality": 0,
+   "live": false,
+   "atr": 0.604,
+   "stop": 11.36,
+   "target": 8.64,
+   "one_lot_loss": 1813.0,
+   "info": {
+    "std": "CUF",
+    "mini": null
+   },
+   "rate": 0.162,
+   "doable": true,
+   "blocked": "",
+   "sizing": {
+    "contract": "CUF",
     "mult": 2000,
     "qty": 5,
-    "risk": 8635.0,
-    "margin": 42998.0,
-    "reserve": 128992.0
+    "risk": 9063.0,
+    "margin": 16929.0,
+    "reserve": 50787.0
    },
    "side": -1,
    "direction": "放空"
   },
   {
-   "code": "5871",
-   "name": "中租-KY",
+   "code": "1440",
+   "name": "南紡",
    "setup": "反彈",
    "sources": [
     "日線反彈",
-    "放空名單·選股組放空候選：盤後放空候選 12/28"
+    "昨晚候選池"
    ],
    "themes": [],
    "research": [],
    "events": [],
    "alerts": [],
-   "ref": 94.1,
-   "close": 94.1,
-   "pct": 0.7,
-   "vr": 0.2,
+   "ref": 10.75,
+   "close": 10.75,
+   "pct": 0.0,
+   "vr": 0.4,
    "pace": null,
-   "gap_pct": 2.7,
+   "gap_pct": 3.9,
    "above_ma60": false,
    "quality": 0,
    "live": false,
-   "atr": 2.232,
-   "stop": 97.45,
-   "target": 87.4,
-   "one_lot_loss": 6696.0,
+   "atr": 0.233,
+   "stop": 11.1,
+   "target": 10.05,
+   "one_lot_loss": 700.0,
    "info": {
-    "std": "LVF",
+    "std": "EKF",
     "mini": null
    },
    "rate": 0.135,
    "doable": true,
    "blocked": "",
    "sizing": {
-    "contract": "LVF",
+    "contract": "EKF",
     "mult": 2000,
-    "qty": 1,
-    "risk": 6696.0,
-    "margin": 25407.0,
-    "reserve": 76221.0
+    "qty": 14,
+    "risk": 9799.0,
+    "margin": 40635.0,
+    "reserve": 121905.0
    },
    "side": -1,
    "direction": "放空"
@@ -558,19 +710,19 @@
    ],
    "events": [],
    "alerts": [],
-   "ref": 394.5,
-   "close": 394.5,
-   "pct": 4.1,
-   "vr": 2.6,
+   "ref": 384.5,
+   "close": 384.5,
+   "pct": -2.5,
+   "vr": 1.5,
    "pace": null,
-   "gap_pct": 6.5,
+   "gap_pct": 9.2,
    "above_ma60": true,
    "quality": 3,
    "live": false,
-   "atr": 26.543,
-   "stop": 354.69,
-   "target": 474.13,
-   "one_lot_loss": 3981.0,
+   "atr": 26.718,
+   "stop": 344.42,
+   "target": 464.65,
+   "one_lot_loss": 4008.0,
    "info": {
     "std": "FFF",
     "mini": "QMF"
@@ -582,9 +734,9 @@
     "contract": "QMF",
     "mult": 100,
     "qty": 2,
-    "risk": 7963.0,
-    "margin": 15977.0,
-    "reserve": 47932.0
+    "risk": 8015.0,
+    "margin": 15572.0,
+    "reserve": 46717.0
    }
   },
   {
@@ -617,19 +769,19 @@
    ],
    "events": [],
    "alerts": [],
-   "ref": 871.0,
-   "close": 871.0,
-   "pct": -3.7,
-   "vr": 1.3,
-   "pace": null,
-   "gap_pct": 6.2,
+   "ref": 928.0,
+   "close": 878.0,
+   "pct": 5.7,
+   "vr": 1.1,
+   "pace": 1.1,
+   "gap_pct": 5.4,
    "above_ma60": true,
    "quality": 3,
-   "live": false,
-   "atr": 60.794,
-   "stop": 779.81,
-   "target": 1053.38,
-   "one_lot_loss": 9119.0,
+   "live": true,
+   "atr": 62.737,
+   "stop": 833.89,
+   "target": 1116.21,
+   "one_lot_loss": 9411.0,
    "info": {
     "std": "UGF",
     "mini": "UIF"
@@ -641,71 +793,9 @@
     "contract": "UIF",
     "mult": 100,
     "qty": 1,
-    "risk": 9119.0,
-    "margin": 14110.0,
-    "reserve": 42331.0
-   }
-  },
-  {
-   "code": "2379",
-   "name": "瑞昱",
-   "setup": "",
-   "sources": [
-    "日線突破",
-    "可卡位標的：研究:供需事件：關稅與晶片出口管制",
-    "盤中突破：2379 盤中突破",
-    "昨晚候選池"
-   ],
-   "themes": [
-    "瑞昱（2379）題材與產業",
-    "IC設計"
-   ],
-   "research": [
-    {
-     "topic": "供需事件：義隆PC動能3Q26卡關 缺料、客戶去庫存雙面夾",
-     "date": "2026-11-09",
-     "file": "2026-11-09-供需事件：義隆PC動能3Q26卡關-缺料、客戶去庫存雙面夾.md"
-    },
-    {
-     "topic": "供需事件：關稅與晶片出口管制",
-     "date": "2026-10-12",
-     "file": "2026-10-12-供需事件：關稅與晶片出口管制.md"
-    },
-    {
-     "topic": "達發（6526）題材與產業",
-     "date": "2026-11-21",
-     "file": "2026-11-21-達發（6526）題材與產業.md"
-    }
-   ],
-   "events": [],
-   "alerts": [],
-   "ref": 830.0,
-   "close": 830.0,
-   "pct": -3.0,
-   "vr": 1.2,
-   "pace": null,
-   "gap_pct": 4.5,
-   "above_ma60": true,
-   "quality": 3,
-   "live": false,
-   "atr": 45.878,
-   "stop": 761.18,
-   "target": 967.63,
-   "one_lot_loss": 6882.0,
-   "info": {
-    "std": "GJF",
-    "mini": "QGF"
-   },
-   "rate": 0.162,
-   "doable": true,
-   "blocked": "",
-   "sizing": {
-    "contract": "QGF",
-    "mult": 100,
-    "qty": 1,
-    "risk": 6882.0,
-    "margin": 13446.0,
-    "reserve": 40338.0
+    "risk": 9411.0,
+    "margin": 15034.0,
+    "reserve": 45101.0
    }
   },
   {
@@ -738,21 +828,23 @@
      "file": "2026-11-01-供需事件：中東局勢與航運油價.md"
     }
    ],
-   "events": [],
+   "events": [
+    "俄烏停火與能源"
+   ],
    "alerts": [],
-   "ref": 45.6,
-   "close": 45.6,
-   "pct": -0.2,
-   "vr": 0.9,
+   "ref": 45.9,
+   "close": 45.9,
+   "pct": 0.7,
+   "vr": 0.6,
    "pace": null,
-   "gap_pct": 9.5,
+   "gap_pct": 8.8,
    "above_ma60": true,
    "quality": 3,
    "live": false,
-   "atr": 2.063,
-   "stop": 42.51,
-   "target": 51.79,
-   "one_lot_loss": 6188.0,
+   "atr": 1.98,
+   "stop": 42.93,
+   "target": 51.84,
+   "one_lot_loss": 5939.0,
    "info": {
     "std": "HSF",
     "mini": null
@@ -764,9 +856,9 @@
     "contract": "HSF",
     "mult": 2000,
     "qty": 1,
-    "risk": 6188.0,
-    "margin": 12312.0,
-    "reserve": 36936.0
+    "risk": 5939.0,
+    "margin": 12393.0,
+    "reserve": 37179.0
    }
   },
   {
@@ -802,21 +894,23 @@
      "file": "2026-11-01-供需事件：中東局勢與航運油價.md"
     }
    ],
-   "events": [],
+   "events": [
+    "俄烏停火與能源"
+   ],
    "alerts": [],
-   "ref": 60.4,
-   "close": 60.4,
-   "pct": 0.3,
+   "ref": 59.9,
+   "close": 59.9,
+   "pct": -0.8,
    "vr": 0.8,
    "pace": null,
-   "gap_pct": 1.5,
+   "gap_pct": 2.3,
    "above_ma60": true,
    "quality": 2,
    "live": false,
-   "atr": 1.889,
-   "stop": 57.57,
-   "target": 66.07,
-   "one_lot_loss": 5667.0,
+   "atr": 1.854,
+   "stop": 57.12,
+   "target": 65.46,
+   "one_lot_loss": 5562.0,
    "info": {
     "std": "DAF",
     "mini": null
@@ -828,66 +922,9 @@
     "contract": "DAF",
     "mult": 2000,
     "qty": 1,
-    "risk": 5667.0,
-    "margin": 19570.0,
-    "reserve": 58709.0
-   }
-  },
-  {
-   "code": "2606",
-   "name": "裕民",
-   "setup": "",
-   "sources": [
-    "可卡位標的：亞泥（1102）題材與產業（研究完成）",
-    "昨晚候選池"
-   ],
-   "themes": [],
-   "research": [
-    {
-     "topic": "供需事件：中東局勢與航運油價",
-     "date": "2026-11-01",
-     "file": "2026-11-01-供需事件：中東局勢與航運油價.md"
-    },
-    {
-     "topic": "供需事件：荷姆茲海峽又出事！新加坡籍貨櫃船遇襲沉沒 21名",
-     "date": "2026-10-15",
-     "file": "2026-10-15-供需事件：荷姆茲海峽又出事！新加坡籍貨櫃船遇襲沉沒-21名.md"
-    },
-    {
-     "topic": "運費供需",
-     "date": "2026-11-01",
-     "file": "2026-11-01-運費供需.md"
-    }
-   ],
-   "events": [],
-   "alerts": [],
-   "ref": 67.7,
-   "close": 67.7,
-   "pct": 1.8,
-   "vr": 1.2,
-   "pace": null,
-   "gap_pct": 4.3,
-   "above_ma60": false,
-   "quality": 1,
-   "live": false,
-   "atr": 2.431,
-   "stop": 64.05,
-   "target": 74.99,
-   "one_lot_loss": 7292.0,
-   "info": {
-    "std": "QCF",
-    "mini": null
-   },
-   "rate": 0.162,
-   "doable": true,
-   "blocked": "",
-   "sizing": {
-    "contract": "QCF",
-    "mult": 2000,
-    "qty": 1,
-    "risk": 7292.0,
-    "margin": 21935.0,
-    "reserve": 65804.0
+    "risk": 5562.0,
+    "margin": 19408.0,
+    "reserve": 58223.0
    }
   },
   {
@@ -921,19 +958,19 @@
    ],
    "events": [],
    "alerts": [],
-   "ref": 32.6,
-   "close": 32.6,
-   "pct": 2.0,
-   "vr": 0.9,
+   "ref": 31.9,
+   "close": 31.9,
+   "pct": -2.1,
+   "vr": 1.1,
    "pace": null,
-   "gap_pct": 0.2,
+   "gap_pct": 2.4,
    "above_ma60": false,
    "quality": 1,
    "live": false,
-   "atr": 1.14,
-   "stop": 30.89,
-   "target": 36.02,
-   "one_lot_loss": 3419.0,
+   "atr": 1.13,
+   "stop": 30.21,
+   "target": 35.29,
+   "one_lot_loss": 3389.0,
    "info": {
     "std": "HQF",
     "mini": null
@@ -945,9 +982,9 @@
     "contract": "HQF",
     "mult": 2000,
     "qty": 2,
-    "risk": 6838.0,
-    "margin": 21125.0,
-    "reserve": 63374.0
+    "risk": 6778.0,
+    "margin": 20671.0,
+    "reserve": 62014.0
    }
   },
   {
@@ -982,19 +1019,19 @@
    ],
    "events": [],
    "alerts": [],
-   "ref": 650.0,
-   "close": 650.0,
-   "pct": -0.8,
+   "ref": 697.5,
+   "close": 662.0,
+   "pct": 5.4,
    "vr": 0.8,
-   "pace": null,
-   "gap_pct": 38.9,
+   "pace": 0.9,
+   "gap_pct": 36.4,
    "above_ma60": false,
    "quality": 1,
-   "live": false,
-   "atr": 64.945,
-   "stop": 552.58,
-   "target": 844.84,
-   "one_lot_loss": 9742.0,
+   "live": true,
+   "atr": 63.592,
+   "stop": 602.11,
+   "target": 888.28,
+   "one_lot_loss": 9539.0,
    "info": {
     "std": "LEF",
     "mini": "QJF"
@@ -1006,9 +1043,9 @@
     "contract": "QJF",
     "mult": 100,
     "qty": 1,
-    "risk": 9742.0,
-    "margin": 10530.0,
-    "reserve": 31590.0
+    "risk": 9539.0,
+    "margin": 11300.0,
+    "reserve": 33898.0
    }
   },
   {
@@ -1035,18 +1072,18 @@
    ],
    "events": [],
    "alerts": [],
-   "ref": 19.7,
-   "close": 19.7,
-   "pct": 0.3,
-   "vr": 0.8,
+   "ref": 19.2,
+   "close": 19.2,
+   "pct": -2.5,
+   "vr": 0.7,
    "pace": null,
-   "gap_pct": 5.8,
+   "gap_pct": 8.6,
    "above_ma60": true,
    "quality": 1,
    "live": false,
    "atr": 1.098,
-   "stop": 18.05,
-   "target": 22.99,
+   "stop": 17.55,
+   "target": 22.49,
    "one_lot_loss": 3294.0,
    "info": {
     "std": "FWF",
@@ -1059,9 +1096,9 @@
     "contract": "FWF",
     "mult": 2000,
     "qty": 3,
-    "risk": 9881.0,
-    "margin": 19148.0,
-    "reserve": 57445.0
+    "risk": 9883.0,
+    "margin": 18662.0,
+    "reserve": 55987.0
    }
   },
   {
@@ -1107,19 +1144,19 @@
    ],
    "events": [],
    "alerts": [],
-   "ref": 785.0,
-   "close": 785.0,
-   "pct": 0.5,
-   "vr": 0.6,
+   "ref": 779.0,
+   "close": 779.0,
+   "pct": -0.8,
+   "vr": 0.5,
    "pace": null,
-   "gap_pct": 4.6,
+   "gap_pct": 5.4,
    "above_ma60": false,
    "quality": 1,
    "live": false,
-   "atr": 35.185,
-   "stop": 732.22,
-   "target": 890.55,
-   "one_lot_loss": 5278.0,
+   "atr": 33.6,
+   "stop": 728.6,
+   "target": 879.8,
+   "one_lot_loss": 5040.0,
    "info": {
     "std": "DJF",
     "mini": "QRF"
@@ -1131,9 +1168,122 @@
     "contract": "QRF",
     "mult": 100,
     "qty": 1,
-    "risk": 5278.0,
-    "margin": 12717.0,
-    "reserve": 38151.0
+    "risk": 5040.0,
+    "margin": 12620.0,
+    "reserve": 37859.0
+   }
+  },
+  {
+   "code": "2606",
+   "name": "裕民",
+   "setup": "",
+   "sources": [
+    "可卡位標的：亞泥（1102）題材與產業（研究完成）",
+    "昨晚候選池"
+   ],
+   "themes": [],
+   "research": [
+    {
+     "topic": "供需事件：中東局勢與航運油價",
+     "date": "2026-11-01",
+     "file": "2026-11-01-供需事件：中東局勢與航運油價.md"
+    },
+    {
+     "topic": "供需事件：荷姆茲海峽又出事！新加坡籍貨櫃船遇襲沉沒 21名",
+     "date": "2026-10-15",
+     "file": "2026-10-15-供需事件：荷姆茲海峽又出事！新加坡籍貨櫃船遇襲沉沒-21名.md"
+    },
+    {
+     "topic": "運費供需",
+     "date": "2026-11-01",
+     "file": "2026-11-01-運費供需.md"
+    }
+   ],
+   "events": [],
+   "alerts": [],
+   "ref": 66.9,
+   "close": 67.0,
+   "pct": -0.1,
+   "vr": 1.0,
+   "pace": 0.4,
+   "gap_pct": 5.4,
+   "above_ma60": false,
+   "quality": 1,
+   "live": true,
+   "atr": 2.371,
+   "stop": 63.34,
+   "target": 74.01,
+   "one_lot_loss": 7113.0,
+   "info": {
+    "std": "QCF",
+    "mini": null
+   },
+   "rate": 0.162,
+   "doable": true,
+   "blocked": "",
+   "sizing": {
+    "contract": "QCF",
+    "mult": 2000,
+    "qty": 1,
+    "risk": 7113.0,
+    "margin": 21676.0,
+    "reserve": 65027.0
+   }
+  },
+  {
+   "code": "1477",
+   "name": "聚陽",
+   "setup": "",
+   "sources": [
+    "可卡位標的：儒鴻（1476）題材與產業（研究完成）",
+    "可卡位標的：聚陽（1477）題材與產業（研究完成）",
+    "昨晚候選池"
+   ],
+   "themes": [
+    "聚陽（1477）題材與產業",
+    "儒鴻（1476）題材與產業"
+   ],
+   "research": [
+    {
+     "topic": "聚陽（1477）題材與產業",
+     "date": "2026-12-29",
+     "file": "2026-12-29-聚陽（1477）題材與產業.md"
+    },
+    {
+     "topic": "儒鴻（1476）題材與產業",
+     "date": "2026-12-29",
+     "file": "2026-12-29-儒鴻（1476）題材與產業.md"
+    }
+   ],
+   "events": [],
+   "alerts": [],
+   "ref": 278.0,
+   "close": 289.0,
+   "pct": -3.8,
+   "vr": 0.3,
+   "pace": 0.4,
+   "gap_pct": 3.8,
+   "above_ma60": true,
+   "quality": 1,
+   "live": true,
+   "atr": 11.392,
+   "stop": 260.91,
+   "target": 312.18,
+   "one_lot_loss": 1709.0,
+   "info": {
+    "std": "KSF",
+    "mini": "SCF"
+   },
+   "rate": 0.135,
+   "doable": true,
+   "blocked": "",
+   "sizing": {
+    "contract": "SCF",
+    "mult": 100,
+    "qty": 5,
+    "risk": 8544.0,
+    "margin": 18765.0,
+    "reserve": 56295.0
    }
   },
   {
@@ -1169,19 +1319,19 @@
    ],
    "events": [],
    "alerts": [],
-   "ref": 59.0,
-   "close": 59.0,
-   "pct": 1.4,
+   "ref": 58.3,
+   "close": 58.3,
+   "pct": -1.2,
    "vr": 0.3,
    "pace": null,
-   "gap_pct": 10.2,
+   "gap_pct": 11.5,
    "above_ma60": false,
    "quality": 1,
    "live": false,
-   "atr": 3.169,
-   "stop": 54.25,
-   "target": 68.51,
-   "one_lot_loss": 9506.0,
+   "atr": 3.092,
+   "stop": 53.66,
+   "target": 67.58,
+   "one_lot_loss": 9277.0,
    "info": {
     "std": "CFF",
     "mini": null
@@ -1193,222 +1343,9 @@
     "contract": "CFF",
     "mult": 2000,
     "qty": 1,
-    "risk": 9506.0,
-    "margin": 19116.0,
-    "reserve": 57348.0
-   }
-  },
-  {
-   "code": "1477",
-   "name": "聚陽",
-   "setup": "接近突破",
-   "sources": [
-    "接近突破",
-    "可卡位標的：儒鴻（1476）題材與產業（研究完成）",
-    "可卡位標的：聚陽（1477）題材與產業（研究完成）",
-    "昨晚候選池"
-   ],
-   "themes": [
-    "聚陽（1477）題材與產業",
-    "儒鴻（1476）題材與產業"
-   ],
-   "research": [
-    {
-     "topic": "聚陽（1477）題材與產業",
-     "date": "2026-12-29",
-     "file": "2026-12-29-聚陽（1477）題材與產業.md"
-    },
-    {
-     "topic": "儒鴻（1476）題材與產業",
-     "date": "2026-12-29",
-     "file": "2026-12-29-儒鴻（1476）題材與產業.md"
-    }
-   ],
-   "events": [],
-   "alerts": [],
-   "ref": 292.0,
-   "close": 292.0,
-   "pct": 0.5,
-   "vr": 0.2,
-   "pace": null,
-   "gap_pct": 2.7,
-   "above_ma60": true,
-   "quality": 1,
-   "live": false,
-   "atr": 11.537,
-   "stop": 274.69,
-   "target": 326.61,
-   "one_lot_loss": 1731.0,
-   "info": {
-    "std": "KSF",
-    "mini": "SCF"
-   },
-   "rate": 0.135,
-   "doable": true,
-   "blocked": "",
-   "sizing": {
-    "contract": "SCF",
-    "mult": 100,
-    "qty": 5,
-    "risk": 8653.0,
-    "margin": 19710.0,
-    "reserve": 59130.0
-   }
-  },
-  {
-   "code": "2105",
-   "name": "正新",
-   "setup": "",
-   "sources": [
-    "放空名單·選股組放空候選：盤後放空候選 12/28"
-   ],
-   "themes": [],
-   "research": [],
-   "events": [],
-   "alerts": [],
-   "ref": 29.95,
-   "close": 29.95,
-   "pct": 8.1,
-   "vr": 4.2,
-   "pace": null,
-   "gap_pct": 9.3,
-   "above_ma60": true,
-   "quality": 0,
-   "live": false,
-   "atr": 0.819,
-   "stop": 31.18,
-   "target": 27.49,
-   "one_lot_loss": 2458.0,
-   "info": {
-    "std": "FKF",
-    "mini": null
-   },
-   "rate": 0.135,
-   "doable": true,
-   "blocked": "",
-   "sizing": {
-    "contract": "FKF",
-    "mult": 2000,
-    "qty": 4,
-    "risk": 9833.0,
-    "margin": 32346.0,
-    "reserve": 97038.0
-   },
-   "side": -1,
-   "direction": "放空"
-  },
-  {
-   "code": "2880",
-   "name": "華南金",
-   "setup": "",
-   "sources": [
-    "可卡位標的：華南金（2880）題材與產業（研究完成）"
-   ],
-   "themes": [
-    "金融"
-   ],
-   "research": [
-    {
-     "topic": "金融",
-     "date": "2026-10-15",
-     "file": "2026-10-15-金融.md"
-    },
-    {
-     "topic": "第一金（2892）題材與產業",
-     "date": "2026-12-02",
-     "file": "2026-12-02-第一金（2892）題材與產業.md"
-    },
-    {
-     "topic": "華南金（2880）題材與產業",
-     "date": "2026-12-29",
-     "file": "2026-12-29-華南金（2880）題材與產業.md"
-    }
-   ],
-   "events": [],
-   "alerts": [],
-   "ref": 36.65,
-   "close": 36.65,
-   "pct": 3.4,
-   "vr": 2.9,
-   "pace": null,
-   "gap_pct": 23.6,
-   "above_ma60": false,
-   "quality": 0,
-   "live": false,
-   "atr": 1.874,
-   "stop": 33.84,
-   "target": 42.27,
-   "one_lot_loss": 5623.0,
-   "info": {
-    "std": "CJF",
-    "mini": null
-   },
-   "rate": 0.135,
-   "doable": true,
-   "blocked": "",
-   "sizing": {
-    "contract": "CJF",
-    "mult": 2000,
-    "qty": 1,
-    "risk": 5623.0,
-    "margin": 9896.0,
-    "reserve": 29686.0
-   }
-  },
-  {
-   "code": "1402",
-   "name": "遠東新",
-   "setup": "",
-   "sources": [
-    "可卡位標的：亞泥（1102）題材與產業（研究完成）"
-   ],
-   "themes": [],
-   "research": [
-    {
-     "topic": "南紡（1440）題材與產業",
-     "date": "2026-11-10",
-     "file": "2026-11-10-南紡（1440）題材與產業.md"
-    },
-    {
-     "topic": "遠東新（1402）題材與產業",
-     "date": "2026-11-10",
-     "file": "2026-11-10-遠東新（1402）題材與產業.md"
-    },
-    {
-     "topic": "遠東新（1402）題材與產業",
-     "date": "2026-11-10",
-     "file": "2026-11-10-遠東新（1402）題材與產業.md"
-    }
-   ],
-   "events": [],
-   "alerts": [],
-   "ref": 26.65,
-   "close": 26.65,
-   "pct": 0.4,
-   "vr": 2.3,
-   "pace": null,
-   "gap_pct": 1.7,
-   "above_ma60": false,
-   "quality": 0,
-   "live": false,
-   "atr": 0.629,
-   "stop": 25.71,
-   "target": 28.54,
-   "one_lot_loss": 1888.0,
-   "info": {
-    "std": "CRF",
-    "mini": null
-   },
-   "rate": 0.135,
-   "doable": true,
-   "blocked": "",
-   "sizing": {
-    "contract": "CRF",
-    "mult": 2000,
-    "qty": 5,
-    "risk": 9440.0,
-    "margin": 35978.0,
-    "reserve": 107932.0
+    "risk": 9277.0,
+    "margin": 18889.0,
+    "reserve": 56668.0
    }
   }
  ],
@@ -1417,85 +1354,86 @@
    "code": "5388",
    "name": "中磊",
    "setup": "突破",
-   "why": "一口停損虧損約 13,682 超過每筆上限 10,000（要做 1 口需本金約 684,105）"
+   "why": "一口停損虧損約 14,955 超過每筆上限 10,000（要做 1 口需本金約 747,750）"
   },
   {
-   "code": "2548",
-   "name": "華固",
-   "setup": "突破",
-   "why": "一口停損虧損約 11,576 超過每筆上限 10,000（要做 1 口需本金約 578,805）"
-  },
-  {
-   "code": "3036",
-   "name": "文曄",
-   "setup": "突破",
-   "why": "一口停損虧損約 29,063 超過每筆上限 10,000（要做 1 口需本金約 1,453,140）"
-  },
-  {
-   "code": "1326",
-   "name": "台化",
-   "setup": "反彈",
-   "why": "一口停損虧損約 10,360 超過每筆上限 10,000（要做 1 口需本金約 518,025）"
+   "code": "3227",
+   "name": "原相",
+   "setup": "拉回",
+   "why": "一口停損虧損約 24,978 超過每筆上限 10,000（要做 1 口需本金約 1,248,900）"
   },
   {
    "code": "2882",
    "name": "國泰金",
    "setup": "反彈",
-   "why": "一口停損虧損約 11,507 超過每筆上限 10,000（要做 1 口需本金約 575,340）"
+   "why": "一口停損虧損約 11,456 超過每筆上限 10,000（要做 1 口需本金約 572,820）"
   },
   {
-   "code": "3376",
-   "name": "新日興",
-   "setup": "反彈",
-   "why": "一口停損虧損約 17,310 超過每筆上限 10,000（要做 1 口需本金約 865,500）"
-  },
-  {
-   "code": "3702",
-   "name": "大聯大",
+   "code": "1513",
+   "name": "中興電",
    "setup": "",
-   "why": "一口停損虧損約 11,831 超過每筆上限 10,000（要做 1 口需本金約 591,570）"
+   "why": "一口停損虧損約 14,355 超過每筆上限 10,000（要做 1 口需本金約 717,750）"
   },
   {
-   "code": "2474",
-   "name": "可成",
+   "code": "4938",
+   "name": "和碩",
    "setup": "",
-   "why": "一口停損虧損約 17,583 超過每筆上限 10,000（要做 1 口需本金約 879,150）"
+   "why": "一口停損虧損約 10,077 超過每筆上限 10,000（要做 1 口需本金約 503,850）"
+  },
+  {
+   "code": "1503",
+   "name": "士電",
+   "setup": "",
+   "why": "一口停損虧損約 20,826 超過每筆上限 10,000（要做 1 口需本金約 1,041,300）"
+  },
+  {
+   "code": "2377",
+   "name": "微星",
+   "setup": "",
+   "why": "一口停損虧損約 18,077 超過每筆上限 10,000（要做 1 口需本金約 903,840）"
+  },
+  {
+   "code": "6245",
+   "name": "立端",
+   "setup": "",
+   "why": "一口停損虧損約 34,206 超過每筆上限 10,000（要做 1 口需本金約 1,710,300）"
   }
  ],
  "events_today": [
+  "俄烏停火與能源",
   "聯準會與利率",
   "關稅與晶片管制",
   "低軌衛星與SpaceX"
  ],
  "rates": {
-  "2376": 0.2025,
+  "2379": 0.162,
   "2883": 0.135,
-  "9904": 0.135,
-  "2915": 0.135,
   "2520": 0.135,
+  "1536": 0.162,
+  "1608": 0.162,
   "1722": 0.135,
-  "2913": 0.135,
+  "1101": 0.135,
+  "2887": 0.135,
   "1907": 0.135,
-  "1102": 0.135,
-  "5871": 0.135,
+  "2915": 0.135,
+  "9904": 0.135,
+  "2913": 0.135,
+  "2323": 0.162,
+  "1440": 0.135,
   "2049": 0.2025,
   "6526": 0.162,
-  "2379": 0.162,
   "2618": 0.135,
   "2609": 0.162,
-  "2606": 0.162,
   "2605": 0.162,
   "3406": 0.162,
   "2332": 0.162,
   "2357": 0.162,
-  "1301": 0.162,
+  "2606": 0.162,
   "1477": 0.135,
-  "2105": 0.135,
-  "2880": 0.135,
-  "1402": 0.135
+  "1301": 0.162
  },
  "decision": {
-  "path": "state/trade/ai_pending/2026-12-29-pre.json",
+  "path": "state/trade/ai_pending/2026-12-29-mid.json",
   "branch": "claude/trade-ai-decisions",
   "runbook": "knowledge/trade_ai/RUNBOOK.md"
  },
