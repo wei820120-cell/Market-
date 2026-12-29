@@ -17,8 +17,8 @@
    "r0": 20.51016629320253,
    "realized": -177.716,
    "half_done": false,
-   "days": 1,
-   "exit_next": "",
+   "days": 2,
+   "exit_next": "站回20日線",
    "fills": [
     {
      "k": "in",
@@ -47,7 +47,7 @@
    "r0": 0.8016470387585741,
    "realized": -414.37199066162117,
    "half_done": false,
-   "days": 1,
+   "days": 2,
    "exit_next": "",
    "fills": [
     {
@@ -77,8 +77,8 @@
    "r0": 1.7823487213348947,
    "realized": -156.89199844360354,
    "half_done": false,
-   "days": 1,
-   "exit_next": "",
+   "days": 2,
+   "exit_next": "站回20日線",
    "fills": [
     {
      "k": "in",
@@ -96,7 +96,7 @@
  ],
  "closed": [],
  "plan": [],
- "last_date": "2026-12-28",
+ "last_date": "2026-12-29",
  "regime": "空頭",
  "sim": true,
  "blocked": []
