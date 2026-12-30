@@ -1,91 +1,6 @@
 {
  "pending": [
   {
-   "topic": "供需事件：後量子密碼（PQC）時程提前——摩根大通2027年7月1日、微軟2027年底；網通換機、ARMv8自帶防護與1Password說法求證（股癌EP724）",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：摩根大通目標 2027/7/1（部分業務；路透二手）、微軟 2027 年底（原 2029）、NSA 12/2 公告與八家公司聯合聲明…",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-30-供需事件：後量子密碼（PQC）時程提前——摩根大通2027年7月1日、微軟202.md",
-   "added": "2026-12-30T17:44:31+08:00"
-  },
-  {
-   "topic": "供需事件：德州州長宣布半導體創新基金補助特斯拉4,000萬美元、Giga Texas研究晶圓廠投資80億美元（Threads說法求證）",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：德州州長辦公室 12/18 宣布 TSIF 補助特斯拉 4,000 萬美元",
-   "gain": [],
-   "more_gain": 0,
-   "hurt": [],
-   "more_hurt": 0,
-   "flat": [],
-   "more_flat": 0,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-30-供需事件：德州州長宣布半導體創新基金補助特斯拉4,000萬美元、Giga-Tex.md",
-   "added": "2026-12-30T17:44:31+08:00"
-  },
-  {
-   "topic": "供需事件：惠普拿下蘋果訂單或認證（傳聞求證）",
-   "status": "混合",
-   "horizon": "中期（3-12個月）",
-   "brief": "可確認：佇列原文的電腦價格數字（美國 11 月電腦類 CPI 年增 10.5%、歐元區逾 13%、加拿大 10.8%、英國近 8%）與 JPMorgan 的 20～40 個基點估計…",
-   "gain": [
-    {
-     "code": "2408",
-     "name": "南亞科",
-     "fut": true
-    },
-    {
-     "code": "2344",
-     "name": "華邦電",
-     "fut": true
-    }
-   ],
-   "more_gain": 0,
-   "hurt": [
-    {
-     "code": "2357",
-     "name": "華碩",
-     "fut": true
-    },
-    {
-     "code": "2353",
-     "name": "宏碁",
-     "fut": true
-    }
-   ],
-   "more_hurt": 0,
-   "flat": [
-    {
-     "code": "3260",
-     "name": "威剛",
-     "fut": true
-    },
-    {
-     "code": "2451",
-     "name": "創見",
-     "fut": false
-    },
-    {
-     "code": "4967",
-     "name": "十銓",
-     "fut": false
-    },
-    {
-     "code": "8299",
-     "name": "群聯",
-     "fut": true
-    }
-   ],
-   "more_flat": 3,
-   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-30-供需事件：惠普拿下蘋果訂單或認證（傳聞求證）.md",
-   "added": "2026-12-30T17:44:32+08:00"
-  },
-  {
    "topic": "供需事件：整機減產、旗艦晶片漲價與自研比重提高",
    "status": "混合",
    "horizon": "中期（3-12個月）",
@@ -2002,6 +1917,66 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-30-青雲（5386）題材與產業.md",
    "added": "2026-12-30T17:44:44+08:00"
+  },
+  {
+   "topic": "GOGOLOOK（6902）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：GOGOLOOK 12/28 漲停 146.5 元、12/29 收 161.0 元（Goodinfo 搜尋摘要與反推一致）、12/30 漲停價 177.0 元",
+   "gain": [
+    {
+     "code": "6902",
+     "name": "GOGOLOOK",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-30-GOGOLOOK（6902）題材與產業.md",
+   "added": "2026-12-30T19:22:25+08:00"
+  },
+  {
+   "topic": "供需事件：泰谷拿下訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：泰谷 12/30 法說（經濟日報、MoneyDJ、鉅亨）：70mW CW 雷射晶粒進入試產、鎖定 AI 資料中心 800G 光收發模組、預計 2027 年第 2 季量產",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "3339",
+     "name": "泰谷",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-30-供需事件：泰谷拿下訂單或認證（傳聞求證）.md",
+   "added": "2026-12-30T19:22:25+08:00"
+  },
+  {
+   "topic": "緯致（4953）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：緯致 12/30 漲停 134.0 元（前收 122.0 元、成交 7.2 億元）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "4953",
+     "name": "緯致",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-30-緯致（4953）題材與產業.md",
+   "added": "2026-12-30T19:22:26+08:00"
   }
  ],
  "cursor": "2026-12-30T17:10+08:00",
