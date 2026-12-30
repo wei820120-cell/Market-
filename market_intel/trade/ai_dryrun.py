@@ -515,6 +515,13 @@ class DryRun:
         if miss:
             raise RuntimeError(f"缺少前面步驟的資料（{'、'.join(miss)}）：前面的步驟失敗了，這一步跳過")
 
+    def iso(self, name: str):
+        """isolated(...)，而且時鐘固定在這次乾跑的「現在」（self.now）。
+        ai_judge／paper 的新鮮度與清理（候選池與關卡 5 天、決策包 10 天）都讀 now_tw：測試把 now 固定在某一天，真實日期卻一天天往後走，
+        不固定的話，過幾天剛存好的候選池、決策包就被當成過期清掉（2026-12-30 起 ④ 讀回候選池 0 檔，日報的測試步驟變紅）。
+        線上真實資料的乾跑 now＝執行當下，行為和以前一樣。"""
+        return isolated(self.tmp / name, self.outbox, {"now": self.now})
+
     def inp(self, day, ai_st: dict, idx, **extra):
         from . import ai_judge, real
         c = self.ctx
@@ -647,7 +654,7 @@ class DryRun:
     def step_post_packet(self) -> None:
         from . import ai_judge, intraday, paper, real
         c = self.ctx
-        with self.rep.step("④ 盤後決策包（全市場、真資料）") as s, isolated(self.tmp / "post", self.outbox) as t:
+        with self.rep.step("④ 盤後決策包（全市場、真資料）") as s, self.iso("post") as t:
             self.need("prepped", "last_day", "index_df", "alerts")
             day = c["last_day"]
             now = at(day, 16, 10)
@@ -690,7 +697,7 @@ class DryRun:
     def step_publish(self) -> None:
         from . import ai_judge, paper
         c = self.ctx
-        with self.rep.step("⑤ 決策檔：解析 → 驗證 → 推播文字 → 記進 AI 帳") as s, isolated(self.tmp / "publish", self.outbox):
+        with self.rep.step("⑤ 決策檔：解析 → 驗證 → 推播文字 → 記進 AI 帳") as s, self.iso("publish"):
             packet = c.get("post_packet")
             if not packet:
                 s.problem("沒有盤後決策包可用（④ 失敗）")

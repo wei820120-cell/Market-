@@ -381,6 +381,26 @@ def test_dryrun_end_to_end_on_synthetic_data(tmp_path, sim_on):
     assert not d.tmp.exists()                                                                   # 暫存資料夾用完刪掉
 
 
+def test_dryrun_does_not_depend_on_the_real_date(tmp_path, sim_on, monkeypatch):
+    """乾跑只看自己的 now（這裡固定在 2026-12-25），不看真實日期：真實時鐘往後走多遠，結果都要一樣。
+    之前 ④ 讀回候選池、⑤ 存決策包的清理都用真實時鐘算新鮮度（候選池 5 天、決策包 10 天）：測試固定在 12/25，
+    真實日期走到 12/30 起候選池讀回 0 檔、日報的測試步驟變紅，約 1/4 起 ⑤ 也會壞。
+    這裡把所有模組讀到的真實時間都拉到 2027-03-01（比 NOW 晚兩個多月），整條乾跑還是要乾乾淨淨。"""
+    import sys
+    far = datetime(2027, 3, 1, 12, 0, tzinfo=TW_TZ)
+    patched = []
+    for name, mod in list(sys.modules.items()):
+        if name.startswith("market_intel") and hasattr(mod, "now_tw"):
+            monkeypatch.setattr(mod, "now_tw", lambda: far)
+            patched.append(name)
+    assert {"market_intel.utils", "market_intel.trade.ai_judge", "market_intel.trade.paper", "market_intel.trade.ai_dryrun"} <= set(patched)
+    d, rep = run_dry(tmp_path)
+    assert rep.ok, [(s.name, s.error) for s in rep.steps if not s.ok]
+    assert rep.problems == [], rep.problems
+    pool_fact = next(f for s in rep.steps if s.name.startswith("④") for f in s.facts if f.startswith("候選池存檔"))
+    assert "候選池存檔 0 檔" not in pool_fact, pool_fact
+
+
 def test_dryrun_reports_a_failing_source_and_keeps_going(tmp_path, sim_on):
     src = FakeSource()
     src.fail.add("histories")
