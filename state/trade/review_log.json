@@ -71,6 +71,12 @@
    "floating": 0,
    "total": 106046,
    "listed": []
+  },
+  "2026-12-30": {
+   "equity": 106046,
+   "floating": 0,
+   "total": 106046,
+   "listed": []
   }
  },
  "ai": {
@@ -81,6 +87,12 @@
    "listed": []
   },
   "2026-12-29": {
+   "equity": 500000,
+   "floating": 0,
+   "total": 500000,
+   "listed": []
+  },
+  "2026-12-30": {
    "equity": 500000,
    "floating": 0,
    "total": 500000,
