@@ -1,0 +1,521 @@
+{
+ "topic": "供需事件：美國連晶片製造能力都要封鎖！逾40年科技老將為何",
+ "one_line": "佇列標題是鉅亨網 12/30 06:21 轉載的 Forbes 專欄（Tim Bajarin，12/29；摘要稱他有 40 多年科技產業研究經驗，所屬機構沒查到）：《2026 年出口管制現代化法案》不只切斷中國取得 Blackwell 等最新處理器的管道，還要阻斷中國自行製造晶片的能力——供應管制影響當下、製造能力管制影響往後數年；但 Bajarin 認為中國仍會想盡辦法取得晶片（引用 WSJ 轉述的 CSET 研究：解放軍與關聯單位自 2023 年中至少 79 次要求受管制 AI 晶片），成本由美國科技公司與盟友承擔，要看盟友調整規則的速度、中國的回應與美國公司怎麼消化成本——**這是評論意見，不是事實**。標題裡的事實多數屬實：罰則由交易金額 2 倍提高到 4 倍（固定上限 30 萬→120 萬美元，算術 4 倍）、MATCH 條款要求荷蘭與日本 150 天內（可延 90 天）採行同級設備管制；參院 12/20、眾院 12/21 以 331 比 0 通過，川普 12/27 稱不簽、讓法案自動成法（生效日 1/1 或 1/2 兩說）。**矛盾**：國會審查與否決權——鉅亨摘要一處寫賦予、一處寫最終版已刪除，Inside Global Tech 寫 AI OVERWATCH 條款有 30 天審查並可能阻止、Chip Dispatch 寫部分許可只需提前至少 15 天通知——法案文字沒讀到，本檔不選邊；位置查證是否需硬體變更各來源也不一致。唯一量化的市場影響說法是 TrendForce 12/29 把新出口管制列為 2027Q1 NAND 合約價季減 3%～8% 的原因之一（預期效果，法案尚未成法）。台股不標個股，沿用庫內。全是標題與搜尋摘要。",
+ "status": "混合",
+ "horizon": "中期（3-12個月）",
+ "keywords": [
+  "出口管制現代化法案",
+  "S.6088",
+  "Bajarin",
+  "MATCH Act",
+  "AI OVERWATCH Act",
+  "罰則 4 倍",
+  "位置查證",
+  "150 天",
+  "中國反制",
+  "NAND 價格",
+  "CSET",
+  "政策管制"
+ ],
+ "catalysts": [
+  "1/1～1/2 自動成法",
+  "商務部規則與設備、晶片管制清單",
+  "荷蘭與日本 150 天期限",
+  "中國具體反制措施",
+  "TrendForce 預測的 NAND 合約價落點"
+ ],
+ "risks": [
+  "管制清單比預期寬或嚴",
+  "中國反制（稀土等）",
+  "盟友不跟進或延長",
+  "國會審查條文導致政策反覆"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：標題與鉅亨摘要逐項核對（Bajarin 的 Forbes 評論；搜尋摘要，原文沒讀到）",
+   "columns": [
+    "說法",
+    "查到什麼",
+    "證據等級",
+    "判斷"
+   ],
+   "rows": [
+    [
+     "『逾 40 年科技老將』",
+     "鉅亨網轉載《富比士》評論，引述擁有 40 多年科技產業研究經驗的分析師 Tim Bajarin；Forbes 專欄標題《What The New Chip Export Bill Means For China (And For Us)》，日期 12/29（評論①Forbes、評論②Yahoo 是同一篇）",
+     "媒體轉載（搜尋摘要）；專欄全文沒讀到",
+     "屬實：身分與專欄存在；所屬機構摘要沒寫"
+    ],
+    [
+     "『不看好禁令成效』",
+     "Bajarin 寫『普遍看法（也是我的看法）是中國不計代價都會拿到所需晶片』，並引用華爾街日報轉述的喬治城大學 CSET 研究：中國解放軍單位與關聯單位自 2023 年中以來至少 79 次要求受管制 AI 晶片、常直接點名輝達；他認為法案對長期拖慢北京的效果有限",
+     "評論意見加二手引述",
+     "是意見，不是事實；79 次是 WSJ 轉述 CSET 的數字，原研究沒讀到"
+    ],
+    [
+     "『連晶片製造能力都要封鎖』",
+     "Bajarin 的區分：這次不只切斷中國取得 Blackwell 等最新處理器的管道，還要阻斷中國自行製造這類晶片的能力；切斷供應影響的是當下，切斷製造能力影響的是往後數年。設備面（鉅亨摘要）：新法擴大設備出口管制，鎖定浸潤式 DUV 微影及部分蝕刻、沉積、檢測與先進封裝設備，具體清單待美國政府審查公布；MATCH 條款要求荷蘭與日本在 150 天內採行同級管制",
+     "媒體轉述",
+     "方向屬實；設備清單沒有公布，沒有可核對的型號"
+    ],
+    [
+     "『罰則加重至交易金額 4 倍』",
+     "多來源一致：以交易金額計罰由 2 倍提高到 4 倍；固定民事罰款上限由 30 萬美元（未含通膨調整）提高到 120 萬美元（算術：4 倍）",
+     "媒體轉述（Chip Dispatch、Forbes 評論）",
+     "屬實；法案原文沒讀到"
+    ],
+    [
+     "『盟友也須 150 天內調整』",
+     "MATCH 條款要求荷蘭與日本在 150 天內採行與美國同級的半導體製造設備管制，可延 90 天；歐盟執委會主席馮德萊恩批評該立法；北京威脅反制",
+     "媒體轉述（條款①Dispatch）",
+     "屬實；『盟友』明指荷蘭與日本，台灣與南韓是否被要求跟進，摘要沒提"
+    ],
+    [
+     "『美國科技公司與盟友將承擔成本』",
+     "Bajarin 列出三個要看的變數：盟友調整自己出口規則的速度、中國如何回應、美國科技公司怎麼消化新增成本；沒有金額",
+     "評論意見",
+     "是分析框架，沒有數字可核對"
+    ],
+    [
+     "『中國恐難取得輝達 Blackwell 等最新處理器』",
+     "法案定義『restricted』與『covered』兩級晶片：商務部不得對中國境內公司核發 restricted 晶片的許可；部分 covered 晶片許可需提前至少 15 天通知國會；Blackwell 屬於哪一級沒有查到",
+     "媒體轉述（條款①Dispatch）",
+     "方向屬實；型號與等級對應沒有清單"
+    ]
+   ],
+   "note": "核對結果：標題裡的事實（法案、罰則 4 倍、盟友 150 天）屬實；『逾 40 年科技老將不看好』是評論意見；封鎖製造能力的範圍（設備清單）還沒公布。"
+  },
+  {
+   "title": "表二：法案條款交叉核對與矛盾（各來源說法並列；法案原文沒讀到）",
+   "columns": [
+    "項目",
+    "各來源說法",
+    "衝突或限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "國會審查與否決權",
+     "①鉅亨摘要先寫法案『賦予國會審查及否決特定出口許可的權力』，同一則又寫『最終版本原本國會否決個別出口許可的條款已遭刪除』；②Inside Global Tech：AI OVERWATCH Act（捆綁在內）要求政府在核准向中國、古巴、伊朗、北韓、俄羅斯、委內瑞拉出口先進晶片前通知國會，議員有 30 天審查並可能阻止；③Chip Dispatch：部分 covered 晶片許可需提前至少 15 天通知國會；④庫內《供需事件：川普稱將放行中國AI晶片管制法案！警告恐使中國攻》：核准前至少 15 天通知國會、新法賦予國會審查與否決特定許可變更的權力",
+     "互相矛盾：是『通知（15 天）』『審查加可能阻止（30 天）』還是『否決權已刪除』，最終文字沒讀到，本檔不選邊",
+     "觸發鉅亨、條款④InsideGT、條款①Dispatch、庫內"
+    ],
+    [
+     "適用國家",
+     "鉅亨摘要寫禁止向中國、伊朗、古巴及北韓等對手國出口最先進 AI 晶片；Inside Global Tech 對 AI OVERWATCH 條款寫中國、古巴、伊朗、北韓、俄羅斯、委內瑞拉",
+     "名單長短不同，可能是不同條款的範圍（推論）",
+     "觸發鉅亨、條款④InsideGT"
+    ],
+    [
+     "罰則",
+     "交易金額計罰 2 倍→4 倍；固定上限 30 萬→120 萬美元；Forbes 評論稱『最高 4 倍、是現行上限的兩倍』",
+     "一致",
+     "條款①Dispatch、評論①Forbes"
+    ],
+    [
+     "位置查證",
+     "出口晶片須在一年內具備 ping 式位置查證或等效技術；摘要稱法案不強制 kill switch 或 geofencing；據報導商務部長盧特尼克對國會說 BIS 正在草擬要求晶片位置查證軟體的規則",
+     "各來源對『是否要求硬體變更』說法不一，要看法案文字",
+     "條款①Dispatch、條款③Sigma（標題）"
+    ],
+    [
+     "盟友與設備",
+     "MATCH 條款：荷蘭與日本 150 天內（可延 90 天）採行同級設備管制；鉅亨摘要稱鎖定浸潤式 DUV 及部分蝕刻、沉積、檢測、先進封裝設備；庫內另有維修與備品納管的說法",
+     "管制清單待公布；150 天的起算日以法案文字為準（算術：1/1 成法則 5/31 屆滿、再延 90 天為 8/29；1/2 成法則 6/1）",
+     "條款①Dispatch、觸發鉅亨、庫內《供需事件：美國最新出口禁令 , 將傷及全球半導體產業》"
+    ],
+    [
+     "組成與前身",
+     "法案捆綁 AI OVERWATCH Act（眾議員 Brian Mast 2025 年 12 月提出）、Chip Security Act、MATCH Act；CSET 與眾院中國委員會的標題顯示前身是加進國防授權法案的版本",
+     "摘要只有標題層級，沒有條文",
+     "條款④InsideGT、前情①CSET、前情②眾院中國委"
+    ],
+    [
+     "立法時程與簽署",
+     "參院 12/20（週日）一致同意、眾院 12/21 以 331 比 0 通過 S. 6088；川普 12/27 稱不簽署、讓法案自動成法（Forbes 12/27 標題；Bajarin 12/29 轉述）；China Daily 12/26 轉述川普『週四』（12/24，算術）稱會簽，較舊；生效日 1/1 或 1/2 兩說（庫內）",
+     "舊說法已被 12/27 說法取代；生效日兩說沒釐清",
+     "通過①QZ、通過②NBC、通過③ARI、簽署①Forbes、英文③ChinaDaily、庫內《供需事件：川普稱將放行中國AI晶片管制法案！警告恐使中國攻》"
+    ]
+   ],
+   "note": "核對結果：罰則、盟友期限、通過時程多來源一致；國會審查與否決權的說法互相矛盾，位置查證是否需硬體變更也不一致，要等法案文字；本檔不選邊。"
+  },
+  {
+   "title": "表三：各方反應與影響說法（多數只有標題；搜尋摘要）",
+   "columns": [
+    "說法",
+    "查到什麼",
+    "證據等級",
+    "判斷"
+   ],
+   "rows": [
+    [
+     "中國反制",
+     "中國商務部稱將採取堅決反制（Bajarin 轉述）；中國半導體行業協會呼籲北京採取強力反制（鉅亨摘要）；Forbes 12/22 標題：中國在國會通過後威脅報復；經濟日報標題：北京研擬反制、有三項武器（內文沒讀到，三項是什麼不明）",
+     "媒體轉述與標題",
+     "只有威脅與研擬，沒有已公布措施（庫內亦同）"
+    ],
+    [
+     "技術差距",
+     "中央社 12/28 標題：法案若通過，紐時稱美中技術差距將從半年擴大逾 2 個月",
+     "只有標題；『若通過』的假設性預測",
+     "未證實；算法與依據沒讀到"
+    ],
+    [
+     "美中兩敗俱傷或防止戰爭",
+     "Yahoo 標題：劉必榮稱加強晶片出口管制恐致美中兩敗俱傷；Asia Times 標題：美國晶片管制是在防止、而非引發與中國的戰爭；China Daily 12/26 標題：美國出口法案恐使晶片供應鏈斷裂",
+     "評論標題，內文沒讀到",
+     "立場不同的意見，不是事實"
+    ],
+    [
+     "黃仁勳與盟國",
+     "世界日報標題：黃仁勳這仗沒全輸、但考驗在後頭；Yahoo 標題：美通過最強晶片法案、盟國納管制；聯合報整理包標題：全球晶片業洗牌四大影響",
+     "只有標題",
+     "沒有可核對的內容"
+    ],
+    [
+     "記憶體價格（法案的第一個量化影響說法）",
+     "TrendForce 12/29 預測 2027 年第一季 NAND 合約價季減 3%～8%，原因之一是美國新出口管制（報導稱亞洲伺服器採購放慢；TechTimes 摘要稱中國企業級 SSD 訂單減少）；詳見庫內《供需事件：時報拿下三星訂單或認證（傳聞求證）》",
+     "機構預測（搜尋摘要）",
+     "法案 1/1～1/2 才成法，這是預期效果，不是已生效的結果（推論）；沒有訂單數字"
+    ]
+   ],
+   "note": "核對結果：各方立場很多，但內文都沒讀到；只有 TrendForce 把管制連到可量化的價格預測，並且仍是預測。"
+  },
+  {
+   "title": "表：擴產與稼動檢核（政策與市場事件，沒有廠商層級資料；寫沒有資料或不適用）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "中國晶圓廠（設備取得）",
+     "浸潤式 DUV、蝕刻、沉積、檢測與先進封裝設備",
+     "沒有資料",
+     "沒有資料；國產替代進度沒有數據",
+     "法案 1/1～1/2 成法；管制清單待公布",
+     "清單與維修許可細則未出",
+     "媒體報導（搜尋摘要）"
+    ],
+    [
+     "荷蘭與日本設備商（含 ASML、東京威力科創）",
+     "對中國銷售與維修許可",
+     "不適用（政策）",
+     "不適用",
+     "150 天（可延 90 天）內採行同級管制",
+     "兩國是否同意、納管範圍沒有資料；歐盟執委會主席馮德萊恩批評",
+     "媒體報導（Chip Dispatch 摘要）"
+    ],
+    [
+     "輝達與台積電（先進 AI 晶片）",
+     "出口許可與位置查證，不是產能",
+     "沒有資料",
+     "不適用",
+     "位置查證一年內（算術：2027/1/1 成法約 2028/1/1）",
+     "BIS 規則未出；Blackwell 屬哪一級沒有查到",
+     "媒體報導（搜尋摘要）"
+    ]
+   ],
+   "note": "逐列檢查：①稼動滿載卻沒擴廠、②擴產但上游沒擴、③產能被單一客戶專供、④設計產能不等於可出貨：本件是政策事件，沒有廠商層級的稼動與擴產資料；表中三列是受管制的環節與時程，不是產能。"
+  },
+  {
+   "title": "表：台股與庫內對照",
+   "columns": [
+    "對象",
+    "查到什麼",
+    "判斷",
+    "標示"
+   ],
+   "rows": [
+    [
+     "台廠設備與廠務股（弘塑、辛耘、萬潤、京鼎、帆宣等）",
+     "本輪沒有新的中國營收占比、訂單或價量資料；庫內《供需事件：美國最新出口禁令 , 將傷及全球半導體產業》已整理設備商中國營收占比",
+     "沿用庫內",
+     "不新增標示"
+    ],
+    [
+     "群聯（8299）、威剛（3260）、旺宏（2337）、華邦電（2344）、南亞科（2408）、力成（6239）",
+     "TrendForce 12/29 把美國新出口管制列為 NAND 價格下修原因之一（見表三）；DRAM 一般型合約價仍預測上漲 3%～8%；庫內標示見《NAND 快閃記憶體 SLC 與長約需求》《供需事件：時報拿下三星訂單或認證（傳聞求證）》",
+     "法案才要成法，影響是預期；沒有訂單證據",
+     "不新增標示（沿用庫內）"
+    ],
+    [
+     "台積電（2330）與輝達供應鏈",
+     "Bajarin 評論與各報導沒有談台廠；中國銷售本來就受限（庫內《供需事件：出口管制現代化法案、OpenAI年化營收與Voyager、SpaceX烏克蘭限速（M觀點EP365說法求證）》）",
+     "沒有新證據",
+     "不標示"
+    ]
+   ],
+   "note": "沒有證據顯示這則評論改變任何台廠的訂單或產能；法案的台股影響沿用庫內，本檔不新增標示。"
+  },
+  {
+   "title": "表：後續時程與待查",
+   "columns": [
+    "日期",
+    "事件",
+    "狀態",
+    "來源"
+   ],
+   "rows": [
+    [
+     "12/30～12/31",
+     "台股封關前最後兩個交易日；看設備股與記憶體族群對法案與 TrendForce 預測的價量反應",
+     "尚未發生",
+     "庫內《供需事件：時報拿下三星訂單或認證（傳聞求證）》《供需事件：晶片禁令重擊科技股 美股卻逆勢走揚原因「大公開」》"
+    ],
+    [
+     "2027/1/1 或 1/2",
+     "法案自動成法（兩說）",
+     "預計",
+     "庫內《供需事件：川普稱將放行中國AI晶片管制法案！警告恐使中國攻》"
+    ],
+    [
+     "約 2027/5/31～6/1（算術）",
+     "荷蘭與日本的 150 天期限屆滿（1/1 成法則 5/31、1/2 成法則 6/1；可延 90 天至約 8/29）",
+     "預計（起算日以法案文字為準）",
+     "條款①Dispatch；算術"
+    ],
+    [
+     "約 2028/1/1（算術）",
+     "出口晶片須具備位置查證的一年期限（若 2027/1/1 成法）",
+     "預計",
+     "條款①Dispatch；算術"
+    ],
+    [
+     "待查",
+     "法案最終文字（國會審查與否決權、位置查證是否要硬體）、設備與晶片管制清單、中國具體反制措施、Forbes 專欄全文與 WSJ 的 CSET 引用原文",
+     "沒找到",
+     "觸發鉅亨、評論①Forbes"
+    ]
+   ],
+   "note": "先看 1/1～1/2 成法與商務部規則，再看盟友 150 天期限；國會審查條款以法案文字為準。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2025/12",
+   "composition": "眾議員 Brian Mast 提出 AI OVERWATCH Act",
+   "spec": "條款④InsideGT",
+   "application": "前身"
+  },
+  {
+   "name": "2026/12/20～12/21",
+   "composition": "參院一致同意、眾院 331 比 0 通過 S. 6088（捆綁 AI OVERWATCH、Chip Security、MATCH）",
+   "spec": "條款①Dispatch、通過①QZ、通過②NBC",
+   "application": "通過"
+  },
+  {
+   "name": "2026/12/22",
+   "composition": "中國威脅報復（Forbes 12/22 標題）；中國商務部稱將採取堅決反制（Bajarin 轉述，日期沒標）",
+   "spec": "反應①Forbes",
+   "application": "反應"
+  },
+  {
+   "name": "2026/12/24～12/27",
+   "composition": "12/24 川普說會簽（China Daily 12/26 轉述）→ 12/27 稱不簽、讓法案自動成法",
+   "spec": "英文③ChinaDaily、簽署①Forbes",
+   "application": "簽署"
+  },
+  {
+   "name": "2026/12/29",
+   "composition": "Bajarin 的 Forbes 專欄；TrendForce 把新出口管制列為 NAND 價格下修原因之一",
+   "spec": "評論①Forbes、NAND①集邦",
+   "application": "評論與預測"
+  },
+  {
+   "name": "2027/1/1～1/2",
+   "composition": "法案自動成法（兩說）",
+   "spec": "庫內《供需事件：川普稱將放行中國AI晶片管制法案！警告恐使中國攻》",
+   "application": "生效"
+  },
+  {
+   "name": "約 2027/5/31～6/1",
+   "composition": "荷蘭與日本 150 天期限（算術；可延 90 天）",
+   "spec": "條款①Dispatch；算術",
+   "application": "盟友"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "法案成法 → 商務部規則與盟友期限 → 中國取得晶片與設備的難度 → 中國採購與國產替代",
+    "管制預期 → 中國企業級 SSD 訂單減少（TrendForce 摘要）→ NAND 合約價下修（預測）",
+    "瓶頸：商務部規則、盟友跟進與中國反制；評論意見與事實要分開"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "**立法與生效**：1/1 或 1/2 自動成法（庫內）；國會審查與否決權條文待釐清。",
+    "**盟友**：荷蘭與日本 150 天（可延 90 天）；歐盟執委會主席批評。",
+    "**中國回應**：威脅反制，沒有已公布措施。"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "資金與市場為什麼這樣看（推論）：市場把『法案通過』讀成立刻封鎖、單向利空，並把評論人的看法當結論：Bajarin 同時說管制很強（斷供加斷製造）又說中國仍會取得晶片，兩者並不矛盾——效果取決於盟友、中國回應與成本分攤。另外法案要 1/1～1/2 才成法、規則要 150 天，短期的價格與股價反應多半是預期（推論）。",
+    "慣性：把評論意見當事實、把通過當生效、把草案條款當最終版、把舊說法當最新、把預期效果當已發生",
+    "痛點與解法：法案文字、商務部規則與清單、盟友跟進；限制：全是搜尋摘要；擴產與稼動檢核見表（政策事件，沒有廠商層級資料）"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "**不標個股**：沒有證據顯示這則評論改變任何台廠的訂單或產能；台股影響沿用庫內。",
+    "**可能受傷的觀察**：全球設備商的中國營收與維修收入（庫內《供需事件：美國最新出口禁令 , 將傷及全球半導體產業》，沒有實測損失）；NAND 價格下修的預測對模組廠的庫存評價（推論，沿用庫內）。",
+    "**可能受惠的觀察**：沒有證據（國產替代、非中國供應商的訂單轉移都只是說法）。"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "**法案最終文字**：國會審查與否決權、位置查證是否需硬體、restricted／covered 的型號清單。",
+    "**商務部規則與清單**：1/1～1/2 成法後的設備與晶片管制清單。",
+    "**盟友 150 天期限**：荷蘭與日本的決定與起算日。"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：Bajarin（鉅亨轉載 Forbes 12/29）主張法案同時斷供與斷製造能力、但中國仍會取得晶片；罰則由 2 倍提高到 4 倍（固定上限 30 萬→120 萬美元）；MATCH 條款要求荷蘭與日本 150 天內（可延 90 天）採行同級設備管制；參院 12/20、眾院 12/21 以 331 比 0 通過，川普 12/27 稱不簽、讓法案自動成法。",
+  "矛盾與限制：『逾 40 年科技老將不看好』是評論意見；國會審查與否決權的說法互相矛盾（通知 15 天、審查 30 天、否決權已刪除）；位置查證是否需硬體變更說法不一；79 次是二手引述；設備與晶片清單、中國反制措施都沒公布；Bajarin 所屬機構沒查到；全是標題與搜尋摘要。",
+  "台股：不標個股，沿用庫內；TrendForce 把管制列為 NAND 價格下修原因之一，屬預期效果。要補：法案最終文字、商務部規則與清單、盟友 150 天決定、中國反制。"
+ ],
+ "sources": [
+  {
+   "title": "觸發鉅亨：美國連晶片製造能力都要封鎖！逾40年科技老將為何仍不看好禁令成效？（佇列 12/30 06:21；原文沒讀到，只有標題與搜尋摘要）",
+   "url": "https://news.cnyes.com/news/id/6708447"
+  },
+  {
+   "title": "評論①Forbes：What The New Chip Export Bill Means For China (And For Us)（僅標題與搜尋摘要）",
+   "url": "https://www.forbes.com/sites/timbajarin/2026/12/29/what-the-new-chip-export-bill-means-for-china-and-for-us/"
+  },
+  {
+   "title": "評論②Yahoo：What The New Chip Export Bill Means For China (And For Us)（僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/technology/ai/articles/chip-export-bill-means-china-150000451.html"
+  },
+  {
+   "title": "簽署①Forbes：Trump Says He Will Not Sign AI Chip Export Control Bill（僅標題與搜尋摘要）",
+   "url": "https://www.forbes.com/sites/saradorn/2026/12/27/trump-walks-back-support-for-ai-chip-control-bill-says-he-will-not-sign-it/"
+  },
+  {
+   "title": "反應①Forbes：China Threatens Retaliation After Congress Passes Sweeping AI Chip Export Curbs（僅標題與搜尋摘要）",
+   "url": "https://www.forbes.com/sites/siladityaray/2026/12/22/china-threatens-retaliation-after-congress-passes-sweeping-ai-chip-export-curbs/"
+  },
+  {
+   "title": "條款①Dispatch：Congress Quadruples Chip Export Fines to $1.2 Million — Chip Dispatch（僅標題與搜尋摘要）",
+   "url": "https://chipdispatch.com/articles/congress-votes-331-0-to-quadruple-chip-export-fines-to-1-2-million"
+  },
+  {
+   "title": "條款②Dispatch：Congress Passes 2026 Chip Export Curbs Over Allied Objections — Chip Dispatch（僅標題與搜尋摘要）",
+   "url": "https://chipdispatch.com/articles/congress-passes-chip-export-curbs-over-allied-objections"
+  },
+  {
+   "title": "條款③Sigma：Congress Passes Chip Export Bill With Location Checks and Cloud Access Limits（僅標題與搜尋摘要）",
+   "url": "https://sigmalawgroup.com/blog/2026-12-22-congress-passes-chip-export-controls-modernization-act/"
+  },
+  {
+   "title": "條款④InsideGT：Congress Passes Tighter Chip Export Controls in Final Hours of 119th Congress（僅標題與搜尋摘要）",
+   "url": "https://www.insideglobaltech.com/2026/12/23/congress-passes-tighter-chip-export-controls-in-final-hours-of-119th-congress/"
+  },
+  {
+   "title": "前情①CSET：AI chip export controls added to defense bill with days before possible shutdown; lawmakers whack Trump equity deals（僅標題與搜尋摘要）",
+   "url": "https://cset.georgetown.edu/article/ai-chip-export-controls-added-to-defense-bill-with-days-before-possible-shutdown-lawmakers-whack-trump-equity-deals/"
+  },
+  {
+   "title": "前情②眾院中國委：House Passes Moolenaar-Backed Export Control Legislation（僅標題與搜尋摘要）",
+   "url": "https://chinaselectcommittee.house.gov/media/press-releases/house-passes-moolenaar-backed-export-control-legislation"
+  },
+  {
+   "title": "通過①QZ：House passes AI chip export bill 331-0, sending it to Trump（僅標題與搜尋摘要）",
+   "url": "https://qz.com/house-passes-ai-chip-export-controls-bill-trump-122126"
+  },
+  {
+   "title": "通過②NBC：House passes AI chip export restrictions, sending bill to Trump’s desk（僅標題與搜尋摘要）",
+   "url": "https://www.nbcnews.com/business/economy/house-passes-ai-chip-export-limits-trump-nvidia-rcna615847"
+  },
+  {
+   "title": "通過③ARI：House Passes Sweeping AI Chip Export Controls Following Senate Approval - Americans for Responsible Innovation（僅標題與搜尋摘要）",
+   "url": "https://ari.us/senate-passes-landmark-ai-chip-security-measures/"
+  },
+  {
+   "title": "中文①經濟日報：美國會通過「出口管制現代化法案」 北京研擬反制 有三項武器（僅標題與搜尋摘要）",
+   "url": "https://money.udn.com/money/story/5599/9956570"
+  },
+  {
+   "title": "中文②聯合報：整理包／美晶片管制法案將生效！一文看懂全球晶片業洗牌四大影響（僅標題與搜尋摘要）",
+   "url": "https://udn.com/news/story/6811/9968909"
+  },
+  {
+   "title": "中文③中央社：晶片管制法案若通過 紐時：美中技術差距將從半年擴大逾2個月（僅標題與搜尋摘要）",
+   "url": "https://www.cna.com.tw/news/acn/202612280112.aspx"
+  },
+  {
+   "title": "中文④世界日報：美晶片管制法案分析：黃仁勳這仗沒全輸 但考驗在後頭（僅標題與搜尋摘要）",
+   "url": "https://www.worldjournal.com/wj/story/121208/9954525"
+  },
+  {
+   "title": "中文⑤Yahoo：美國加強晶片出口管制 劉必榮：恐致美中兩敗俱傷（僅標題與搜尋摘要）",
+   "url": "https://tw.news.yahoo.com/%E7%BE%8E%E5%9C%8B%E5%8A%A0%E5%BC%B7%E6%99%B6%E7%89%87%E5%87%BA%E5%8F%A3%E7%AE%A1%E5%88%B6-%E5%8A%89%E5%BF%85%E6%A6%AE-%E6%81%90%E8%87%B4%E7%BE%8E%E4%B8%AD%E5%85%A9%E6%95%97%E4%BF%B1%E5%82%B7-035826104.html"
+  },
+  {
+   "title": "中文⑥Yahoo：美通過最強晶片法案 盟國納管制（僅標題與搜尋摘要）",
+   "url": "https://tw.news.yahoo.com/%E7%BE%8E%E9%80%9A%E9%81%8E%E6%9C%80%E5%BC%B7%E6%99%B6%E7%89%87%E6%B3%95%E6%A1%88-%E7%9B%9F%E5%9C%8B%E7%B4%8D%E7%AE%A1%E5%88%B6-213000919.html"
+  },
+  {
+   "title": "英文①PBS：What a new bill to restrict AI chip exports means for the U.S. and China（僅標題與搜尋摘要）",
+   "url": "https://www.pbs.org/newshour/show/what-a-new-bill-to-restrict-ai-chip-exports-means-for-the-u-s-and-china"
+  },
+  {
+   "title": "英文②AsiaTimes：US chip controls will prevent, not cause, war with China - Asia Times（僅標題與搜尋摘要）",
+   "url": "https://asiatimes.com/2026/12/us-chip-controls-will-prevent-not-cause-war-with-china/"
+  },
+  {
+   "title": "英文③ChinaDaily：US export bill risks fracturing chip supply chains - Chinadaily.com.cn（僅標題與搜尋摘要）",
+   "url": "https://www.chinadaily.com.cn/a/202612/26/WS6b2f247de4b03ebf851a4826.html"
+  },
+  {
+   "title": "NAND①集邦：DRAM Contract Price Increases to Moderate in 1Q27; NAND Flash Prices Turn Downward Amid Tighter U.S. Export Controls and Weak Consumer Demand, Says TrendForce（僅標題與搜尋摘要）",
+   "url": "https://www.trendforce.com/presscenter/news/20261229-13376.html"
+  },
+  {
+   "title": "NAND②TechTimes：NAND Flash Prices Face Deeper 3% to 8% Drop as US Chip Rule Curbs Chinese Server Buying（僅標題與搜尋摘要）",
+   "url": "https://www.techtimes.com/articles/333126/20261229/nand-flash-prices-face-deeper-3-8-drop-us-chip-rule-curbs-chinese-server-buying.htm"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "立法與簽署：參院 12/20、眾院 12/21（331 比 0）；川普 12/27 稱不簽、讓法案自動成法",
+   "description": "S. 6088《2026 年出口管制現代化法案》捆綁 AI OVERWATCH Act、Chip Security Act、MATCH Act；12/27 之前有『會簽』說法（China Daily 12/26 轉述 12/24 說法）；生效日 1/1 或 1/2 兩說。",
+   "global_players": [],
+   "tw_stocks": []
+  },
+  {
+   "layer": "條款：兩級晶片、位置查證、罰則 4 倍、設備與盟友（MATCH）",
+   "description": "restricted 晶片不得對中國境內公司核發許可、部分 covered 晶片需提前至少 15 天通知國會；一年內位置查證；罰則由 2 倍提高到 4 倍、固定上限 120 萬美元；荷蘭與日本 150 天內（可延 90 天）採行同級設備管制；國會審查與否決權的說法互相矛盾。",
+   "global_players": [
+    "輝達"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "反應：中國威脅反制、歐盟批評、評論分歧",
+   "description": "中國商務部稱將採取堅決反制，沒有已公布措施；馮德萊恩批評；Bajarin 認為中國仍會取得所需晶片、成本由美國公司與盟友承擔；其他評論多只有標題。",
+   "global_players": [],
+   "tw_stocks": []
+  },
+  {
+   "layer": "市場傳導：記憶體價格預測與設備（不標個股）",
+   "description": "TrendForce 12/29 把美國新出口管制列為 2027 年第一季 NAND 合約價季減 3%～8% 的原因之一；設備商與台廠沒有新的訂單或營收占比資料。",
+   "global_players": [],
+   "tw_stocks": []
+  }
+ ]
+}
