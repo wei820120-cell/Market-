@@ -75,20 +75,29 @@ def iso_date(rows: list[dict]) -> str | None:
     return None
 
 
+def _dated(frame: pd.DataFrame, day: str | None) -> pd.DataFrame:
+    """每一列標上它自己那個市場的資料日期（date 欄；原始資料沒有日期就是 None）。
+    2026-12-30 查到：證交所 STOCK_DAY_ALL 比櫃買晚約一天更新（同一時間上市還是前一個交易日、上櫃已是今天），
+    所以整張表只靠 df.attrs["date"]（取較新的）不夠——要拿某一列當「今天」用之前，得看它自己的日期。"""
+    frame["date"] = day
+    return frame
+
+
 def fetch_day_all() -> pd.DataFrame:
-    """上市 + 上櫃最近一個交易日的全部個股行情。資料日期（若原始資料有）放在 df.attrs["date"]。"""
+    """上市 + 上櫃最近一個交易日的全部個股行情。資料日期（若原始資料有）放在 df.attrs["date"]（兩市場取較新的），
+    每一列也各帶自己市場的日期（date 欄），上市、上櫃日期不同時可以分辨哪些列是前一天的。"""
     frames = []
     dates = []
     try:
         rows = net.get_json(f"{TWSE_OPENAPI}/exchangeReport/STOCK_DAY_ALL")
-        frames.append(parse_twse_day_all(rows))
+        frames.append(_dated(parse_twse_day_all(rows), iso_date(rows)))
         dates.append(iso_date(rows))
     except Exception as e:  # noqa: BLE001
         log.warning("上市行情抓取失敗：%s", e)
     for attempt in range(2):  # 櫃買中心偶爾連線中斷，多試一次
         try:
             rows = net.get_json(f"{TPEX_OPENAPI}/tpex_mainboard_daily_close_quotes", timeout=30)
-            frames.append(parse_tpex_day_all(rows))
+            frames.append(_dated(parse_tpex_day_all(rows), iso_date(rows)))
             dates.append(iso_date(rows))
             break
         except Exception as e:  # noqa: BLE001

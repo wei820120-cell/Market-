@@ -2959,3 +2959,19 @@ def test_podcast_ref_entries_are_inbox_items_and_skip_sponsor_reads():
     assert out[0]["score"] >= 5 and "SemiAnalysis" in out[0]["text"]
     from market_intel import inbox
     assert pc.ref_entries(ep, [], [], "t") == [] and inbox.add.__name__ == "add"
+
+
+def test_fetch_day_all_tags_each_market_with_its_own_date(monkeypatch):
+    """2026-12-30：證交所 STOCK_DAY_ALL 晚約一天更新，同一時間上市是 12/29、上櫃已是 12/30；
+    整張表的 attrs["date"] 取較新的，但每一列要帶自己那個市場的日期，拿來當「今天」用之前才分辨得出來。"""
+    twse = [{"Date": "1151229", "Code": "2330", "Name": "台積電", "TradeVolume": "18,055,000", "TradeValue": "38,658,000,000",
+             "OpeningPrice": "2100", "HighestPrice": "2150", "LowestPrice": "2090", "ClosingPrice": "2140", "Change": "20"}]
+    tpex = [{"Date": "1151230", "SecuritiesCompanyCode": "6488", "CompanyName": "環球晶", "Close": "400", "Change": "-2.5",
+             "Open": "402", "High": "405", "Low": "398", "TradingShares": "1,000,000", "TransactionAmount": "400,000,000"}]
+    monkeypatch.setattr(tw_daily.net, "get_json", lambda url, **kw: twse if "twse.com.tw" in url else tpex)
+    df = tw_daily.fetch_day_all()
+    assert dict(zip(df["code"], df["date"])) == {"2330": "2026-12-29", "6488": "2026-12-30"}
+    assert df.attrs["date"] == "2026-12-30"
+    monkeypatch.setattr(tw_daily.net, "get_json", lambda url, **kw: [{k: v for k, v in r.items() if k != "Date"} for r in (twse if "twse.com.tw" in url else tpex)])
+    nodate = tw_daily.fetch_day_all()                                                  # 原始資料沒有日期欄：date 欄是空的、attrs 沒有 date
+    assert nodate["date"].isna().all() and "date" not in nodate.attrs

@@ -288,27 +288,50 @@ def rank_picks(cands: list[Candidate], futures: dict[str, dict], top: int = 20,
 VOLUME_COLUMNS = ["成交量(張)", "成交(億)"]
 
 
+def _bar_date(h) -> str | None:
+    """日 K 最後一根的日期（YYYY-MM-DD，台北時間）；索引不是日期、或沒有資料就回傳 None（＝沒有日期可比）。"""
+    idx = getattr(h, "index", None)
+    if not isinstance(idx, pd.DatetimeIndex) or not len(idx):
+        return None
+    ts = idx[-1]
+    if ts.tzinfo is not None:
+        ts = ts.tz_convert("Asia/Taipei")
+    return ts.strftime("%Y-%m-%d")
+
+
 def add_volume_columns(df: pd.DataFrame, day: pd.DataFrame | None, hist: dict | None = None) -> pd.DataFrame:
     """盤後強勢標的表尾端加「成交量(張)」「成交(億)」（2026-12-30 使用者：情報中心選股組要能看當日成交量）。
     只是顯示：不進分數、不影響排名；推播與 XQ 匯入檔不讀這兩欄，加在最後面也不會移動既有欄位。
     來源：官方盤後行情 day 的成交股數、成交金額（張＝股數÷1000、億＝金額÷1e8）；行情表裡沒有這檔
-    （例如上櫃行情抓失敗）才退到日 K 最後一根（量、收盤×量）；兩邊都沒有就留空，不估、不補。"""
+    （例如上櫃行情抓失敗）才退到日 K 最後一根（量、收盤×量）；兩邊都沒有就留空，不估、不補。
+    日期要對得上：證交所的全市場行情比櫃買晚約一天公布（2026-12-30 查到，同一時間上市還是前一個交易日），
+    所以先看手上資料裡最新的交易日（官方各列的 date 欄、選股名單的日 K 最後一根），只採用日期等於它的數字；
+    官方那一列是前一天的就不拿來充當今天，改用日 K 最後一根（日期也要對）；都對不上就留空。
+    沒有日期可比的（舊資料、少了日期欄）照舊採用。"""
     if df is None or df.empty:
         return df
-    official: dict[str, tuple[float | None, float | None]] = {}
+    official: dict[str, tuple[float | None, float | None, str | None]] = {}
     if day is not None and not day.empty and "code" in day:
         none = [None] * len(day)
         vols = day["volume"] if "volume" in day else none
         vals = day["value"] if "value" in day else none
-        for code, v, a in zip(day["code"], vols, vals):
-            official[str(code)] = (_num(v), _num(a))
+        dates = day["date"] if "date" in day else none
+        for code, v, a, d in zip(day["code"], vols, vals, dates):
+            official[str(code)] = (_num(v), _num(a), d if isinstance(d, str) and d else None)
+    hist = hist or {}
+    known = [d for _, _, d in official.values() if d]
+    known += [_bar_date(hist.get(c)) for c in df["代號"] if hist.get(c) is not None]
+    on = max((d for d in known if d), default=None)       # 手上資料裡最新的交易日＝「今天」
     lots: list[int | None] = []
     amt: list[float | None] = []
     for code in df["代號"]:
-        shares, value = official.get(str(code), (None, None))
+        shares, value, d = official.get(str(code), (None, None, None))
+        if on and d and d != on:
+            shares = value = None                           # 官方這一列是前一天的：不當今天的成交量用
         if shares is None:
-            h = (hist or {}).get(code)
-            if h is not None and len(h) and "volume" in h:
+            h = hist.get(code)
+            hd = _bar_date(h) if h is not None else None
+            if h is not None and len(h) and "volume" in h and not (on and hd and hd != on):
                 shares = _num(h["volume"].iloc[-1])
                 close = _num(h["close"].iloc[-1]) if "close" in h else None
                 if value is None and shares is not None and close is not None:
