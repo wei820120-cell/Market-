@@ -1,5 +1,76 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "奧義賽博-KY創（7823）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：奧義賽博 12/30 漲停 164.0 元（前收 149.5 元，算術 +9.70%）、成交 2.5 億元，且是處置第一天（12/30～1/6）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "7823",
+     "name": "奧義賽博-KY創",
+     "fut": false
+    },
+    {
+     "code": "7714",
+     "name": "創泓科技",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-30-奧義賽博-KY創（7823）題材與產業.md",
+   "added": "2026-12-30T22:39:41+08:00"
+  },
+  {
+   "topic": "進典（6843）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：進典 12/29 申報庫藏股買回達 2%…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6843",
+     "name": "進典",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-30-進典（6843）題材與產業.md",
+   "added": "2026-12-30T22:39:41+08:00"
+  },
+  {
+   "topic": "龍邦（2514）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：龍邦 12/29 董事會決議買回 10,000 張庫藏股…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "1218",
+     "name": "泰山",
+     "fut": false
+    },
+    {
+     "code": "2514",
+     "name": "龍邦",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-30-龍邦（2514）題材與產業.md",
+   "added": "2026-12-30T22:39:41+08:00"
+  }
+ ],
  "cursor": "2026-12-30T22:10+08:00",
  "last_flush": "2026-12-30T22:15:53+08:00"
 }
