@@ -4,8 +4,12 @@
 1. 期交所網站「股票期貨、選擇權商品標的」頁面 https://www.taifex.com.tw/cht/2/stockLists
    每列有商品代碼（如 CD → 期貨 CDF）、證券代號、是否為股票期貨標的、每口股數、盤後交易時段。
    每口 2,000 股＝一般股票期貨、100 股＝小型股票期貨（ETF：10,000／1,000 單位）。
-2. 網頁抓不到時，改用期交所 OpenAPI /SSFLists（只有一般股票期貨，沒有小型與夜盤資訊）。
-每天快取一次。
+2. 網頁抓不到時（2026-12-25 中午到 12/28 上午雲端回 403，之後又抓得到），改用期交所官方 OpenAPI：
+   /SSFLists 列出每個契約（有小型契約的股票有兩列：一般＋小型，但列裡沒標哪個是小型）；
+   /SingleStockFuturesMargining、/SingleStockFuturesETFMargining（保證金表）每個契約有中文簡稱，
+   小型契約叫「小型台積電期貨」、一般叫「台積電期貨」，用這個名稱把兩列分開。沒有夜盤資訊（夜盤欄位只有網頁來源有）。
+   （2026-12-28 前的備援只認 /SSFLists、同一股票兩列時後面那列蓋掉前面：小型契約代碼被寫進一般契約欄位、小型資訊也沒了。）
+每天快取一次（備援沒抓全就不快取，下一輪再試）。
 """
 from __future__ import annotations
 
@@ -22,7 +26,8 @@ log = logging.getLogger(__name__)
 TAIFEX_SWAGGER = "https://openapi.taifex.com.tw/swagger.json"
 TAIFEX_OPENAPI = "https://openapi.taifex.com.tw/v1"
 STOCK_LISTS_URL = "https://www.taifex.com.tw/cht/2/stockLists"
-CACHE = CACHE_DIR / "stock_futures_v2.json"
+MARGIN_PATHS = ("/SingleStockFuturesMargining", "/SingleStockFuturesETFMargining")   # 保證金表（個股／ETF）：有每個契約的中文簡稱
+CACHE = CACHE_DIR / "stock_futures_v3.json"     # v3：換了備援的解析；舊的 v2 快取裡有被寫錯的資料，不沿用
 
 
 def find_openapi_path(swagger: dict) -> str | None:
@@ -37,14 +42,56 @@ def find_openapi_path(swagger: dict) -> str | None:
 MINI_SHARES = {100, 1000}  # 小型個股期貨 100 股、小型 ETF 期貨 1,000 單位
 
 
-def parse_openapi_rows(rows: list[dict]) -> dict[str, dict]:
-    """OpenAPI /SSFLists：{"Contract": "CDF", "StockCode": "2330", ...}，只有一般股票期貨。"""
-    out: dict[str, dict] = {}
+MINI_NAME = "小型"   # 保證金表裡小型契約的中文簡稱開頭：「小型台積電期貨」、「小型元大台灣50ETF期貨」
+
+
+def parse_margin_names(rows: list[dict]) -> dict[str, str]:
+    """OpenAPI 保證金表（/SingleStockFuturesMargining、/SingleStockFuturesETFMargining）：{契約代碼: 契約中文簡稱}，
+    例如 {"CDF": "台積電期貨", "QFF": "小型台積電期貨"}。"""
+    out: dict[str, str] = {}
+    for r in rows:
+        fut = str(r.get("Contract") or "").strip()
+        name = str(r.get("ContractName") or "").strip()
+        if re.fullmatch(r"[A-Z0-9]{2,4}", fut) and name:
+            out[fut] = name
+    return out
+
+
+def parse_openapi_rows(rows: list[dict], names: dict[str, str] | None = None) -> dict[str, dict]:
+    """OpenAPI /SSFLists：每個契約一列 {"Contract": "CDF", "StockCode": "2330", ...}。有小型契約的股票有兩列（一般＋小型），
+    列裡沒標哪個是小型，用 names（parse_margin_names 的結果）分：名稱以「小型」開頭＝小型契約，否則是一般契約。
+    名稱查不到的契約：只有一個契約的股票當一般；有兩個以上又分不出來就只拿第一個當一般、小型留空
+    （寧可少一個小型，也不把小型契約代碼寫進一般契約欄位——以前後面那列蓋掉前面，台積電的一般契約就變成小型的 QFF）。"""
+    names = names or {}
+    contracts: dict[str, list[str]] = {}
     for r in rows:
         code = str(r.get("StockCode") or pick_contains(r, "證券代號") or "").strip()
         fut = str(r.get("Contract") or pick_contains(r, "代碼") or "").strip()
         if re.fullmatch(r"\d{4,6}[A-Z]?", code) and re.fullmatch(r"[A-Z0-9]{2,4}", fut):
-            out.setdefault(code, {"std": None, "mini": None, "night": False})["std"] = fut
+            lst = contracts.setdefault(code, [])
+            if fut not in lst:
+                lst.append(fut)
+    out: dict[str, dict] = {}
+    unsure: list[str] = []
+    for code, futs in contracts.items():
+        info = {"std": None, "mini": None, "night": False}
+        unknown = []
+        for fut in futs:
+            name = names.get(fut)
+            if name is None:
+                unknown.append(fut)
+            elif name.startswith(MINI_NAME):
+                info["mini"] = info["mini"] or fut
+            else:
+                info["std"] = info["std"] or fut
+        if unknown and not info["std"]:
+            info["std"] = unknown.pop(0)      # 另一個（若有）已確定是小型，剩下這個就是一般；都查不到就拿第一個
+        if unknown:
+            unsure.append(code)               # 還有契約分不出來：不用它（小型留空）
+        out[code] = info
+    if unsure:
+        log.warning("股票期貨 %d 檔有兩個以上契約、卻查不到契約名稱，分不出一般／小型：%s%s", len(unsure),
+                    "、".join(unsure[:8]), "…" if len(unsure) > 8 else "")
     return out
 
 
@@ -114,14 +161,59 @@ def raw_samples() -> dict:
     return out
 
 
-def load_stock_futures() -> dict[str, dict]:
-    """回傳 {股票代號: {"std": 一般股期代碼, "mini": 小型股期代碼, "night": 是否有夜盤}}。"""
-    today = now_tw().strftime("%Y-%m-%d")
-    if CACHE.exists():
+def _read_cache() -> dict:
+    try:
         cached = json.loads(CACHE.read_text(encoding="utf-8"))
-        if cached.get("date") == today and cached.get("data"):
-            return cached["data"]
+    except (OSError, ValueError):
+        return {}
+    return cached if isinstance(cached, dict) else {}
+
+
+def _openapi_rows(path: str) -> list[dict]:
+    rows = net.get_json(f"{TAIFEX_OPENAPI}{path}")
+    if not isinstance(rows, list):
+        raise ValueError(f"{path} 回傳的不是清單")
+    return [r for r in rows if isinstance(r, dict)]
+
+
+def _load_openapi() -> tuple[dict[str, dict], bool]:
+    """期交所官方 OpenAPI：/SSFLists（每個契約一列）＋保證金表的契約中文簡稱（分一般／小型）。回傳（清單, 有沒有抓全）；
+    保證金表抓不到＝沒抓全：還是回傳保守的清單（有兩個契約的股票只留第一個當一般契約），但不快取，下一輪再試。"""
+    try:
+        path = find_openapi_path(net.get_json(TAIFEX_SWAGGER)) or "/SSFLists"
+        rows = _openapi_rows(path)
+    except Exception as e:  # noqa: BLE001
+        log.warning("股票期貨標的清單抓取失敗：%s", e)
+        return {}, False
+    names: dict[str, str] = {}
+    failed = []
+    for p in MARGIN_PATHS:
+        try:
+            names.update(parse_margin_names(_openapi_rows(p)))
+        except Exception as e:  # noqa: BLE001
+            failed.append(p)
+            log.warning("保證金表 %s 抓取失敗（用它的契約名稱分一般／小型）：%s", p, e)
+    data = parse_openapi_rows(rows, names)
+    log.info("股票期貨標的（OpenAPI %s＋保證金表的契約名稱）：%d 檔，其中 %d 檔有小型股票期貨%s", path, len(data),
+             sum(1 for v in data.values() if v.get("mini")), "" if not failed else "（保證金表沒抓全，小型資訊不完整）")
+    return data, not failed
+
+
+def _warn_if_no_mini(data: dict[str, dict]) -> None:
+    """清單有一百檔以上卻一檔小型契約都沒有（正常時約五分之一有）＝資料多半不對，記一筆警告（決策包也會帶說明）。"""
+    if len(data) >= 100 and not any(v.get("mini") for v in data.values()):
+        log.warning("股票期貨清單 %d 檔裡一檔小型契約都沒有（正常時約五分之一有）：口數會用一般契約（2,000 股）算，候選會偏少", len(data))
+
+
+def load_stock_futures() -> dict[str, dict]:
+    """回傳 {股票代號: {"std": 一般股期代碼, "mini": 小型股期代碼, "night": 是否有夜盤}}。
+    先試期交所網頁（有夜盤資訊）；抓不到（雲端 2026-12-25 起回 403）就用官方 OpenAPI。每天快取一次。"""
+    today = now_tw().strftime("%Y-%m-%d")
+    cached = _read_cache()
+    if cached.get("date") == today and cached.get("data"):
+        return cached["data"]
     data: dict[str, dict] = {}
+    complete = True
     try:
         data = parse_stock_lists_html(net.get(STOCK_LISTS_URL).text)
         n_mini = sum(1 for v in data.values() if v.get("mini"))
@@ -129,17 +221,15 @@ def load_stock_futures() -> dict[str, dict]:
     except Exception as e:  # noqa: BLE001
         log.warning("期交所股票期貨標的網頁抓取失敗：%s", e)
     if not data:
-        try:
-            path = find_openapi_path(net.get_json(TAIFEX_SWAGGER)) or "/SSFLists"
-            data = parse_openapi_rows(net.get_json(f"{TAIFEX_OPENAPI}{path}"))
-            log.info("股票期貨標的（OpenAPI %s，無小型資訊）：%d 檔", path, len(data))
-        except Exception as e:  # noqa: BLE001
-            log.warning("股票期貨標的清單抓取失敗：%s", e)
-    if data:
+        data, complete = _load_openapi()
+    if data and complete:
         CACHE.parent.mkdir(parents=True, exist_ok=True)
         CACHE.write_text(json.dumps({"date": today, "data": data}, ensure_ascii=False), encoding="utf-8")
-    elif CACHE.exists():
-        data = json.loads(CACHE.read_text(encoding="utf-8")).get("data", {})
+    elif cached.get("data"):      # 這次沒抓到或沒抓全：沿用最近一次完整抓到的（可能是前幾天的），比半套的準
+        log.warning("股票期貨清單這次沒抓到或沒抓全，沿用 %s 存的", cached.get("date"))
+        data = cached["data"]
     if not data:
         log.warning("沒有股票期貨清單，強勢標的的「股票期貨」欄會顯示「未知」")
+    else:
+        _warn_if_no_mini(data)
     return data
