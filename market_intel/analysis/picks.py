@@ -285,6 +285,42 @@ def rank_picks(cands: list[Candidate], futures: dict[str, dict], top: int = 20,
                           leader_n=int(conf.get("reserve", 2))).head(top).reset_index(drop=True)
 
 
+VOLUME_COLUMNS = ["成交量(張)", "成交(億)"]
+
+
+def add_volume_columns(df: pd.DataFrame, day: pd.DataFrame | None, hist: dict | None = None) -> pd.DataFrame:
+    """盤後強勢標的表尾端加「成交量(張)」「成交(億)」（2026-12-30 使用者：情報中心選股組要能看當日成交量）。
+    只是顯示：不進分數、不影響排名；推播與 XQ 匯入檔不讀這兩欄，加在最後面也不會移動既有欄位。
+    來源：官方盤後行情 day 的成交股數、成交金額（張＝股數÷1000、億＝金額÷1e8）；行情表裡沒有這檔
+    （例如上櫃行情抓失敗）才退到日 K 最後一根（量、收盤×量）；兩邊都沒有就留空，不估、不補。"""
+    if df is None or df.empty:
+        return df
+    official: dict[str, tuple[float | None, float | None]] = {}
+    if day is not None and not day.empty and "code" in day:
+        none = [None] * len(day)
+        vols = day["volume"] if "volume" in day else none
+        vals = day["value"] if "value" in day else none
+        for code, v, a in zip(day["code"], vols, vals):
+            official[str(code)] = (_num(v), _num(a))
+    lots: list[int | None] = []
+    amt: list[float | None] = []
+    for code in df["代號"]:
+        shares, value = official.get(str(code), (None, None))
+        if shares is None:
+            h = (hist or {}).get(code)
+            if h is not None and len(h) and "volume" in h:
+                shares = _num(h["volume"].iloc[-1])
+                close = _num(h["close"].iloc[-1]) if "close" in h else None
+                if value is None and shares is not None and close is not None:
+                    value = shares * close
+        lots.append(None if shares is None else int(round(shares / 1000)))
+        amt.append(None if value is None else round(value / 1e8, 2))
+    out = df.copy()
+    out[VOLUME_COLUMNS[0]] = pd.Series(lots, index=out.index, dtype=object)       # object：缺值留 None，markdown 不會印成 nan／12345.0
+    out[VOLUME_COLUMNS[1]] = pd.Series(amt, index=out.index, dtype=object)
+    return out
+
+
 def apply_group_surge(cands: list[Candidate], groups: list[dict], conf: dict | None = None) -> list[str]:
     """把拉升族群（group_surge.detect／detect_pcts 的結果，已去重、檔數多的在前）標到候選股上，回傳領漲股代號。
     只有「自己也漲 ≥ 門檻」的成員（group 裡 up＝True）才標 surge_n；同一檔在多個族群時取拉升檔數最多的。

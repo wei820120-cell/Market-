@@ -472,7 +472,8 @@ def daily_picks(day: pd.DataFrame, listings: dict, hist: dict, inst: pd.DataFram
         names = {c: (listings.get(c) or {}).get("name", c) for c in theme_map}
         groups = group_surge.detect_pcts(pct_map, themes_tw, names)     # pct_map 已用日 K 修正過
     leaders = picks.apply_group_surge(cands, groups, conf)
-    return picks.rank_picks(cands, futures, group_leaders=leaders, conf=conf, alerts=_risk_alerts(), risk_conf=_risk_conf())
+    df = picks.rank_picks(cands, futures, group_leaders=leaders, conf=conf, alerts=_risk_alerts(), risk_conf=_risk_conf())
+    return picks.add_volume_columns(df, day, hist)       # 2026-12-30：表尾加「成交量(張)」「成交(億)」，只是顯示、不進分數
 
 
 def _index_pct() -> float | None:
