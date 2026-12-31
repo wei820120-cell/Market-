@@ -76,3 +76,14 @@ def _expectations_in_tmp(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(expectations, "STATE_PATH", d / "expectations.json")
     monkeypatch.setattr(expectations, "EVENT_PATH", d / "event_log.json")
     monkeypatch.setattr(expectations, "EVENT_MD_PATH", d / "event_log.md")
+
+
+@pytest.fixture(autouse=True)
+def _macro_cause_in_tmp(tmp_path_factory, monkeypatch):
+    """行情異動警報後找原因（market_intel/analysis/macro_cause.py）：測試一律寫到暫存資料夾、不連 Google 新聞。
+    cmd_macro 與 push_news 每輪都會碰它；沒有這層保護，跑它們的測試會改寫真的 state/macro_cause.json、還可能真的去搜尋。
+    要測它的測試自己再覆蓋 _default_search。"""
+    from market_intel.analysis import macro_cause
+    d = tmp_path_factory.mktemp("macro_cause_guard")
+    monkeypatch.setattr(macro_cause, "STATE_PATH", d / "macro_cause.json")
+    monkeypatch.setattr(macro_cause, "_default_search", lambda query, lang="zh-TW": [])

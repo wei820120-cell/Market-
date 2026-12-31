@@ -23,6 +23,7 @@ log = logging.getLogger(__name__)
 
 SNAP_PATH = ROOT / "state" / "macro_snapshot.json"
 ALERT_PATH = ROOT / "state" / "macro_alerts.json"
+LAST_ALERTS: list[dict] = []        # 最近一次 alerts() 新發出的警報（結構化；analysis/macro_cause.py 警報一響就去找原因用）
 
 
 def assets() -> dict:
@@ -132,6 +133,7 @@ def alerts(rows: list[dict]) -> list[str]:
     sent = json.loads(ALERT_PATH.read_text(encoding="utf-8")) if ALERT_PATH.exists() else {}
     today = f"{now_tw():%Y-%m-%d}"
     msgs = []
+    LAST_ALERTS.clear()
     for r in rows:
         spec = cfg.get(r["symbol"]) or {}
         d1, dabs = r.get("d1_pct"), r.get("d1_abs") or 0.0
@@ -145,6 +147,8 @@ def alerts(rows: list[dict]) -> list[str]:
         if not why or f"{r['symbol']}|{today}|{why[0]}" in sent:
             continue
         sent[f"{r['symbol']}|{today}|{why[0]}"] = 1
+        LAST_ALERTS.append({"key": f"{r['symbol']}|{today}|{why[0]}", "symbol": r["symbol"], "name": r["name"], "direction": why[0], "why": why[1],
+                            "last": r["last"], "asof": r.get("asof", "")})
         extra = "｜".join(f"{k} {r[v]:+.1f}%" for k, v in (("5日", "d5_pct"), ("20日", "d20_pct")) if r.get(v) is not None)
         msgs.append(f"📈 國際行情異動｜{r['name']} {r['last']:,.2f}（{why[1]}）" + (f"\n  {extra}" if extra else "")
                     + (f"\n  {spec['note']}" if spec.get("note") else ""))
