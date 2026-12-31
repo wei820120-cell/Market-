@@ -211,6 +211,16 @@ def test_empty_frames_are_not_behind():
     assert daybars.last_day(None) is None and daybars.last_day(pd.DataFrame(columns=COLS)) is None
 
 
+def test_an_unexpected_error_inside_the_fill_never_breaks_the_caller(monkeypatch):
+    broken = pd.DataFrame({"x": [1]})                                           # 沒有 market 欄：解析時會出 KeyError
+    broken.attrs["dates"] = {"tse": DAY, "otc": DAY}
+    official(monkeypatch, broken)
+    hist, idx = {"2609": yahoo_like()}, yahoo_like(base=17000.0)
+    out = daybars.fill(NOW, hist, idx)
+    assert out.hist is hist and out.index_df is idx and out.patched == 0 and out.fixed == ""
+    assert "日線補齊程式出錯（KeyError）" in out.note and "照實判斷" in out.note
+
+
 def test_a_long_list_of_codes_is_cut_short_in_the_note(monkeypatch):
     codes = [f"{1100 + i}" for i in range(12)]
     official(monkeypatch, None, bar=BAR)
@@ -244,6 +254,17 @@ def test_the_pre_packet_says_so_when_the_bars_cannot_be_filled(ai_on, monkeypatc
     for part in ("日線沒補齊", "加權指數日線只到 2026-12-08", "2 檔個股日線沒補到（3000、3004）", "官方個股日行情抓不到"):
         assert part in pk["bars_note"], part
     assert json.loads((ai_judge.PACKET_DIR / "latest.json").read_text(encoding="utf-8"))["bars_note"] == pk["bars_note"]
+
+
+def test_the_packet_is_still_built_when_the_fill_itself_breaks(ai_on, monkeypatch):
+    wire(monkeypatch, bars_end=BEHIND)
+    seed(LAST_BAR, LAST_BAR, codes=("3000", "3004"))
+    broken = pd.DataFrame({"x": [1]})
+    broken.attrs["dates"] = {"tse": DAY, "otc": DAY}
+    official(monkeypatch, broken)
+    pk = cli._ai_slot_packet("pre", NOW)                                       # 補齊出錯：決策包照樣產生，只是日線沒補、多一句說明
+    assert pk["bar_date"] == BEHIND and "bars_fixed" not in pk and "日線補齊程式出錯" in pk["bars_note"]
+    assert {c["code"] for c in pk["candidates"]} == {"3000", "3004"}
 
 
 def test_the_mid_packet_is_filled_the_same_way(ai_on, monkeypatch):

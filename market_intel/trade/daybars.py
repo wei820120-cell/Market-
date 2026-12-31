@@ -106,7 +106,16 @@ def _codes(codes: list) -> str:
 
 def fill(now, hist: dict, index_df: pd.DataFrame | None) -> Filled:
     """決策包用的日線（到昨天為止）缺行事曆算出的前一個交易日那一根，就補。回傳 Filled（輸入的 hist、index_df 不改）。
-    沒缺就直接回（不連網）；補不到的不丟例外，記在 still／index_missing 與 note。"""
+    沒缺就直接回（不連網）；補不到的不丟例外，記在 still／index_missing 與 note。
+    萬一補齊本身出了預料之外的錯，也不丟：決策包用原本的日線照常產生，note 說明日線可能落後（沒有決策包比日線落後一天更糟）。"""
+    try:
+        return _fill(now, hist, index_df)
+    except Exception as e:  # noqa: BLE001
+        log.warning("日線補齊出錯，決策包用原本的日線：%s", e, exc_info=True)
+        return Filled(hist, index_df, "", note=f"日線補齊程式出錯（{type(e).__name__}），日線可能比前一個交易日落後一天，數字可能是更舊的資料，照實判斷。")
+
+
+def _fill(now, hist: dict, index_df: pd.DataFrame | None) -> Filled:
     expected = holidays.previous_trading_day(now)
     out = Filled(hist, index_df, expected)
     stock_behind = [c for c, df in hist.items() if _behind(df, expected)]
@@ -157,7 +166,8 @@ def fill(now, hist: dict, index_df: pd.DataFrame | None) -> Filled:
     done = ([f"個股 {out.patched} 檔"] if out.patched else []) + ([f"加權指數（Yahoo 停在 {last_day(index_df)}）"] if out.index_patched else [])
     if done:
         out.fixed = (f"Yahoo 的日線缺前一個交易日（{expected}）那一根，已用證交所、櫃買的官方日行情補上：{'、'.join(done)}。"
-                     + ("補上的個股，量用官方成交股數，比 Yahoo 的量略多（約 2%，最多約 15%），量比 vr 可能略偏高。" if out.patched else ""))
+                     + ("補上的個股，量用官方成交股數，通常比 Yahoo 的量多約 1%（九成的檔在 5% 以內），量比 vr 可能略偏高；"
+                        "個別檔 Yahoo 的量本身不準、差很多，這時官方的才對。" if out.patched else ""))
     bad = ([f"加權指數日線只到 {last_day(index_df)}"] if out.index_missing else []) \
         + ([f"{len(out.still)} 檔個股日線沒補到（{_codes(out.still)}）"] if out.still else [])
     if bad:
