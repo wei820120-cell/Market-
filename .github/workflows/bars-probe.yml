@@ -1,0 +1,133 @@
+# 盤前決策包日線落後一個交易日的探測（暫時的，驗完就刪；只讀、只印出、不推播、不存檔、不碰 state/）：
+# 看 Yahoo 現在的最後一根日線、官方日行情（證交所＋櫃買）的資料日期與數字能不能和 Yahoo 同一天對上、官方加權指數日資料有哪個端點可用。
+# 只呼叫專案本來就在用的資料來源。開發分支改這個檔時跑一次（push 觸發）。
+name: bars-probe
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/fix-premarket-bars]
+    paths:
+      - ".github/workflows/bars-probe.yml"
+permissions:
+  contents: read
+concurrency:
+  group: bars-probe
+  cancel-in-progress: true
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 探測
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import statistics
+
+          from market_intel import net
+          from market_intel.fetchers import tw_daily, yahoo
+
+          TW = dt.timezone(dt.timedelta(hours=8))
+
+
+          def iso(t):
+              return dt.datetime.fromtimestamp(t, TW).strftime("%Y-%m-%d %H:%M") if t else None
+
+
+          def chart(sym, **params):
+              p = {"range": "1y", "interval": "1d"}
+              p.update(params)
+              payload = net.get_json(yahoo.CHART_URL.format(symbol=sym), params=p)
+              return ((payload.get("chart") or {}).get("result") or [None])[0]
+
+
+          print("探測時間 UTC", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "｜台北", dt.datetime.now(TW).strftime("%Y-%m-%d %H:%M:%S"))
+
+          print("\n== A. Yahoo 日線最後 4 根（range=1y，專案現在用的；時間是台北時間）==")
+          for sym in ("^TWII", "2330.TW", "2609.TW", "9904.TW", "6488.TWO", "1440.TW"):
+              try:
+                  res = chart(sym)
+                  ts, q, m = res["timestamp"], res["indicators"]["quote"][0], res["meta"]
+                  n = len(ts)
+                  print(sym, f"共 {n} 根；最後 4 根（時間, 開, 收, 量）：", [(iso(ts[i]), q["open"][i], q["close"][i], q["volume"][i]) for i in range(max(0, n - 4), n)])
+                  reg = (m.get("currentTradingPeriod") or {}).get("regular") or {}
+                  print("   meta：regularMarketTime", iso(m.get("regularMarketTime")), "｜時區", m.get("exchangeTimezoneName"), m.get("gmtoffset"),
+                        "｜regular 時段", iso(reg.get("start")), "~", iso(reg.get("end")), "｜regularMarketPrice", m.get("regularMarketPrice"),
+                        "｜chartPreviousClose", m.get("chartPreviousClose"))
+              except Exception as e:  # noqa: BLE001
+                  print(sym, "失敗：", type(e).__name__, str(e)[:150])
+
+          print("\n== B. 不同 range 的最後兩根（^TWII、2609.TW）==")
+          for sym in ("^TWII", "2609.TW"):
+              for rng in ("5d", "1mo", "3mo", "1y", "2y"):
+                  try:
+                      res = chart(sym, range=rng)
+                      ts, q = res["timestamp"], res["indicators"]["quote"][0]
+                      print(sym, rng, "最後", iso(ts[-1]), "收", q["close"][-1], "｜倒數第二", iso(ts[-2]), "收", q["close"][-2], "｜共", len(ts), "根")
+                  except Exception as e:  # noqa: BLE001
+                      print(sym, rng, "失敗：", type(e).__name__, str(e)[:120])
+
+          print("\n== C. 官方日行情原始列 ==")
+          rows = net.get_json(f"{tw_daily.TWSE_OPENAPI}/exchangeReport/STOCK_DAY_ALL")
+          print("上市 STOCK_DAY_ALL：", len(rows), "筆｜第一列", rows[0] if rows else None, "｜iso_date =", tw_daily.iso_date(rows))
+          by = {str(r.get("Code")).strip(): r for r in rows}
+          for c in ("2330", "2609", "9904"):
+              print("  ", c, by.get(c))
+          rows2 = net.get_json(f"{tw_daily.TPEX_OPENAPI}/tpex_mainboard_daily_close_quotes", timeout=30)
+          print("上櫃 daily_close_quotes：", len(rows2), "筆｜第一列", rows2[0] if rows2 else None, "｜iso_date =", tw_daily.iso_date(rows2))
+          by2 = {str(r.get("SecuritiesCompanyCode")).strip(): r for r in rows2}
+          for c in ("6488", "3293"):
+              print("  ", c, by2.get(c))
+          df = tw_daily.fetch_day_all()
+          print("fetch_day_all：", df.shape, "attrs", dict(df.attrs))
+
+          print("\n== D. 官方行情 vs Yahoo：成交金額前 30 檔，官方資料對得上 Yahoo 哪一天、量的比例 ==")
+          top = df.dropna(subset=["close", "volume"]).sort_values("value", ascending=False).head(30)
+          tally = {"對上最後一根": 0, "對上倒數第二根": 0, "都對不上": 0}
+          ratios, shown = [], 0
+          for r in top.itertuples():
+              try:
+                  yd, _ = yahoo.fetch_chart(yahoo.yahoo_symbol(r.code, r.market), range_="3mo")
+                  if len(yd) < 3:
+                      continue
+                  last, prev = yd.iloc[-1], yd.iloc[-2]
+                  if abs(last["close"] - r.close) < 1e-6:
+                      tally["對上最後一根"] += 1
+                      tag, row = "最後一根", last
+                  elif abs(prev["close"] - r.close) < 1e-6:
+                      tally["對上倒數第二根"] += 1
+                      tag, row = "倒數第二根", prev
+                  else:
+                      tally["都對不上"] += 1
+                      tag, row = "對不上", None
+                  if row is not None and row["volume"]:
+                      ratios.append(r.volume / row["volume"])
+                  if shown < 6:
+                      shown += 1
+                      print(f"  {r.code} 官方 開{r.open} 高{r.high} 低{r.low} 收{r.close} 量{r.volume:,.0f}｜Yahoo 最後一根 {yd.index[-1]:%Y-%m-%d} 收{last['close']} 量{last['volume']:,.0f}｜→ {tag}")
+              except Exception as e:  # noqa: BLE001
+                  print("  ", r.code, "失敗：", type(e).__name__, str(e)[:100])
+          print("對照結果：", tally)
+          if ratios:
+              print("官方量 ÷ Yahoo 量：最小", round(min(ratios), 4), "中位", round(statistics.median(ratios), 4), "最大", round(max(ratios), 4))
+
+          print("\n== E. 官方加權指數日資料 ==")
+          tries = [("OpenAPI indicesReport/MI_5MINS_HIST", f"{tw_daily.TWSE_OPENAPI}/indicesReport/MI_5MINS_HIST", None),
+                   ("OpenAPI exchangeReport/FMTQIK", f"{tw_daily.TWSE_OPENAPI}/exchangeReport/FMTQIK", None),
+                   ("RWD TAIEX/MI_5MINS_HIST", f"{tw_daily.TWSE_RWD}/TAIEX/MI_5MINS_HIST", {"date": "20261201", "response": "json"})]
+          for name, url, params in tries:
+              try:
+                  payload = net.get_json(url, params=params) if params else net.get_json(url)
+                  if isinstance(payload, list):
+                      print(name, "→ list", len(payload), "筆｜第一筆", payload[0] if payload else None, "｜最後兩筆", payload[-2:])
+                  else:
+                      print(name, "→ dict 鍵", list(payload)[:8], "｜fields", payload.get("fields"), "｜data 最後 2 列", (payload.get("data") or [])[-2:], "｜stat", payload.get("stat"))
+              except Exception as e:  # noqa: BLE001
+                  print(name, "失敗：", type(e).__name__, str(e)[:150])
+          PY
