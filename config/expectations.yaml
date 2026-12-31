@@ -1,0 +1,14 @@
+# 央行／Fed 會前預期紀錄與事件日記錄（market_intel/expectations.py，2026-12-31 加；使用者：做預期紀錄，先從央行和 Fed 開始）
+# 每輪新聞掃描把『預期升息／降息／維持』的標題記到 state/expectations.json；官方公告（central_bank.py）一出來，
+# 就把公布前的預期稿整理成摘要，連同實際結果存成一筆事件（state/event_log.json、可讀版 state/event_log.md）。
+# 只記錄，不推播、不影響新聞評分。要暫停就把 enabled 改成 false。
+# 規則本身（哪些字算預期）寫在程式裡並標版本號（RULES_VERSION）：要改規則請改版本，不要事後挑角度。
+enabled: true
+keep_days: 45            # 預期紀錄滾動保留天數（事件日記錄會把當時用到的預期稿複製進去，永久保存）
+max_records: 600
+window_days: 8           # 公布前幾天內的預期稿才算這一次的『會前預期』
+refresh_hours: 3         # 公布後幾小時內每輪重算，接住晚到的標題；過了就定案
+min_consensus_share: 0.6 # 最多人預期的方向占幾成以上才算有共識
+cutoff_hm:               # 官網只有日期、沒有時分的央行：當天這個時間之後發出的稿子不算『會前』（12/17 官網約 16:48 掛出決議）
+  台灣央行: "16:00"
+evidence_limit: 40       # 每筆事件最多附幾則預期稿（原標題、時間、媒體）

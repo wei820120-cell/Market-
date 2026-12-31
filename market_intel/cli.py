@@ -21,7 +21,7 @@ from datetime import datetime, time as dtime, timedelta
 
 import pandas as pd
 
-from . import ai, central_bank, config, net, notify, overnight, prefetch, research, research_digest, signals, theme_card, verify, xq
+from . import ai, central_bank, config, expectations, net, notify, overnight, prefetch, research, research_digest, signals, theme_card, verify, xq
 from .analysis import group_surge, index_levels, news_signals, outperform, picks, sector_flow, target_price
 from .fetchers import macro, news, podcast, ptt, stock_futures, taifex, telegram_channel, threads, tw_daily, tw_realtime, txf, yahoo
 from .report import md_table, news_table
@@ -1604,6 +1604,11 @@ def push_news(listings: dict, min_score: float) -> None:
     first = not news.SEEN_PATH.exists()
     news.SEEN_PATH.parent.mkdir(parents=True, exist_ok=True)
     fresh = news.only_new(collect_news(full=False))
+    try:    # 央行／Fed 的會前預期：從標題挑出來記錄（只記錄，不推播、不影響評分）；公布後幾小時內順便重算事件日記錄
+        expectations.observe(fresh)
+        expectations.refresh_events()
+    except Exception as e:  # noqa: BLE001
+        log.warning("央行預期紀錄失敗：%s", e)
     if first:
         log.info("第一次掃描，記錄 %d 則既有新聞，之後只推新的", len(fresh))
         return
@@ -1832,7 +1837,13 @@ def central_bank_watch(listings: dict) -> list[str]:
     讀官網、去重、第一次只記錄都在 central_bank.check()；這裡只負責把新決議送進 major_events（族群推論、行情、研究的格式沿用）。
     """
     sent: list[str] = []
-    for d in central_bank.check():
+    decisions = central_bank.check()
+    if decisions:
+        try:        # 事件日記錄：會前預期 vs 實際結果（market_intel/expectations.py）；寫不進去也不能擋推播
+            expectations.log_decisions(decisions)
+        except Exception as e:  # noqa: BLE001
+            log.warning("事件日記錄寫入失敗：%s", e)
+    for d in decisions:
         it = central_bank.to_item(d)
         sent += major_events([it], listings, forced={central_bank.event_name(d): [it]})
     return sent
