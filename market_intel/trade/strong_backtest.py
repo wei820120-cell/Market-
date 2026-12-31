@@ -41,6 +41,15 @@ EV_LONG_ALL = {**EV, "bear_long": True, "rs_min": 0.0, "rel_min": -9.0, "rs_tren
 # 強勢股：領漲股（多頭排列、近 120 日漲幅前 20%、近 20 日贏大盤）、流動性 ≥ 1 億、一字漲停開盤買不到
 STRONG = {"strong": True, "long_lock": True, "min_value": 1e8, "bear_long": True, "rs_all": True, "rs_min": 0.8, "rel_min": 0.0}
 S_BASE = {**BASE, **STRONG, "half_out": False, "atr_mult": 2.5}    # 強勢股交易員的起點：2.5 ATR 停損、不賣一半、跌破 20 日線出
+# 第二輪（F、Z）用模擬帳的成本（每口單邊 20 元；第一輪用回測預設的 50 元，比較保守），和 S 帳實際扣的一樣
+SIM_COST = {"fee": 20.0, "tax": 0.00002, "slip": 0.001}
+# S 帳上線的預設值（trade/strong.py 的 DEFAULTS）：領漲股、成交值≥2億、停損 3 ATR、不賣一半、風險 3%、突破補碼（試單一半、漲到 +1R 補另一半）、空頭不開新倉、最多 4 檔
+FINAL = {**BASE, **SIM_COST, **STRONG, "min_value": 2e8, "half_out": False, "atr_mult": 3.0, "risk_pct": 0.03, "max_pos": 4, "scale": "breakout",
+         "add_r": 1.0, "init_frac": 0.5, "add_frac": 0.5, "max_adds": 1, "bear_long": True, "bear_block": True, "rank_by": "rs"}
+# 逆勢強勢訊號：signal day 大盤跌、個股逆勢大漲（idx_max＝大盤當天漲跌幅上限、idx_min＝下限；stock_min＝個股當天漲幅下限；rel_min＝比大盤多的點數下限）
+EXTRA_SPECS = {"Z1": {"idx_max": -0.008, "stock_min": 0.03, "rel_min": 0.03},
+               "Z2": {"idx_max": -0.015, "stock_min": 0.04, "rel_min": 0.04},
+               "Zc": {"idx_min": -0.008, "stock_min": 0.03, "rel_min": 0.03}}
 LIQ_STEPS = (0.0, 0.5e8, 1e8, 2e8, 3e8, 5e8)
 
 
@@ -87,15 +96,79 @@ def build_scenarios() -> dict[str, tuple[str, dict]]:
     sc["S11"] = ("S1，訊號多過名額時領漲股優先（RS 排序）", {**S_BASE, "rank_by": "rs"})
     sc["S12"] = ("S1，最多 4 檔", {**S_BASE, "max_pos": 4})
     sc["S13"] = ("S1，大盤多頭時不限領漲股（空頭、盤整才限）", {**S_BASE, "rs_all": False})
+    # ---- 第二輪（2026-12-31）：把第一輪挑出來的做法組合起來驗證（F）、大盤下跌當天逆勢強勢的訊號（Z）。成本用模擬帳的（單邊 20 元），和 S 帳一致 ----
+    sc["F0"] = ("S 帳上線預設：領漲股、成交值≥2億、3 ATR、風險 3%、突破補碼、空頭不開新倉、最多 4 檔", {**FINAL})
+    sc["F1"] = ("F0，但大盤空頭也收領漲股", {**FINAL, "bear_block": False})
+    sc["F2"] = ("F0，但大盤不是多頭（盤整、空頭）都不開新倉", {**FINAL, "bear_long": False, "bear_block": False})
+    sc["F3"] = ("F0，改拉回補碼（漲過 +1R 後拉回 10 日線收回再補）", {**FINAL, "scale": "pullback", "pb_ma": "ma10", "pb_min_r": 1.0})
+    sc["F4"] = ("F0，一次進滿不分批", {**FINAL, "scale": ""})
+    sc["F5"] = ("F0，停損 2.5 ATR", {**FINAL, "atr_mult": 2.5})
+    sc["F6"] = ("F0，每筆風險 2%", {**FINAL, "risk_pct": 0.02})
+    sc["F7"] = ("F0，每筆風險 4%", {**FINAL, "risk_pct": 0.04})
+    sc["F8"] = ("F0，成交值下限 1 億", {**FINAL, "min_value": 1e8})
+    sc["F9"] = ("F0，成交值下限 3 億", {**FINAL, "min_value": 3e8})
+    sc["F10"] = ("F0，最多 3 檔", {**FINAL, "max_pos": 3})
+    sc["F11"] = ("F0，再加移動停損 3 ATR", {**FINAL, "trail_atr": 3.0})
+    sc["F12"] = ("對照：現行 B 帳規則（1.5 ATR、+2R 賣一半、多空、風險 2%）＋成交值≥2億", {**BASE, **SIM_COST, "shorts": True, "min_value": 2e8})
+    zev = {**EV, **SIM_COST, "strong": True, "long_lock": True, "min_value": 2e8, "half_out": False, "atr_mult": 3.0, "longs": False, "extra_any": True}
+    sc["Z1"] = ("事件研究：大盤當天跌≥0.8%、個股漲≥3% 且比大盤多 3 點、收在20日線上、量比≥1.5（隔天開盤進，3 ATR、破20日線出）", {**zev, "_extra": "Z1"})
+    sc["Z2"] = ("事件研究：更嚴——大盤跌≥1.5%、個股漲≥4% 且比大盤多 4 點", {**zev, "_extra": "Z2"})
+    sc["Zc"] = ("事件研究（對照組）：大盤當天沒有跌 0.8% 以上，個股條件同 Z1", {**zev, "_extra": "Zc"})
+    sc["ZP"] = ("投資組合：Z1 訊號，50 萬、風險 3%、最多 4 檔、3 ATR、突破補碼",
+                {**BASE, **SIM_COST, **STRONG, "min_value": 2e8, "half_out": False, "atr_mult": 3.0, "risk_pct": 0.03, "max_pos": 4, "scale": "breakout",
+                 "longs": False, "extra_any": True, "_extra": "Z1"})
     return sc
 
 
 SCENARIOS = build_scenarios()
 EVENT_PREFIXES = ("E", "X")          # 事件研究的代號開頭（其餘是投資組合）
+EVENT_KEYS = ("Z1", "Z2", "Zc")      # 逆勢強勢訊號的事件研究（開頭是 Z 但不是投資組合 ZP）
 
 
 def is_event(key: str) -> bool:
-    return key.startswith(EVENT_PREFIXES)
+    return key.startswith(EVENT_PREFIXES) or key in EVENT_KEYS
+
+
+def params_of(kw: dict) -> bt.Params:
+    """情境參數 → 回測引擎的 Params；底線開頭的鍵（_extra：額外訊號的名字）是這裡自己用的，不進 Params。"""
+    return bt.Params(**{k: v for k, v in kw.items() if not k.startswith("_")})
+
+
+def select(prefixes: list[str] | None, scenarios: dict | None = None) -> dict:
+    """只留代號以 prefixes 其中之一開頭的情境（沒給＝全部）。大小寫要一樣：F 是最終設定組、Z 是逆勢訊號，XS 和 S 不是同一組。"""
+    sc = scenarios or SCENARIOS
+    if not prefixes:
+        return dict(sc)
+    return {k: v for k, v in sc.items() if k.startswith(tuple(prefixes))}
+
+
+def counter_signals(prepped: dict, index_df: pd.DataFrame, spec: dict, floor: float = 2e8, vol_ratio: float = 1.5) -> dict:
+    """逆勢強勢訊號 {訊號日: [(分數, 代號, "逆勢強勢")]}（run 的 extra）：訊號日大盤的漲跌幅在 [idx_min, idx_max]、個股當天漲幅 ≥ stock_min、
+    比大盤多 ≥ rel_min、收盤在 20 日線上、量比 ≥ vol_ratio、前 20 日平均成交值 ≥ floor。分數＝比大盤多的點數（領先越多越先）。
+    只看訊號日收盤已知的東西，進場是隔天開盤（引擎處理）。"""
+    ir = index_df["close"].pct_change()
+    out: dict = {}
+    for code, d in prepped.items():
+        r1 = d["close"].pct_change()
+        idx = ir.reindex(d.index)
+        rel = r1 - idx
+        ok = (r1 >= spec["stock_min"]) & (rel >= spec["rel_min"]) & (d["close"] > d["ma20"]) & (d["vr"] >= vol_ratio) & (d["val20"] >= floor)
+        if "idx_max" in spec:
+            ok &= idx <= spec["idx_max"]
+        if "idx_min" in spec:
+            ok &= idx > spec["idx_min"]
+        for day in d.index[ok.fillna(False).to_numpy()]:
+            out.setdefault(day, []).append((float(rel[day]), code, "逆勢強勢"))
+    return out
+
+
+def build_extras(data: dict, index_df: pd.DataFrame, names: set[str]) -> dict[str, dict]:
+    """要用到的逆勢訊號集合 {名字: 訊號表}；沒有情境用到就不算。"""
+    names = {n for n in names if n in EXTRA_SPECS}
+    if not names:
+        return {}
+    prepped = {c: bt.prepare(df, bt.Params()) for c, df in data.items() if len(df) > 80}
+    return {n: counter_signals(prepped, index_df, EXTRA_SPECS[n]) for n in sorted(names)}
 
 
 # ---------------------------------------------------------------- 跑回測
@@ -107,7 +180,8 @@ _G: dict = {}
 
 def _work(item: tuple[str, dict]) -> tuple[str, dict]:
     key, kw = item
-    res = bt.run(_G["data"], _G["futures"], _G["index"], bt.Params(**kw), _G["rates"])
+    extra = _G.get("extras", {}).get(kw.get("_extra", ""))
+    res = bt.run(_G["data"], _G["futures"], _G["index"], params_of(kw), _G["rates"], extra=extra)
     summary = {k: res[k] for k in SUMMARY_KEYS if k in res}
     summary.update(ls.windows(res["curve"]))
     return key, {"summary": summary, "trades": [{k: t.get(k) for k in KEEP} for t in res["trades"]]}
@@ -117,7 +191,8 @@ def run_all(data: dict, futures: dict, index_df: pd.DataFrame, rates: dict | Non
             scenarios: dict[str, tuple[str, dict]] | None = None) -> dict:
     """逐個情境回測，回傳 {代號: {"summary": {...}, "trades": [精簡的逐筆]}}（順序同情境表）。workers＞1 用 fork 平行（Linux）。"""
     sc = scenarios or SCENARIOS
-    _G.update(data=data, futures=futures, index=index_df, rates=rates or {})
+    _G.update(data=data, futures=futures, index=index_df, rates=rates or {},
+              extras=build_extras(data, index_df, {v[1].get("_extra", "") for v in sc.values()}))
     items = [(k, v[1]) for k, v in sc.items()]
     workers = workers if workers is not None else min(4, os.cpu_count() or 1)
     if workers > 1 and len(items) > 1:
@@ -296,8 +371,8 @@ def regime_result_table(out: dict, keys: list[str]) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def year_table(out: dict, keys: list[str]) -> pd.DataFrame:
-    """各情境依進場年度：筆數、平均 R、總損益（看每一年是不是同方向，不要只看總數）。"""
+def year_table(out: dict, keys: list[str], with_pnl: bool = True) -> pd.DataFrame:
+    """各情境依進場年度：筆數、平均 R、總損益（看每一年是不是同方向，不要只看總數）。事件研究的損益沒有意義（每筆風險是假的），with_pnl=False 不列。"""
     years = sorted({str(t["entry_date"])[:4] for k in keys if out.get(k) for t in out[k]["trades"]})
     rows = []
     for y in years:
@@ -307,8 +382,25 @@ def year_table(out: dict, keys: list[str]) -> pd.DataFrame:
             if not res:
                 continue
             g = [t for t in res["trades"] if str(t["entry_date"])[:4] == y]
-            row[k] = f"{len(g)}筆 {np.mean([t['r'] for t in g]):+.2f}R {sum(t['pnl'] for t in g):+,.0f}" if g else "—"
+            row[k] = (f"{len(g)}筆 {np.mean([t['r'] for t in g]):+.2f}R" + (f" {sum(t['pnl'] for t in g):+,.0f}" if with_pnl else "")) if g else "—"
         rows.append(row)
+    return pd.DataFrame(rows)
+
+
+COUNTER_LABELS = {"Z1": "逆勢強勢（大盤跌≥0.8%）", "Z2": "更嚴（大盤跌≥1.5%）", "Zc": "對照組（大盤沒跌 0.8%）"}
+
+
+def counter_table(out: dict) -> pd.DataFrame:
+    """逆勢強勢訊號的事件研究：各組依訊號日的大盤階段拆開的成績。Z1／Z2 是『大盤下跌當天個股逆勢大漲』，Zc 是同樣的個股條件但大盤沒跌（對照）。"""
+    rows = []
+    for k in EVENT_KEYS:
+        res = out.get(k)
+        if not res:
+            continue
+        for reg in ("全部",) + REGIMES:
+            g = res["trades"] if reg == "全部" else [t for t in res["trades"] if ctx_of(t, "regime") == reg]
+            st = stats(g)
+            rows.append({"訊號": COUNTER_LABELS[k], "大盤階段": reg, **st, "備註": "樣本少" if 0 < st["筆數"] < 30 else ""})
     return pd.DataFrame(rows)
 
 
@@ -332,6 +424,9 @@ NOTES = [
     "存活者偏差：標的是『現在有股票期貨』的名單回頭套，會下市、被剔除的股票不在裡面；10 年期間偏差更大。價格用現貨代替期貨價，忽略正逆價差與轉倉。",
     "投資組合的報酬受名額與複利路徑影響很大：前面賺賠不同，後面每筆的口數和能做的標的就跟著不同，兩個情境差 10～20 個百分點常常只是雜訊。"
     "看『平均 R ± 標準誤』和『前半段／後半段』是不是同方向。風險放大（3%）只在準備金還有空間時才會真的多買，準備金倍數是更緊的限制。",
+    "成本：第一輪（A～S 開頭）用回測預設的每口單邊 50 元；第二輪（F、Z 開頭）用模擬帳的成本（每口單邊 20 元、期交稅十萬分之二、滑價 0.1%），和 S 帳實際扣的一樣。",
+    "逆勢強勢訊號（Z）：訊號日大盤跌、個股逆勢大漲且帶量、收在 20 日線上，隔天開盤進。Zc 是同樣的個股條件、大盤沒跌的日子，用來看『大盤下跌』本身有沒有加分。"
+    "事件研究的出場用 3 ATR 停損、不賣一半、跌破 20 日線出。",
 ]
 
 
@@ -366,9 +461,11 @@ def ledger_parity(data: dict, futures: dict, index_df: pd.DataFrame, rates: dict
             "帳本期末權益": st["equity"] + mtm, "補碼筆數": sum(int(c.get("adds", 0)) > 0 for c in st["closed"]), "欄位": key}
 
 
-def markdown(out: dict, range_: str, stamp: str, md_table) -> str:
-    """報告全文。md_table＝DataFrame → Markdown 表格的函式（cli._md_table）。"""
+def markdown(out: dict, range_: str, stamp: str, md_table, skip_empty: bool = False) -> str:
+    """報告全文。md_table＝DataFrame → Markdown 表格的函式（cli._md_table）。skip_empty＝只跑了一部分情境時，沒有資料的段落直接不列。"""
     def sec(title: str, intro: str, df: pd.DataFrame | None) -> list[str]:
+        if skip_empty and (df is None or df.empty):
+            return []
         body = md_table(df) if df is not None and not df.empty else "（沒有資料）"
         return [f"## {title}", "", intro, "", body, ""]
 
@@ -413,6 +510,17 @@ def markdown(out: dict, range_: str, stamp: str, md_table) -> str:
                  portfolio_table(out, [f"S{i}" for i in range(14)]))
     lines += sec("C6 候選依進場時的大盤階段拆開", "", regime_result_table(out, ["S0", "S1", "S3", "S4", "S5", "S6", "S7"]))
     lines += sec("C7 候選依進場年度（筆數、平均 R、總損益）", "每一年是不是同方向，比總數重要。", year_table(out, ["R0", "R1", "S0", "S1", "S3", "S4"]))
+    fk = [f"F{i}" for i in range(13)]
+    lines += sec("D1 S 帳上線預設與敏感度（投資組合，50 萬，領漲股、一字漲停不買、模擬帳成本）",
+                 "F0＝S 帳上線的預設設定（trade/strong.py 的 DEFAULTS）；F1～F11 每個只改一個條件；F12＝現行 B 帳的規則（只換成交值下限 2 億）當對照。",
+                 portfolio_table(out, fk))
+    lines += sec("D2 依進場時的大盤階段拆開", "F1 是『空頭也收』，和 F0 差在空頭那一列。", regime_result_table(out, ["F0", "F1", "F2", "F12"]))
+    lines += sec("D3 依進場年度（筆數、平均 R、總損益）", "", year_table(out, ["F0", "F1", "F2", "F12"]))
+    lines += sec("E1 逆勢強勢訊號（事件研究，依訊號日的大盤階段）",
+                 "大盤下跌當天個股逆勢大漲、帶量、收在 20 日線上，隔天開盤進、3 ATR 停損、破 20 日線出。對照組 Zc 是同樣的個股條件、大盤沒跌的日子：差別要看『大盤下跌』有沒有加分。",
+                 counter_table(out))
+    lines += sec("E2 逆勢強勢訊號各年度（事件研究；筆數與平均 R）", "", year_table(out, list(EVENT_KEYS), with_pnl=False))
+    lines += sec("E3 逆勢強勢訊號（投資組合，50 萬、風險 3%、最多 4 檔、突破補碼）", "", portfolio_table(out, ["ZP"]))
     return "\n".join(lines)
 
 

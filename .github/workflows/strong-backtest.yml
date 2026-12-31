@@ -5,7 +5,8 @@
 # 同一批標的、同一段期間，事件研究（不限名額、每筆風險固定，比訊號本身）加投資組合（50 萬、最多 3 檔）。預設跑 5y 和 10y（10y 含 2018、2020、2022 年的下跌）。
 # Yahoo 日 K、期交所保證金在雲端沙盒抓不到，所以在 GitHub 上跑，結果 commit 回去（research/strong_backtest_5y.md、…_10y.md，也印在日誌裡）。
 # 只是回測：不接進模擬帳、盤前計劃、盤中提醒、實單、AI 判斷，也不動任何推播。
-# 手動執行（workflow_dispatch，只在預設分支）；開發分支改這幾個檔時也會跑一次（push 觸發，方便檢查）。
+# 手動執行（workflow_dispatch，只在預設分支）；開發分支改這幾個檔時也會跑一次（push 觸發，方便檢查；push 只跑第二輪的 F、Z 兩組，
+# 完整 49 組要手動執行、only 留空）。結果檔名：完整＝strong_backtest_5y.md；只跑一部分＝strong_backtest_5y_FZ.md，互不覆蓋。
 name: strong-backtest
 on:
   workflow_dispatch:
@@ -13,6 +14,9 @@ on:
       ranges:
         description: "回測資料範圍（Yahoo range，多個用空格隔開，例如 5y 10y）"
         default: "5y 10y"
+      only:
+        description: "只跑代號開頭是這些字母的情境（空格隔開，例如 F Z＝S 帳上線預設與逆勢訊號）；留空＝全部（約 40 分鐘）"
+        default: ""
   push:
     branches: [claude/trade-liquidity-strong]
     paths: [".github/workflows/strong-backtest.yml", "market_intel/trade/strong_backtest.py", "market_intel/trade/backtest.py"]
@@ -35,10 +39,11 @@ jobs:
       - name: 回測
         env:
           RANGES: ${{ inputs.ranges || '5y 10y' }}
+          ONLY: ${{ github.event_name == 'push' && 'F Z' || inputs.only }}
         run: |
           set -o pipefail
           for r in $RANGES; do
-            python -m market_intel backtest --strong --range "$r" 2>&1 | tee "strong_backtest_$r.log" || echo "::warning::範圍 $r 沒有跑完"
+            python -m market_intel backtest --strong --range "$r" ${ONLY:+--strong-only "$ONLY"} 2>&1 | tee "strong_backtest_$r.log" || echo "::warning::範圍 $r 沒有跑完"
           done
       - name: 存檔
         if: always()

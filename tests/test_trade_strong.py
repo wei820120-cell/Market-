@@ -374,7 +374,7 @@ def test_pullback_scaling_runs_end_to_end_and_adds_only_after_the_trade_worked()
 def test_every_scenario_builds_valid_params_and_the_two_kinds_are_told_apart():
     assert len(sb.SCENARIOS) == len(set(sb.SCENARIOS)) > 40
     for key, (label, kw) in sb.SCENARIOS.items():
-        p = bt.Params(**kw)
+        p = sb.params_of(kw)
         assert label and p.ctx is True
         if sb.is_event(key):
             assert p.capital == 1e9 and p.max_pos == 10_000
@@ -386,6 +386,28 @@ def test_every_scenario_builds_valid_params_and_the_two_kinds_are_told_apart():
     assert sb.SCENARIOS["S0"][1]["half_out"] and sb.SCENARIOS["S0"][1]["atr_mult"] == 1.5       # 對照組：現行出場
     assert not sb.SCENARIOS["S1"][1]["half_out"] and sb.SCENARIOS["S1"][1]["atr_mult"] == 2.5
     assert sb.SCENARIOS["S5"][1]["risk_pct"] == 0.03 and sb.SCENARIOS["S8"][1]["margin_mult"] == 2.0
+    assert [k for k in sb.SCENARIOS if k.startswith("F")] == [f"F{i}" for i in range(13)]
+    assert [k for k in sb.SCENARIOS if k.startswith("Z")] == ["Z1", "Z2", "Zc", "ZP"]
+    assert all(sb.is_event(k) for k in ("Z1", "Z2", "Zc")) and not sb.is_event("ZP") and not sb.is_event("F0")
+    for k in ("Z1", "Z2", "Zc", "ZP"):                               # 逆勢訊號：只收額外訊號、任何大盤階段都收，用模擬帳成本
+        p = sb.params_of(sb.SCENARIOS[k][1])
+        assert not p.longs and p.extra_any and p.strong and p.long_lock and (p.fee, p.tax, p.slip) == (20.0, 0.00002, 0.001), k
+        assert sb.SCENARIOS[k][1]["_extra"] == ("Z1" if k == "ZP" else k)
+    assert sb.params_of({"capital": 1, "_extra": "x"}).capital == 1     # 底線開頭的鍵不進 Params
+
+
+def test_the_f0_scenario_is_exactly_the_account_s_shipped_defaults():
+    """F0 是 S 帳上線的預設值；之後有人改 DEFAULTS 卻沒重跑回測，這裡會擋下來。"""
+    from market_intel.trade import strong
+    acct = strong.params({**strong.DEFAULTS, "enabled": True})
+    f0 = sb.params_of(sb.SCENARIOS["F0"][1])
+    for f in ("capital", "risk_pct", "max_pos", "atr_mult", "margin_mult", "exit_ma", "time_stop", "strong", "half_out", "trail_atr", "scale",
+              "init_frac", "add_frac", "max_adds", "add_r", "pb_ma", "pb_min_r", "bear_long", "bear_block", "rs_all", "rs_min", "rel_min",
+              "rs_trend", "rank_by", "min_value", "cap_value_pct", "long_lock", "fee", "tax", "slip", "breakout_n", "vol_ratio", "longs", "shorts",
+              "setups", "take_r"):
+        assert getattr(f0, f) == getattr(acct, f), f
+    assert f0.min_value == 2e8 and f0.atr_mult == 3.0 and f0.risk_pct == 0.03 and f0.scale == "breakout" and f0.bear_block
+    assert sb.params_of(sb.SCENARIOS["F12"][1]).shorts and sb.params_of(sb.SCENARIOS["F12"][1]).atr_mult == bt.Params().atr_mult   # 對照組是現行 B 的規則
 
 
 def test_stats_bucket_and_the_standard_error():
@@ -443,7 +465,8 @@ def test_markdown_has_every_section_and_survives_missing_scenarios():
     out, _ = small_run()
     md = sb.markdown(out, "5y", "2026-12-31 20:00", cli._md_table)
     for head in ("A1 流動性分層", "A2 流動性門檻", "B1 大盤階段", "B2 大盤不是多頭時", "B3 大盤不是多頭時要不要收領漲股", "B4 同上", "C1 隔天開盤跳空",
-                 "C2 訊號日離 20 日線", "C3 停損寬度", "C4 分批進場", "C5 強勢股交易員候選", "C6 候選依進場時的大盤階段", "C7 候選依進場年度"):
+                 "C2 訊號日離 20 日線", "C3 停損寬度", "C4 分批進場", "C5 強勢股交易員候選", "C6 候選依進場時的大盤階段", "C7 候選依進場年度",
+                 "D1 S 帳上線預設與敏感度", "D2 依進場時的大盤階段拆開", "D3 依進場年度", "E1 逆勢強勢訊號", "E2 逆勢強勢訊號各年度", "E3 逆勢強勢訊號"):
         assert f"## {head}" in md
     assert "資料範圍 5y" in md and "沒有接進任何實際流程" in md
     assert sb.markdown({}, "5y", "x", cli._md_table).count("（沒有資料）") >= 10             # 什麼都沒跑也不會當掉
@@ -480,14 +503,15 @@ def test_backtest_strong_command_writes_one_report_per_range(tmp_path, monkeypat
     cli._backtest_strong(data, fut, index_df, {}, "../x y")
     assert (tmp_path / "research" / "strong_backtest_xy.md").exists()
     got = []
-    monkeypatch.setattr(cli, "_backtest_strong", lambda d, f, i, r, rng: got.append(rng))
+    monkeypatch.setattr(cli, "_backtest_strong", lambda d, f, i, r, rng, only="": got.append((rng, only)))
     monkeypatch.setattr(cli, "_listings", lambda: {})
     monkeypatch.setattr(cli.stock_futures, "load_stock_futures", lambda: {})
     monkeypatch.setattr(cli, "_yahoo_histories", lambda codes, listings, range_="3mo": {})
     monkeypatch.setattr(cli.yahoo, "fetch_chart", lambda *a, **k: (pd.DataFrame(), None))
     monkeypatch.setattr(cli.net, "get_json", lambda *a, **k: [])
     cli.main(["backtest", "--strong", "--range", "10y"])
-    assert got == ["10y"]
+    cli.main(["backtest", "--strong", "--range", "5y", "--strong-only", "F Z"])
+    assert got == [("10y", ""), ("5y", "F Z")]
 
 
 def test_strong_workflow_runs_only_the_backtest_and_only_commits_its_reports():
@@ -508,3 +532,153 @@ def test_strong_workflow_runs_only_the_backtest_and_only_commits_its_reports():
     assert "git add research/strong_backtest_*.md research/backtest/strong_*.json" in save["run"]
     assert "git add -A" not in save["run"] and "git add ." not in save["run"]
     assert "secrets." not in path.read_text(encoding="utf-8")
+
+
+# ---------------------------------------------------------------- 5. 第二輪：最終設定（F）、逆勢強勢訊號（Z）、只跑一部分
+
+def test_select_keeps_only_the_scenarios_starting_with_the_given_letters():
+    assert list(sb.select(None)) == list(sb.SCENARIOS) and list(sb.select([])) == list(sb.SCENARIOS)
+    assert list(sb.select(["F"])) == [f"F{i}" for i in range(13)]
+    assert list(sb.select(["F", "Z"])) == [f"F{i}" for i in range(13)] + ["Z1", "Z2", "Zc", "ZP"]
+    assert list(sb.select(["XS"])) == [f"XS{i}" for i in range(6)] and not any(k.startswith("XS") for k in sb.select(["S"]))
+    assert sb.select(["Q"]) == {} and list(sb.select(["A0"])) == ["A0"]
+
+
+LOOSE = {"idx_max": -0.002, "stock_min": 0.01, "rel_min": 0.005}          # 合成行情裡才有訊號的寬鬆條件
+
+
+def prepped_of(data):
+    return {c: bt.prepare(df, bt.Params()) for c, df in data.items() if len(df) > 80}
+
+
+def test_counter_signals_need_every_condition_and_the_control_group_is_the_complement():
+    data, fut, index_df = make_data(n_stocks=8, n=450)
+    pre = prepped_of(scaled(data, [30] * 8))
+    ir = index_df["close"].pct_change()
+    sigs = sb.counter_signals(pre, index_df, LOOSE, floor=0.0)
+    flat = [(d, c, s) for d, rows in sigs.items() for _, c, s in rows]
+    assert len(flat) >= 5 and {s for _, _, s in flat} == {"逆勢強勢"}
+    for day, rows in sigs.items():
+        for score, code, _ in rows:
+            d = pre[code]
+            r1 = float(d["close"].pct_change()[day])
+            assert ir[day] <= -0.002 and r1 >= 0.01 and r1 - ir[day] >= 0.005 and d["close"][day] > d["ma20"][day] and d["vr"][day] >= 1.5
+            assert score == pytest.approx(r1 - ir[day])
+    ctrl = sb.counter_signals(pre, index_df, {"idx_min": -0.002, "stock_min": 0.01, "rel_min": 0.005}, floor=0.0)
+    assert ctrl and all(ir[d] > -0.002 for d in ctrl)
+    assert not ({(d, c) for d, rows in sigs.items() for _, c, _ in rows} & {(d, c) for d, rows in ctrl.items() for _, c, _ in rows})
+    both = {(d, c) for d, rows in sigs.items() for _, c, _ in rows} | {(d, c) for d, rows in ctrl.items() for _, c, _ in rows}
+    free = sb.counter_signals(pre, index_df, {"stock_min": 0.01, "rel_min": 0.005}, floor=0.0)     # 不看大盤：兩邊合起來剛好是全部
+    assert {(d, c) for d, rows in free.items() for _, c, _ in rows} == both
+    assert sb.counter_signals(pre, index_df, LOOSE, floor=1e18) == {}                              # 成交值下限擋得掉
+    stricter = sb.counter_signals(pre, index_df, {**LOOSE, "stock_min": 0.03}, floor=0.0)
+    assert {(d, c) for d, r in stricter.items() for _, c, _ in r} < {(d, c) for d, r in sigs.items() for _, c, _ in r}
+
+
+def test_extra_any_lets_the_extra_signals_in_outside_the_bull_regime_and_nothing_else_changes():
+    data, fut, index_df = make_data(n_stocks=8, n=450)
+    pre = prepped_of(scaled(data, [30] * 8))
+    sigs = sb.counter_signals(pre, index_df, LOOSE, floor=0.0)
+    base = dict(EV, strong=True, half_out=False, atr_mult=3.0, setups=())                         # setups 空＝只吃額外訊號
+    only_bull = bt.run(data, fut, index_df, bt.Params(**base), None, extra=sigs)
+    anywhere = bt.run(data, fut, index_df, bt.Params(**base, extra_any=True), None, extra=sigs)
+    assert only_bull["trades"] and anywhere["trades"]
+    assert {t["ctx"]["regime"] for t in only_bull["trades"]} == {"多頭"}                           # 預設：額外訊號只有大盤多頭才收
+    assert {t["ctx"]["regime"] for t in anywhere["trades"]} >= {"多頭", "空頭"} and len(anywhere["trades"]) > len(only_bull["trades"])
+    assert {t["setup"] for t in anywhere["trades"]} == {"逆勢強勢"}
+    bull_part = [x for x in anywhere["trades"] if x["ctx"]["regime"] == "多頭"]
+    no_pnl = lambda r: [x[:5] for x in sig(r)]                                                    # noqa: E731  口數跟著權益走，其他筆的損益會讓口數差一點，所以不比損益
+    assert no_pnl({"trades": bull_part}) == no_pnl(only_bull)                                     # 多頭那一段：進出場日與原因逐筆一樣
+    nolong = bt.run(data, fut, index_df, bt.Params(**base, longs=False), None, extra=sigs)
+    assert nolong["trades"] == []                                                                 # longs=False 又沒開 extra_any：什麼都不做
+    only_extra = bt.run(data, fut, index_df, bt.Params(**{**base, "longs": False}, extra_any=True), None, extra=sigs)
+    assert sig(only_extra) == sig(anywhere)                                                       # longs=False＋extra_any＝只靠額外訊號（Z 組的設定），和 longs=True 時一模一樣
+    none = bt.run(data, fut, index_df, bt.Params(**base, extra_any=True), None, extra={})
+    assert none["trades"] == []
+
+
+def test_bear_block_in_the_engine_skips_only_the_bear_regime_leaders():
+    data, fut, index_df = make_data(n_stocks=10, n=450)
+    kw = dict(EV, bear_long=True, rs_min=0.0, rel_min=-9.0, rs_trend=False)
+    allow = bt.run(data, fut, index_df, bt.Params(**kw))
+    block = bt.run(data, fut, index_df, bt.Params(**kw, bear_block=True))
+    reg = lambda r: [t["ctx"]["regime"] for t in r["trades"]]                                      # noqa: E731
+    assert "空頭" in reg(allow) and "盤整" in reg(allow)
+    assert "空頭" not in reg(block) and "盤整" in reg(block) and "多頭" in reg(block)
+    off = bt.run(data, fut, index_df, bt.Params(**dict(EV, bear_block=True)))
+    assert sig(off) == sig(bt.run(data, fut, index_df, bt.Params(**EV)))                           # bear_long 關著時 bear_block 沒有作用
+
+
+def fz_run(workers=1, keys=("F0", "F1", "F2", "F12", "Z1", "Z2", "Zc", "ZP")):
+    data, fut, index_df = make_data(n_stocks=8, n=450)
+    data = scaled(data, [30] * 8)
+    sc = {k: sb.SCENARIOS[k] for k in keys}
+    return sb.run_all(data, fut, index_df, {}, workers=workers, scenarios=sc), sc
+
+
+def test_the_counter_trend_scenarios_run_end_to_end_and_the_report_has_the_new_sections(monkeypatch):
+    monkeypatch.setitem(sb.EXTRA_SPECS, "Z1", LOOSE)
+    monkeypatch.setitem(sb.EXTRA_SPECS, "Z2", {**LOOSE, "stock_min": 0.02})
+    monkeypatch.setitem(sb.EXTRA_SPECS, "Zc", {"idx_min": -0.002, "stock_min": 0.01, "rel_min": 0.005})
+    monkeypatch.setitem(sb.SCENARIOS, "Z1", (sb.SCENARIOS["Z1"][0], {**sb.SCENARIOS["Z1"][1], "min_value": 0.0}))
+    monkeypatch.setitem(sb.SCENARIOS, "Z2", (sb.SCENARIOS["Z2"][0], {**sb.SCENARIOS["Z2"][1], "min_value": 0.0}))
+    monkeypatch.setitem(sb.SCENARIOS, "Zc", (sb.SCENARIOS["Zc"][0], {**sb.SCENARIOS["Zc"][1], "min_value": 0.0}))
+    monkeypatch.setitem(sb.SCENARIOS, "ZP", (sb.SCENARIOS["ZP"][0], {**sb.SCENARIOS["ZP"][1], "min_value": 0.0}))
+    out, sc = fz_run(keys=("F0", "F1", "F12", "Z1", "Z2", "Zc", "ZP"))
+    for k in ("Z1", "Z2", "Zc", "ZP"):
+        assert out[k]["trades"], k
+        assert {t["setup"] for t in out[k]["trades"]} == {"逆勢強勢"}
+    assert len(out["Z2"]["trades"]) <= len(out["Z1"]["trades"])                                    # 條件更嚴，訊號不會變多
+    ct = sb.counter_table(out)
+    assert list(ct["訊號"].unique()) == list(sb.COUNTER_LABELS.values()) and set(ct["大盤階段"]) == {"全部", "多頭", "盤整", "空頭"}
+    z1_all = ct[(ct["訊號"] == sb.COUNTER_LABELS["Z1"]) & (ct["大盤階段"] == "全部")].iloc[0]
+    assert z1_all["筆數"] == len(out["Z1"]["trades"])
+    per = sum(int(ct[(ct["訊號"] == sb.COUNTER_LABELS["Z1"]) & (ct["大盤階段"] == r)].iloc[0]["筆數"]) for r in ("多頭", "盤整", "空頭"))
+    assert per == z1_all["筆數"]                                                                    # 三個階段加起來＝全部
+    md = sb.markdown(out, "5y", "x", cli._md_table, skip_empty=True)
+    for head in ("D1 S 帳上線預設與敏感度", "D2 依進場時的大盤階段拆開", "D3 依進場年度", "E1 逆勢強勢訊號", "E2 逆勢強勢訊號各年度", "E3 逆勢強勢訊號"):
+        assert f"## {head}" in md
+    assert "## A1" not in md and "## C3" not in md and "（沒有資料）" not in md                       # 只跑一部分：沒資料的段落不列
+    assert "F12" in md and "逆勢強勢（大盤跌≥0.8%）" in md
+    y = sb.year_table(out, ["Z1", "Zc"], with_pnl=False)
+    assert all("R" in v and "," not in v for v in y["Z1"] if v != "—")                              # 事件研究不列假的損益金額
+
+
+def test_f_scenarios_differ_from_f0_only_in_the_one_condition_they_name():
+    f0 = sb.SCENARIOS["F0"][1]
+    changed = {"F1": {"bear_block"}, "F2": {"bear_long", "bear_block"}, "F3": {"scale", "pb_ma", "pb_min_r"}, "F4": {"scale"}, "F5": {"atr_mult"},
+               "F6": {"risk_pct"}, "F7": {"risk_pct"}, "F8": {"min_value"}, "F9": {"min_value"}, "F10": {"max_pos"}, "F11": {"trail_atr"}}
+    for k, keys in changed.items():
+        kw = sb.SCENARIOS[k][1]
+        diff = {x for x in set(kw) | set(f0) if kw.get(x) != f0.get(x)}
+        assert diff == keys, (k, diff)
+
+
+def test_backtest_strong_command_with_only_writes_a_separate_file_and_skips_empty_sections(tmp_path, monkeypatch):
+    data, fut, index_df = make_data(n_stocks=4, n=330)
+    monkeypatch.setattr(research, "ROOT", tmp_path)
+    monkeypatch.setattr(research, "RESEARCH_DIR", tmp_path / "research")
+    (tmp_path / "research").mkdir()
+    cli._backtest_strong(data, fut, index_df, {}, "5y")
+    full = (tmp_path / "research" / "strong_backtest_5y.md").read_text(encoding="utf-8")
+    cli._backtest_strong(data, fut, index_df, {}, "5y", "F, Z")
+    part = tmp_path / "research" / "strong_backtest_5y_FZ.md"
+    assert part.exists() and (tmp_path / "research" / "backtest" / "strong_5y_FZ.json").exists()
+    assert (tmp_path / "research" / "strong_backtest_5y.md").read_text(encoding="utf-8") == full           # 完整那份沒被蓋掉
+    md = part.read_text(encoding="utf-8")
+    assert "## D1 S 帳上線預設與敏感度" in md and "## E1 逆勢強勢訊號" in md and "## G 帳本對照（真實資料）" in md
+    assert "## A1" not in md and "## C5" not in md
+    saved = json.loads((tmp_path / "research" / "backtest" / "strong_5y_FZ.json").read_text(encoding="utf-8"))
+    assert set(saved) == set(sb.select(["F", "Z"]))
+    cli._backtest_strong(data, fut, index_df, {}, "5y", "XS")
+    assert (tmp_path / "research" / "strong_backtest_5y_XS.md").exists()
+
+
+def test_strong_workflow_push_runs_only_f_and_z_and_the_manual_run_can_pick(monkeypatch):
+    path = ROOT / ".github" / "workflows" / "strong-backtest.yml"
+    wf = yaml.safe_load(path.read_text(encoding="utf-8"))
+    trig = wf.get("on") or wf.get(True)
+    assert trig["workflow_dispatch"]["inputs"]["only"]["default"] == ""
+    run = next(s for s in wf["jobs"]["run"]["steps"] if "回測" in (s.get("name") or ""))
+    assert "github.event_name == 'push' && 'F Z' || inputs.only" in run["env"]["ONLY"]
+    assert '${ONLY:+--strong-only "$ONLY"}' in run["run"] and "${{" not in run["run"]                  # 輸入只經過環境變數，不直接展開進指令

@@ -6,13 +6,17 @@
 
 和 B 帳（trade/paper.py）的差別——B 是「一套規則、只在大盤多頭做多／大盤空頭放空」，S 是「只做領漲股的多單」：
   ・標的：相對強勢——多頭排列（收盤 > 20 日線 > 60 日線）、近 120 日漲幅在全體前 20%（rs_min）、近 20 日漲幅比加權指數多（rel_min）；
-    大盤不是多頭（空頭、盤整）時照樣收這種領漲股的多單（bear_long），不像 B 一樣整個停手。進場訊號還是日 K 的突破／拉回。
-    選股組強勢標的名單上的股票（今天盤中各份名單、昨晚盤後那份）同一天好幾檔都合格時排前面；名單沒有歷史，沒辦法回測，所以只當排序加分。
+    大盤盤整時照樣收這種領漲股的多單（bear_long），不像 B 一樣整個停手；大盤空頭（bear_block）不開新倉——2026-12-31 回測：領漲股在空頭
+    5 年平均 -0.32R、10 年 -0.12R，盤整約 0。進場訊號還是日 K 的突破／拉回。
+    選股組強勢標的名單上的股票（今天盤中各份名單、昨晚盤後那份）同一天好幾檔都合格時排前面（list_first）；名單沒有歷史，沒辦法回測，
+    所以預設只當排序加分；list_only 打開＝只做名單上的（名單上多數沒有股票期貨，機會會很少）。
   ・流動性：20 日平均成交值要夠（min_value_yi，另外還要過 trade_liquidity 的全域下限），口數另外不超過成交值的一定比例（cap_value_pct）。
-  ・風險放大：每筆風險 risk_pct（預設 3%，B 是 2%）、停損放寬到 atr_mult×ATR（預設 2.5，B 是 1.5）：強勢股一天震幅大，停太近一洗就出場。
+  ・風險放大：每筆風險 risk_pct（預設 3%，B 是 2%）、停損放寬到 atr_mult×ATR（預設 3，B 是 1.5）：強勢股一天震幅大，停太近一洗就出場
+    （回測：3 天內被停損的比例 1.5 ATR 26%、2.5 ATR 7.7%、3 ATR 3.7%；每筆平均 R 差不多，但組合的報酬與回撤在 5 年、10 年都比較好）。
   ・出場：+2R 不先賣一半（half_out），讓利潤跑；收盤跌破 20 日線隔天開盤出場，或移動停損（trail_atr）。
-  ・分批與加碼（scale）：先進一部分（init_frac）當試單，確認走強再補：pullback＝漲過 pb_min_r×R 之後拉回到 10 日線附近、收盤站穩，隔天開盤補；
-    breakout＝漲到試單價 + add_r×R 就補（突破一直追）；補完停損拉到試單價（成本）以上。空字串＝一次進滿。
+  ・分批與加碼（scale）：先進一部分（init_frac）當試單，確認走強再補：breakout＝漲到試單價 + add_r×R 就補（突破一直追，預設）；
+    pullback＝漲過 pb_min_r×R 之後拉回到 10 日線附近、收盤站穩，隔天開盤補；補完停損拉到試單價（成本）以上。空字串＝一次進滿。
+    （回測：兩種補法差不多，分批比一次進滿的回撤小；突破補在 10 年期的每筆平均 R 比較高。）
 結算邏輯直接用回測引擎 trade/backtest.py 的 _strong_day／_strong_add（同一份程式，不是照抄），進場與選股的規則也和引擎 run() 逐筆對照
 （tests/test_trade_strong_ledger.py：同一份資料，帳本和引擎的每一筆進出場日、價位、口數、損益、原因、期末權益都一樣）。
 
@@ -44,13 +48,13 @@ DEFAULTS: dict = {
     "enabled": False,
     "risk_pct": 0.03,        # 每筆風險（占權益）
     "max_pos": 4,            # 最多同時幾檔
-    "atr_mult": 2.5,         # 停損＝進場價 − atr_mult × ATR
+    "atr_mult": 3.0,         # 停損＝進場價 − atr_mult × ATR
     "margin_mult": 3.0,      # 每口準備幾倍原始保證金
     "half_out": False,       # 漲到 +2R 要不要先賣一半
     "trail_atr": 0.0,        # >0＝移動停損（最高價 − trail_atr×ATR，只往上）；0＝不用
     "exit_ma": "ma20",       # 收盤跌破這條線，隔天開盤出場
     "time_stop": 10,         # 持有幾天還沒到 +1R（而且沒補過碼）就出場
-    "scale": "pullback",     # 分批：""＝一次進滿、"pullback"＝拉回補、"breakout"＝突破補
+    "scale": "breakout",     # 分批：""＝一次進滿、"pullback"＝拉回補、"breakout"＝突破補
     "init_frac": 0.5,        # 第一批佔滿額的比例
     "add_frac": 0.5,         # 每次補的比例
     "max_adds": 1,           # 最多補幾次
@@ -61,15 +65,17 @@ DEFAULTS: dict = {
     "rel_min": 0.0,          # 近 20 日漲幅要比加權指數多多少（0.03＝多 3 個百分點）
     "rs_trend": True,        # 要不要求個股自己多頭排列
     "bear_long": True,       # 大盤不是多頭（空頭／盤整）時也收領漲股的多單
+    "bear_block": True,      # 但大盤「空頭」不開新倉（只有盤整才收）；回測領漲股在空頭是賠的
     "rank_by": "rs",         # 候選多過名額時的排序：rs＝漲幅百分位、vr＝量比
     "min_value_yi": 2.0,     # S 帳自己的 20 日平均成交值下限（億元）
     "cap_value_pct": 0.0,    # 口數上限：名目金額 ≤ 20 日均成交值 × 此比例；0＝不限
     "long_lock": True,       # 開盤一字漲停買不到就放棄
     "list_first": True,      # 選股組強勢標的名單上的股票同一天好幾檔合格時排前面（名單沒有歷史，沒辦法回測）
+    "list_only": False,      # True＝只做選股組強勢標的名單上的（名單要 AI 進出場判斷開著才會存檔；沒有名單就整天不動）
 }
 _CHOICES = {"exit_ma": ("ma10", "ma20", "ma60"), "scale": ("", "pullback", "breakout"), "pb_ma": ("ma10", "ma20"),
             "rank_by": ("rs", "vr")}
-_BOOLS = ("enabled", "half_out", "rs_trend", "bear_long", "long_lock", "list_first")
+_BOOLS = ("enabled", "half_out", "rs_trend", "bear_long", "bear_block", "long_lock", "list_first", "list_only")
 _INTS = ("max_pos", "time_stop", "max_adds")
 _LIMITS = {"risk_pct": (0.001, 0.2), "max_pos": (1, 20), "atr_mult": (0.5, 10.0), "margin_mult": (1.0, 10.0), "trail_atr": (0.0, 10.0),
            "time_stop": (1, 60), "init_frac": (0.1, 1.0), "add_frac": (0.1, 1.0), "max_adds": (0, 5), "add_r": (0.2, 5.0),
@@ -132,7 +138,7 @@ def params(cfg: dict | None = None) -> bt.Params:
                      margin_mult=c["margin_mult"], exit_ma=c["exit_ma"], time_stop=int(c["time_stop"]), strong=True,
                      half_out=c["half_out"], trail_atr=c["trail_atr"], scale=c["scale"], init_frac=c["init_frac"],
                      add_frac=c["add_frac"], max_adds=int(c["max_adds"]), add_r=c["add_r"], pb_ma=c["pb_ma"], pb_min_r=c["pb_min_r"],
-                     bear_long=c["bear_long"], rs_all=True, rs_min=c["rs_min"], rel_min=c["rel_min"], rs_trend=c["rs_trend"],
+                     bear_long=c["bear_long"], bear_block=c["bear_block"], rs_all=True, rs_min=c["rs_min"], rel_min=c["rel_min"], rs_trend=c["rs_trend"],
                      rank_by=c["rank_by"], min_value=max(c["min_value_yi"] * liquidity.YI, liquidity.min_value()),
                      cap_value_pct=c["cap_value_pct"], long_lock=c["long_lock"], longs=True, shorts=False,
                      breakout_n=paper.PARAMS.breakout_n, vol_ratio=paper.PARAMS.vol_ratio,
@@ -290,7 +296,7 @@ def regime_of(index_df: pd.DataFrame, day: pd.Timestamp) -> str:
 
 def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: dict, rates: dict, alerts: dict,
               index_df: pd.DataFrame, p: bt.Params | None = None, themes: dict | None = None,
-              listed: dict | None = None, list_first: bool = False) -> list[dict]:
+              listed: dict | None = None, list_first: bool = False, list_only: bool = False) -> list[dict]:
     """今天收盤的訊號 → 明天的計劃。條件（和回測引擎的強勢股模式一樣）：
     大盤多頭：突破／拉回訊號 + 相對強勢；大盤不是多頭：bear_long 開著才收，同樣要相對強勢；20 日平均成交值 ≥ 下限；不是處置股、沒持有。
     排序：分數（領漲百分位或量比）高的先；list_first 開著時，選股組強勢標的名單上的股票排在前面。取前 max_pos×2 檔（成交那天才看空位與口數）。
@@ -301,6 +307,8 @@ def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: 
     mkt = bool(bt.market_ok(index_df).get(day, False))
     if not mkt and not p.bear_long:
         return []
+    if not mkt and p.bear_block and bool(bt.market_ok_short(index_df).get(day, False)):
+        return []                  # 大盤空頭：領漲股回測也是賠的，不開新倉（盤整才收）
     held = {x["code"] for x in st["positions"]}
     ranks = rs_ranks(prepped, day)
     ic = index_df["close"]
@@ -334,6 +342,8 @@ def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: 
     cands.sort(key=lambda c: (c[0], c[1], c[2]), reverse=True)
     if list_first and listed:      # 名單上的先、同一組裡維持原本的排序
         cands = [c for c in cands if c[1] in listed] + [c for c in cands if c[1] not in listed]
+    if list_only:                  # 只做名單上的（沒有名單＝今天沒東西可做）
+        cands = [c for c in cands if c[1] in listed]
     used = sum(bt.reserve(x["entry"], x["mult"], x["qty"], rates.get(x["code"], p.margin_rate), p) for x in st["positions"])
     out, seen = [], set()
     for score, code, setup, rs, rel, val, row in cands:
@@ -379,6 +389,10 @@ def plan_text(st: dict, regime: str, when: str = "明天", p: bt.Params | None =
         what = {"多頭": "沒有符合條件的領漲股", "空頭": "大盤空頭，沒有符合條件的領漲股", "盤整": "大盤盤整，沒有符合條件的領漲股"}.get(regime, "沒有符合條件的標的")
         if regime != "多頭" and not p.bear_long:
             what = f"大盤{regime}，不開新倉"
+        elif regime == "空頭" and p.bear_block:
+            what = "大盤空頭，不開新倉（回測領漲股在空頭是賠的，盤整才收）"
+        if st.get("list_note"):
+            what += f"（{st['list_note']}）"
         lines = [f"📋 S {when}計劃：{what}" + ("（持倉已滿）" if not free else "")]
     else:
         lines = [head]
@@ -396,11 +410,19 @@ def plan_text(st: dict, regime: str, when: str = "明天", p: bt.Params | None =
     return "\n".join(lines) + paper.thin_text(st, floor=p.min_value)
 
 
+def regime_note(regime: str, p: bt.Params) -> str:
+    """大盤階段後面的括號：這個階段 S 會不會開新倉。"""
+    if regime == "多頭":
+        return ""
+    if not p.bear_long or (regime == "空頭" and p.bear_block):
+        return "（不開新倉）"
+    return "（照樣收領漲股的多單）"
+
+
 def report(st: dict, day: pd.Timestamp, events: list[str], regime: str, prepped: dict, p: bt.Params | None = None) -> str:
     p = p or params()
     eq, mtm = st["equity"], 0.0
-    lines = [f"📈 {TITLE}（模擬 {st['capital'] / 10000:g} 萬）盤後 {day:%m/%d}", f"大盤：{regime}"
-             + ("" if regime == "多頭" else f"（{'照樣收領漲股的多單' if p.bear_long else '不開新倉'}）")]
+    lines = [f"📈 {TITLE}（模擬 {st['capital'] / 10000:g} 萬）盤後 {day:%m/%d}", f"大盤：{regime}" + regime_note(regime, p)]
     if events:
         lines += ["", "【今天】"] + events
     if st["positions"]:
@@ -452,7 +474,9 @@ def run_post(day: pd.Timestamp, today: str, prepped: dict, index_df: pd.DataFram
     p = params(cfg)
     events = settle(st, day, prepped, rates, p) if st.get("last_date") else []
     regime = regime_of(index_df, day)
-    st["plan"] = make_plan(st, day, prepped, futures, names, rates, alerts, index_df, p, themes, listed_codes(today), cfg["list_first"])
+    listed = listed_codes(today)
+    st["plan"] = make_plan(st, day, prepped, futures, names, rates, alerts, index_df, p, themes, listed, cfg["list_first"], cfg["list_only"])
+    st["list_note"] = (f"只做選股組強勢標的名單上的（今天名單 {len(listed)} 檔）" if cfg["list_only"] else "")
     st["last_date"], st["regime"], st["last_events"] = today, regime, events
     msg = report(st, day, events, regime, prepped, p)
     save(st)

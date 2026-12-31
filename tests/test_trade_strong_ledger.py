@@ -24,6 +24,8 @@ from test_trade_short import make_data
 
 SIM = {"capital": 500_000, "fee_per_side": 20, "tax_rate": 0.00002, "slippage": 0.001}
 OPEN = {"enabled": True, "min_value_yi": 0}          # 合成資料的成交值很小：測試用的設定先把流動性下限拿掉（要測的另外開）
+# 手算與逐筆對照用的固定一組（不跟著 config 預設值變：預設值會依回測調整，手算的數字不該跟著動）
+HAND = {**strong.DEFAULTS, **OPEN, "atr_mult": 2.5, "scale": "pullback", "bear_block": False, "long_lock": True}
 
 
 REAL_SETTINGS = strong.settings            # conftest 會把 strong.settings 換成「一律關閉」；這裡留一份真的（模組載入時還沒換）
@@ -42,8 +44,9 @@ def cfg(monkeypatch):
 
 def test_defaults_are_off_and_the_repo_config_matches_the_documented_values():
     s = strong.DEFAULTS
-    assert s["enabled"] is False and s["risk_pct"] == 0.03 and s["atr_mult"] == 2.5 and s["half_out"] is False
-    assert s["scale"] == "pullback" and s["bear_long"] is True and s["max_pos"] == 4
+    assert s["enabled"] is False and s["risk_pct"] == 0.03 and s["atr_mult"] == 3.0 and s["half_out"] is False
+    assert s["scale"] == "breakout" and s["bear_long"] is True and s["bear_block"] is True and s["max_pos"] == 4
+    assert s["list_first"] is True and s["list_only"] is False and s["min_value_yi"] == 2.0
     assert strong.LEDGER == "S" and "S" in paper.SIM_NAMES and paper.is_sim("S")
 
 
@@ -67,7 +70,8 @@ def test_params_follow_the_sim_account_costs_and_the_strong_settings(cfg, monkey
     p = strong.params()
     assert p.strong and p.longs and not p.shorts and p.rs_all and p.capital == 500_000
     assert (p.fee, p.tax, p.slip) == (20, 0.00002, 0.001)                        # 成本照 trade_paper，不是回測預設
-    assert (p.risk_pct, p.atr_mult, p.max_pos, p.half_out, p.scale) == (0.03, 2.5, 4, False, "pullback")
+    assert (p.risk_pct, p.atr_mult, p.max_pos, p.half_out, p.scale) == (0.03, 3.0, 4, False, "breakout")
+    assert p.bear_long and p.bear_block
     assert p.breakout_n == paper.PARAMS.breakout_n and p.vol_ratio == paper.PARAMS.vol_ratio     # prepare() 共用，兩邊訊號一樣
     cfg.update(min_value_yi=2.0)
     assert strong.params().min_value == 2e8
@@ -96,7 +100,7 @@ def total_equity(st, data):
 
 
 def engine_vs_ledger(data, fut, index_df, **over):
-    p = strong.params({**strong.DEFAULTS, **OPEN, **over})
+    p = strong.params({**HAND, **over})
     res = bt.run(data, fut, index_df, p, None)
     st = paper.new_ledger("S")
     events = replay(data, fut, index_df, st, p)
@@ -108,8 +112,10 @@ def engine_vs_ledger(data, fut, index_df, **over):
 
 
 GRID = {
-    "拉回補碼（預設）": {},
+    "拉回補碼": {},
     "突破補碼": {"scale": "breakout"},
+    "上線預設（3 ATR、突破補碼、空頭不開新倉）": {"atr_mult": 3.0, "scale": "breakout", "bear_block": True},
+    "盤整照收、空頭不開新倉（拉回補碼）": {"bear_block": True},
     "突破補碼兩次": {"scale": "breakout", "max_adds": 2, "add_r": 0.5, "init_frac": 0.4, "add_frac": 0.3},
     "不分批、+2R 賣一半": {"scale": "", "half_out": True},
     "不分批、移動停損": {"scale": "", "trail_atr": 3.0},
@@ -131,7 +137,7 @@ def test_ledger_replays_the_backtest_engine_trade_for_trade(cfg, name):
         trades += len(led)
         adds += sum(int(c.get("adds", 0)) for c in st["closed"])
     assert trades >= 5, f"{name}：三組資料合起來只有 {trades} 筆，比對沒意義"
-    if name in ("拉回補碼（預設）", "突破補碼", "突破補碼兩次"):
+    if name in ("拉回補碼", "突破補碼", "突破補碼兩次", "上線預設（3 ATR、突破補碼、空頭不開新倉）"):
         assert adds >= 1, f"{name}：沒有任何一筆補到碼，補碼那條路沒被比對到"
 
 
@@ -180,7 +186,7 @@ def cost(price, qty, mult=100):
     return qty * (20 + price * mult * (0.00002 + 0.001))
 
 
-P = strong.params({**strong.DEFAULTS, **OPEN, "scale": "pullback", "long_lock": True})
+P = strong.params(HAND)
 
 
 def test_the_first_fill_is_a_trial_batch_sized_from_the_real_open(cfg):
@@ -206,7 +212,7 @@ def test_one_lot_is_never_split_and_scale_off_buys_the_full_size(cfg):
     tiny = ledger(equity=30_000, plan=[plan_item()])                    # 3 萬本金：風險上限 900、一口（小型）停損虧 500 → 只算得出 1 口
     strong.settle(tiny, day, {"2330": d}, {}, P)
     assert [x["qty"] for x in tiny["positions"]] == [1] and tiny["positions"][0]["qty0"] == 1
-    off = strong.params({**strong.DEFAULTS, **OPEN, "scale": ""})
+    off = strong.params({**HAND, "scale": ""})
     st = ledger(plan=[plan_item()])
     strong.settle(st, day, {"2330": d}, {}, off)
     x = st["positions"][0]
@@ -219,7 +225,7 @@ def test_a_plan_is_dropped_when_the_open_is_locked_limit_up_or_nothing_can_be_si
     st = ledger(plan=[plan_item()])
     ev = strong.settle(st, day, {"2330": locked}, {}, P)
     assert st["positions"] == [] and any("一字漲停鎖死" in e for e in ev)
-    unlocked = strong.params({**strong.DEFAULTS, **OPEN, "long_lock": False})
+    unlocked = strong.params({**HAND, "long_lock": False})
     st = ledger(plan=[plan_item()])
     strong.settle(st, day, {"2330": locked}, {}, unlocked)
     assert len(st["positions"]) == 1                                    # 關掉鎖死規則：照買（樂觀假設）
@@ -272,7 +278,7 @@ def test_a_pullback_add_is_confirmed_at_the_close_and_filled_at_the_next_open(cf
 
 
 def test_a_breakout_add_fills_at_the_trigger_or_the_gap_open(cfg):
-    p = strong.params({**strong.DEFAULTS, **OPEN, "scale": "breakout", "add_r": 1.0})
+    p = strong.params({**HAND, "scale": "breakout", "add_r": 1.0})
     d = bars([100, 103, 112], [100, 106, 118], [100, 101, 111], [100, 105, 115])   # 第 2 天最高 106 ≥ 105（+1R）→ 補在 105；
     st = ledger()
     st["positions"] = [held()]
@@ -307,7 +313,7 @@ def test_stop_gap_and_the_exit_next_paths_close_with_the_right_price_reason_and_
 
 
 def test_half_out_and_the_trailing_stop_follow_the_engine_when_switched_on(cfg):
-    p = strong.params({**strong.DEFAULTS, **OPEN, "scale": "", "half_out": True})
+    p = strong.params({**HAND, "scale": "", "half_out": True})
     d = bars([100, 104, 112], [100, 112, 113], [100, 103, 111], [100, 111, 112], ma10=90.0, ma20=90.0)   # 第 2 天最高 112 ≥ +2R（110）
     st = ledger()
     st["positions"] = [held(qty=4, full=4, bought=4, days=1)]
@@ -319,7 +325,7 @@ def test_half_out_and_the_trailing_stop_follow_the_engine_when_switched_on(cfg):
     one["positions"] = [held(qty=1, full=1, bought=1, days=1)]
     ev = strong.settle(one, d.index[1], {"2330": d}, {}, p)
     assert one["positions"][0]["qty"] == 1 and one["positions"][0]["half_done"] and any("只有 1 口不分批" in e for e in ev)
-    tp = strong.params({**strong.DEFAULTS, **OPEN, "scale": "", "trail_atr": 3.0})
+    tp = strong.params({**HAND, "scale": "", "trail_atr": 3.0})
     st = ledger()
     st["positions"] = [held(qty=4, full=4, bought=4, days=1)]
     strong.settle(st, d.index[1], {"2330": d}, {}, tp)
@@ -372,17 +378,80 @@ def test_only_leaders_pass_and_the_bear_market_still_takes_them_when_bear_long_i
     for bull in (True, False):
         st, plan = plan_of(rows, bull=bull)
         assert [c["code"] for c in plan] == ["1107"] and plan[0]["rs"] == pytest.approx(0.8) and plan[0]["side"] == 1, bull
-    loose = strong.params({**strong.DEFAULTS, **OPEN, "rs_min": 0.6})
+    loose = strong.params({**HAND, "rs_min": 0.6})
     assert [c["code"] for c in plan_of(rows, p=loose)[1]] == ["1107", "1106", "1105"]       # 百分位 0.8、0.7、0.6
-    no_rel = strong.params({**strong.DEFAULTS, **OPEN, "rel_min": -9.0, "rs_trend": False})
+    no_rel = strong.params({**HAND, "rel_min": -9.0, "rs_trend": False})
     assert [c["code"] for c in plan_of(rows, p=no_rel)[1]] == ["1109", "1108", "1107"]       # 拿掉相對大盤與多頭排列的條件
-    off = strong.params({**strong.DEFAULTS, **OPEN, "bear_long": False})
+    off = strong.params({**HAND, "bear_long": False})
     assert plan_of(rows, bull=False, p=off)[1] == []                                          # 關掉 bear_long：大盤不是多頭就停手
     assert [c["code"] for c in plan_of(rows, bull=True, p=off)[1]] == ["1107"]                # 多頭照收
     both = {"1100": {"sig_a": True, "sig_b": True, "ret120": 1.0}}                           # 同一檔突破、拉回兩個訊號都成立：標突破
     assert [c["setup"] for c in plan_of(both, fillers=10)[1]] == ["突破"]
     only_b = {"1100": {"sig_a": False, "sig_b": True, "ret120": 1.0}}
     assert [c["setup"] for c in plan_of(only_b, fillers=10)[1]] == ["拉回"]
+
+
+def flat_index(day):
+    """盤整的大盤：一直 100（收盤 = 60 日線，不是多頭也不是空頭）。"""
+    idx = pd.bdate_range(end=day, periods=130)
+    return pd.DataFrame({"close": np.full(len(idx), 100.0)}, index=idx)
+
+
+def test_bear_block_stops_new_positions_in_a_bear_market_but_range_markets_still_take_leaders(cfg):
+    rows = {f"11{i:02d}": {"ret120": i / 10} for i in range(10)}
+    rows["1109"]["trend"] = False                                       # 最強的那檔不是多頭排列
+    rows["1108"]["ret20"] = -0.5                                         # 第二強的近 20 日比大盤弱：只剩 1107 過關
+    d, prepped, fut, names = signal_world(rows)
+    blk = strong.params({**HAND, "bear_block": True})
+
+    def codes(index, p):
+        return [c["code"] for c in strong.make_plan(ledger(), d, prepped, fut, names, {}, {}, index, p)]
+    assert strong.regime_of(index_for(d, bull=False), d) == "空頭" and strong.regime_of(flat_index(d), d) == "盤整"
+    assert codes(index_for(d, bull=False), blk) == []                 # 大盤空頭：領漲股回測也是賠的，不開新倉
+    assert codes(flat_index(d), blk) == ["1107"]                      # 盤整照收
+    assert codes(index_for(d, bull=True), blk) == ["1107"]            # 多頭照收
+    assert codes(index_for(d, bull=False), P) == ["1107"]             # bear_block 關掉：空頭也收（P 是手算用的固定組）
+    both_off = strong.params({**HAND, "bear_block": True, "bear_long": False})
+    assert codes(flat_index(d), both_off) == [] and codes(index_for(d, bull=True), both_off) == ["1107"]   # bear_long 關掉：盤整也停手
+    # 計劃文字說明為什麼今天沒有東西，不是壞掉
+    st = ledger()
+    assert "大盤空頭，不開新倉" in strong.plan_text(st, "空頭", "明天", blk) and "回測領漲股在空頭是賠的" in strong.plan_text(st, "空頭", "明天", blk)
+    assert "沒有符合條件的領漲股" in strong.plan_text(st, "盤整", "明天", blk)
+    assert strong.regime_note("多頭", blk) == "" and strong.regime_note("空頭", blk) == "（不開新倉）"
+    assert strong.regime_note("盤整", blk) == "（照樣收領漲股的多單）" and strong.regime_note("空頭", P) == "（照樣收領漲股的多單）"
+    assert strong.regime_note("盤整", both_off) == "（不開新倉）"
+
+
+def test_bear_block_removes_exactly_the_bear_regime_entries_in_the_engine_and_the_ledger(cfg):
+    """合成行情裡有空頭日產生的訊號：關掉 bear_block 會進場、打開就一筆都沒有（盤整與多頭的單不受影響）。引擎和帳本兩邊都一樣。"""
+    seen_bear = 0
+    for seed in (7, 11, 23):
+        data, fut, index_df = make_data(seed=seed)
+        mk, mb = bt.market_ok(index_df), bt.market_ok_short(index_df)
+        days = list(index_df.index)
+        prev = {days[i]: days[i - 1] for i in range(1, len(days))}
+
+        def regime(entry):
+            d = prev[pd.Timestamp(entry, tz=index_df.index.tz)]          # 進場日前一天＝訊號日的大盤階段
+            return "多頭" if mk[d] else ("空頭" if mb[d] else "盤整")
+        eng_off, led_off, *_ = engine_vs_ledger(data, fut, index_df, bear_block=False)
+        eng_on, led_on, *_ = engine_vs_ledger(data, fut, index_df, bear_block=True)
+        assert eng_on == led_on and eng_off == led_off
+        seen_bear += sum(regime(t[2]) == "空頭" for t in eng_off)
+        assert all(regime(t[2]) != "空頭" for t in eng_on), seed
+    assert seen_bear >= 5, "合成行情裡沒有空頭日的進場，bear_block 的比對沒意義"
+
+
+def test_list_only_keeps_just_the_listed_names_and_says_so(cfg):
+    rows = {f"11{i:02d}": {"ret120": 0.80 + i * 0.01} for i in range(9)}
+    listed = {"1102": "選股組強勢標的", "1105": "選股組強勢標的"}
+    _, plan = plan_of(rows, fillers=40, listed=listed, list_only=True)
+    assert [c["code"] for c in plan] == ["1105", "1102"]               # 只剩名單上的，排序還是領漲的先
+    assert plan_of(rows, fillers=40, listed={}, list_only=True)[1] == []   # 沒有名單＝今天沒東西可做
+    assert len(plan_of(rows, fillers=40, listed=listed)[1]) == 8      # 沒開 list_only：名單外的照做
+    st = ledger()
+    st["list_note"] = "只做選股組強勢標的名單上的（今天名單 0 檔）"
+    assert "只做選股組強勢標的名單上的（今天名單 0 檔）" in strong.plan_text(st, "多頭", "明天", P)
 
 
 def test_ranking_uses_the_leader_percentile_and_the_list_goes_first_only_when_asked(cfg):
@@ -396,14 +465,14 @@ def test_ranking_uses_the_leader_percentile_and_the_list_goes_first_only_when_as
     assert [c["code"] for c in plan] == ["1102", "1100", "1108", "1107", "1106", "1105", "1104", "1103"]    # 名單上的先，各組內還是領漲的先
     assert {c["code"] for c in plan if c.get("src")} == {"1100", "1102"} and plan[0]["src"].startswith("📌")
     assert "選股組強勢標的" in strong.entry_why(plan[0]) and "近 120 日漲幅前" in strong.entry_why(plan[0])
-    by_vr = strong.params({**strong.DEFAULTS, **OPEN, "rank_by": "vr"})
+    by_vr = strong.params({**HAND, "rank_by": "vr"})
     vr_rows = {"1100": {"ret120": 0.9, "vr": 1.6}, "1101": {"ret120": 0.8, "vr": 3.0}, "1102": {"ret120": 0.95, "vr": 2.0, "sig_a": False, "sig_b": True}}
     assert [c["code"] for c in plan_of(vr_rows, fillers=40, p=by_vr)[1]] == ["1101", "1100", "1102"]      # 量比 3.0、1.6、拉回的量比打 5 折＝1.0
     assert [c["code"] for c in plan_of(vr_rows, fillers=40)[1]] == ["1100", "1101", "1102"]               # 領漲百分位排序；拉回的分數一樣打 5 折，排在突破後面
 
 
 def test_thin_stocks_are_skipped_and_reported_and_held_or_disposed_ones_too(cfg):
-    p = strong.params({**strong.DEFAULTS, **OPEN, "min_value_yi": 2.0})
+    p = strong.params({**HAND, "min_value_yi": 2.0})
     rows = {"1101": {"val20": 0.8e8, "ret120": 0.9}, "1102": {"val20": 3e8, "ret120": 0.85}, "1103": {"val20": float("nan"), "ret120": 0.88},
             "1104": {"val20": 3e8, "ret120": 0.95}, "1105": {"val20": 3e8, "ret120": 0.97}}
     st = ledger()
@@ -431,7 +500,7 @@ def test_the_plan_text_covers_every_regime_and_the_empty_cases(cfg):
     assert "沒有符合條件的領漲股" in strong.plan_text(st, "多頭", "明天", P)
     assert "大盤空頭，沒有符合條件的領漲股" in strong.plan_text(st, "空頭", "明天", P)
     assert "大盤盤整，沒有符合條件的領漲股" in strong.plan_text(st, "盤整", "明天", P)
-    off = strong.params({**strong.DEFAULTS, **OPEN, "bear_long": False})
+    off = strong.params({**HAND, "bear_long": False})
     assert "不開新倉" in strong.plan_text(st, "空頭", "明天", off)
     st["positions"] = [held(code=c) for c in "1101 1102 1103 1104".split()]
     assert "持倉已滿" in strong.plan_text(st, "多頭", "明天", P)
@@ -451,7 +520,7 @@ def test_the_report_lists_positions_the_account_and_the_plan(cfg):
     text = strong.report(st, d.index[1], ["🟢 事件甲"], "盤整", {"2330": d}, P)
     assert "強勢股交易員 S（模擬 50 萬）盤後 12/02" in text and "大盤：盤整（照樣收領漲股的多單）" in text and "事件甲" in text
     assert "滿額 4，已補 0 次" in text and "未實現" in text and "已平倉 2 筆，勝率 50%" in text and "權益" in text
-    off = strong.params({**strong.DEFAULTS, **OPEN, "bear_long": False})
+    off = strong.params({**HAND, "bear_long": False})
     assert "不開新倉" in strong.report(ledger(), d.index[1], [], "空頭", {}, off)
     assert "手續費單邊 20 元／口" in text                                      # 帳是純模擬帳：報告附成本說明
 
@@ -522,6 +591,16 @@ def test_run_post_settles_once_a_day_and_keeps_a_stable_ledger(cfg, monkeypatch)
     assert seen and (st["closed"] or st["positions"])
     assert json.loads(paper._path("S").read_text(encoding="utf-8"))["equity"] == st["equity"]
     assert (statement.DIR / "statement_S.md").exists()
+
+
+def test_run_post_with_list_only_reports_that_there_is_no_list(cfg, monkeypatch):
+    monkeypatch.setattr(statement, "DIR", paper.STATE.parent)
+    cfg["list_only"] = True
+    data, fut, index_df = world()
+    texts = [run_day(i, data, fut, index_df)[0] for i in range(300, 330)]
+    assert all("只做選股組強勢標的名單上的（今天名單 0 檔）" in t for t in texts if "沒有符合條件" in t)
+    st = paper.load("S")
+    assert st["list_note"].startswith("只做選股組強勢標的名單上的") and not st["positions"] and not st["closed"]     # 沒名單、一筆都沒做
 
 
 def test_b_account_runs_the_s_account_inside_the_post_close_and_survives_its_failure(cfg, monkeypatch):

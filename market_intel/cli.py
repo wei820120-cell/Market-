@@ -3808,25 +3808,29 @@ def _backtest_longshort(data, futures, index_df, rates, range_: str) -> None:
     print(f"\n已寫入 {p}")
 
 
-def _backtest_strong(data, futures, index_df, rates, range_: str) -> None:
+def _backtest_strong(data, futures, index_df, rates, range_: str, only: str = "") -> None:
     """流動性與強勢股交易員研究回測（trade/strong_backtest.py；使用者 2026-12-31：不要做成交量太低的股票、大盤下跌時找比大盤強的股票、
     再開一個 50 萬的強勢股交易員帳，有加碼、風險可以放大；上線前先回測）。
     寫到 research/strong_backtest_<資料範圍>.md 與 research/backtest/strong_<資料範圍>.json（5y、10y 各一份，互不覆蓋），全文也印在日誌裡；
+    only＝只跑代號開頭是這些字母的情境（例如 "F Z"：最終設定與逆勢訊號），檔名多一段（strong_backtest_5y_FZ.md），不會蓋掉完整那份；
     只是報告，不接進模擬帳、盤前計劃、盤中提醒、實單、AI 判斷。"""
     import re
     from .trade import strong_backtest
     tag = re.sub(r"[^0-9A-Za-z]+", "", range_) or "all"
-    out = strong_backtest.run_all(data, futures, index_df, rates)
-    md = strong_backtest.markdown(out, range_, f"{now_tw():%Y-%m-%d %H:%M}", _md_table)
+    prefixes = [x for x in re.split(r"[\s,]+", only or "") if x]
+    if prefixes:
+        tag += "_" + re.sub(r"[^0-9A-Za-z]+", "", "".join(prefixes))
+    out = strong_backtest.run_all(data, futures, index_df, rates, scenarios=strong_backtest.select(prefixes))
+    md = strong_backtest.markdown(out, range_, f"{now_tw():%Y-%m-%d %H:%M}", _md_table, skip_empty=bool(prefixes))
     try:      # 真實資料上對一次：S 帳本逐日重播和回測引擎是不是逐筆一樣（上線的預設設定）；失敗只在報告裡寫一行，不影響其他結果
         par = strong_backtest.ledger_parity(data, futures, index_df, rates)
-        md += ("\n## D 帳本對照（真實資料）\n\n強勢股交易員 S 帳本逐日重播（和盤後結算同一份程式）對回測引擎的強勢股模式，用上線的預設設定：\n\n"
+        md += ("\n## G 帳本對照（真實資料）\n\n強勢股交易員 S 帳本逐日重播（和盤後結算同一份程式）對回測引擎的強勢股模式，用上線的預設設定：\n\n"
                f"- 引擎 {par['筆數']} 筆、帳本 {par['帳本筆數']} 筆（其中補過碼 {par['補碼筆數']} 筆）：**{'逐筆一致' if par['一致'] else '有差異！'}**\n"
                f"- 期末權益：引擎 {par['引擎期末權益']}、帳本 {par['帳本期末權益']:,.0f}\n"
                + ("" if par["一致"] else "- 前幾筆差異（引擎 vs 帳本）：" + "；".join(f"{e} ≠ {l}" for e, l in par["差異"]) + "\n"))
     except Exception as e:  # noqa: BLE001
         log.warning("S 帳本對照失敗：%s", e)
-        md += f"\n## D 帳本對照（真實資料）\n\n沒跑成：{e}\n"
+        md += f"\n## G 帳本對照（真實資料）\n\n沒跑成：{e}\n"
     print(md)
     d = research.RESEARCH_DIR / "backtest"
     d.mkdir(parents=True, exist_ok=True)
@@ -4158,7 +4162,7 @@ def cmd_backtest(args) -> None:
         _backtest_longshort(data, futures, index_df, rates, args.range)
         return
     if getattr(args, "strong", False):
-        _backtest_strong(data, futures, index_df, rates, args.range)
+        _backtest_strong(data, futures, index_df, rates, args.range, args.strong_only)
         return
     if getattr(args, "weakness", False):
         _backtest_weakness(data, index_df, args.range)
@@ -5049,6 +5053,7 @@ def main(argv: list[str] | None = None) -> None:
     bk.add_argument("--picksgroup", action="store_true", help="選股族群加權（A＋B）：加權前後的前 5／前 10 名，被加進來／被換掉的股票隔天開盤買進後的報酬")
     bk.add_argument("--overheat", action="store_true", help="過熱標示（選股組，2026-12-25）：近 5 日漲幅 ≥30%、漲停鎖死的強勢股，隔天開盤買進後和沒標示的比差多少（全市場日 K）；寫到 research/overheat_backtest_<範圍>.md，不接進選股分數")
     bk.add_argument("--longshort", action="store_true", help="多空都做（使用者 2026-12-17）：只做多 10 萬／50 萬、只做空、多空合計 3 檔、多空各 3 檔等情境比較；寫到 research/longshort_backtest_<範圍>.md，不接進實際流程")
+    bk.add_argument("--strong-only", dest="strong_only", default="", help="只跑代號開頭是這些字母的強勢股研究情境（空格或逗號隔開，例如 \"F Z\"＝最終設定與逆勢訊號；沒給＝全部）；搭配 --strong")
     bk.add_argument("--strong", action="store_true", help="流動性與強勢股交易員研究回測（使用者 2026-12-31）：流動性門檻、大盤不是多頭時的領漲股、停損寬度與出場方式、分批進場；寫到 research/strong_backtest_<範圍>.md，不接進實際流程")
     bk.add_argument("--weakness", action="store_true", help="弱勢標的評分（選股組，2026-12-23）價量部分：分數高的股票之後是不是真的比全體弱；寫到 research/weakness_backtest_<範圍>.md")
     bk.add_argument("--speed", action="store_true", help="翻倍速度：不同風險／持倉數、不同起點，多久翻倍與回撤")

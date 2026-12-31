@@ -85,6 +85,8 @@ class Params:
     cap_value_pct: float = 0.0   # 容量上限：一檔部位的名目金額 ≤ 20 日平均成交值 × 此比例（口數往下調，調到 0 就不做）；0＝不限
     long_lock: bool = False      # 多方進場那天開盤一字漲停鎖死（日 K 近似）買不到：放棄這筆。False＝樂觀假設（舊回測都是這樣）
     bear_long: bool = False      # 大盤不是多頭（空頭或盤整）時，仍收「相對強勢」的多單（門檻見 rs_min／rel_min／rs_trend）；False＝大盤不是多頭就不開多單
+    bear_block: bool = False     # bear_long 開著時，大盤「空頭」（收盤 < 60 日線且 20 日線 < 60 日線）不開新多單，只有「盤整」才收領漲股（2026-12-31 回測：領漲股在空頭 5 年平均 -0.32R、10 年 -0.12R）；False＝空頭、盤整都收
+    extra_any: bool = False      # 額外訊號（run 的 extra）在任何大盤階段都收（預設只有大盤多頭才收）；逆勢強勢訊號的研究回測用
     rs_all: bool = False         # 多頭時也只收「相對強勢」的多單（強勢股模式用：任何大盤階段都只做領漲股）
     rs_min: float = 0.8          # 相對強勢：近 120 日漲幅在全體標的的百分位 ≥ 此值
     rel_min: float = 0.0         # 相對強勢：近 20 日漲幅比加權指數多至少這個比例（0.03＝多 3 個百分點）
@@ -338,7 +340,7 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
     prepped = {c: prepare(df, p) for c, df in data.items() if len(df) > 80}
     mkt = market_ok(index_df)
     mkt_s = market_ok_short(index_df) if p.shorts else None
-    mkt_bear = mkt_s if mkt_s is not None else (market_ok_short(index_df) if p.ctx else None)   # 只拿來標示進場背景的大盤階段
+    mkt_bear = mkt_s if mkt_s is not None else (market_ok_short(index_df) if (p.ctx or p.bear_block) else None)   # 標示進場背景的大盤階段、bear_block 判斷空頭
     prevc = {c: d["close"].shift(1) for c, d in prepped.items()} if (p.shorts or p.long_lock or p.ctx) else {}   # 漲停／跌停鎖死判斷要前一天收盤
     ic = index_df["close"]
     mkt_strong = (ic > sma(ic, 20)) & (sma(ic, 20) > sma(ic, 20).shift(10))
@@ -490,9 +492,11 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
                 closed.append(t)
         # 3) 收盤找訊號（大盤多頭才開新的多單；大盤空頭且開了做空才開新的空單）
         long_ok = p.longs and bool(mkt.get(day, False))
-        bear_ok = p.longs and p.bear_long and not long_ok   # 大盤不是多頭（空頭／盤整）：只收「相對強勢」的多單
+        bear_day = mkt_bear is not None and bool(mkt_bear.get(day, False))
+        bear_ok = p.longs and p.bear_long and not long_ok and not (p.bear_block and bear_day)   # 大盤不是多頭（空頭／盤整）：只收「相對強勢」的多單（bear_block：空頭不收）
         short_ok = p.shorts and bool(mkt_s.get(day, False))
-        if long_ok or short_ok or bear_ok:
+        extra_ok = long_ok or (p.extra_any and bool(extra.get(day)))     # 額外訊號：預設只有大盤多頭才收；extra_any＝任何大盤階段
+        if long_ok or short_ok or bear_ok or extra_ok:
             cands = []
             for code, d in prepped.items():
                 if day in d.index:
@@ -516,7 +520,7 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
                         elif row["sig_b_s"] and "拉回" in p.setups:
                             cands.append((float(row["vr"]) * 0.5, code, "反彈"))
             base = [(c, s) for _, c, s in sorted(cands, reverse=True)]
-            more = [(c, s) for _, c, s in sorted((x for x in extra.get(day, []) if x[1] in prepped and liquid(x[1], day)), reverse=True)] if long_ok else []
+            more = [(c, s) for _, c, s in sorted((x for x in extra.get(day, []) if x[1] in prepped and liquid(x[1], day)), reverse=True)] if extra_ok else []
             if p.extra_slots:  # 兩邊各自取前幾名（同一檔以突破／拉回為主）
                 base = base[:p.max_pos * 2]
                 taken = {c for c, _ in base}

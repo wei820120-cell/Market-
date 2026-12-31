@@ -246,6 +246,52 @@ def test_ai_account_is_listed_only_when_the_ai_judge_is_on_or_it_has_records():
     assert [k for k, _, _ in performance.accounts(ledger(), ledger(), used, ai_on=False)] == ["real", "B", "AI"]
 
 
+def test_strong_trader_account_is_listed_only_when_enabled_or_it_has_records():
+    empty, used = ledger(), ledger(a_rows()[:2], 500_000.0)
+    keys = lambda **kw: [k for k, _, _ in performance.accounts(ledger(), ledger(), empty, ai_on=False, **kw)]   # noqa: E731
+    assert keys(s_st=empty, s_on=False) == ["real", "B"]
+    assert keys(s_st=empty, s_on=True) == ["real", "B", "S"]
+    assert keys(s_st=used, s_on=False) == ["real", "B", "S"]                      # 關掉了但有紀錄：成績還是要看得到
+    both = [k for k, _, t in performance.accounts(ledger(), ledger(), used, ai_on=False, s_st=used, s_on=True)]
+    assert both == ["real", "B", "AI", "S"]
+    title = {k: t for k, t, _ in performance.accounts(ledger(), ledger(), empty, ai_on=False, s_st=used, s_on=True)}
+    assert title["S"] == "強勢股交易員 S"
+
+
+def test_strong_trader_default_follows_the_setting_and_the_saved_file(monkeypatch):
+    from market_intel.trade import strong
+    monkeypatch.setattr(strong, "enabled", lambda: True)
+    assert [k for k, _, _ in performance.accounts(ledger(), ledger(), ledger(), ai_on=False)][-1] == "S"
+    monkeypatch.setattr(strong, "enabled", lambda: False)
+    assert [k for k, _, _ in performance.accounts(ledger(), ledger(), ledger(), ai_on=False)] == ["real", "B"]
+    paper.save(ledger(a_rows()[:3], 500_000.0, sim=True), "S")
+    assert [k for k, _, _ in performance.accounts(ledger(), ledger(), ledger(), ai_on=False)] == ["real", "B", "S"]
+
+
+def test_compare_names_the_two_accounts_it_compares():
+    s_r, b_r = [1.0, 2.0, -1.0, 3.0] * 10, [0.5, -1.0, 1.0, -0.5] * 10
+    out = performance.compare(_sm(s_r), _sm(b_r), 30, "S", "B")
+    assert out.startswith("S 比 B 每筆平均 R") and "S 40 筆、B 40 筆" in out and "AI" not in out
+    assert out.endswith("S 明顯比較好") == (out.count("明顯比較好") == 1)
+    assert performance.compare({"n": 0}, _sm(b_r), 30, "S", "B") == "S 帳或 B 帳還沒有平倉紀錄，沒辦法比"
+    assert performance.compare(_sm([1.0]), _sm(b_r), 30, "S", "B").startswith("S 1 筆、B 40 筆")
+    assert performance.compare(_sm([1.0, -1.0] * 20), _sm([1.2, -0.8] * 20), 30, "S", "B").endswith("看不出差別")
+    assert performance.compare(_sm([-2.0, 0.0] * 20), _sm([2.0, 1.0] * 20), 30, "S", "B").endswith("S 明顯比較差")
+
+
+def test_render_compares_the_strong_trader_with_b_only_when_both_have_records():
+    s_rows = [rec(100 * (i % 5 - 1), (i % 5 - 1) / 1.0, 1 + i % 28) for i in range(12)]
+    accts = [("B", "模擬帳 B", ledger(a_rows(), 500_000.0)), ("S", "強勢股交易員 S", ledger(s_rows, 500_000.0))]
+    out = performance.render(accts)
+    assert "【強勢股交易員 S】" in out and "S 對 B（同樣的 50 萬純模擬、同樣的成本" in out and "S 比 B 每筆平均 R" in out
+    assert "AI 對 B" not in out
+    assert "### S 對 B" in performance.render(accts, md=True)
+    only_s = performance.render([("S", "強勢股交易員 S", ledger(s_rows, 500_000.0))])
+    assert "S 對 B" not in only_s and "【強勢股交易員 S】" in only_s
+    with_ai = performance.render(accts + [("AI", "AI 模擬帳", ledger(a_rows()[:4], 500_000.0))])
+    assert "AI 對 B" in with_ai and "S 對 B" in with_ai
+
+
 def test_accounts_read_the_saved_ledgers_by_default(monkeypatch):
     paper.save(ledger(a_rows(), 500_000.0, sim=True), "B")
     paper.save(ledger(a_rows()[:4], 500_000.0, sim=True), "AI")
