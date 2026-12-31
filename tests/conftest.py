@@ -46,6 +46,14 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
 
 
 @pytest.fixture(autouse=True)
+def _daybars_offline(monkeypatch):
+    """決策包的日線補齊（trade/daybars.py）：測試不連證交所、櫃買。預設官方資料抓不到；要測它的測試自己換掉這兩個函式。"""
+    from market_intel.trade import daybars
+    monkeypatch.setattr(daybars, "_fetch_stocks", lambda: None)
+    monkeypatch.setattr(daybars, "_fetch_index", lambda day: None)
+
+
+@pytest.fixture(autouse=True)
 def _central_bank_offline(tmp_path_factory, monkeypatch):
     """央行官方公告監看（market_intel/central_bank.py）：測試一律不連聯準會／央行官網、狀態檔寫到暫存資料夾。
     push_news 每輪第一件事就是讀官網；沒有這層保護，跑 push_news 的測試會真的上網、還會改寫真的 state/central_bank.json。

@@ -272,6 +272,8 @@ class PacketInput:
     reviews: list = field(default_factory=list)     # 最近幾天 Claude 寫過的檢討與教訓（recent_reviews()），判斷前先讀
     heal: str = ""                                  # 盤前：候選池／關卡昨晚沒存好，當場重建的說明（空＝沒事）；原樣放進決策包讓 Claude 知道名單來源
     futures_note: str = ""                          # 股票期貨清單看起來不對的說明（futures_note()；空＝沒事），原樣放進決策包
+    bars_fixed: str = ""                            # 日線缺前一個交易日、已用官方日行情補上的紀錄（trade/daybars.py；空＝沒補），原樣放進決策包
+    bars_note: str = ""                             # 日線落後而且沒補齊的說明（trade/daybars.py；空＝沒事），原樣放進決策包
 
 
 def _market(index_df: pd.DataFrame | None, shorts_on: bool = False) -> dict:
@@ -485,6 +487,10 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
         packet["heal"] = inp.heal
     if inp.futures_note:
         packet["futures_note"] = inp.futures_note
+    if inp.bars_fixed:
+        packet["bars_fixed"] = inp.bars_fixed
+    if inp.bars_note:
+        packet["bars_note"] = inp.bars_note
     return packet
 
 

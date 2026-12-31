@@ -79,10 +79,13 @@ def fetch_day_all() -> pd.DataFrame:
     """上市 + 上櫃最近一個交易日的全部個股行情。資料日期（若原始資料有）放在 df.attrs["date"]。"""
     frames = []
     dates = []
+    by_market: dict[str, str] = {}
     try:
         rows = net.get_json(f"{TWSE_OPENAPI}/exchangeReport/STOCK_DAY_ALL")
         frames.append(parse_twse_day_all(rows))
         dates.append(iso_date(rows))
+        if dates[-1]:
+            by_market["tse"] = dates[-1]
     except Exception as e:  # noqa: BLE001
         log.warning("上市行情抓取失敗：%s", e)
     for attempt in range(2):  # 櫃買中心偶爾連線中斷，多試一次
@@ -90,6 +93,8 @@ def fetch_day_all() -> pd.DataFrame:
             rows = net.get_json(f"{TPEX_OPENAPI}/tpex_mainboard_daily_close_quotes", timeout=30)
             frames.append(parse_tpex_day_all(rows))
             dates.append(iso_date(rows))
+            if dates[-1]:
+                by_market["otc"] = dates[-1]
             break
         except Exception as e:  # noqa: BLE001
             log.warning("上櫃行情抓取失敗（第 %d 次）：%s", attempt + 1, e)
@@ -100,7 +105,63 @@ def fetch_day_all() -> pd.DataFrame:
     found = [d for d in dates if d]
     if found:
         df.attrs["date"] = max(found)       # 上市、上櫃日期若不同（一邊還沒更新），取較新的
+    if by_market:
+        df.attrs["dates"] = by_market       # 各市場自己的資料日期（{"tse": …, "otc": …}）：要照日期用資料的人（日線補齊）才分得出哪一邊是舊的
     return df
+
+
+# ---------- 加權指數的日 K（證交所官方；Yahoo 缺那一天時補用） ----------
+
+def _taiex_bar(o, h, low, c) -> dict | None:
+    """四個數字 → {"open","high","low","close"}；收盤沒有或不是正數回 None，開高低缺的用收盤頂（只剩收盤也夠大盤多空濾網用）。"""
+    if c is None or not c > 0:
+        return None
+    o, h, low = (c if x is None or not x > 0 else x for x in (o, h, low))
+    return {"open": float(o), "high": float(h), "low": float(low), "close": float(c)}
+
+
+def _taiex_from_rwd(iso: str) -> dict | None:
+    """證交所 rwd 月表（指定日期那個月的每一天；月初、跨月都抓得到對的月份）。找不到那天回 None。"""
+    payload = net.get_json(f"{TWSE_RWD}/TAIEX/MI_5MINS_HIST", params={"date": iso.replace("-", ""), "response": "json"})
+    if not isinstance(payload, dict) or str(payload.get("stat", "OK")).upper() != "OK":
+        return None
+    fields = [str(x).strip() for x in payload.get("fields") or []]
+    i_o, i_h, i_l, i_c = (fields.index(n) if n in fields else d for n, d in
+                          (("開盤指數", 1), ("最高指數", 2), ("最低指數", 3), ("收盤指數", 4)))
+    for row in payload.get("data") or []:
+        if len(row) > max(i_o, i_h, i_l, i_c) and iso_date([{"Date": row[0]}]) == iso:
+            return _taiex_bar(to_float(row[i_o]), to_float(row[i_h]), to_float(row[i_l]), to_float(row[i_c]))
+    return None
+
+
+def _taiex_from_openapi(iso: str) -> dict | None:
+    """證交所 OpenAPI 的本月表（只有「現在這個月」；月初第一天開盤前可能是空的或還是上個月）。找不到那天回 None。"""
+    rows = net.get_json(f"{TWSE_OPENAPI}/indicesReport/MI_5MINS_HIST")
+    for r in rows if isinstance(rows, list) else []:
+        if iso_date([r]) == iso:
+            return _taiex_bar(to_float(pick(r, "OpeningIndex")), to_float(pick(r, "HighestIndex")),
+                              to_float(pick(r, "LowestIndex")), to_float(pick(r, "ClosingIndex")))
+    return None
+
+
+def fetch_taiex_bar(day) -> dict | None:
+    """加權指數 day（YYYY-MM-DD 或 date）那一天的 {"open","high","low","close"}（證交所官方）；那天沒有資料（還沒公布、或沒開市）回 None。
+    先 rwd 月表、再 OpenAPI 本月表；兩個都連不上才把錯誤丟出去（呼叫端記警告），只要有一個答了（哪怕是「沒有那天」）就不丟。"""
+    iso = day.isoformat() if hasattr(day, "isoformat") else str(day)[:10]
+    answered, err = False, None
+    for fetch in (_taiex_from_rwd, _taiex_from_openapi):
+        try:
+            bar = fetch(iso)
+        except Exception as e:  # noqa: BLE001
+            err = e
+            log.warning("加權指數日 K（%s）抓取失敗：%s", fetch.__name__, e)
+            continue
+        answered = True
+        if bar:
+            return bar
+    if not answered and err is not None:
+        raise err
+    return None
 
 
 # ---------- 代號 → 市場別（上市 tse / 上櫃 otc） ----------

@@ -317,7 +317,7 @@ def test_the_slot_packet_carries_the_note_when_the_list_has_no_mini(ai_on, monke
 def test_the_runbook_explains_the_packet_field():
     from pathlib import Path
     text = (Path(__file__).resolve().parent.parent / "knowledge" / "trade_ai" / "RUNBOOK.md").read_text(encoding="utf-8")
-    assert "**`futures_note`（有才有）**" in text and "不是行情" in text and "heal／futures_note(有才有，見下)" in text
+    assert "**`futures_note`（有才有）**" in text and "不是行情" in text and "heal／futures_note／bars_fixed／bars_note(有才有，見下)" in text
 
 
 @pytest.fixture(autouse=True)
