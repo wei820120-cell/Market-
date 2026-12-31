@@ -22,7 +22,7 @@ from datetime import datetime, time as dtime, timedelta
 import pandas as pd
 
 from . import ai, central_bank, config, expectations, net, notify, overnight, prefetch, research, research_digest, signals, theme_card, verify, xq
-from .analysis import group_surge, index_levels, news_signals, outperform, picks, sector_flow, target_price
+from .analysis import group_surge, index_levels, macro_cause, news_signals, outperform, picks, sector_flow, target_price
 from .fetchers import macro, news, podcast, ptt, stock_futures, taifex, telegram_channel, threads, tw_daily, tw_realtime, txf, yahoo
 from .report import md_table, news_table
 from .utils import CACHE_DIR, REPORT_DIR, ensure_dirs, now_tw
@@ -1612,6 +1612,11 @@ def push_news(listings: dict, min_score: float) -> None:
     if first:
         log.info("第一次掃描，記錄 %d 則既有新聞，之後只推新的", len(fresh))
         return
+    try:    # 行情異動（銅…）警報後在找原因：新進標題存暫存、替還在找的警報比對，找到就推一則（analysis/macro_cause.py）
+        for text in macro_cause.check(fresh):
+            notify.send(text, channel="news")
+    except Exception as e:  # noqa: BLE001
+        log.warning("行情異動找原因失敗：%s", e)
     themes_tw = config.themes().get("tw") or {}
     futures = stock_futures.load_stock_futures()
     scored = news_signals.rank(fresh, config.news_keywords(), _name_to_code(listings), _us_symbols(),
@@ -4284,6 +4289,11 @@ def cmd_macro(args) -> None:
     if not args.no_push and snap:  # 第一次只存快照，不推（避免一開始就把今天已發生的異動全推一遍）
         for m in macro.alerts(rows):
             notify.send(m, channel="news")
+        try:    # 警報一響就去找原因（analysis/macro_cause.py）：先記下來、當下搜一次；之後每輪新聞掃描繼續比對，找到推一則『🔎 …可能的原因』
+            for text in macro_cause.start(list(macro.LAST_ALERTS)):
+                notify.send(text, channel="news")
+        except Exception as e:  # noqa: BLE001
+            log.warning("行情異動找原因失敗：%s", e)
 
 
 def cmd_check(args) -> None:
