@@ -1,0 +1,921 @@
+{
+ "topic": "供需事件：Agent 產業 2027 投資觀點——CPU 與 GPU 配比、多代理協作、推論降 ASP、PQC 與資安（使用者貼文說法求證）",
+ "one_line": "使用者貼上〈Agent 產業將成為 2027 投資指標〉（署名 G's，兩段；原文網址與日期沒提供、我沒找到原文），主軸是推論與 agentic 工作負載。**逐項核對**：①『預訓練比重下降』有證據（SemiAnalysis 轉述：預訓練約 67%→約 7%），但讓位的主要是後訓練與強化學習（約 5%→約 55%），不是推論（實驗室層級大致持平約三分之一）；②『CPU 對 GPU 配比由 1:4 升到 1.5:1 甚至更高』：1:4 的起點與『往 1:1 走』的方向有英特爾、TrendForce、美銀證券（二手）支持，但各家預測的終點是 1:2～1:1，貼文的 1.5:1（照字面每顆 GPU 配 1.5 顆 CPU）高於所有查到的預測，且預測是規劃機櫃的情境，不是出貨實績；③CPU 端確實缺貨漲價（英特爾 10-Q：需求超過供給、載板短缺限制產出；TrendForce 預測 2027 年伺服器 CPU 出貨逾 +40%），與貼文『CPU 與 ASIC 降低硬體要求與 ASP』方向相反；④『GPU 利空、高單價量減』沒有資料支持：TrendForce 預估 2027 年 GPU 加速器出貨仍約 +30%（ASIC 翻倍並超過 GPU，但出貨量不等於金額），輝達 FY2027 Q3 資料中心營收年增約 110%，成長放緩（AI 伺服器 2027 年預估由約 36% 下修到 28～29%）不等於減少；⑤Gartner『2027 年雲端 ERP 支出 62% 用於 AI 產品、2024 年 14%』屬實（是支出占比預測）；⑥多代理協作已有產品在公測或上線（Anthropic、Salesforce、微軟、Google；狀態說法互相衝突），『訂閱型態』沒有資料；⑦『資料傳輸是市場未預期的機會』不成立：光收發模組市場預估 2026 年約 260 億美元（+57%）、1.6T 缺貨、智邦稱需求強；⑧『模型商綁 PQC 使部分雲端資安利空』沒有證據，台股資安股短期反應相反；企業端除開源本地化與閉源包套外還有第三條路（AWS AI Factory，即將推出）。貼文沒有點名個股，本檔不新增台股標示。全是標題與搜尋摘要。",
+ "status": "混合",
+ "horizon": "中期（3-12個月）",
+ "keywords": [
+  "Agent",
+  "代理式 AI",
+  "CPU 對 GPU 配比",
+  "伺服器 CPU",
+  "ASIC",
+  "多代理協作",
+  "Gartner",
+  "雲端 ERP",
+  "PQC",
+  "後量子密碼",
+  "資安",
+  "預訓練",
+  "後訓練",
+  "強化學習",
+  "推論",
+  "TrendForce",
+  "DIGITIMES",
+  "英特爾",
+  "AMD",
+  "輝達 Vera",
+  "Arm",
+  "低延遲",
+  "光通訊",
+  "邊緣運算"
+ ],
+ "catalysts": [
+  "英特爾與 AMD Q4 財報（約 2027 年 1 月底～2 月）",
+  "輝達 FY2027 Q4 財報（約 2 月下旬）",
+  "英特爾規劃的 2027 年 3 月調漲（台灣媒體摘要，公司沒公告）",
+  "TrendForce 與 DIGITIMES 對 2027 年配比與出貨的下一次修正",
+  "多代理編排產品由公測轉一般可用與訂閱定價公布",
+  "PQC 時程節點（摩根大通 2027/7/1、微軟 2027 年底）"
+ ],
+ "risks": [
+  "配比預測是規劃機櫃的情境，不是全體出貨平均",
+  "agentic 需求的持久性未驗證（付費採用率）",
+  "預測者多半有利害關係（賣研究或賣晶片）",
+  "晶圓、載板與記憶體供給受限使出貨低於需求",
+  "AI 伺服器 2027 年成長預估一再下修（約 36% 到 28～29%）",
+  "『GPU 利空』與輝達最新財報、2027 年 GPU 出貨預測相反",
+  "貼文原文出處與作者背景無法驗證"
+ ],
+ "spec_tables": [
+  {
+   "title": "表一：貼文說法逐項核對（搜尋摘要）",
+   "columns": [
+    "貼文說法",
+    "查到什麼",
+    "口徑與限制",
+    "判斷"
+   ],
+   "rows": [
+    [
+     "預訓練的重要程度會逐漸下降（世界知識量有限）",
+     "SemiAnalysis（OfficeChai 轉述）估計：預訓練占 Anthropic 與 OpenAI 合計算力的比重，由 2024 年初約 67% 降到 2026 年底約 7%；後訓練與強化學習由約 5% 升到約 55%（訓練①）；另一份摘要寫 2026 Q3 預訓練約 10%、強化學習約 53%（訓練②）；Epoch AI 資料：2026 Q1 後訓練與強化學習約占前沿訓練算力 42%、預訓練 23%（訓練③）",
+     "全是二手轉述，SemiAnalysis 與 Epoch AI 原文沒讀到；比重是估計值，三組比重相加的口徑有疑點（見表四）；『世界知識量有限』是作者的解釋，沒查到驗證",
+     "方向有證據：預訓練比重確實大幅下降；原因（資料用完）未驗證"
+    ],
+    [
+     "取而代之的是推論（即時的反饋與高階需求的分工系統）",
+     "同一份 SemiAnalysis 摘要：實驗室層級的推論比重這兩年大致持平、約三分之一，預訓練少掉的算力轉去後訓練與強化學習（訓練①②）；Deloitte 預測 2026 年推論約占整體市場 AI 算力的三分之二（訓練④）",
+     "兩個口徑不同（兩家實驗室內部對整體市場），不能互相印證；算力占比不等於支出或晶片數量占比（推論）",
+     "部分成立：預訓練讓位的主要對象是後訓練與強化學習（仍是訓練類工作負載），不是推論；『推論變多』在市場層級有 Deloitte 預測支持"
+    ],
+    [
+     "推論需求使 CPU 對 GPU 配比從 1:4 提升到 1.5:1 甚至更高",
+     "英特爾高層稱 AI 伺服器 CPU 對 GPU 配比已由約 1:8 提高到約 1:4、最緊可到 1:1（配比③；台灣媒體的搜尋摘要把同一說法寫成執行長陳立武，沒逐家標明出處）；TrendForce：依各大廠規劃的機櫃配置，CPU 對 GPU 或 ASIC 配比由約 1:8 走向 1:2 甚至 1:1（配比①②）；美銀證券轉述：agentic 時代趨近 1:1（配比④⑤）",
+     "貼文的『1.5:1』照字面是每顆 GPU 配 1.5 顆 CPU，高於上述預測的終點 1:1；若作者想寫的是 1:1.5（約每 1.5 顆 GPU 配 1 顆 CPU），則落在 TrendForce 的 1:2～1:1 之間（推論，貼文沒說清楚方向）；預測是規劃機櫃的情境，不是量測值；講者與數字在不同摘要間不一致（見表二）",
+     "基準 1:4 與方向有來源；『1.5:1 甚至更高』比所有查到的預測終點更積極，列未證實"
+    ],
+    [
+     "推動力來自閉源模型的雲端推理需求",
+     "查到的 CPU 需求說明（配比①③⑥與財報①摘要）都把原因歸給 agentic（AI 代理人）工作負載：GPU 做『思考』、CPU 做『執行』的分工（英特爾執行長稱 GPU 擅長思考、確定性的 CPU 做事效率高得多，財報①摘要）；沒有來源把原因限定在『閉源模型』",
+     "『閉源』這個限定詞沒有被查到的來源討論；摘要沒逐家標明",
+     "『推理與 agentic 帶動 CPU』有來源；『閉源雲端』的限定未證實"
+    ],
+    [
+     "2026 年由 Anthropic 帶頭推動前端應用（數理推算、文件產出、私人軟體開發、修圖）",
+     "沒有查到比較各家『帶頭』程度的資料；庫內有《供需事件：Anthropic（ANT）12月18日收155.07美元創高、市值破2兆美元，12月21日納入那斯達克100（Threads說法求證）》：股價與指數納入反映市場關注度，不是技術領先的證據（推論）",
+     "作者的觀察；本檔沒有另外搜尋這項",
+     "觀點，未驗證"
+    ],
+    [
+     "多代理協作：每個節點有自己的數位主管，再上報主腦模型",
+     "多代理編排產品已經有：Claude Managed Agents 的多代理編排（搜尋摘要稱公開測試，由主代理分派子代理）；Salesforce Agentforce 的多代理編排（一則稱 2026/6/15 一般可用、另一則稱仍標 Beta）；一則整理稱微軟 Copilot Studio 2026 年 3 月一般可用、Google Antigravity 2.0 有平行子代理（軟體④～⑧；摘要沒逐篇標明）",
+     "多為部落格與整理文，沒有官方文件；Agentforce 的狀態說法互相衝突；採用規模與營收沒資料",
+     "『多代理協作』已有產品在公測或上線，不是未來才有；『每個節點都有數位主管』是作者的架構描述"
+    ],
+    [
+     "新型態訂閱包含多代理協作，瞄準需要多工處理的企業與少數上層個人戶",
+     "沒有查到任何方案層級或定價資料",
+     "只能看出產品形態，不能看出收費方式與客群",
+     "未證實，是作者的推測"
+    ],
+    [
+     "企業有兩條路：開源模型本地化，或閉源模型商包套含 PQC（後量子密碼）、有安全但沒隱私",
+     "庫內《供需事件：AWS re:Invent 2026：Trainium3SR、Trainium4上修10倍、Ergo開放權重模型與Claude進企業機房（M觀點 EP359 56:13）》：AWS AI Factory 讓 Claude 進企業機房（首次本地部署，即將推出，價格與規模未公布），同時 Amazon 發表開放權重的 Ergo 模型；PQC 時程見庫內《供需事件：後量子密碼（PQC）時程提前…》：摩根大通部分業務目標 2027/7/1、微軟 2027 年底（路透二手轉載）",
+     "沒有查到任何模型商把 PQC 包進服務；AI Factory 是『即將推出』、細節未公布；庫內檔案也是搜尋摘要",
+     "二分法太窄：還有第三條路（閉源模型放進客戶自己的機房，尚未上線）；『PQC 綁在包套裡』沒有證據"
+    ],
+    [
+     "Gartner 預估 2027 年雲端 ERP 支出有 62% 用於具 AI 功能的產品，2024 年為 14%",
+     "屬實：CFO Dive、CPA Practice Advisor、CFO Tech 都報導 Gartner 這項預測；搜尋摘要稱新聞稿發布於 2026 年 2 月（轉載日 3/10）；同一份新聞稿另預測內建 AI 的雲端 ERP 可使財務結帳在 2028 年前加快 30%（軟體①②③）",
+     "是『支出占比』預測，不是採用率或自主運作比例（摘要提醒）；Gartner 原文沒讀到",
+     "數字屬實；它說明 ERP 廠把 AI 內建進產品，支持貼文『已有 ERP 就不需要另一套系統』的批評方向，但不衡量多代理訂閱的需求"
+    ],
+    [
+     "多數一般用戶沒有使用場景，目標客群會鎖定在中游",
+     "沒有查到資料",
+     "作者的判斷",
+     "觀點，未驗證"
+    ],
+    [
+     "模型商提供 PQC 後，傳統網路資安商部分受影響，也防不了新型態攻擊，長期迫使企業轉向",
+     "庫內《供需事件：Anthropic 格密碼論文與後量子加密疑慮、比特幣暴跌與資安股飆漲（M觀點 EP359）》：11/30 論文後，12/3 美股盤後資安股狂飆、12/4 台股資安 8 檔開盤漲停鎖死；庫內《供需事件：納德拉12月20日發文要求前沿AI實驗室以算力成本價提供資安防禦、戴蒙「縱火犯滅火器」比喻（Threads說法求證）》：納德拉 12/20 發文稱 AI 讓攻擊者占優勢、防禦支出要跟著增加；庫內《立端（6245）題材與產業》：公司法說稱動能來自 AI 代理使駭客攻擊增加的新資安需求",
+     "庫內檔案是搜尋摘要；價格反應是短期、原因是故事（庫內檔案自己的說法）；沒有查到雲端資安廠財報或訂單被模型商取代的資料",
+     "沒有證據支持；短期市場反應與『資安利空』相反；長期假說無法用現有資料檢驗"
+    ],
+    [
+     "CPU 與 ASIC 增量的推論市場將降低硬體要求，進而降低 ASP",
+     "①CPU 端方向相反：搜尋摘要（多篇，沒逐篇標明）稱 2026 年伺服器 CPU 已漲價（各篇幅度不同，約 10～20%）、英特爾與 AMD 產能幾乎賣完（供給①②③）；台灣媒體的搜尋摘要稱英特爾規劃 2027 年 3 月再調漲約 10%（沒逐家標明出處，公司沒公告）；②每單位成本下降有資料：庫內《供需事件：Token價格崩跌引爆連鎖風險 新雲端業者承壓、》：每百萬 token 單價 5 月底約 2.07 美元降到 8/31 約 0.97 美元（算術 −53%），同期總支出約翻倍；庫內《供需事件：OpenAI GPT-Ada稱同樣流量的GPU硬體支出可從1億美元降到2,800萬美元（Podcast說法求證；費半12月22日 −4.57%）》：OpenAI 估計同樣流量的硬體帳單最多可由 1 億美元降到約 2,800 萬美元（上限、示意數字）；③TrendForce 再度下修 AI 伺服器出貨的新聞標題寫『Value Outpaces Volume』（內容沒讀到，字面是金額成長快於數量，晶片③）",
+     "沒查到 ASIC 與 GPU 的單價對照；①是晶片售價、②是每單位推論成本，是不同層級；GPT-Ada 是邀請制預覽、沒有公開價格",
+     "『每單位推論成本下降』有資料；『硬體 ASP 下降』在 CPU 端相反、在 ASIC 與 GPU 端沒資料"
+    ],
+    [
+     "高單價商品量減、低單價商品量增，市場逐漸往成本取向靠攏",
+     "TrendForce（搜尋摘要）：2027 年 GPU 加速器出貨約 +30%、ASIC 出貨翻倍並在 2027 年超過 GPU，北美四大雲端的 ASIC +85%、中國前四大 +66% 以上；整體 AI 伺服器 2027 年成長預估由約 36% 下修到 28～29%、2028 年約 8%（晶片①②④）；輝達 FY2027 Q3 資料中心營收約 1,076 億美元（年增 110%）（財報④⑤；庫內《供需事件：輝達 Q3 財年 2027 財報與 Q4 財測（11/17）》）",
+     "出貨量不是金額；ASIC 與 GPU 的單價沒查到；預測一再下修；12/4 與 12/23 兩個版本的成長預估都有人引用",
+     "『ASIC 量增、占比上升』有支持；『GPU 量減』沒有：2027 年 GPU 加速器出貨預估仍約 +30%，是成長放緩，不是減少"
+    ],
+    [
+     "推論更要求低延遲，訊號端資料傳輸是目前市場未預期的成長機會",
+     "低延遲是產業常見論點，我沒查到把訓練與推論各自的互連需求分開量化的資料（網路④⑤只是供應鏈介紹）；但『市場未預期』與資料不符：搜尋摘要稱 TrendForce 估計 AI 光收發模組市場由 2025 年約 165 億美元增到 2026 年約 260 億美元（+57% 以上）、ToAlpha 產業研究估 2026 年 1.6T DSP 短缺約 300～400 萬顆（網路③）；智邦 6/11 稱客戶需求比以往強、供給短缺（網路①）；庫內《供需事件：網通股11月營收年增幅度差很多——智邦107%、啟碁98%、中磊55%、智易不到9%（Threads說法求證）》：智邦 11 月營收年增 107%",
+     "光收發模組成長主要由訓練與資料中心擴建帶動，沒有資料拆出『推論專屬』部分；多為研究機構與媒體估計",
+     "資料傳輸需求屬實且已被大量追逐；『市場未預期』不成立（至少在光通訊與網通）"
+    ],
+    [
+     "利多：模型商、ASIC 與 CPU 相關軟硬體、本地邊緣運算、資料傳輸；利空：GPU 軟硬體供應商、部分雲端資安",
+     "CPU 與 ASIC：2027 年出貨預測偏多（表二），英特爾與 AMD 稱供給吃緊（表三）；資料傳輸：見上列；本地邊緣運算：只有零星資料（AWS AI Factory 即將推出；庫內研華與立端有基本面，但庫內檔寫的成長原因是邊緣 AI 與其他應用、資安換機，沒有拆出『企業本地化 AI』）；模型商：沒有查估值或財務資料；GPU：沒有量減證據；雲端資安：沒有證據",
+     "七個類別的證據強度不同；『利多』多半已被預測與股價反映的程度沒有查",
+     "CPU、ASIC、資料傳輸有資料支持；GPU 利空與資安利空沒有；邊緣運算與模型商資料不足"
+    ]
+   ],
+   "note": "核對結果：貼文最扎實的部分是『agentic 與推論拉高 CPU 需求』（英特爾、TrendForce、AMD 都這麼說，且 CPU 缺貨漲價）與 Gartner 數字；最弱的部分是『GPU 利空與 ASP 下降』（與 2027 年 GPU 出貨預估仍增約 30%、CPU 漲價方向相反）、『資料傳輸未被預期』（已是共識）與『PQC 綁定、資安利空』（沒有證據）；配比的終點 1.5:1 高於所有查到的預測。"
+  },
+  {
+   "title": "表二：CPU 與加速器配比與出貨預測（各來源對照）",
+   "columns": [
+    "來源與說法",
+    "數字",
+    "口徑與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "TrendForce（agentic AI 文章與新聞稿）",
+     "傳統 AI 資料中心約 1:4～1:8；依各大廠規劃的機櫃配置，CPU 對 GPU 或 ASIC 配比由約 1:8 走向 1:2 甚至 1:1；伺服器 CPU 出貨 2026 年約 +31%、2027 年逾 +40%；Arm 架構 2027 年約占 30%，主要推手是輝達 Vera",
+     "配比是規劃中的機櫃配置，不是全體出貨的平均；TrendForce 賣研究報告；『+43%』只在二手部落格出現，未採用；DIGITIMES 預估 Arm 2027 年約 32.5%（搜尋摘要）",
+     "配比①②；出貨②③"
+    ],
+    [
+     "英特爾（財報與電話會議）",
+     "高層稱配比已由約 1:8 提高到約 1:4、最緊可到 1:1（配比③摘要出自 2026 Q1 財報電話會議，寫財務長；台灣媒體摘要寫執行長陳立武）；Q3 財報電話會議摘要沒有給配比",
+     "講者在不同摘要間不一致；英特爾賣 CPU，有利害關係；財報全文沒讀到",
+     "配比③；財報①；台灣媒體摘要（見台廠①～④，沒逐家標明）"
+    ],
+    [
+     "美銀證券（二手轉述）",
+     "鉅亨轉述：訓練約 1:8、推論約 1:3～1:4、agentic 約 1:1；另一份摘要：訓練期約 1:4、推論期約 1:2、agentic 趨近 1:1",
+     "兩份摘要對前兩階段的數字不一致，只有『agentic 趨近 1:1』一致；原報告沒讀到",
+     "配比④⑤"
+    ],
+    [
+     "黃仁勳『約 1:1.4』（單一來源）",
+     "一則搜尋摘要稱黃仁勳提過約 1:1.4；後來針對這個數字再搜一次沒找到",
+     "單一來源、未再證實",
+     "搜尋摘要（沒標明出處）"
+    ],
+    [
+     "Arm 與其他估計",
+     "Arm 稱 agent 時代每 GW 的 CPU 核心數由約 3,000 萬升到約 1.2 億（廠商估計）；個別二手文章提到 agent 密集的機櫃可能到每顆 GPU 配 3～5 顆 CPU，找不到一手來源",
+     "廠商估計；3～5 顆的說法沒有出處；Almacap 的模型把『每 AI 美元的 CPU 插槽數成長約 4 倍』當各家預測情境的假設，作者自己說關鍵在 agentic 工作負載能否持久",
+     "配比⑦；搜尋摘要（沒標明出處）"
+    ],
+    [
+     "DIGITIMES（經濟日報轉載與其他標題）",
+     "2027 年全球伺服器 CPU 出貨約 4,857.4 萬顆（標題寫突破 4,800 萬顆）；其中 AI 伺服器 CPU 約 984.5 萬顆、年增約 84.1%；另一則標題：2027 年通用型伺服器 CPU 出貨年增 23%；Cloudnews 標題引 DIGITIMES：AI 伺服器 2027 年將配雙倍的 CPU",
+     "只讀到標題與摘要；『雙倍』是每台還是每顆加速器沒讀到；數字來自經濟日報轉載的摘要，DIGITIMES 原報告沒讀到",
+     "出貨①④⑤"
+    ],
+    [
+     "摩根士丹利（搜尋摘要）",
+     "AI 伺服器 CPU 2027 年約 675 萬顆、2026 年約 125 萬顆",
+     "口徑沒讀到；2026 年基期與 DIGITIMES（約 534.7 萬顆，算術）差約 4 倍，兩者不能直接比（表四）",
+     "搜尋摘要（沒標明出處）"
+    ],
+    [
+     "SemiAnalysis（2027 展望，二手）",
+     "預估 2027 年 CPU 出貨成長快過 GPU，並認為 CPU 成長可能延續到 2028 年加速器放緩時（摘要稱這是逆向看法）；摘要另稱 CPU 效能每年約進步 20～30%、GPU 約 2～3 倍（摘要沒寫清期間，我讀成每年；推論）",
+     "原報告為訂閱制、沒讀到；數字來自轉述",
+     "配比⑧"
+    ],
+    [
+     "TrendForce（AI 伺服器出貨，12/23 修正）",
+     "2027 年 AI 伺服器出貨成長預估由約 36% 下修到 28～29%（12/4 版寫約 30%）、2028 年約 8%（12/4 版寫約 10%）；GPU 加速器 2027 年約 +30%；ASIC 出貨翻倍並在 2027 年超過 GPU；北美四大雲端的 ASIC +85%、中國前四大 +66% 以上",
+     "出貨量口徑，不是金額；ASIC 對 GPU 的單價沒查到；12/4 與 12/23 兩個版本的成長預估都有人引用；ASIC 超過 GPU 這句只在搜尋摘要出現",
+     "晶片①②④（約 30% 版）；晶片③與搜尋摘要（28～29% 版）"
+    ]
+   ],
+   "note": "核對結果：各家預測的終點集中在 CPU 對加速器 1:2～1:1（英特爾、TrendForce、美銀證券），沒有一個查到的來源把終點放在 1.5 顆 CPU 對 1 顆 GPU；預測者多半賣 CPU 或賣研究，口徑（機櫃配置、AI 伺服器 CPU 數量）彼此不同，不能互相當佐證。"
+  },
+  {
+   "title": "表三：供給、價格與財報（CPU 與 GPU 兩邊）",
+   "columns": [
+    "項目",
+    "查到什麼",
+    "口徑與限制",
+    "來源"
+   ],
+   "rows": [
+    [
+     "英特爾 Q3（10/29）：需求與市場規模",
+     "10-Q：2026 年迄今市場需求超過可供應產品；摘要稱 AI 基礎建設的伺服器 CPU 需求是 15 年來最強；執行長稱 GPU 擅長『思考』、CPU 做『事』效率高得多；英特爾估計伺服器 CPU 市場可在五年內由約 400 億美元增到逾 2,000 億美元；預期產業伺服器 CPU 出貨 2026 與 2027 年各增逾 30%",
+     "財報原文沒讀到（搜尋摘要）；『15 年來最強』與市場規模是公司自己的說法，英特爾賣 CPU",
+     "財報①②"
+    ],
+    [
+     "英特爾：供給限制",
+     "財務長稱英特爾大概無法完全滿足客戶需求、上半年比下半年困難；把奧勒岡的 18A 晶圓產能改去支援 Intel 3 的伺服器生產；先進有機載板短缺限制 EMIB 封裝與伺服器產出；台灣媒體的搜尋摘要稱目前能交付的伺服器 CPU 約只夠滿足五成訂單、規劃 2027 年 3 月調漲約 10%（沒逐家標明出處，公司沒公告）",
+     "摘要；『五成訂單』與『3 月調漲 10%』只在台灣媒體摘要出現，沒逐家標明",
+     "財報①；台廠①～④"
+    ],
+    [
+     "英特爾：缺貨不等於獲利好（庫內）",
+     "庫內《供需事件：英特爾Q3財報、Q4獲利指引砍半與Fab 28事故衝擊》：Q3 營收 165 億美元（年增 21%）、Q4 指引非 GAAP EPS 0.25 美元（腰斬），以色列 Fab 28 事故使 Q4 少約 3 億美元營收、毛利率承壓約 200 bp",
+     "庫內檔案（官方新聞稿與搜尋摘要）；與 Q3 電話會議摘要的『需求強』並存",
+     "庫內檔案"
+    ],
+    [
+     "AMD Q3（11/3）",
+     "營收約 134 億美元；資料中心約 85 億美元、年增 97%；Lisa Su 稱 agentic 工作負載貢獻明顯成長、EPYC 是客製加速器的首選主機 CPU；Helion 開放機櫃藍圖讓客戶自選 CPU 與 GPU 配比；Q4 資料中心預期季增約 50%、資料中心 AI 業務將在 Q4 超過伺服器業務；摘要稱伺服器相關市場到 2030 年約 2,200 億美元",
+     "搜尋摘要；2,200 億美元的口徑沒讀到；『AI 超過伺服器』表示加速器業務仍較大（推論）",
+     "財報③"
+    ],
+    [
+     "CPU 價格與交期",
+     "搜尋摘要（多篇，沒逐篇標明）稱 2026 年伺服器 CPU 已漲價（各篇幅度不同，約 10～20%），英特爾與 AMD 2026 年產能幾乎賣完；AI 潮玩客標題稱英特爾供不應求、AMD 攜手台積電擴產",
+     "漲幅與交期各篇口徑不同；多為通路與券商轉述；沒讀到原始報告",
+     "供給①②③"
+    ],
+    [
+     "輝達 FY2027 Q3（截至 10/25）",
+     "營收約 1,158 億美元（年增 103%）、資料中心約 1,076 億美元（年增 110%）；Q4 財測 1,300 億美元 ±3%（不含中國資料中心運算，Q4 多一週）；Vera Rubin NVL72 已開始出貨（庫內：在 CoreWeave、Google Cloud、Microsoft Azure、OCI、Nebius 等運行）；搜尋摘要稱 Vera CPU 與 Vera Rubin NVL72 在 Oracle Cloud 正式提供、Google Cloud 推出 Vera Rubin 的 A5X 執行個體（出自 SEC 文件，沒讀到全文）",
+     "財報原文沒讀到；財測數字來自庫內《供需事件：輝達 Q3 財年 2027 財報與 Q4 財測（11/17）》；『Q4 多一週』使季增失真",
+     "財報④⑤；庫內檔案"
+    ],
+    [
+     "輝達減單傳聞（庫內，11/10）",
+     "庫內《供需事件：輝達傳減緩晶片訂單，AMD與ASIC陣營可望接產能》：2026-11-10 工商時報報導供應鏈傳出輝達有意減緩晶片訂單、若釋出產能則 AMD 與博通、聯發科等 ASIC 陣營可望接手；報導標示未獲官方證實，庫內檔以 11/17 輝達財報為驗證點",
+     "傳聞、搜尋摘要；上列 11/17 財報資料中心營收年增約 110%、Q4 財測約 1,300 億美元，沒有顯示減單（推論）",
+     "庫內檔案；財報④⑤"
+    ],
+    [
+     "加速器資本支出下修（SemiAnalysis，庫內）",
+     "庫內《供需事件：SemiAnalysis下修AI加速器出貨與資本支出預測》：2027 年資本支出由 7,700 億降到 6,270 億美元（−19%）、2028 年 −28%；邏輯晶圓出貨面積 2026～2030 累計 −17%（輝達占減幅 66%）；理由是前沿實驗室營收減速、融資趨嚴與資料中心延遲",
+     "原報告為訂閱專屬、數字來自二手摘要；下修理由是需求與融資，不是 CPU 與 ASIC 取代 GPU（推論）",
+     "庫內檔案"
+    ],
+    [
+     "雲端資本支出高點（庫內）",
+     "庫內《供需事件：CSP資本支出見頂時點（Threads說法求證）》：沒有任何報告把『金額』的高點放在 2028 年以前；增速 2026 年見頂、年度增量 2028 年腰斬",
+     "二手摘要、各家口徑不同",
+     "庫內檔案"
+    ],
+    [
+     "每單位成本下降（庫內）",
+     "庫內《供需事件：Token價格崩跌引爆連鎖風險 新雲端業者承壓、》：每百萬 token 單價約 2.07 美元（5 月底）降到約 0.97 美元（8/31，算術 −53%），同期總支出約翻倍（彭博轉述）；庫內《供需事件：OpenAI GPT-Ada…》：OpenAI 估計同樣流量的 GPU 硬體帳單最多可由 1 億美元降到約 2,800 萬美元（上限、示意數字）",
+     "兩者都是『每單位』成本，不是硬體售價；GPT-Ada 是邀請制預覽、沒有公開價格",
+     "庫內檔案"
+    ],
+    [
+     "高盛伺服器預測（庫內）",
+     "庫內《供需事件：高盛上修2027～2028年全球伺服器市場，AI伺服器機櫃2028年產值突破1兆美元》：全球伺服器市場 2027 年上修 31%、2028 年上修 45%；AI 伺服器機櫃 2025～2028 年複合成長率約 163%、2028 年達 1 兆美元；上修主要來自規格與單價；NVL72 出貨 2027 年上調 5% 至約 11 萬櫃、2028 年上調 1% 至約 16.4 萬櫃；ASIC 滲透率 2028 年約 60%",
+     "二手摘要；高盛把上修歸因於規格與單價，與貼文『ASP 下降』方向相反",
+     "庫內檔案"
+    ]
+   ],
+   "note": "核對結果：CPU 這端同時有『需求超過供給』（英特爾 10-Q、AMD 與 TrendForce 說法）與漲價；GPU 這端沒有出貨減少的證據，輝達最新一季資料中心營收年增約 110%；下修的是成長預期與資本支出（SemiAnalysis、TrendForce），原因是需求與融資，不是配比改變。"
+  },
+  {
+   "title": "表四：算術檢查（配比換算、占比與口徑）",
+   "columns": [
+    "項目",
+    "算術",
+    "含意（推論）",
+    "限制"
+   ],
+   "rows": [
+    [
+     "配比換算",
+     "每顆加速器配幾顆 CPU：1:8＝0.125、1:4＝0.25、1:2＝0.5、1:1＝1、貼文的 1.5:1＝1.5（照字面 CPU 比 GPU）；貼文 1:4→1.5:1 是 0.25→1.5＝6 倍；各家預測起點到終點的倍數：1:8→1:1＝8 倍、1:8→1:2＝4 倍、1:4→1:1＝4 倍；英特爾說已發生的 1:8→1:4＝2 倍",
+     "以『倍數』看，貼文不比預測更誇張（起點不同）；但終點的絕對值（每顆 GPU 配 1.5 顆 CPU）高於所有查到的預測終點 1:1",
+     "配比是機櫃配置的情境，不是全體出貨平均；貼文方向沒寫清楚"
+    ],
+    [
+     "AI 伺服器 CPU 占整體",
+     "2027 年 AI 伺服器 CPU 約 984.5 萬顆 ÷ 全球伺服器 CPU 約 4,857.4 萬顆＝約 20.3%；2026 年 AI 伺服器 CPU＝984.5 ÷ 1.841≈534.7 萬顆",
+     "就算配比大升，AI 伺服器 CPU 在 2027 年也只占約五分之一的 CPU 出貨；整體 +40% 不全來自 AI 伺服器",
+     "DIGITIMES 摘要（出貨①）；DIGITIMES 原報告沒讀到"
+    ],
+    [
+     "預測彼此不可直接比",
+     "DIGITIMES 2026 年約 534.7 萬顆（算術）對摩根士丹利約 125 萬顆，差約 4.3 倍（534.7 ÷ 125）；2027 年 984.5 萬顆對 675 萬顆",
+     "同一個市場，基期就差 4 倍以上，口徑很可能不同（例如只算 agentic 專用，或算整機 CPU 數；推論）；不能把不同來源的預測當互相佐證",
+     "兩者口徑都沒讀到"
+    ],
+    [
+     "預訓練、後訓練與推論占比（SemiAnalysis 轉述）",
+     "預訓練 67%→7% 是 −60 個百分點；後訓練與強化學習 5%→55% 是 +50 個百分點；推論約三分之一（持平）；三組相加：2024 年初 67＋5＋約 33≈105%、2026 年底 7＋55＋約 33≈95%",
+     "預訓練少掉的算力主要轉去後訓練（+50 個百分點），不是推論（持平）；但三組早期相加超過 100%，二手摘要口徑不一致或是近似值，只能當方向",
+     "訓練①；原報告沒讀到"
+    ],
+    [
+     "Gartner 預測",
+     "62% − 14% ＝ 48 個百分點；62 ÷ 14≈4.4 倍",
+     "這是『AI 產品占雲端 ERP 支出的比重』；總支出若同時成長，AI 產品的金額增幅比 4.4 倍更大；它說明 ERP 廠把 AI 內建，不說明多代理訂閱需求",
+     "總 ERP 支出規模沒讀到；Gartner 原文沒讀到"
+    ],
+    [
+     "光收發模組市場",
+     "260 ÷ 165≈1.576，即約 +57.6%（與摘要寫的『年增逾 57%』吻合）",
+     "光互連的成長已是市場共識等級，不是『未預期』",
+     "市場規模是 TrendForce 估計（搜尋摘要，網路②③）；多為訓練與擴建帶動"
+    ],
+    [
+     "GPT-Ada 72% 與流量門檻（72% 是庫內數字，3.57 倍是本檔算術）",
+     "1 − 28 ÷ 100＝72%；每美元硬體可服務的流量約 100 ÷ 28≈3.57 倍",
+     "若流量不變，硬體支出可降最多 72%；若流量成長超過 3.57 倍，硬體支出反而增加（傑文斯悖論的臨界點；本檔算術）",
+     "OpenAI 自己的估計、取決於目標生成速度；需求彈性沒有資料"
+    ],
+    [
+     "TrendForce AI 伺服器預測修正",
+     "2027 年成長預估由約 36% 下修到 28～29%，約下修 7～8 個百分點；2028 年約 8%",
+     "成長放緩而不是減少；GPU 加速器 2027 年仍預估約 +30%",
+     "搜尋摘要；12/4 的約 30% 與 12/23 的 28～29% 兩種說法都有人引用"
+    ],
+    [
+     "高盛 NVL72 機櫃",
+     "16.4 ÷ 11≈1.49，即 2028 年比 2027 年約 +49%",
+     "高盛仍預期 2027 到 2028 年 NVL72 機櫃量成長",
+     "庫內檔案；二手摘要"
+    ]
+   ],
+   "note": "核對結果：以倍數看，貼文的配比躍升不比預測更激進，但終點 1.5:1 高於所有查到的終點；AI 伺服器 CPU 只占整體伺服器 CPU 約五分之一；預訓練讓位給後訓練而不是推論；各家 CPU 預測口徑不同，不能互相佐證。"
+  },
+  {
+   "title": "表：擴產與稼動檢核（CPU、加速器與共用上游）",
+   "columns": [
+    "公司",
+    "瓶頸環節",
+    "現況稼動",
+    "擴產與資本支出",
+    "投產或放量時點",
+    "主要限制",
+    "證據等級"
+   ],
+   "rows": [
+    [
+     "英特爾（伺服器 CPU）",
+     "Intel 3 與 18A 晶圓產能、先進有機載板與 EMIB 封裝",
+     "需求超過可供應（10-Q）；財務長稱無法完全滿足客戶需求",
+     "把奧勒岡 18A 晶圓產能改去支援 Intel 3 伺服器生產（挪用）；沒讀到新增資本支出金額",
+     "財務長說下半年比上半年好（摘要）；英特爾估計產業伺服器 CPU 出貨 2026 與 2027 年各增逾 30%",
+     "載板短缺、Fab 28 事故（庫內）；獲利指引仍腰斬（庫內）",
+     "公司說法（10-Q 與電話會議搜尋摘要）"
+    ],
+    [
+     "AMD（EPYC）",
+     "台積電晶圓與先進封裝",
+     "產能幾乎賣完（搜尋摘要）",
+     "AI 潮玩客標題：AMD 攜手台積電擴產；沒讀到金額",
+     "資料中心 Q4 預期季增約 50%（公司展望）",
+     "晶圓與封裝共用（推論）；沒讀到交期資料",
+     "公司展望加搜尋摘要"
+    ],
+    [
+     "台積電（CPU、ASIC、GPU 共用晶圓）",
+     "先進製程與 CoWoS",
+     "庫內《供需事件：台積電亞利桑那第五期動土：魏哲家稱沒有多餘產能可分配、設備商交機跟不上》的標題稱魏哲家說沒有多餘產能可分配",
+     "亞利桑那第五期動土；設備商交機跟不上（同一庫內標題）",
+     "沒讀到",
+     "CPU、ASIC 與 GPU 共用同一批產能（推論）",
+     "庫內檔案標題，內容本輪沒重讀"
+    ],
+    [
+     "輝達 Vera（Arm 架構 CPU）",
+     "台積電先進製程、機櫃出貨",
+     "Vera Rubin NVL72 已開始出貨；搜尋摘要稱 Vera CPU 在 Oracle Cloud 正式提供，也有單獨 CPU 與 Vera CPU 機櫃的說法（財報④⑤摘要與搜尋摘要）",
+     "沒讀到",
+     "TrendForce：Vera 放量是 2027 年 Arm 份額升到約 30% 的主因（配比②）",
+     "沒有 Vera 單獨的出貨數字",
+     "媒體報導加研調預測"
+    ],
+    [
+     "ASIC 陣營（Google、AWS 等；聯發科、世芯-KY、創意設計）",
+     "CoWoS 與先進製程、HBM",
+     "沒讀到",
+     "庫內：Trainium4 目標 2027 年下半年；聯發科 2027 年首款 AI 加速器營收挑戰約 160 億美元（公司說法）",
+     "TrendForce：ASIC 出貨 2027 年翻倍並超過 GPU（晶片②④摘要）",
+     "客戶集中（庫內世芯-KY 檔）；與輝達共用台積電先進製程與封裝（推論）",
+     "公司說法與研調預測（二手）"
+    ],
+    [
+     "ABF 載板與玻纖布（CPU 與加速器共用）",
+     "T-glass 玻纖布、ABF 載板",
+     "庫內：客戶一次預約未來 5 年產能；英特爾稱載板短缺限制 EMIB 與伺服器產出（財報①摘要）",
+     "庫內《欣興（3037）題材與產業》：2026 年資本支出約 537 億元；光復二廠 2027、楊梅二廠 2028 量產",
+     "庫內：T-glass 最快 2026 Q4 日東紡新產能才緩解",
+     "玻纖布缺料；擴產時點在 2027～2028 年",
+     "庫內檔案加公司說法"
+    ],
+    [
+     "記憶體（HBM 與 DRAM）",
+     "HBM 與 DRAM 產能",
+     "Almacap 的整理稱 HBM 到 2027 年約占三大記憶體廠產能的 30%（配比⑦，二手）",
+     "沒讀到",
+     "沒讀到",
+     "記憶體同時被 GPU、ASIC 與 CPU 搶（推論）",
+     "搜尋摘要（單一來源、沒讀到原文）"
+    ]
+   ],
+   "note": "逐列檢查：①稼動滿載卻沒擴廠：英特爾與 AMD 都說需求超過供給，但英特爾是把既有 18A 晶圓產能挪給 Intel 3、載板短缺限制產出，沒有看到新增產能的金額與時點；②擴產但上游沒擴：載板與玻纖布、台積電先進製程與記憶體是共用的上游瓶頸，擴產時點多在 2027～2028 年；③產能被單一客戶專供：Vera 與 Trainium 各自綁特定客戶或平台，ASIC 陣營客戶集中；④設計產能不等於可出貨：配比與出貨預測是規劃中的機櫃配置，不是出貨，英特爾與 AMD 的說法是公司說法、沒有第三方產能數字。"
+  },
+  {
+   "title": "表：台股與庫內對照",
+   "columns": [
+    "對象",
+    "查到什麼",
+    "判斷",
+    "標示"
+   ],
+   "rows": [
+    [
+     "貼文本身",
+     "沒有點名任何個股；利多只寫『模型商、ASIC 以及 CPU 相關軟硬體廠商、本地邊緣運算、資料傳輸』，利空寫『GPU 軟硬體供應商、部分雲端資安』",
+     "沒有證據可以把這些類別對應到特定台廠的訂單或營收；本檔不新增個股標示",
+     "不新增標示"
+    ],
+    [
+     "CPU 插座與連接器：嘉澤（3533）",
+     "庫內《嘉澤（3533）題材與產業》：CPU 插座與伺服器連接器廠，2026 Q1 營收創高、伺服器業務年增約 60%；搜尋摘要稱嘉澤是 CPU 插座供應商之一（Intel 與 AMD 平台）",
+     "CPU 配比提高對插座需求的推論合理，但沒有查到嘉澤自己拆出 CPU 插座營收；庫內個股專檔標受惠",
+     "沿用庫內，本檔不新增標示"
+    ],
+    [
+     "載板、封測、ASIC 設計與安全 IP：欣興（3037）、京元電子（2449）、日月光投控（3711）、創意（3443）、力旺（3529）",
+     "搜尋摘要（整理多家台灣媒體，沒逐家標明）稱麥格理點名的 CPU 需求受惠台廠包括台積電、欣興（載板）、京元電、日月光投控、創意與力旺（台廠①～④）；個股專檔標示：欣興受惠（ABF 載板、Q2 EPS 8.45 元）、京元電子受惠、日月光投控受惠、創意雙面、力旺受惠",
+     "英特爾自己說載板短缺限制伺服器產出，欣興的 ABF 載板是被點名的瓶頸環節（推論）；其他幾檔沒有 CPU 專屬證據",
+     "沿用庫內，本檔不新增標示"
+    ],
+    [
+     "散熱：健策（3653）、雙鴻（3324）",
+     "搜尋摘要稱兩家布局 CPU 均熱片與液冷；個股專檔：健策受惠（Q3 營收年增 87.2%）、雙鴻水冷為第一大營收來源（專檔的標示欄寫的是說明文字，不是受惠或中性）",
+     "沒有 CPU 專屬的散熱證據；液冷主要跟 GPU 與機櫃功耗走（推論）",
+     "沿用庫內，本檔不新增標示"
+    ],
+    [
+     "ASIC 設計：聯發科（2454）、世芯-KY（3661）、創意（3443）",
+     "TrendForce 預測 ASIC 出貨 2027 年翻倍並超過 GPU（搜尋摘要）；庫內：聯發科 2027 年首款 AI 加速器營收挑戰約 160 億美元（公司說法）、世芯-KY 營收爆發但毛利率承壓且客戶集中；三檔個股專檔都標雙面（部分事件檔標受惠、多數事件檔標中性，各檔以各自內容為準）",
+     "出貨量成長有利方向，但客戶集中與毛利率是庫內已標的風險；貼文的『ASP 下降』若成立，ASIC 設計公司的單價與毛利率是雙面（推論）",
+     "沿用庫內，本檔不新增標示"
+    ],
+    [
+     "AI 伺服器 ODM：緯穎（6669）、廣達（2382）、英業達（2356）、技嘉（2376）、緯創（3231）、鴻海（2317）",
+     "個股專檔多標受惠（廣達與英業達專檔另有受傷列；英業達專檔寫 ASIC 伺服器占 AI 伺服器出貨目標五成以上）；沒有查到緯穎、廣達、神達與 2027 年 CPU 缺貨的直接資料",
+     "貼文的『GPU 利空』若成立會影響 GPU 機櫃代工，但 2027 年 GPU 加速器出貨預估仍約 +30%，沒有證據顯示已發生；GPU 機櫃讓位給 ASIC 與 CPU 機櫃對 ODM 是結構轉換（推論）",
+     "沿用庫內，本檔不新增標示"
+    ],
+    [
+     "網通與光通訊：智邦（2345）",
+     "智邦專檔標受惠、11 月營收年增 107%（庫內《供需事件：網通股11月營收年增幅度差很多…》）；智邦 6/11 稱客戶需求比以往強、供給短缺（網路①摘要）",
+     "資料傳輸已是被追逐的題材，『未預期』不成立",
+     "沿用庫內，本檔不新增標示"
+    ],
+    [
+     "邊緣運算：研華（2395）、立端（6245）",
+     "庫內：研華 IPC 與邊緣 AI 龍頭，Q3 營收年增 83%、接單出貨比 1.64，成長主因是邊緣 AI 等；立端工業網安與邊緣運算設備，法說稱動能來自 AI 代理使駭客攻擊增加的新資安需求，Q3 營收年增 42%；兩檔都標受惠",
+     "貼文的『本地邊緣運算』利多在這兩檔有基本面，但成長原因不能歸給貼文說的『企業本地化 AI』（推論）",
+     "沿用庫內，本檔不新增標示"
+    ],
+    [
+     "資安：中華資安（7765）、精誠（6214）、全景軟體（8272）",
+     "庫內：12/4 台股資安 8 檔開盤漲停、12/21～12/23 資安股再度大漲，報導歸因其他題材；中華資安專檔標受惠、精誠中性、全景軟體中性（PQC 專利、估值高）",
+     "貼文的『部分雲端資安利空』沒有證據，台股資安股的短期反應相反；PQC 時程是成本與換機題材，沒有查到模型商綁定 PQC 的證據",
+     "沿用庫內，本檔不新增標示"
+    ],
+    [
+     "GPU 供應鏈：台積電（2330）等",
+     "輝達 Q3 資料中心營收年增 110%、Q4 財測 1,300 億美元 ±3%；TrendForce 預測 2027 年 GPU 加速器出貨約 +30%",
+     "沒有量減證據；台灣 GPU 供應鏈不標受傷",
+     "沿用庫內，本檔不新增標示"
+    ]
+   ],
+   "note": "只標有證據的：貼文沒有點名個股，本檔也沒有查到任何台廠因為『CPU 配比提高』或『多代理協作』新增訂單或營收的證據（搜尋摘要點名的台廠集中在載板、封測、ASIC 設計、插槽與散熱；沒有查到緯穎、廣達、神達與 2027 年 CPU 缺貨的直接資料），所以不新增標示；受惠股會被自動加入族群監控，沒有營收證據不該標。"
+  },
+  {
+   "title": "表：後續時程與待查",
+   "columns": [
+    "日期",
+    "事件",
+    "狀態",
+    "來源"
+   ],
+   "rows": [
+    [
+     "2027 年 1 月底～2 月",
+     "英特爾與 AMD Q4 財報：伺服器 CPU 供給、價格與資料中心展望",
+     "預期（日期依往年慣例，推論）",
+     "財報①③"
+    ],
+    [
+     "2027 年 2 月下旬",
+     "輝達 FY2027 Q4 財報：資料中心營收是否如財測約 1,300 億美元 ±3%、Vera CPU 出貨與配比說明",
+     "預期（日期依往年慣例，推論）",
+     "財報④；庫內檔案"
+    ],
+    [
+     "2027 年 3 月",
+     "英特爾規劃的調漲約 10%（台灣媒體的搜尋摘要，公司沒公告）",
+     "未證實",
+     "台廠①～④"
+    ],
+    [
+     "2027 年上半年",
+     "TrendForce 與 DIGITIMES 對 2027 年 AI 伺服器出貨與 CPU 配比的下一次修正（2027 年成長預估已從約 36% 下修到 28～29%）",
+     "預期",
+     "晶片①②④"
+    ],
+    [
+     "2027/7/1 與 2027 年底",
+     "PQC 時程：摩根大通部分業務、微軟（庫內《供需事件：後量子密碼（PQC）時程提前…》，路透二手轉載）",
+     "預期",
+     "庫內檔案"
+    ],
+    [
+     "待定",
+     "多代理編排產品的一般可用狀態與訂閱定價（Claude Managed Agents 公測、Agentforce 說法衝突）",
+     "沒有公告",
+     "軟體④～⑧"
+    ],
+    [
+     "待查",
+     "貼文原文與日期、作者背景（本輪沒找到）；TrendForce、DIGITIMES、SemiAnalysis、Gartner 原報告全文；『配比』是機櫃配置還是全體出貨平均；ASIC 對 GPU 的單價；agentic 需求的付費採用率；台廠 CPU 專屬營收拆分",
+     "沒讀到",
+     "推論"
+    ],
+    [
+     "待查",
+     "貼文說『去年已提及』的 1:4 說法出處；Gartner 新聞稿原文發布日期（摘要寫 2 月、轉載 3/10）",
+     "沒讀到",
+     "軟體①②"
+    ]
+   ],
+   "note": "先看 2027 年 1～2 月英特爾、AMD、輝達的財報與展望，再看 TrendForce 與 DIGITIMES 預測有沒有再修；在這之前，『配比升到 1.5:1』『GPU 量減』『ASP 下降』維持未證實，CPU 缺貨漲價與資料傳輸需求是目前有資料的部分。"
+  }
+ ],
+ "evolution": [
+  {
+   "name": "2026 Q1 財報電話會議（日期沒讀到）：英特爾稱配比已由約 1:8 提高到約 1:4",
+   "composition": "Tom's Hardware 標題與摘要：財務長稱最緊可到 1:1；英特爾把部分產能由消費性晶片轉向 Xeon",
+   "spec": "配比③",
+   "application": "配比"
+  },
+  {
+   "name": "2026 年 2 月（轉載 3/10）：Gartner 預測 2027 年雲端 ERP 支出 62% 用於 AI 產品",
+   "composition": "CFO Dive、CPA Practice Advisor、CFO Tech 報導；另預測內建 AI 的雲端 ERP 可使結帳加快 30%",
+   "spec": "軟體①②③",
+   "application": "預測"
+  },
+  {
+   "name": "2026/9/29：工商時報報導代理式 AI 帶動 CPU 需求、台鏈",
+   "composition": "標題與搜尋摘要；台灣媒體整理麥格理點名的台廠",
+   "spec": "台廠①",
+   "application": "台廠"
+  },
+  {
+   "name": "2026/10/22：TrendForce 預測伺服器 CPU 出貨 2026 年約 +31%、2027 年逾 +40%",
+   "composition": "CPU 對 GPU 或 ASIC 配比由約 1:8 走向 1:2 甚至 1:1；Arm 約占 30%",
+   "spec": "配比②；出貨③",
+   "application": "預測"
+  },
+  {
+   "name": "2026/10/29：英特爾 Q3 財報",
+   "composition": "10-Q：需求超過供給；載板短缺限制 EMIB；伺服器 CPU 市場估計五年內逾 2,000 億美元",
+   "spec": "財報①②",
+   "application": "財報"
+  },
+  {
+   "name": "2026/11/3：AMD Q3 財報",
+   "composition": "資料中心約 85 億美元（+97%）；Helion 機櫃藍圖可自選 CPU 與 GPU 配比",
+   "spec": "財報③",
+   "application": "財報"
+  },
+  {
+   "name": "2026/11/13：SemiAnalysis 下修 AI 加速器資本支出（庫內）",
+   "composition": "2027 年由 7,700 億降到 6,270 億美元（−19%）；原因是需求與融資",
+   "spec": "庫內檔案",
+   "application": "預測"
+  },
+  {
+   "name": "2026/11/17：輝達 FY2027 Q3 財報",
+   "composition": "資料中心約 1,076 億美元（+110%）；Q4 財測 1,300 億美元 ±3%；Vera Rubin NVL72 出貨",
+   "spec": "財報④⑤",
+   "application": "財報"
+  },
+  {
+   "name": "2026/12/23：TrendForce 下修 2027 年 AI 伺服器成長到 28～29%",
+   "composition": "GPU 加速器約 +30%、ASIC 翻倍超過 GPU；2028 年約 8%",
+   "spec": "晶片①②④",
+   "application": "預測"
+  },
+  {
+   "name": "2026/12/31：使用者貼上〈Agent 產業將成為 2027 投資指標〉",
+   "composition": "兩段貼文，署名 G's，沒附指示；本檔逐項說法求證",
+   "spec": "觸發",
+   "application": "觸發"
+  }
+ ],
+ "concepts": [
+  {
+   "title": "產業鏈因果（垂直）",
+   "points": [
+    "**終端需求（agentic 與多代理應用）→ CPU 任務執行與編排 → 伺服器 CPU 與機櫃配置**：英特爾與 TrendForce 的說法是配比由約 1:8 往 1:4、1:2、1:1 走（配比①②③）。",
+    "**供給端**：英特爾與 AMD 都稱需求超過供給；英特爾挪用 18A 產能、載板短缺限制 EMIB（財報①②）。",
+    "**加速器端**：GPU 2027 年出貨預估約 +30%、ASIC 翻倍超過 GPU（晶片①②④）；輝達 Q3 資料中心營收年增約 110%（財報④）。"
+   ]
+  },
+  {
+   "title": "相關推進力（水平）",
+   "points": [
+    "**資料傳輸**：光收發模組市場 2026 年約 260 億美元（+57% 以上）、1.6T 缺貨、智邦稱需求強（網路①②③）。",
+    "**軟體與服務端**：Gartner：2027 年 62% 的雲端 ERP 支出用於 AI 產品（軟體①②③）；多代理編排產品在 Anthropic、Salesforce、微軟與 Google 都有（軟體④～⑧）。",
+    "**資安與 PQC**：庫內 PQC 時程與資安股反應；沒有查到模型商取代資安廠的證據。"
+   ]
+  },
+  {
+   "title": "慣性、痛點與限制（思辯）",
+   "points": [
+    "資金為什麼這樣看（推論）：貼文談的是**需求結構轉變**（推論與 agentic 工作負載帶動 CPU、ASIC 與資料傳輸，預訓練讓位），不是單一缺貨事件。**供需缺口怎麼來的**：CPU 這端確實有缺口——需求端，agentic 工作負載使每個加速器配的 CPU 變多（英特爾稱配比已由約 1:8 到約 1:4，TrendForce 預測走向 1:2 甚至 1:1）；供給端，英特爾與 AMD 都稱需求超過供給，英特爾把 18A 晶圓產能挪給 Intel 3、先進有機載板短缺限制 EMIB 封裝，2026 年伺服器 CPU 已漲價（搜尋摘要）。GPU 這端沒有缺口縮小的證據：輝達最新一季資料中心營收年增約 110%，TrendForce 預估 2027 年 GPU 加速器出貨約 +30%（成長放緩，不是減少）。所以『CPU 受惠』有資料，『GPU 利空與 ASP 下降』沒有；『每單位推論成本下降』有資料（庫內：token 單價 −53%、GPT-Ada 上限 −72%），但那是軟體效率與價格競爭，不是硬體 ASP。預測者（英特爾、AMD、TrendForce、Arm）多半賣 CPU 或賣研究，口徑也彼此不同。",
+    "慣性：**把『比重下降』當『數量減少』**：GPU 占比若被 ASIC 與 CPU 稀釋，不等於 GPU 出貨減少（2027 年預估仍約 +30%）。；**把預測終點當已發生**：1:1 是規劃機櫃的預測，已發生的是 1:8 到約 1:4（英特爾說法）。；**把預訓練讓位當推論取代**：讓位的主要是後訓練與強化學習。；**把賣方預測當獨立證據**：TrendForce 賣研究、英特爾與 AMD 賣 CPU、Arm 賣授權。；**把『每單位成本下降』當『硬體 ASP 下降』**：兩者是不同層級，CPU 端 2026 年還在漲價。；**把『市場未預期』當真**：光通訊與網通已經有缺貨、財報與研究機構預測。；**把長期假說當已發生**：PQC 綁定使資安商受影響沒有證據，短期價格反應相反。",
+    "痛點與解法：**配比口徑**：看是機櫃配置還是全體出貨平均；卡點：各家口徑不同（DIGITIMES 與摩根士丹利基期差約 4 倍）。；**agentic 需求持久性**：看付費採用率與實際任務量；卡點：預測靠『付費 agent 普及、配比穩定』的假設。；**供給**：看晶圓、載板、記憶體；卡點：擴產時點在 2027～2028 年。；**台廠的 CPU 專屬營收**：看嘉澤、載板、散熱的拆分；卡點：多數公司沒有拆分。；限制：全是標題與搜尋摘要；貼文原文網址與發表日期沒提供、我沒找到原文，只能依使用者貼的文字逐項核對；TrendForce、DIGITIMES、SemiAnalysis、Gartner 與英特爾、AMD、輝達的原報告與財報全文沒讀到；美銀證券與英特爾配比說法在不同摘要間不一致（講者與數字）；『黃仁勳約 1:1.4』只在一則摘要出現、再搜一次沒找到；SemiAnalysis 三組比重早期相加超過 100%；DIGITIMES 與摩根士丹利的基期差約 4 倍；多數預測由賣研究或賣晶片的機構發布；Agentforce 上線狀態說法互相衝突；庫內舊檔也是搜尋摘要；貼文說『去年已提及』的 1:4 出處沒查。"
+   ]
+  },
+  {
+   "title": "誰受惠、誰受傷",
+   "points": [
+    "**沿用庫內**：嘉澤、欣興、京元電子、日月光投控、創意、力旺、健策、雙鴻、聯發科、世芯-KY、緯穎、廣達、英業達、技嘉、緯創、鴻海、智邦、研華、立端、中華資安、精誠、全景軟體、台積電——標示都以各自專檔為準，本檔不改。",
+    "**不新增受惠**：沒有任何台廠的 CPU 專屬營收證據；貼文也沒有點名個股。",
+    "**不標受傷**：沒有證據顯示特定台股因貼文說的 GPU 或資安論點而失去訂單。"
+   ]
+  },
+  {
+   "title": "怎麼驗證",
+   "points": [
+    "**英特爾與 AMD Q4 財報（約 1 月底～2 月）**：伺服器 CPU 價格、交期與配比說明。",
+    "**輝達 FY2027 Q4 財報（約 2 月下旬）**：資料中心營收是否符合財測；Vera 單獨出貨。",
+    "**TrendForce、DIGITIMES 全文**：配比是機櫃配置還是全體出貨平均；ASIC 對 GPU 的單價。",
+    "**貼文原文**：來源、日期與作者背景；『去年已提及』的出處。",
+    "**台廠 CPU 專屬營收拆分**：嘉澤插座、載板、散熱的 CPU 與加速器占比。"
+   ]
+  }
+ ],
+ "conclusion": [
+  "可確認：貼文最扎實的是『agentic 與推論拉高 CPU 需求』——英特爾 10-Q 稱需求超過供給、TrendForce 預測 2027 年伺服器 CPU 出貨逾 +40%、AMD 稱 agentic 貢獻明顯，且 CPU 已漲價；Gartner『2027 年雲端 ERP 支出 62% 用於 AI 產品（2024 年 14%）』屬實；預訓練比重確實大幅下降；多代理編排產品已在公測或上線。",
+  "矛盾與限制：配比的終點『1.5:1 甚至更高』高於所有查到的預測終點（1:2～1:1），且預測是規劃機櫃的情境；預訓練讓位的主要是後訓練與強化學習，不是推論；『CPU 與 ASIC 降 ASP』與 CPU 漲價相反、『GPU 量減』與 2027 年 GPU 出貨預估仍約 +30% 與輝達最新財報不符；『資料傳輸未被預期』已是共識；PQC 綁定與雲端資安利空沒有證據，台股資安股短期反應相反；全是標題與搜尋摘要，貼文原文沒找到。",
+  "台股：貼文沒有點名個股，本檔不新增任何標示；嘉澤、欣興、京元電子、日月光投控、聯發科、世芯-KY、緯穎、廣達、智邦、研華、立端、資安股等沿用庫內專檔。要補：貼文原文、TrendForce 與 DIGITIMES 全文口徑、英特爾與 AMD Q4 財報、台廠 CPU 專屬營收拆分。"
+ ],
+ "sources": [
+  {
+   "title": "配比①TrendForce 文章（agentic AI 與 CPU 對 GPU 配比）：The Great Rebalance: How Agentic AI Is Reshaping the CPU:GPU Ratio（僅標題與搜尋摘要）",
+   "url": "https://insights.trendforce.com/p/agentic-ai-cpu-gpu"
+  },
+  {
+   "title": "配比②TrendForce 新聞稿（10/22：2027 年伺服器 CPU 出貨）：Server CPU Shipments Projected to Grow Over 40% YoY in 2027, with Arm-Based Products Continuing to Gain Market Share, Says TrendForce（僅標題與搜尋摘要）",
+   "url": "https://www.trendforce.com/presscenter/news/20261022-13279.html"
+  },
+  {
+   "title": "配比③Tom's Hardware（英特爾談 CPU 對 GPU 配比與缺貨）：CPU requirements for AI workloads are multiplying, driving intensifying shortages and price hikes — Intel already shifting production from consumer chips to Xeon as inference workloads drive server CPU ratios back toward parity with GPUs（僅標題與搜尋摘要）",
+   "url": "https://www.tomshardware.com/pc-components/cpus/shifting-need-for-cpus-in-ai-workloads-drives-intensifying-shortages-price-hikes"
+  },
+  {
+   "title": "配比④鉅亨（美銀證券報告轉述；搜尋結果只給網域當標題）：news.cnyes.com（僅標題與搜尋摘要）",
+   "url": "https://news.cnyes.com/news/id/6496658"
+  },
+  {
+   "title": "配比⑤Bitget（美銀證券配比轉述）：In the era of agent AI, should CPUs and GPUs be “1:1”?（僅標題與搜尋摘要）",
+   "url": "https://www.bitget.com/news/detail/12560605670258"
+  },
+  {
+   "title": "配比⑥Axe Compute（配比朝 1:1 的整理文）：Agentic AI Moves the CPU-to-GPU Ratio Toward 1:1（僅標題與搜尋摘要）",
+   "url": "https://axecompute.com/agentic-ai-compute-ratio-cpu-networking-bottleneck/"
+  },
+  {
+   "title": "配比⑦Almacap（Substack 研究文：預測情境的假設）：The CPU Layer of the Agentic AI Build-Out（僅標題與搜尋摘要）",
+   "url": "https://almacapresearch.substack.com/p/the-cpu-layer-of-the-agentic-ai-build"
+  },
+  {
+   "title": "配比⑧TechFlow（SemiAnalysis 2027 展望轉述）：SemiAnalysis 2027 Forecast: CPU Shipment Growth Expected to Outpace GPU, AMD and NVIDIA May Benefit（僅標題與搜尋摘要）",
+   "url": "https://www.techflowpost.com/en-US/article/36485/semianalysis-2027-cpu-gpu-amd-nvidia"
+  },
+  {
+   "title": "出貨①經濟日報（DIGITIMES：2027 年伺服器 CPU 出貨）：Agentic AI 重塑 AI 基礎設施 明年伺服器 CPU 出貨量將突破4,800萬顆（僅標題與搜尋摘要）",
+   "url": "https://money.udn.com/money/story/11162/9658461"
+  },
+  {
+   "title": "出貨②經濟日報（TrendForce：2027 年伺服器 CPU 年增逾 40%）：研調估2027年伺服器CPU出貨年增逾40%（僅標題與搜尋摘要）",
+   "url": "https://money.udn.com/money/story/5612/9831401"
+  },
+  {
+   "title": "出貨③EE Times Asia（TrendForce：2027 年伺服器 CPU 逾 +40%）：TrendForce Forecasts Server CPU Shipments to Rise More than 40% in 2027 - EE Times Asia（僅標題與搜尋摘要）",
+   "url": "https://www.eetasia.com/trendforce-forecasts-server-cpu-shipments-to-rise-more-than-40-in-2027/"
+  },
+  {
+   "title": "出貨④Cloudnews（引 DIGITIMES：AI 伺服器 CPU 數量）：AI servers will carry twice as many CPUs in 2027（僅標題與搜尋摘要）",
+   "url": "https://cloudnews.tech/ai-server-cpus-double-2027-agents-digitimes-arm/"
+  },
+  {
+   "title": "出貨⑤經濟日報（通用型伺服器 CPU 2027 年出貨）：研調：2027年全球通用型伺服器CPU出貨年增23%（僅標題與搜尋摘要）",
+   "url": "https://money.udn.com/money/story/5599/9658619"
+  },
+  {
+   "title": "供給①BigGo（英特爾與 AMD 伺服器 CPU 產能與漲價）：Intel and AMD Server CPU Capacity in Crisis, 2026 Supply Nearly Sold Out, Price Hikes Expected — BigGo Finance（僅標題與搜尋摘要）",
+   "url": "https://finance.biggo.com/news/oYON4JsBx495nWHn646e"
+  },
+  {
+   "title": "供給②AI 潮玩客（CPU 缺貨：英特爾供不應求、AMD 與台積電擴產）：AI 伺服器需求強勁帶動 CPU 缺貨！英特爾供不應求、AMD 攜手台積電擴產 - AI 潮玩客（僅標題與搜尋摘要）",
+   "url": "https://aihub.org.tw/ai-server-cpu-shortage-amd-tsmc-2027/"
+  },
+  {
+   "title": "供給③Fusion（2026 年伺服器 CPU 供給與價格）：Server CPU Supply and Pricing in 2026（僅標題與搜尋摘要）",
+   "url": "https://www.fusionww.com/insights/server-cpu-shortage-2026"
+  },
+  {
+   "title": "財報①英特爾 Q3 2026 財報電話會議逐字稿（Webull）：Intel Q3 2026 Earnings Call Transcript（僅標題與搜尋摘要）",
+   "url": "https://www.webull.com/news/15833824042578944"
+  },
+  {
+   "title": "財報②英特爾 10-Q（Q3 2026）：INTEL CORP - Form 10-Q - FY2026（僅標題與搜尋摘要）",
+   "url": "https://www.sec.gov/Archives/edgar/data/0000050863/000005086326000191/intc-20260926.htm"
+  },
+  {
+   "title": "財報③AMD 官方新聞稿（Q3 2026）：AMD Reports Third Quarter 2026 Financial Results - AMD Newsroom（僅標題與搜尋摘要）",
+   "url": "https://newsroom.amd.com/news/amd-reports-third-quarter-2026-earnings/"
+  },
+  {
+   "title": "財報④輝達官方新聞稿（FY2027 Q3）：NVIDIA Corporation - NVIDIA Announces Financial Results for Third Quarter Fiscal 2027（僅標題與搜尋摘要）",
+   "url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/"
+  },
+  {
+   "title": "財報⑤Yahoo（輝達 Q3 資料中心與 Rubin 放量）：NVIDIA Q3 Earnings Beat on Data Center Demand & Rubin Ramp-Up（僅標題與搜尋摘要）",
+   "url": "https://finance.yahoo.com/markets/stocks/articles/nvidia-q3-earnings-beat-data-123000462.html"
+  },
+  {
+   "title": "訓練①OfficeChai（SemiAnalysis：預訓練與後訓練的算力占比）：While Share Of Inference Has Held Steady Over The Last 2 Years, Pre-training Compute Has Moved To Post-Training: Semi Analysis（僅標題與搜尋摘要）",
+   "url": "https://officechai.com/ai/while-share-of-inference-has-held-steady-over-the-last-2-years-pre-training-compute-has-moved-to-post-training-semi-analysis/"
+  },
+  {
+   "title": "訓練②Exobrain（後訓練的興起）：The rise of post-training（僅標題與搜尋摘要）",
+   "url": "https://www.exobrain.co.uk/insights/the-rise-of-post-training"
+  },
+  {
+   "title": "訓練③Startup Fortune（實驗室花更多算力教模型思考）：AI labs are now spending more compute teaching models to think than to learn - Startup Fortune（僅標題與搜尋摘要）",
+   "url": "https://startupfortune.com/ai-labs-are-now-spending-more-compute-teaching-models-to-think-than-to-learn/"
+  },
+  {
+   "title": "訓練④Optinest（推論與訓練的算力占比：Deloitte 預測）：Inference vs training: how the compute split is actually shifting（僅標題與搜尋摘要）",
+   "url": "https://optinest.de/ai-infrastructure/inference/token-economics/inference-vs-training-how-the-compute-split-is"
+  },
+  {
+   "title": "軟體①CFO Dive（Gartner：內建 AI 的雲端 ERP）：Advanced ERPs could cut financial close times by 30%, Gartner says（僅標題與搜尋摘要）",
+   "url": "https://www.cfodive.com/news/advanced-erps-cut-financial-close-times-30percent-gartner-ai/812918/"
+  },
+  {
+   "title": "軟體②CPA Practice Advisor（Gartner 新聞稿轉載，3/10）：Gartner Predicts Embedded AI in Cloud ERP Applications will Drive a 30% Faster Financial Close by 2028 - CPA Practice Advisor（僅標題與搜尋摘要）",
+   "url": "https://www.cpapracticeadvisor.com/2026/03/10/gartner-predicts-embedded-ai-in-cloud-erp-applications-will-drive-a-30-faster-financial-close-by-2028/179540/"
+  },
+  {
+   "title": "軟體③CFO Tech（AI 加速雲端 ERP 財務結帳）：AI in cloud ERP to speed finance close by 30% by 2028（僅標題與搜尋摘要）",
+   "url": "https://cfotech.news/story/ai-in-cloud-erp-to-speed-finance-close-by-30-by-2028"
+  },
+  {
+   "title": "軟體④UD（Claude 多代理編排企業部署指南）：What Is Claude Multiagent Orchestration? Enterprise Deployment Guide 2026（僅標題與搜尋摘要）",
+   "url": "https://ud.hk/en/blogs/insight/article/2026-05-08-claude-multiagent-orchestration"
+  },
+  {
+   "title": "軟體⑤Engini（Claude 子代理治理）：Multi-Agent Orchestration: Governing Claude Subagents（僅標題與搜尋摘要）",
+   "url": "https://engini.ai/blog/multi-agent-ai-orchestration-claude-subagents-enterprise-governance"
+  },
+  {
+   "title": "軟體⑥RPA Bots World（Salesforce Agentforce 2026 指南）：Salesforce Agentforce 2026 Guide（僅標題與搜尋摘要）",
+   "url": "https://rpabotsworld.com/salesforce-agentforce-multi-agent-orchestration-2026/"
+  },
+  {
+   "title": "軟體⑦Salesforce Dictionary（Summer '26 架構師指南）：Summer '26 for Architects（僅標題與搜尋摘要）",
+   "url": "https://salesforcedictionary.com/releases/summer-26/architect"
+  },
+  {
+   "title": "軟體⑧Suprmind（多代理 AI 週報）：Multi-Agent AI News（僅標題與搜尋摘要）",
+   "url": "https://suprmind.ai/hub/insights/multi-agent-ai-news-week-of-may-19-25-2026-enterprise-orchestration-platforms/"
+  },
+  {
+   "title": "網路①DIGITIMES（智邦：AI 網通需求上升、擴充光產品產能）：Accton says AI networking demand is rising as it expands capacity for optical products（僅標題與搜尋摘要）",
+   "url": "https://www.digitimes.com/news/a20260612PD203/demand-accton-ai-server-growth-data-center.html"
+  },
+  {
+   "title": "網路②Compound Semiconductor（AI 光收發模組市場）：AI optical transceiver market to reach $26b in 2026 - Compound Semiconductor News（僅標題與搜尋摘要）",
+   "url": "https://compoundsemiconductor.net/article/124045/AI_optical_transceiver_market_to_reach_26b_in_2026"
+  },
+  {
+   "title": "網路③ToAlpha（AI 光收發模組產業研究 PDF）：ToAlpha Industry Research: AI Optical Transceivers（僅標題與搜尋摘要）",
+   "url": "https://toalpha.tw/reports/toalpha-ai-optical-transceivers-20261015-en.pdf"
+  },
+  {
+   "title": "網路④Creating Nanotech（台灣矽光子與 CPO 供應鏈）：Taiwanese supply chains seize opportunities in silicon photonics and CPO.｜Plasma Technology Creating Nano Tech（僅標題與搜尋摘要）",
+   "url": "https://www.creating-nanotech.com/en-US/newsc273-taiwanese-supply-chains-seize-opportunities-in-silicon-photonics-and-cpo"
+  },
+  {
+   "title": "網路⑤Asia AI（台灣 AI 供應鏈指南）：Taiwan AI Supply Chain: Packaging, Substrates, Servers & Power（僅標題與搜尋摘要）",
+   "url": "https://asiaai.fyi/guides/taiwan-ai-supply-chain/"
+  },
+  {
+   "title": "晶片①EE Times Asia（TrendForce 下修 2027 年 AI 伺服器成長）：TrendForce Cuts 2027 AI Server Growth Forecast to 30% on Export Controls - EE Times Asia（僅標題與搜尋摘要）",
+   "url": "https://www.eetasia.com/embeddednews-trendforce-cuts-2027-ai-server-growth-forecast-to-30-on-export-controls/"
+  },
+  {
+   "title": "晶片②TrendForce 研究報告頁（AI 伺服器展望）：AI Server Outlook: 30% Growth Expected in 2027, but Supply Chain Prospects Diverge（僅標題與搜尋摘要）",
+   "url": "https://www.trendforce.com/research/download/RP261116CK3"
+  },
+  {
+   "title": "晶片③AIbase（TrendForce 再度下修：金額成長快於數量，只有標題）：TrendForce Trims AI Server Shipment Growth Again as Value Outpaces Volume（僅標題與搜尋摘要）",
+   "url": "https://news.aibase.com/flash/281566748092678564"
+  },
+  {
+   "title": "晶片④The Inference（TrendForce 下修 2027 與 2028 年）：TrendForce cuts 2027 AI server growth to 30%, 2028 to 10% · The Inference（僅標題與搜尋摘要）",
+   "url": "https://theinference.org/article/trendforce-cuts-2027-ai-server-growth-to-30-2028-to-10"
+  },
+  {
+   "title": "台廠①工商時報日報（9/29：代理式 AI 帶動 CPU 需求、台鏈）：代理式AI工作負載大增 CPU需求回神 台鏈發燒 - 日報 - 工商時報（僅標題與搜尋摘要）",
+   "url": "https://www.ctee.com.tw/news/20260929700074-439901"
+  },
+  {
+   "title": "台廠②Yam（AI 代理人催生 CPU 新需求、台灣供應鏈誰受惠）：AI代理人催生CPU新需求！Intel、高通部分晶片傳漲價 2027伺服器CPU出貨估增逾40%：台灣供應鏈誰受惠？（僅標題與搜尋摘要）",
+   "url": "https://n.yam.com/Article/20261204490193"
+  },
+  {
+   "title": "台廠③鏡報（Muse 席捲全台、伺服器 CPU 出貨估增逾四成）：AI開始「做事」！Muse席捲全台 伺服器CPU明年出貨估增逾四成、台廠卡位 - 鏡報（僅標題與搜尋摘要）",
+   "url": "https://www.mirrordaily.news/story/103820"
+  },
+  {
+   "title": "台廠④Yahoo 奇摩（Muse 席捲全台、台廠卡位）：AI開始「做事」！Muse席捲全台 伺服器CPU明年出貨估增逾四成、台廠卡位（僅標題與搜尋摘要）",
+   "url": "https://tw.news.yahoo.com/ai%E9%96%8B%E5%A7%8B-%E5%81%9A%E4%BA%8B-muse%E5%B8%AD%E6%8D%B2%E5%85%A8%E5%8F%B0-%E4%BC%BA%E6%9C%8D%E5%99%A8cpu%E6%98%8E%E5%B9%B4%E5%87%BA%E8%B2%A8%E4%BC%B0%E5%A2%9E%E9%80%BE%E5%9B%9B%E6%88%90-%E5%8F%B0%E5%BB%A0%E5%8D%A1%E4%BD%8D-034800128.html"
+  }
+ ],
+ "evidence": "媒體報導",
+ "layers": [
+  {
+   "layer": "伺服器 CPU：x86 與 Arm（需求端 agentic 工作負載；供給端晶圓、載板與封裝）",
+   "description": "CPU 對 GPU 或 ASIC 配比由約 1:8 提高到約 1:4（英特爾說法），預測走向 1:2～1:1（TrendForce、美銀證券轉述）；伺服器 CPU 出貨 2026 年約 +31%、2027 年逾 +40%（TrendForce）；英特爾與 AMD 稱需求超過供給、2026 年已漲價；供給限制：18A 與 Intel 3 晶圓產能、先進有機載板、記憶體。",
+   "global_players": [
+    "英特爾",
+    "AMD",
+    "輝達（Vera）",
+    "Arm"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "加速器：GPU 與 ASIC",
+   "description": "TrendForce：2027 年 GPU 加速器出貨約 +30%、ASIC 出貨翻倍並超過 GPU；輝達 FY2027 Q3 資料中心營收年增約 110%；SemiAnalysis（二手）下修 2027 年加速器資本支出約 19%；AI 伺服器 2027 年出貨成長預估由約 36% 下修到 28～29%。",
+   "global_players": [
+    "輝達",
+    "AMD",
+    "Google",
+    "AWS"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "資料傳輸：網通與光通訊",
+   "description": "搜尋摘要稱 TrendForce 估計 AI 光收發模組市場 2026 年約 260 億美元（+57% 以上）；ToAlpha 估 2026 年 1.6T DSP 短缺約 300～400 萬顆；智邦稱客戶需求比以往強、供給短缺；庫內智邦 11 月營收年增 107%。",
+   "global_players": [],
+   "tw_stocks": []
+  },
+  {
+   "layer": "模型與應用軟體：多代理編排與雲端 ERP",
+   "description": "Gartner：2027 年 62% 的雲端 ERP 支出用於 AI 產品（2024 年 14%）；多代理編排產品在 Anthropic、Salesforce、微軟與 Google 都有（狀態說法不一）；訂閱型態與定價沒有資料。",
+   "global_players": [
+    "Anthropic",
+    "Salesforce",
+    "微軟",
+    "Google"
+   ],
+   "tw_stocks": []
+  },
+  {
+   "layer": "資安與後量子密碼（PQC）",
+   "description": "PQC 時程：摩根大通部分業務 2027/7/1、微軟 2027 年底（庫內，路透二手轉載）；庫內：12/4 台股資安 8 檔開盤漲停、12/21 起資安股再度大漲，報導歸因其他題材；沒有查到模型商把 PQC 包進服務或取代資安廠的證據。",
+   "global_players": [
+    "摩根大通",
+    "微軟"
+   ],
+   "tw_stocks": []
+  }
+ ]
+}

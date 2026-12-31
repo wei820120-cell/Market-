@@ -23046,5 +23046,40 @@
   "usd": 0.0,
   "auto": false,
   "evidence": "媒體報導"
+ },
+ "供需事件：Agent 產業 2027 投資觀點——CPU 與 GPU 配比、多代理協作、推論降 ASP、PQC 與資安（使用者貼文說法求證）": {
+  "file": "2026-12-31-供需事件：Agent-產業-2027-投資觀點——CPU-與-GPU-配比、多代.md",
+  "date": "2026-12-31",
+  "keywords": [
+   "Agent",
+   "代理式 AI",
+   "CPU 對 GPU 配比",
+   "伺服器 CPU",
+   "ASIC",
+   "多代理協作",
+   "Gartner",
+   "雲端 ERP",
+   "PQC",
+   "後量子密碼",
+   "資安",
+   "預訓練",
+   "後訓練",
+   "強化學習",
+   "推論",
+   "TrendForce",
+   "DIGITIMES",
+   "英特爾",
+   "AMD",
+   "輝達 Vera",
+   "Arm",
+   "低延遲",
+   "光通訊",
+   "邊緣運算"
+  ],
+  "codes": [],
+  "status": "混合",
+  "usd": 0.0,
+  "auto": false,
+  "evidence": "媒體報導"
  }
 }
