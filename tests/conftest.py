@@ -65,3 +65,14 @@ def _central_bank_offline(tmp_path_factory, monkeypatch):
     def _offline(url):
         raise OSError(f"測試不連網：{url}")
     monkeypatch.setattr(central_bank, "_get", _offline)
+
+
+@pytest.fixture(autouse=True)
+def _expectations_in_tmp(tmp_path_factory, monkeypatch):
+    """央行／Fed 預期紀錄與事件日記錄（market_intel/expectations.py）：測試一律寫到暫存資料夾，不碰真的 state/。
+    push_news、central_bank_watch 每輪都會寫它；沒有這層保護，跑它們的測試會改寫真的 state/expectations.json、event_log.json。"""
+    from market_intel import expectations
+    d = tmp_path_factory.mktemp("expectations_guard")
+    monkeypatch.setattr(expectations, "STATE_PATH", d / "expectations.json")
+    monkeypatch.setattr(expectations, "EVENT_PATH", d / "event_log.json")
+    monkeypatch.setattr(expectations, "EVENT_MD_PATH", d / "event_log.md")
