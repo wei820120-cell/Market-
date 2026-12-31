@@ -40,6 +40,51 @@
     "谷歌"
    ],
    "score": 3
+  },
+  {
+   "id": "ai.podcast.summarist/DhmAJatEpp3",
+   "author": "ai.podcast.summarist",
+   "url": "https://www.threads.com/@ai.podcast.summarist/post/DhmAJatEpp3",
+   "at": "2026-12-31T01:03:10.000Z",
+   "seen_at": "2026-12-31T09:09:12+08:00",
+   "reply_to": "",
+   "text": "韭菜畢業班\n4分鐘\n🎙️ 韭菜畢業班 · EP288 | 46萬戶個資外洩，Google模型也被偷！資安股為什麼集體漲停？光通訊漲價是真還是假？\n46萬戶戶籍資料疑似外洩後，中華資安、安碁資訊、全景軟體背後都有大股東，分別是中華電信56.68%、宏碁51.73%、緯創17.26%\npod-summarist.rock070.dev/e/9u8…",
+   "tags": [
+    "中華資安（7765）",
+    "安碁資訊（6690）",
+    "全景軟體（8272）",
+    "中華電（2412）",
+    "宏碁（2353）",
+    "緯創（3231）",
+    "谷歌"
+   ],
+   "score": 6
+  },
+  {
+   "id": "ai.podcast.summarist/DhmAKasElP5",
+   "author": "ai.podcast.summarist",
+   "url": "https://www.threads.com/@ai.podcast.summarist/post/DhmAKasElP5",
+   "at": "2026-12-31T01:03:23.000Z",
+   "seen_at": "2026-12-31T09:09:12+08:00",
+   "reply_to": "",
+   "text": "駭客利用 AI 工具，先連到美國聖荷西的網路位址當跳板，繞過 MyData 的本人驗證，再串接內政部戶籍資料庫的介面。他們從 11 月初起每天多次少量讀取，一直到 12 月 16 日流量異常飆高才被發現並阻斷，全台約 46 萬戶（約 4.6%）戶籍資料疑似外洩。",
+   "tags": [
+    "全台（3038）"
+   ],
+   "score": 3
+  },
+  {
+   "id": "ai.podcast.summarist/DhmANKfEotW",
+   "author": "ai.podcast.summarist",
+   "url": "https://www.threads.com/@ai.podcast.summarist/post/DhmANKfEotW",
+   "at": "2026-12-31T01:03:47.000Z",
+   "seen_at": "2026-12-31T09:09:12+08:00",
+   "reply_to": "",
+   "text": "光通訊近期大漲，主因是中國媒體傳出光通訊模組漲價 10% 至 30%。關鍵瓶頸是 DSP（負責電訊號與光訊號轉換的核心晶片），全球主要由 Marvell（市佔約 6 至 7 成）與 Broadcom（約 2 至 3 成）供應，中國想去掉 DSP 的做法短期行不通。",
+   "tags": [
+    "博通"
+   ],
+   "score": 5
   }
  ]
 }
