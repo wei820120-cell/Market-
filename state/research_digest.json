@@ -79,6 +79,54 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-31-供需事件：Agent-產業-2027-投資觀點——CPU-與-GPU-配比、多代.md",
    "added": "2026-12-31T09:36:31+08:00"
+  },
+  {
+   "topic": "供需事件：MyData 近46萬戶戶籍資料外洩、Google Gemini 程式碼遭竊與資安股漲停潮（韭菜畢業班 EP288 說法求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：數發部 12/29 公布 MyData 約 45萬8,986 戶戶籍資料『可能』遭不當下載或讀取…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-31-供需事件：MyData-近46萬戶戶籍資料外洩、Google-Gemini-程式.md",
+   "added": "2026-12-31T10:32:14+08:00"
+  },
+  {
+   "topic": "供需事件：光通訊模組漲價 10%～30% 與 DSP 缺貨（中國媒體說法、韭菜畢業班 EP288 求證）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：中國財經媒體在 12 月底報導光模組漲價（800G 現貨約 +10%、1.6T 約 +25%～30%），多家廠商人士（未具名）確認 800G 現貨在漲",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-31-供需事件：光通訊模組漲價-10%～30%-與-DSP-缺貨（中國媒體說法、韭菜畢.md",
+   "added": "2026-12-31T10:32:14+08:00"
+  },
+  {
+   "topic": "盛群（6202）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：盛群 11 月營收 3.58 億元（年增 50.89%、月減 0.45%）、1～11 月 35.95 億元（年增 26.19%）",
+   "gain": [
+    {
+     "code": "6202",
+     "name": "盛群",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-31-盛群（6202）題材與產業.md",
+   "added": "2026-12-31T10:32:14+08:00"
   }
  ],
  "cursor": "2026-12-31T08:05+08:00",
