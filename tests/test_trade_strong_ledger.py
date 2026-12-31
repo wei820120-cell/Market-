@@ -595,10 +595,17 @@ def test_run_post_settles_once_a_day_and_keeps_a_stable_ledger(cfg, monkeypatch)
 
 def test_run_post_with_list_only_reports_that_there_is_no_list(cfg, monkeypatch):
     monkeypatch.setattr(statement, "DIR", paper.STATE.parent)
-    cfg["list_only"] = True
     data, fut, index_df = world()
-    texts = [run_day(i, data, fut, index_df)[0] for i in range(300, 330)]
+    span = range(280, 450)
+    for i in span:                                     # 先跑一次沒開 list_only 的：同一段行情裡 S 確實會進場（否則下面的「一筆都沒做」沒有意義）
+        run_day(i, data, fut, index_df)
+    free = paper.load("S")
+    assert free["list_note"] == "" and len(free["closed"]) + len(free["positions"]) >= 3
+    paper._path("S").unlink()
+    cfg["list_only"] = True
+    texts = [run_day(i, data, fut, index_df)[0] for i in span]
     assert all("只做選股組強勢標的名單上的（今天名單 0 檔）" in t for t in texts if "沒有符合條件" in t)
+    assert any("沒有符合條件" in t for t in texts)
     st = paper.load("S")
     assert st["list_note"].startswith("只做選股組強勢標的名單上的") and not st["positions"] and not st["closed"]     # 沒名單、一筆都沒做
 

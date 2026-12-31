@@ -566,6 +566,11 @@ def test_counter_signals_need_every_condition_and_the_control_group_is_the_compl
             assert score == pytest.approx(r1 - ir[day])
     ctrl = sb.counter_signals(pre, index_df, {"idx_min": -0.002, "stock_min": 0.01, "rel_min": 0.005}, floor=0.0)
     assert ctrl and all(ir[d] > -0.002 for d in ctrl)
+    for day, rows in ctrl.items():                                                                  # 對照組也要「比大盤多漲」：大盤跟著漲的日子，只比大盤強一點點的不算
+        for score, code, _ in rows:
+            assert float(pre[code]["close"].pct_change()[day]) - ir[day] >= 0.005
+    no_rel = sb.counter_signals(pre, index_df, {"idx_min": -0.002, "stock_min": 0.01, "rel_min": -9.0}, floor=0.0)
+    assert sum(len(r) for r in no_rel.values()) > sum(len(r) for r in ctrl.values())               # 這份合成資料裡確實有被「比大盤強」擋掉的
     assert not ({(d, c) for d, rows in sigs.items() for _, c, _ in rows} & {(d, c) for d, rows in ctrl.items() for _, c, _ in rows})
     both = {(d, c) for d, rows in sigs.items() for _, c, _ in rows} | {(d, c) for d, rows in ctrl.items() for _, c, _ in rows}
     free = sb.counter_signals(pre, index_df, {"stock_min": 0.01, "rel_min": 0.005}, floor=0.0)     # 不看大盤：兩邊合起來剛好是全部
