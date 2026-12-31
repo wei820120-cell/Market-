@@ -41,7 +41,42 @@
   }
  ],
  "closed": [],
- "plan": [],
+ "plan": [
+  {
+   "code": "2542",
+   "name": "興富發",
+   "setup": "跌破",
+   "theme": "",
+   "atr": 1.1,
+   "close": 36.5,
+   "vr": 2.5,
+   "info": {
+    "std": "HLF",
+    "mini": null
+   },
+   "contract": "HLF",
+   "mult": 2000,
+   "qty": 1,
+   "risk_pct": 0.02,
+   "score": 0,
+   "stop_est": 38.15,
+   "target_est": 33.2,
+   "margin_est": 9855.0,
+   "risk_est": 3299.9999999999973,
+   "src": "AI",
+   "ref": 36.5,
+   "fill": "open",
+   "applies": "下個交易日開盤",
+   "decision": "2026-12-31-post",
+   "reason": "收盤放量跌破 20 日低、在 60 日線下，大盤仍空頭。風險：沒有研究點名受傷、大盤這幾天在反彈，空單可能被軋；停損在進場價上方 1.5ATR，只放 1 口。",
+   "max_entry": null,
+   "counter": false,
+   "plan_date": "2026-12-31",
+   "rate": 0.135,
+   "side": -1,
+   "min_entry": 35.95
+  }
+ ],
  "last_date": "2026-12-31",
  "regime": null,
  "sim": true,
@@ -197,6 +232,33 @@
    "name": "裕民",
    "action": "skip",
    "reason": "今天已漲 5.8%，開盤追價停損距離太大。",
+   "ref": null
+  },
+  {
+   "at": "2026-12-31 16:16",
+   "id": "2026-12-31-post",
+   "code": "2542",
+   "name": "興富發",
+   "action": "enter",
+   "reason": "收盤放量跌破 20 日低、在 60 日線下，大盤仍空頭。風險：沒有研究點名受傷、大盤這幾天在反彈，空單可能被軋；停損在進場價上方 1.5ATR，只放 1 口。",
+   "ref": 36.5
+  },
+  {
+   "at": "2026-12-31 16:16",
+   "id": "2026-12-31-post",
+   "code": "2890",
+   "name": "永豐金",
+   "action": "wait",
+   "reason": "只是接近跌破、沒有研究點名，先等真的跌破。",
+   "ref": null
+  },
+  {
+   "at": "2026-12-31 16:16",
+   "id": "2026-12-31-post",
+   "code": "2379",
+   "name": "瑞昱",
+   "action": "skip",
+   "reason": "逆大盤名額已被陽明占用，且今天已漲 4.6%。",
    "ref": null
   }
  ]
