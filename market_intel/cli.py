@@ -3808,6 +3808,27 @@ def _backtest_longshort(data, futures, index_df, rates, range_: str) -> None:
     print(f"\n已寫入 {p}")
 
 
+def _backtest_strong(data, futures, index_df, rates, range_: str) -> None:
+    """流動性與強勢股交易員研究回測（trade/strong_backtest.py；使用者 2026-12-31：不要做成交量太低的股票、大盤下跌時找比大盤強的股票、
+    再開一個 50 萬的強勢股交易員帳，有加碼、風險可以放大；上線前先回測）。
+    寫到 research/strong_backtest_<資料範圍>.md 與 research/backtest/strong_<資料範圍>.json（5y、10y 各一份，互不覆蓋），全文也印在日誌裡；
+    只是報告，不接進模擬帳、盤前計劃、盤中提醒、實單、AI 判斷。"""
+    import re
+    from .trade import strong_backtest
+    tag = re.sub(r"[^0-9A-Za-z]+", "", range_) or "all"
+    out = strong_backtest.run_all(data, futures, index_df, rates)
+    md = strong_backtest.markdown(out, range_, f"{now_tw():%Y-%m-%d %H:%M}", _md_table)
+    print(md)
+    d = research.RESEARCH_DIR / "backtest"
+    d.mkdir(parents=True, exist_ok=True)
+    (d / f"strong_{tag}.json").write_text(json.dumps(strong_backtest.jsonable(out), ensure_ascii=False, indent=1, default=str),
+                                          encoding="utf-8")
+    p = research.ROOT / "research" / f"strong_backtest_{tag}.md"
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(md, encoding="utf-8")
+    print(f"\n已寫入 {p}")
+
+
 def _backtest_weakness(data, index_df, range_: str) -> None:
     """弱勢標的評分的價量部分回測（analysis/weakness_backtest.py；使用者 2026-12-23 要選股組弱勢股評分，上線前先回測）。
     寫到 research/weakness_backtest_<資料範圍>.md 與 research/backtest/weakness_<資料範圍>.json（5y、3y 各一份互不覆蓋）；
@@ -4126,6 +4147,9 @@ def cmd_backtest(args) -> None:
         return
     if getattr(args, "longshort", False):
         _backtest_longshort(data, futures, index_df, rates, args.range)
+        return
+    if getattr(args, "strong", False):
+        _backtest_strong(data, futures, index_df, rates, args.range)
         return
     if getattr(args, "weakness", False):
         _backtest_weakness(data, index_df, args.range)
@@ -5016,6 +5040,7 @@ def main(argv: list[str] | None = None) -> None:
     bk.add_argument("--picksgroup", action="store_true", help="選股族群加權（A＋B）：加權前後的前 5／前 10 名，被加進來／被換掉的股票隔天開盤買進後的報酬")
     bk.add_argument("--overheat", action="store_true", help="過熱標示（選股組，2026-12-25）：近 5 日漲幅 ≥30%、漲停鎖死的強勢股，隔天開盤買進後和沒標示的比差多少（全市場日 K）；寫到 research/overheat_backtest_<範圍>.md，不接進選股分數")
     bk.add_argument("--longshort", action="store_true", help="多空都做（使用者 2026-12-17）：只做多 10 萬／50 萬、只做空、多空合計 3 檔、多空各 3 檔等情境比較；寫到 research/longshort_backtest_<範圍>.md，不接進實際流程")
+    bk.add_argument("--strong", action="store_true", help="流動性與強勢股交易員研究回測（使用者 2026-12-31）：流動性門檻、大盤不是多頭時的領漲股、停損寬度與出場方式、分批進場；寫到 research/strong_backtest_<範圍>.md，不接進實際流程")
     bk.add_argument("--weakness", action="store_true", help="弱勢標的評分（選股組，2026-12-23）價量部分：分數高的股票之後是不是真的比全體弱；寫到 research/weakness_backtest_<範圍>.md")
     bk.add_argument("--speed", action="store_true", help="翻倍速度：不同風險／持倉數、不同起點，多久翻倍與回撤")
     bk.set_defaults(func=cmd_backtest)

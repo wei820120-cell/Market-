@@ -80,6 +80,27 @@ class Params:
     longs: bool = True           # 做多；False＝只做空（回測比較用）
     short_slots: int = 0         # 空方專用的持倉數（另外加在 max_pos 之外，彼此不佔位）；0＝空方和多方共用 max_pos
     short_lock: bool = True      # 空方遇到漲停鎖死（日 K 近似：開＝高＝低且漲 ≥ 9.4%）回補不到：當天不動作、順延；跌停鎖死放空不進。False＝樂觀假設（對照用）
+    # ---- 以下是 2026-12-31 加的（流動性、空頭時的相對強勢多單、強勢股模式）；預設全部關閉，關閉時結果和加之前逐筆相同 ----
+    min_value: float = 0.0       # 流動性濾網：訊號日前 20 日平均成交值（元，收盤價×成交股數）低於此值不做；0＝不限。多空、額外訊號都適用
+    cap_value_pct: float = 0.0   # 容量上限：一檔部位的名目金額 ≤ 20 日平均成交值 × 此比例（口數往下調，調到 0 就不做）；0＝不限
+    long_lock: bool = False      # 多方進場那天開盤一字漲停鎖死（日 K 近似）買不到：放棄這筆。False＝樂觀假設（舊回測都是這樣）
+    bear_long: bool = False      # 大盤不是多頭（空頭或盤整）時，仍收「相對強勢」的多單（門檻見 rs_min／rel_min／rs_trend）；False＝大盤不是多頭就不開多單
+    rs_all: bool = False         # 多頭時也只收「相對強勢」的多單（強勢股模式用：任何大盤階段都只做領漲股）
+    rs_min: float = 0.8          # 相對強勢：近 120 日漲幅在全體標的的百分位 ≥ 此值
+    rel_min: float = 0.0         # 相對強勢：近 20 日漲幅比加權指數多至少這個比例（0.03＝多 3 個百分點）
+    rs_trend: bool = True        # 相對強勢：個股自己要多頭排列（收盤 > 20 日線 > 60 日線）
+    rank_by: str = "vr"          # 訊號多過名額時的排序：vr＝量比（舊做法）、rs＝近 120 日漲幅百分位（領漲股優先）
+    ctx: bool = False            # 進場時記錄背景（大盤階段、20 日均成交值、相對強度、乖離、跳空…）到 Trade.ctx，只用來事後分析
+    strong: bool = False         # 強勢股模式（只做多）：可以分批進場（scale）、+2R 不賣一半（half_out）、移動停損（trail_atr）；不能和 pyramid、intraday、shorts 一起用
+    half_out: bool = True        # 強勢股模式：False＝漲到 +take_r 也不先賣一半（讓利潤跑，靠移動停損與均線出場）
+    trail_atr: float = 0.0       # 強勢股模式：>0＝移動停損 ＝ 進場後最高價 − trail_atr × ATR，只往上拉；0＝不用
+    scale: str = ""              # 強勢股模式的分批進場：""＝一次進滿；"breakout"＝試單後漲到 +add_r×R 再補（突破加碼）；"pullback"＝試單後漲過 pb_min_r×R、拉回到 pb_ma 均線附近收回再補（拉回加碼）
+    init_frac: float = 0.5       # 分批進場：第一批佔滿額口數的比例（滿額＝照風險算出的口數）
+    add_frac: float = 0.5        # 分批進場：每次補的口數佔滿額的比例；補到滿額為止
+    max_adds: int = 1            # 分批進場：最多補幾次
+    add_r: float = 1.0           # 突破加碼：第 k 次補在 試單價 + k×add_r×R（盤中觸價，成交價 ＝ max(開盤, 觸價)）
+    pb_ma: str = "ma10"          # 拉回加碼：最低碰到這條均線 +1% 內、收盤在均線之上，隔天開盤補
+    pb_min_r: float = 1.0        # 拉回加碼：進場後最大浮盈至少到這個 R，才算「漲過再拉回」
 
 
 @dataclass
@@ -111,6 +132,11 @@ class Trade:
     feat: dict = field(default_factory=dict)  # 進場前一天的品質條件（只用來事後分析，不影響進出場）
     side: int = 1            # 1＝做多、-1＝做空（空方：停損在進場價上方、賺的是跌價）
     locked_days: int = 0     # 空方被漲停鎖死、延後回補的天數
+    # 強勢股模式（Params.strong）專用；其他模式這幾欄不動
+    bought: int = 0          # 已買進的總口數（試單＋已補的）；和 qty0（計劃的滿額口數）比，決定還能補多少
+    peak: float = 0.0        # 進場後的最高價（移動停損、「漲過再拉回」用）
+    add_next: bool = False   # 前一天收盤確認了拉回加碼，今天開盤補
+    ctx: dict = field(default_factory=dict)  # 進場背景（Params.ctx 打開才有；只用來事後分析）
 
 
 FACTORS = {
@@ -143,6 +169,8 @@ def prepare(df: pd.DataFrame, p: Params) -> pd.DataFrame:
     d["f_vol2"] = d["vr"] >= 2.0
     d["f_tight"] = d["atr"] < 0.035 * d["close"]
     d["ret120"] = d["close"] / d["close"].shift(120) - 1
+    d["ret20"] = d["close"] / d["close"].shift(20) - 1
+    d["val20"] = (d["close"] * d["volume"]).rolling(20).mean()   # 20 日平均成交值（元）：流動性濾網、容量上限用
     d["sig_a"] = new_high & (d["vr"] >= p.vol_ratio) & (d["close"] > d["ma60"])
     recent_high = new_high.rolling(10).max().fillna(0).astype(bool)
     d["sig_b"] = ((d["ma20"] > d["ma60"]) & (d["ma20"] > d["ma20"].shift(5)) & recent_high
@@ -191,11 +219,12 @@ def locked_down(row, prev_close: float) -> bool:
 
 
 def size(equity: float, entry: float, stop: float, info: dict, p: Params, rate: float | None = None,
-         reserved: float = 0.0, side: int = 1) -> tuple[str, int, int]:
+         reserved: float = 0.0, side: int = 1, max_notional: float = 0.0) -> tuple[str, int, int]:
     """回傳（契約, 每口股數, 口數）。先試小型股期，再試一般股期；算不出 1 口就不做。
 
     口數同時受兩個限制：風險（停損虧損 ≤ 權益 2%）、準備金（每口 3 倍原始保證金，加上已持倉的準備金 ≤ 權益）。
     side＝-1（放空）：停損在進場價上方，每股風險＝停損 − 進場價。
+    max_notional＞0：容量上限，部位名目金額（價格 × 每口股數 × 口數）不得超過這個值（流動性差的股票不要一次放太多）。
     """
     risk = equity * p.risk_pct
     dist = (entry - stop) * side
@@ -211,6 +240,8 @@ def size(equity: float, entry: float, stop: float, info: dict, p: Params, rate: 
             qty = 1
         if per > 0:
             qty = min(qty, int(room // per))
+        if max_notional > 0 and entry * mult > 0:
+            qty = min(qty, int(max_notional // (entry * mult)))
         if qty >= 1:
             return c, mult, qty
     return "", 0, 0
@@ -292,13 +323,36 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
     extra = extra or {}
     if p.shorts and (p.pyramid or p.intraday):
         raise ValueError("做空目前只支援收盤訊號、隔天開盤進場的一般模式（不支援加減碼 pyramid、盤中突破 intraday）")
+    if p.strong and (p.pyramid or p.intraday or p.shorts):
+        raise ValueError("強勢股模式只做多，不能和加減碼 pyramid、盤中突破 intraday、做空 shorts 一起用")
     prepped = {c: prepare(df, p) for c, df in data.items() if len(df) > 80}
     mkt = market_ok(index_df)
     mkt_s = market_ok_short(index_df) if p.shorts else None
-    prevc = {c: d["close"].shift(1) for c, d in prepped.items()} if p.shorts else {}   # 漲停鎖死判斷要前一天收盤
+    mkt_bear = mkt_s if mkt_s is not None else (market_ok_short(index_df) if p.ctx else None)   # 只拿來標示進場背景的大盤階段
+    prevc = {c: d["close"].shift(1) for c, d in prepped.items()} if (p.shorts or p.long_lock or p.ctx) else {}   # 漲停／跌停鎖死判斷要前一天收盤
     ic = index_df["close"]
     mkt_strong = (ic > sma(ic, 20)) & (sma(ic, 20) > sma(ic, 20).shift(10))
+    idx_ret20 = ic / ic.shift(20) - 1
     rs_rank = pd.DataFrame({c: d["ret120"] for c, d in prepped.items()}).rank(axis=1, pct=True)
+
+    def liquid(code: str, day) -> bool:
+        """流動性濾網：訊號日 20 日平均成交值 ≥ min_value（算不出來＝不做）。min_value＝0 一律放行。"""
+        if not p.min_value:
+            return True
+        v = prepped[code]["val20"].get(day, np.nan)
+        return bool(v >= p.min_value)
+
+    def strong_rel(code: str, row, day) -> bool:
+        """這檔夠不夠「相對強勢」：多頭排列（rs_trend 打開時）、近 120 日漲幅百分位 ≥ rs_min、近 20 日漲幅比加權指數多 rel_min。
+        大盤不是多頭時（bear_long）一定要過；rs_all 打開時多頭也要過。"""
+        if p.rs_trend and not (row["close"] > row["ma20"] > row["ma60"]):
+            return False
+        rs = rs_rank[code].get(day, np.nan)
+        rel = row["ret20"] - idx_ret20.get(day, np.nan)
+        return bool(rs >= p.rs_min and rel >= p.rel_min)
+
+    def regime_at(day) -> str:
+        return "多頭" if bool(mkt.get(day, False)) else ("空頭" if mkt_bear is not None and bool(mkt_bear.get(day, False)) else "盤整")
     dates = sorted(set().union(*[set(d.index) for d in prepped.values()]) & set(mkt.index))
     equity = p.capital
     open_t: list[Trade] = []
@@ -306,6 +360,7 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
     curve = []
     shifted = {c: d.shift(1) for c, d in prepped.items()} if p.intraday else {}
     rs_prev = rs_rank.shift(1)
+    idx_ret20_prev = idx_ret20.shift(1)
     pending: list[tuple] = []  # 隔天開盤要進場的（代號, 型態）；盤中進場多一個成交價
     for i, day in enumerate(dates):
         # 1) 開盤進場（盤中突破模式：再加上今天碰到前 20 日高的）
@@ -343,6 +398,8 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
                 continue
             if side < 0 and p.short_lock and locked_down(row, prevc[code].get(day, np.nan)):
                 continue  # 一開盤就跌停鎖死，放不到空
+            if side > 0 and p.long_lock and locked_up(row, prevc[code].get(day, np.nan)):
+                continue  # 一開盤就漲停鎖死，買不到
             stop = entry - side * p.atr_mult * a
             used = sum(reserve(t.entry, t.mult, t.qty, rates.get(t.code, p.margin_rate), p) for t in open_t)
             prev = d.shift(1).loc[day]
@@ -358,14 +415,31 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
             if p.one_lot_risk:
                 ok = sum(feat[k] for k in QUALITY) >= p.one_lot_min_score
                 pp = Params(**{**pp.__dict__, "one_lot_risk": p.one_lot_risk if ok else 0.0})
+            cap = 0.0
+            if p.cap_value_pct:   # 容量上限：名目金額 ≤ 20 日均成交值 × 比例；算不出均成交值就當作沒有容量（不做）
+                v20 = float(prev["val20"])
+                cap = p.cap_value_pct * v20 if v20 == v20 else 1e-9
             contract, mult, qty = size(equity, entry, stop, futures.get(code, {}), pp,
-                                       rates.get(code, p.margin_rate), used, side)
+                                       rates.get(code, p.margin_rate), used, side, cap)
             if not qty:
                 continue
+            q_full, unit = qty, qty   # q_full＝照風險算出的滿額口數；強勢股分批進場時，第一批只下一部分，其餘等補碼條件
+            if p.strong and p.scale and q_full >= 2:
+                qty = max(1, int(q_full * p.init_frac))
+                unit = max(1, int(round(q_full * p.add_frac)))
             entry_cost = cost(entry, mult, qty)  # 記在這筆的損益裡，出場時一起結算
-            open_t.append(Trade(code, setup, contract, mult, qty, str(day.date()), entry, stop,
-                                realized=-entry_cost, r0=(entry - stop) * side, qty0=qty, unit=qty, base=entry, feat=feat,
-                                side=side))
+            t_new = Trade(code, setup, contract, mult, qty, str(day.date()), entry, stop,
+                          realized=-entry_cost, r0=(entry - stop) * side, qty0=q_full, unit=unit, base=entry, feat=feat,
+                          side=side, bought=qty, peak=entry)
+            if p.ctx:   # 進場背景（訊號日收盤時已知的東西＋開盤跳空），只用來事後分析
+                pc = float(prev["close"])
+                t_new.ctx = {"regime": regime_at(dates[i - 1] if i > 0 else day),
+                             "val20": float(prev["val20"]) / 1e8, "rs": float(rs_prev[code].get(day, np.nan)),
+                             "ret20": float(prev["ret20"]), "rel20": float(prev["ret20"] - idx_ret20_prev.get(day, np.nan)),
+                             "vr": float(prev["vr"]), "ext20": float(pc / prev["ma20"] - 1), "gap": float(entry / pc - 1),
+                             "atr_pct": float(a / pc), "trend": bool(pc > prev["ma20"] > prev["ma60"]),
+                             "locked": bool(locked_up(row, prevc[code].get(day, np.nan)))}
+            open_t.append(t_new)
         pending = []
         # 2) 出場：開盤執行前一天收盤觸發的出場 → 盤中停損 → +2R 先出一半 → 收盤檢查均線、時間停損
         for t in list(open_t):
@@ -377,6 +451,8 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
             px, reason = None, ""
             if p.pyramid:
                 px, reason = _pyramid_day(t, row, p, rates, open_t, equity)
+            elif p.strong:
+                px, reason = _strong_day(t, row, p, rates, open_t, equity)
             elif t.side < 0:
                 px, reason = _short_day(t, row, p, prevc[t.code].get(day, np.nan))
             elif t.exit_next:
@@ -404,24 +480,33 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
                 closed.append(t)
         # 3) 收盤找訊號（大盤多頭才開新的多單；大盤空頭且開了做空才開新的空單）
         long_ok = p.longs and bool(mkt.get(day, False))
+        bear_ok = p.longs and p.bear_long and not long_ok   # 大盤不是多頭（空頭／盤整）：只收「相對強勢」的多單
         short_ok = p.shorts and bool(mkt_s.get(day, False))
-        if long_ok or short_ok:
+        if long_ok or short_ok or bear_ok:
             cands = []
             for code, d in prepped.items():
                 if day in d.index:
                     row = d.loc[day]
-                    if long_ok:
+                    if not liquid(code, day):
+                        continue
+                    take_long = ((long_ok and (not p.rs_all or strong_rel(code, row, day)))
+                                 or (bear_ok and strong_rel(code, row, day)))
+                    if take_long:
+                        score = float(row["vr"])
+                        if p.rank_by == "rs":
+                            rsv = rs_rank[code].get(day, np.nan)
+                            score = 0.0 if rsv != rsv else float(rsv)
                         if row["sig_a"] and "突破" in p.setups and (not p.trend_filter or row["ma20"] > row["ma60"]):
-                            cands.append((float(row["vr"]), code, "突破"))
+                            cands.append((score, code, "突破"))
                         elif row["sig_b"] and "拉回" in p.setups:
-                            cands.append((float(row["vr"]) * 0.5, code, "拉回"))
+                            cands.append((score * 0.5, code, "拉回"))
                     if short_ok:
                         if row["sig_a_s"] and "突破" in p.setups:
                             cands.append((float(row["vr"]), code, "跌破"))
                         elif row["sig_b_s"] and "拉回" in p.setups:
                             cands.append((float(row["vr"]) * 0.5, code, "反彈"))
             base = [(c, s) for _, c, s in sorted(cands, reverse=True)]
-            more = [(c, s) for _, c, s in sorted((x for x in extra.get(day, []) if x[1] in prepped), reverse=True)] if long_ok else []
+            more = [(c, s) for _, c, s in sorted((x for x in extra.get(day, []) if x[1] in prepped and liquid(x[1], day)), reverse=True)] if long_ok else []
             if p.extra_slots:  # 兩邊各自取前幾名（同一檔以突破／拉回為主）
                 base = base[:p.max_pos * 2]
                 taken = {c for c, _ in base}
@@ -559,6 +644,69 @@ def _pyramid_day(t: Trade, row, p: Params, rates: dict, open_t: list, equity: fl
         t.reduce_next = True
     elif t.days >= p.time_stop and t.adds == 0 and row["close"] < t.base + t.r0:
         t.exit_next = "時間停損"
+    return None, ""
+
+
+def _strong_add(t: Trade, fill: float, p: Params, rates: dict, open_t: list, equity: float) -> bool:
+    """強勢股模式補一批：口數＝每批口數，但不超過計劃的滿額口數（t.qty0）、也不超過準備金還剩的額度。
+    補得到才更新均價、成本、加碼次數，並把停損拉到 試單價 + add_stops[第幾次補]×R（只往上）。回傳有沒有補。
+    成交價在新停損以下就不補（補了馬上被停損，等於攤平；拉回加碼遇到跳空下殺會碰到）。"""
+    new_stop = t.base + p.add_stops[min(t.adds + 1, len(p.add_stops)) - 1] * t.r0
+    if fill <= new_stop:
+        return False
+    rate = rates.get(t.code, p.margin_rate)
+    used = sum(reserve(x.entry, x.mult, x.qty, rates.get(x.code, p.margin_rate), p) for x in open_t)
+    room = int((equity - used) // max(1e-9, fill * t.mult * rate * p.margin_mult))
+    add = min(t.unit, t.qty0 - t.bought, room)
+    if add < 1:
+        return False
+    t.entry = (t.entry * t.qty + fill * add) / (t.qty + add)
+    t.qty += add
+    t.bought += add
+    t.realized -= cost(fill, t.mult, add)
+    t.adds += 1
+    t.stop = max(t.stop, new_stop)
+    return True
+
+
+def _strong_day(t: Trade, row, p: Params, rates: dict, open_t: list, equity: float) -> tuple[float | None, str]:
+    """強勢股模式（只做多）的一天，回傳（出場價, 原因）；沒出場回（None, ""）。
+    順序：開盤先執行前一天收盤觸發的出場 → 前一天確認的拉回加碼（用開盤價補）→ 盤中停損（跳空跌破用開盤價）
+    → 突破加碼（盤中觸價，成交價 max(開盤, 觸價)）→ 漲到 +take_r 先賣一半（half_out 才有）→ 更新最高價與移動停損
+    → 收盤檢查：拉回加碼條件（隔天開盤補）、跌破均線（隔天開盤出）、時間停損。
+    不分批（scale＝""）、half_out、不移動停損時，和一般模式逐筆相同（回測有對照測試）；差別只在分批、不賣一半、移動停損這三個選項。
+    同一天同時碰到停損和補碼價位：先算停損（日 K 看不到先後，保守）。"""
+    if t.exit_next:
+        return float(row["open"]), t.exit_next
+    if t.add_next:
+        t.add_next = False
+        if not t.half_done and float(row["open"]) > t.stop:       # 開盤已經跳空跌破停損：不補，等下面的停損出場
+            _strong_add(t, float(row["open"]), p, rates, open_t, equity)
+    if row["low"] <= t.stop:
+        return min(float(row["open"]), t.stop), ("保本出場" if t.half_done else ("停損" if t.stop < t.base else "移動停損"))
+    if p.scale == "breakout" and not t.half_done:
+        while t.adds < p.max_adds and t.bought < t.qty0:
+            price = t.base + (t.adds + 1) * p.add_r * t.r0
+            if row["high"] < price or not _strong_add(t, max(float(row["open"]), price), p, rates, open_t, equity):
+                break
+    if p.half_out and not t.half_done and row["high"] >= t.base + p.take_r * t.r0:
+        target = max(float(row["open"]), t.base + p.take_r * t.r0)
+        half = t.qty // 2
+        if half >= 1:
+            t.realized += (target - t.entry) * t.mult * half - cost(target, t.mult, half)
+            t.qty -= half
+        t.half_done, t.stop = True, max(t.stop, t.entry)
+    t.peak = max(t.peak, float(row["high"]))
+    if p.trail_atr and row["atr"] == row["atr"]:
+        t.stop = max(t.stop, t.peak - p.trail_atr * float(row["atr"]))
+    if (p.scale == "pullback" and not t.half_done and t.adds < p.max_adds and t.bought < t.qty0
+            and t.peak - t.base >= p.pb_min_r * t.r0
+            and row["low"] <= row[p.pb_ma] * 1.01 and row["close"] > row[p.pb_ma]):
+        t.add_next = True
+    if t.days >= p.ma_exit_from and row["close"] < row[p.exit_ma]:
+        t.exit_next, t.add_next = "跌破均線", False
+    elif t.days >= p.time_stop and not t.half_done and t.adds == 0 and row["close"] < t.base + t.r0:
+        t.exit_next, t.add_next = "時間停損", False
     return None, ""
 
 
