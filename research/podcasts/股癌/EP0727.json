@@ -7,7 +7,7 @@
  "duration_min": 51,
  "paras": 25,
  "ad_paras": 0,
- "chars": 20098,
+ "chars": 20112,
  "market_start": "",
  "qa_start": "",
  "tags": {
@@ -24,7 +24,7 @@
   "宏碁（2353）": 1
  },
  "terms": {
-  "停損": 1,
+  "停損": 2,
   "部位": 8,
   "槓桿": 2,
   "估值": 6,
@@ -45,6 +45,6 @@
   "產業": 7
  },
  "model": "medium",
- "transcribed_at": "2026-12-30T14:20:52+00:00",
+ "transcribed_at": "2026-12-31T06:24:08+00:00",
  "archive_key": "a245ba719986"
 }
