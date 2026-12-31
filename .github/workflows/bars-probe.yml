@@ -1,6 +1,6 @@
-# 盤前決策包日線落後一個交易日的探測（暫時的，驗完就刪；只讀、只印出、不推播、不存檔、不碰 state/）：
-# 看 Yahoo 現在的最後一根日線、官方日行情（證交所＋櫃買）的資料日期與數字能不能和 Yahoo 同一天對上、官方加權指數日資料有哪個端點可用。
-# 只呼叫專案本來就在用的資料來源。開發分支改這個檔時跑一次（push 觸發）。
+# 盤前決策包日線補齊的真實資料驗證（暫時的，驗完就刪；只讀、只印出、不推播、不存檔、不碰 state/）：
+# 真的 Yahoo 日線拿掉前一個交易日那一根（模擬早上的缺口），用真的官方日行情補回去，和 Yahoo 同一天的真實日線逐檔對照；
+# 另外看補上的那一根對訊號的影響、官方資料日期不對時的說明、加權指數官方日表的跨月查詢。
 name: bars-probe
 on:
   workflow_dispatch:
@@ -8,6 +8,8 @@ on:
     branches: [claude/fix-premarket-bars]
     paths:
       - ".github/workflows/bars-probe.yml"
+      - "market_intel/trade/daybars.py"
+      - "market_intel/fetchers/tw_daily.py"
 permissions:
   contents: read
 concurrency:
@@ -16,7 +18,7 @@ concurrency:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -24,110 +26,135 @@ jobs:
           python-version: "3.11"
           cache: pip
       - run: pip install -r requirements.txt
-      - name: 探測
+      - name: 驗證
         run: |
           python - <<'PY'
           import datetime as dt
           import statistics
+          import traceback
 
-          from market_intel import net
+          import pandas as pd
+
+          from market_intel import cli
           from market_intel.fetchers import tw_daily, yahoo
+          from market_intel.trade import backtest as bt
+          from market_intel.trade import daybars, holidays, paper
+          from market_intel.utils import now_tw
 
-          TW = dt.timezone(dt.timedelta(hours=8))
-
-
-          def iso(t):
-              return dt.datetime.fromtimestamp(t, TW).strftime("%Y-%m-%d %H:%M") if t else None
-
-
-          def chart(sym, **params):
-              p = {"range": "1y", "interval": "1d"}
-              p.update(params)
-              payload = net.get_json(yahoo.CHART_URL.format(symbol=sym), params=p)
-              return ((payload.get("chart") or {}).get("result") or [None])[0]
+          TOL = 0.006
 
 
-          print("探測時間 UTC", dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S"), "｜台北", dt.datetime.now(TW).strftime("%Y-%m-%d %H:%M:%S"))
+          def section(title):
+              print("\n== " + title + " ==")
 
-          print("\n== A. Yahoo 日線最後 4 根（range=1y，專案現在用的；時間是台北時間）==")
-          for sym in ("^TWII", "2330.TW", "2609.TW", "9904.TW", "6488.TWO", "1440.TW"):
-              try:
-                  res = chart(sym)
-                  ts, q, m = res["timestamp"], res["indicators"]["quote"][0], res["meta"]
-                  n = len(ts)
-                  print(sym, f"共 {n} 根；最後 4 根（時間, 開, 收, 量）：", [(iso(ts[i]), q["open"][i], q["close"][i], q["volume"][i]) for i in range(max(0, n - 4), n)])
-                  reg = (m.get("currentTradingPeriod") or {}).get("regular") or {}
-                  print("   meta：regularMarketTime", iso(m.get("regularMarketTime")), "｜時區", m.get("exchangeTimezoneName"), m.get("gmtoffset"),
-                        "｜regular 時段", iso(reg.get("start")), "~", iso(reg.get("end")), "｜regularMarketPrice", m.get("regularMarketPrice"),
-                        "｜chartPreviousClose", m.get("chartPreviousClose"))
-              except Exception as e:  # noqa: BLE001
-                  print(sym, "失敗：", type(e).__name__, str(e)[:150])
 
-          print("\n== B. 不同 range 的最後兩根（^TWII、2609.TW）==")
-          for sym in ("^TWII", "2609.TW"):
-              for rng in ("5d", "1mo", "3mo", "1y", "2y"):
-                  try:
-                      res = chart(sym, range=rng)
-                      ts, q = res["timestamp"], res["indicators"]["quote"][0]
-                      print(sym, rng, "最後", iso(ts[-1]), "收", q["close"][-1], "｜倒數第二", iso(ts[-2]), "收", q["close"][-2], "｜共", len(ts), "根")
-                  except Exception as e:  # noqa: BLE001
-                      print(sym, rng, "失敗：", type(e).__name__, str(e)[:120])
+          def trim(df, day):
+              """拿掉 day 那一根（模擬 Yahoo 早上還沒有前一個交易日的日線）。"""
+              idx = df.index.tz_convert("Asia/Taipei") if df.index.tz is not None else df.index
+              return df[[f"{x:%Y-%m-%d}" != day for x in idx]]
 
-          print("\n== C. 官方日行情原始列 ==")
-          rows = net.get_json(f"{tw_daily.TWSE_OPENAPI}/exchangeReport/STOCK_DAY_ALL")
-          print("上市 STOCK_DAY_ALL：", len(rows), "筆｜第一列", rows[0] if rows else None, "｜iso_date =", tw_daily.iso_date(rows))
-          by = {str(r.get("Code")).strip(): r for r in rows}
-          for c in ("2330", "2609", "9904"):
-              print("  ", c, by.get(c))
-          rows2 = net.get_json(f"{tw_daily.TPEX_OPENAPI}/tpex_mainboard_daily_close_quotes", timeout=30)
-          print("上櫃 daily_close_quotes：", len(rows2), "筆｜第一列", rows2[0] if rows2 else None, "｜iso_date =", tw_daily.iso_date(rows2))
-          by2 = {str(r.get("SecuritiesCompanyCode")).strip(): r for r in rows2}
-          for c in ("6488", "3293"):
-              print("  ", c, by2.get(c))
-          df = tw_daily.fetch_day_all()
-          print("fetch_day_all：", df.shape, "attrs", dict(df.attrs))
 
-          print("\n== D. 官方行情 vs Yahoo：成交金額前 30 檔，官方資料對得上 Yahoo 哪一天、量的比例 ==")
-          top = df.dropna(subset=["close", "volume"]).sort_values("value", ascending=False).head(30)
-          tally = {"對上最後一根": 0, "對上倒數第二根": 0, "都對不上": 0}
-          ratios, shown = [], 0
-          for r in top.itertuples():
-              try:
-                  yd, _ = yahoo.fetch_chart(yahoo.yahoo_symbol(r.code, r.market), range_="3mo")
-                  if len(yd) < 3:
+          now = now_tw()
+          exp = holidays.previous_trading_day(now)
+          print("現在（台北）", now.strftime("%Y-%m-%d %H:%M:%S"), "｜行事曆的前一個交易日", exp)
+          listings = tw_daily.load_listings()
+          table = tw_daily.fetch_day_all()
+          print("官方個股行情：", table.shape, "｜attrs", dict(table.attrs))
+          top = table.dropna(subset=["close"]).sort_values("value", ascending=False)
+          codes = [c for c in top["code"] if c in listings and not str(c).startswith("00")][:150]
+          print("取樣", len(codes), "檔（成交金額前 150、排除 00 開頭的 ETF）；其中上櫃", sum(1 for c in codes if listings[c]["market"] == "otc"))
+          raw = cli._yahoo_histories(codes, listings, range_="1y")
+          hist = {c: cli._upto_yesterday(df) for c, df in raw.items() if df is not None and len(df)}
+          idx = cli._upto_yesterday(yahoo.fetch_chart("^TWII", range_="1y")[0])
+          print("Yahoo 取到", len(hist), "檔；最後一根日期分布", pd.Series([daybars.last_day(d) for d in hist.values()]).value_counts().to_dict(),
+                "｜加權指數最後一根", daybars.last_day(idx))
+
+          section("A. 不模擬落後：Yahoo 的日線本來就到前一個交易日（目前真實情形，應該什麼都不補、不連官方）")
+          try:
+              a = daybars.fill(now, hist, idx)
+              print("補了個股", a.patched, "檔、指數", a.index_patched, "｜note =", a.note or "（無）", "｜fixed =", a.fixed or "（無）",
+                    "｜hist 是同一個物件", a.hist is hist)
+          except Exception:
+              traceback.print_exc()
+
+          section("B. 模擬早上的缺口：把每一檔與加權指數 %s 那一根拿掉，再用官方資料補" % exp)
+          try:
+              hist_lag = {c: trim(d, exp) for c, d in hist.items()}
+              idx_lag = trim(idx, exp)
+              print("拿掉後最後一根日期分布", pd.Series([daybars.last_day(d) for d in hist_lag.values()]).value_counts().to_dict(), "｜指數", daybars.last_day(idx_lag))
+              b = daybars.fill(now, hist_lag, idx_lag)
+              print("補了個股", b.patched, "／", len(hist_lag), "檔、指數", b.index_patched, "｜沒補到", b.still[:10], "｜note =", b.note or "（無）")
+              print("fixed =", b.fixed)
+              rows = []
+              for c, d in b.hist.items():
+                  real = hist[c]
+                  if daybars.last_day(real) != exp or daybars.last_day(d) != exp:
                       continue
-                  last, prev = yd.iloc[-1], yd.iloc[-2]
-                  if abs(last["close"] - r.close) < 1e-6:
-                      tally["對上最後一根"] += 1
-                      tag, row = "最後一根", last
-                  elif abs(prev["close"] - r.close) < 1e-6:
-                      tally["對上倒數第二根"] += 1
-                      tag, row = "倒數第二根", prev
-                  else:
-                      tally["都對不上"] += 1
-                      tag, row = "對不上", None
-                  if row is not None and row["volume"]:
-                      ratios.append(r.volume / row["volume"])
-                  if shown < 6:
-                      shown += 1
-                      print(f"  {r.code} 官方 開{r.open} 高{r.high} 低{r.low} 收{r.close} 量{r.volume:,.0f}｜Yahoo 最後一根 {yd.index[-1]:%Y-%m-%d} 收{last['close']} 量{last['volume']:,.0f}｜→ {tag}")
-              except Exception as e:  # noqa: BLE001
-                  print("  ", r.code, "失敗：", type(e).__name__, str(e)[:100])
-          print("對照結果：", tally)
-          if ratios:
-              print("官方量 ÷ Yahoo 量：最小", round(min(ratios), 4), "中位", round(statistics.median(ratios), 4), "最大", round(max(ratios), 4))
+                  p, r = d.iloc[-1], real.iloc[-1]
+                  rows.append({"code": c, **{k: float(p[k] - r[k]) for k in ("open", "high", "low", "close")},
+                               "vol_ratio": float(p["volume"] / r["volume"]) if r["volume"] else float("nan")})
+              cmp = pd.DataFrame(rows)
+              print("\n補上的那一根 vs Yahoo 真實那一根，共", len(cmp), "檔（差的絕對值 < %s 算一樣）" % TOL)
+              for k in ("open", "high", "low", "close"):
+                  print(f"  {k:5s} 一樣 {int((cmp[k].abs() < TOL).sum())} 檔｜最大差 {cmp[k].abs().max():.4f}")
+              vr = cmp["vol_ratio"].dropna()
+              print("  量（官方÷Yahoo）：最小 %.4f｜中位 %.4f｜最大 %.4f｜>1.05 的有 %d 檔" % (vr.min(), vr.median(), vr.max(), int((vr > 1.05).sum())))
+              bad = cmp[(cmp[["open", "high", "low", "close"]].abs() >= TOL).any(axis=1)]
+              print("  開高低收有差異的：", len(bad), "檔", bad.head(8).round(4).to_dict("records"))
+              pi, ri = b.index_df.iloc[-1], idx.iloc[-1]
+              print("加權指數 補上 vs Yahoo 真實：日期", daybars.last_day(b.index_df), "/", daybars.last_day(idx),
+                    {k: (round(float(pi[k]), 2), round(float(ri[k]), 2)) for k in ("open", "high", "low", "close")})
+              print("補上的時間戳", d.index[-1], "｜Yahoo 真實的時間戳", real.index[-1])
 
-          print("\n== E. 官方加權指數日資料 ==")
-          tries = [("OpenAPI indicesReport/MI_5MINS_HIST", f"{tw_daily.TWSE_OPENAPI}/indicesReport/MI_5MINS_HIST", None),
-                   ("OpenAPI exchangeReport/FMTQIK", f"{tw_daily.TWSE_OPENAPI}/exchangeReport/FMTQIK", None),
-                   ("RWD TAIEX/MI_5MINS_HIST", f"{tw_daily.TWSE_RWD}/TAIEX/MI_5MINS_HIST", {"date": "20261201", "response": "json"})]
-          for name, url, params in tries:
-              try:
-                  payload = net.get_json(url, params=params) if params else net.get_json(url)
-                  if isinstance(payload, list):
-                      print(name, "→ list", len(payload), "筆｜第一筆", payload[0] if payload else None, "｜最後兩筆", payload[-2:])
-                  else:
-                      print(name, "→ dict 鍵", list(payload)[:8], "｜fields", payload.get("fields"), "｜data 最後 2 列", (payload.get("data") or [])[-2:], "｜stat", payload.get("stat"))
-              except Exception as e:  # noqa: BLE001
-                  print(name, "失敗：", type(e).__name__, str(e)[:150])
+              section("B2. 補上的那一根對訊號的影響：用補的日線 vs 用 Yahoo 完整日線，各自 bt.prepare 後最後一天的欄位")
+              P = paper.PARAMS
+              n = 0
+              diff_sig, vr_ratio, atr_rel, ma20_rel = [], [], [], []
+              for c, d in b.hist.items():
+                  real = hist[c]
+                  if len(real) < 80 or daybars.last_day(d) != exp or daybars.last_day(real) != exp:
+                      continue
+                  n += 1
+                  pp, pr = bt.prepare(d, P).iloc[-1], bt.prepare(real, P).iloc[-1]
+                  keys = ("sig_a", "sig_b", "sig_a_s", "sig_b_s")
+                  if tuple(bool(pp[k]) for k in keys) != tuple(bool(pr[k]) for k in keys):
+                      diff_sig.append((c, [int(bool(pp[k])) for k in keys], [int(bool(pr[k])) for k in keys], round(float(pp["vr"]), 3), round(float(pr["vr"]), 3)))
+                  if pr["vr"] == pr["vr"] and pr["vr"]:
+                      vr_ratio.append(float(pp["vr"] / pr["vr"]))
+                  atr_rel.append(abs(float(pp["atr"] / pr["atr"] - 1)))
+                  ma20_rel.append(abs(float(pp["ma20"] / pr["ma20"] - 1)))
+              print("比對", n, "檔：訊號（突破／拉回／跌破／反彈）不一樣的 %d 檔" % len(diff_sig), diff_sig[:10])
+              print("  vr（補的÷真實）：最小 %.4f｜中位 %.4f｜最大 %.4f" % (min(vr_ratio), statistics.median(vr_ratio), max(vr_ratio)))
+              print("  ATR 相對差最大 %.2e｜MA20 相對差最大 %.2e" % (max(atr_rel), max(ma20_rel)))
+              mk_p, mk_r = bool(bt.market_ok(b.index_df).iloc[-1]), bool(bt.market_ok(idx).iloc[-1])
+              print("  大盤多頭濾網：補的 %s｜真實 %s" % (mk_p, mk_r))
+          except Exception:
+              traceback.print_exc()
+
+          section("C. 官方資料的日期不對（把「現在」往後挪三天，行事曆算出的前一個交易日比官方資料新）→ 不能補、要出 note")
+          try:
+              later = now + dt.timedelta(days=3)
+              c_ = daybars.fill(later, hist, idx)
+              print("行事曆的前一個交易日", c_.expected, "｜補了", c_.patched, "檔、指數", c_.index_patched, "｜沒補到", len(c_.still), "檔")
+              print("note =", c_.note)
+          except Exception:
+              traceback.print_exc()
+
+          section("D. 加權指數官方日表：跨月（上個月最後一天）要問得到；兩個來源各自的表現")
+          try:
+              prev_month_end = (now.replace(day=1) - dt.timedelta(days=1))
+              while prev_month_end.weekday() >= 5:
+                  prev_month_end -= dt.timedelta(days=1)
+              pm = f"{prev_month_end:%Y-%m-%d}"
+              for name, fn in (("rwd 月表", tw_daily._taiex_from_rwd), ("OpenAPI 本月表", tw_daily._taiex_from_openapi)):
+                  for day in (exp, pm):
+                      try:
+                          print(f"  {name} {day} →", fn(day))
+                      except Exception as e:  # noqa: BLE001
+                          print(f"  {name} {day} → 失敗：{type(e).__name__} {str(e)[:100]}")
+              print("  fetch_taiex_bar(%s) →" % exp, tw_daily.fetch_taiex_bar(exp))
+              print("  fetch_taiex_bar(%s) →" % pm, tw_daily.fetch_taiex_bar(pm))
+              print("  fetch_taiex_bar(明天) →", tw_daily.fetch_taiex_bar(f"{now + dt.timedelta(days=1):%Y-%m-%d}"))
+          except Exception:
+              traceback.print_exc()
           PY

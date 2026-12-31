@@ -4430,7 +4430,7 @@ def _ai_heal(now: datetime, listings: dict, futures: dict, rates: dict) -> tuple
     重建——和盤後那輪同一套算法，只是不存決策包、不推播。一天最多重建一次（結果記在 ai_processed.json）。
     回傳（全市場日 K，盤前決策包不用再抓；說明文字，放進決策包的 heal 欄讓 Claude 知道名單怎麼來的）。沒事回（{}, ""）；
     重建失敗只記警告，說明裡寫明名單不完整，盤前決策包照常產生。"""
-    from .trade import ai_judge, intraday
+    from .trade import ai_judge, daybars, intraday
     today = f"{now:%Y-%m-%d}"
     why = ai_judge.heal_needed(now)
     if not why:
@@ -4443,6 +4443,8 @@ def _ai_heal(now: datetime, listings: dict, futures: dict, rates: dict) -> tuple
             if df is not None and len(df):
                 data[c] = df
         index_df = _upto_yesterday(yahoo.fetch_chart("^TWII", range_="1y")[0])
+        filled = daybars.fill(now, data, index_df)           # Yahoo 早上常缺前一個交易日那一根：先補，存下來的候選池與關卡才是最新一天的
+        data, index_df = filled.hist, filled.index_df
         universe = _ai_universe(listings, futures)
         if index_df is None or not len(index_df) or len(data) < max(5, int(0.2 * len(universe))):     # 抓到不到兩成就別拿來重建
             raise RuntimeError(f"日 K 抓得太少（個股 {len(data)}/{len(universe)} 檔、加權指數 {0 if index_df is None else len(index_df)} 根）")
@@ -4451,6 +4453,8 @@ def _ai_heal(now: datetime, listings: dict, futures: dict, rates: dict) -> tuple
         ai_judge.save_pool(packet)
         ai_judge.save_levels(intraday.levels(data), f"{day:%Y-%m-%d}")
         text = f"{problem}；已用 {len(data)} 檔全市場日 K（到 {day:%Y-%m-%d}）當場重建，候選 {len(packet['candidates'])} 檔"
+        if filled.fixed:
+            text += f"。{filled.fixed}"       # 補過前一個交易日那一根的紀錄（決策包本身那一輪就沒缺了，不會再有 bars_fixed）
         log.info("AI 盤前自我修復：%s", text)
     except Exception as e:  # noqa: BLE001
         data = {}
@@ -4464,7 +4468,7 @@ def _ai_slot_packet(slot: str, now: datetime) -> dict:
     """盤前（pre）、收盤前（mid）的決策包：只看候選池（昨晚盤後的候選）、今天被存檔的清單推播點名的股票和持倉，日 K 到昨天為止；
     收盤前再加即時報價與盤中突破（關卡是昨晚盤後存的）。盤前發現候選池、關卡缺或不是最新，當場重建（_ai_heal）。
     休市日行事曆（config/market_holidays.yaml）列了今天休市：決策包標今天休市（沒有候選）、不做重建。"""
-    from .trade import ai_judge, holidays, paper, real
+    from .trade import ai_judge, daybars, holidays, paper, real
     listings = _listings()
     futures = stock_futures.load_stock_futures()
     usable = set(_ai_universe(listings, futures))
@@ -4483,7 +4487,10 @@ def _ai_slot_packet(slot: str, now: datetime) -> dict:
     hist = {c: healed[c] for c in want if c in healed}
     hist.update({c: _upto_yesterday(df) for c, df in _yahoo_histories(todo, listings, range_="1y").items() if df is not None and len(df)})
     index_df = _upto_yesterday(yahoo.fetch_chart("^TWII", range_="1y")[0])
-    extra: dict = {"pool": sources, "quality": quality, "pool_s": ai_judge.split_pool_short(pool), "notes": notes, "heal": heal}
+    filled = daybars.fill(now, hist, index_df)               # Yahoo 早上常缺前一個交易日那一根（12/29 起盤前日線每天落後一天）：用官方日行情補
+    hist, index_df = filled.hist, filled.index_df
+    extra: dict = {"pool": sources, "quality": quality, "pool_s": ai_judge.split_pool_short(pool), "notes": notes, "heal": heal,
+                   "bars_fixed": filled.fixed, "bars_note": filled.note}
     if slot == "pre":
         extra["overnight"] = overnight.build()      # 盤前還不知道今天開不開盤：行事曆有列休市才標 False，其餘 market_open 留 None（Claude 自己判斷）
         if closed:
