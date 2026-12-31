@@ -123,23 +123,24 @@ def verdict(sm: dict, min_trades: int | None = None) -> str:
     return f"樣本 {n} 筆：看不出平均 R 和 0 有差別（{rng}）"
 
 
-def compare(ai: dict, base: dict, min_trades: int | None = None) -> str:
-    """AI 帳對 B 帳：平均 R 的差與誤差範圍。兩邊都要有算得出標準誤的樣本；樣本不夠只說差多少、不下結論。"""
+def compare(ai: dict, base: dict, min_trades: int | None = None, a_label: str = "AI", b_label: str = "B") -> str:
+    """AI 帳對 B 帳（a_label／b_label 可以換成別的帳，例如 S 對 B）：平均 R 的差與誤差範圍。兩邊都要有算得出標準誤的樣本；樣本不夠只說差多少、不下結論。"""
     min_trades = int(settings()["min_trades"]) if min_trades is None else min_trades
     if not ai.get("n") or not base.get("n"):
-        return "AI 帳或 B 帳還沒有平倉紀錄，沒辦法比"
+        return f"{a_label} 帳或 {b_label} 帳還沒有平倉紀錄，沒辦法比"
     if ai.get("avg_r") is None or base.get("avg_r") is None or ai.get("se_r") is None or base.get("se_r") is None:
-        return f"AI {ai['n']} 筆、B {base['n']} 筆，有一邊算不出誤差範圍，沒辦法比"
+        return f"{a_label} {ai['n']} 筆、{b_label} {base['n']} 筆，有一邊算不出誤差範圍，沒辦法比"
     diff = ai["avg_r"] - base["avg_r"]
     se = math.hypot(ai["se_r"], base["se_r"])
     lo, hi = diff - Z * se, diff + Z * se
-    head = f"AI 比 B 每筆平均 R {diff:+.2f}（誤差範圍約 {lo:+.2f}～{hi:+.2f}；AI {ai['n']} 筆、B {base['n']} 筆）"
+    head = (f"{a_label} 比 {b_label} 每筆平均 R {diff:+.2f}（誤差範圍約 {lo:+.2f}～{hi:+.2f}；"
+            f"{a_label} {ai['n']} 筆、{b_label} {base['n']} 筆）")
     if min(ai["n"], base["n"]) < min_trades:
         return head + "：樣本不夠，還不能說誰比較好"
     if lo > 0:
-        return head + "：AI 明顯比較好"
+        return head + f"：{a_label} 明顯比較好"
     if hi < 0:
-        return head + "：AI 明顯比較差"
+        return head + f"：{a_label} 明顯比較差"
     return head + "：看不出差別"
 
 
@@ -185,8 +186,9 @@ def account_text(title: str, st: dict, rows: list[dict], min_trades: int, md: bo
     return lines
 
 
-def accounts(real_st: dict | None = None, b_st: dict | None = None, ai_st: dict | None = None, ai_on: bool | None = None) -> list[tuple[str, str, dict]]:
-    """要列的帳戶（代號, 標題, 帳本）。AI 判斷沒開、而且 AI 帳還沒有任何記錄就不列。"""
+def accounts(real_st: dict | None = None, b_st: dict | None = None, ai_st: dict | None = None, ai_on: bool | None = None,
+             s_st: dict | None = None, s_on: bool | None = None) -> list[tuple[str, str, dict]]:
+    """要列的帳戶（代號, 標題, 帳本）。AI 判斷沒開、而且 AI 帳還沒有任何記錄就不列；強勢股交易員 S 同理（trade_strong 沒開、帳也沒有記錄就不列）。"""
     from . import real
     out = [("real", "實單（你回報的成交）", real_st if real_st is not None else real.load()),
            ("B", "模擬帳 B", b_st if b_st is not None else paper.load())]
@@ -196,11 +198,17 @@ def accounts(real_st: dict | None = None, b_st: dict | None = None, ai_st: dict 
         ai_on = ai_judge.enabled()
     if ai_on or review._used(ai):
         out.append(("AI", "AI 模擬帳", ai))
+    s = s_st if s_st is not None else paper.load("S")
+    if s_on is None:
+        from . import strong
+        s_on = strong.enabled()
+    if s_on or review._used(s):
+        out.append(("S", "強勢股交易員 S", s))
     return out
 
 
 def render(accts: list[tuple[str, str, dict]] | None = None, now: datetime | None = None, md: bool = False) -> str:
-    """績效總覽全文。accts＝accounts() 的結果（測試或手動指定）；沒給就讀現在的三個帳。"""
+    """績效總覽全文。accts＝accounts() 的結果（測試或手動指定）；沒給就讀現在的帳（實單、B、AI、強勢股交易員 S）。"""
     accts = accts if accts is not None else accounts()
     now = now or now_tw()
     min_trades = int(settings()["min_trades"])
@@ -212,6 +220,9 @@ def render(accts: list[tuple[str, str, dict]] | None = None, now: datetime | Non
         lines += [""] + account_text(title, st, rows, min_trades, md)
     if "AI" in sums and "B" in sums:
         lines += ["", ("### " if md else "") + "AI 對 B（同樣的 50 萬純模擬、同樣的成本）", compare(sums["AI"], sums["B"], min_trades)]
+    if "S" in sums and "B" in sums:
+        lines += ["", ("### " if md else "") + "S 對 B（同樣的 50 萬純模擬、同樣的成本；S 是領漲股多單、風險 3%、停損 2.5ATR、分批加碼，B 是 2%、1.5ATR）",
+                  compare(sums["S"], sums["B"], min_trades, "S", "B")]
     lines += ["", "R＝損益 ÷ 原始風險；損益已扣手續費、期交稅、滑價；只算已平倉（未平倉看「持倉」「明細」）。"
                   f"誤差範圍＝平均 R ± {Z:g} 個標準誤（約 95%）；樣本不到 {min_trades} 筆不下結論——筆數少時數字大起大落是正常的。"]
     return "\n".join(lines)

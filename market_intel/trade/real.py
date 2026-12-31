@@ -80,8 +80,8 @@ def parse(text: str) -> dict | None:
         return {"cmd": "positions"}
     if t in ("說明", "help", "/help", "/start"):
         return {"cmd": "help"}
-    m = re.match(r"^\s*/?(明細|成交明細|帳單|statement)\s*[:：]?\s*(AI|ai|B|b|全部|all)?\s*$", t)
-    if m:  # 模擬帳的逐筆成交明細：明細（B）、明細 AI、明細 全部
+    m = re.match(r"^\s*/?(明細|成交明細|帳單|statement)\s*[:：]?\s*(AI|ai|B|b|S|s|全部|all)?\s*$", t)
+    if m:  # 模擬帳的逐筆成交明細：明細（B）、明細 AI、明細 S（強勢股交易員）、明細 全部
         return {"cmd": "statement", "which": (m.group(2) or "").upper()}
     if re.match(r"^\s*/?(績效|績效總覽|績效報告|成績|成績單|performance)\s*$", t, re.I):  # 三個帳的績效總覽（trade/performance.py）
         return {"cmd": "performance"}
@@ -322,7 +322,7 @@ HELP = """📖 進出場機器人指令
 ・賣出：賣 亞泥 36.5 1口
 ・持倉：查看持倉、損益、權益
 ・檢查：檢查 國巨（看今天有沒有訊號、停損距離、一口虧多少、為什麼能做或不能做；大盤空頭時看放空的訊號）
-・明細：模擬帳逐筆成交明細（每一次進出的價位、口數、成本、損益；打「明細 AI」看 AI 帳）
+・明細：模擬帳逐筆成交明細（每一次進出的價位、口數、成本、損益；打「明細 AI」看 AI 帳、「明細 S」看強勢股交易員）
 ・績效：實單、模擬帳 B、AI 帳的成績（勝率、平均 R、最大回撤、做多放空分開；筆數少時會直接說還不能下結論）
 回報後機器人會算停損、+2R 目標、最大虧損，並在每天盤後提醒出場。機器人不會自動下單。"""
 

@@ -335,6 +335,37 @@ NOTES = [
 ]
 
 
+def ledger_parity(data: dict, futures: dict, index_df: pd.DataFrame, rates: dict | None = None, over: dict | None = None) -> dict:
+    """真實資料上的對照：強勢股交易員 S 帳本逐日重播（trade/strong.py 的 settle＋make_plan，和盤後一天做的事一樣）和回測引擎強勢股模式，
+    是不是每一筆的進出場日、價位、口數、損益、原因都一樣（合成資料的測試守得住邏輯，這裡守真實資料的各種髒東西：缺日、停牌、NaN、新上市）。
+    over＝覆蓋 S 的設定（預設就是上線的預設值、流動性下限照設定）。回傳 {筆數, 一致, 差異（最多 5 筆）, 引擎期末權益, 帳本期末權益}。"""
+    from . import paper, strong
+    p = strong.params({**strong.DEFAULTS, "enabled": True, **(over or {})})
+    rates = rates or {}
+    res = bt.run(data, futures, index_df, p, rates)
+    prepped = {c: bt.prepare(df, p) for c, df in data.items() if len(df) > 80}
+    mkt = bt.market_ok(index_df)
+    dates = sorted(set().union(*[set(d.index) for d in prepped.values()]) & set(mkt.index))
+    st = paper.new_ledger("S")
+    st["capital"] = st["equity"] = float(p.capital)
+    names = {c: c for c in data}
+    for i, day in enumerate(dates):
+        if i:
+            strong.settle(st, day, prepped, rates, p)
+        st["plan"] = strong.make_plan(st, day, prepped, futures, names, rates, {}, index_df, p)
+    key = ("code", "setup", "entry_date", "exit_date", "entry", "exit", "reason", "qty0", "pnl")
+
+    def row(t: dict) -> tuple:
+        return (t["code"], t["setup"], t["entry_date"], t["exit_date"], round(float(t["entry"]), 4), round(float(t["exit"]), 4),
+                t["reason"], int(t["qty0"]), round(float(t["pnl"])))
+    eng = sorted(row(t) for t in res["trades"])
+    led = sorted(row(c) for c in st["closed"])
+    diff = [(e, l) for e, l in zip(eng, led) if e != l][:5]
+    mtm = sum((float(prepped[x["code"]]["close"].iloc[-1]) - x["entry"]) * x["mult"] * x["qty"] + x["realized"] for x in st["positions"])
+    return {"筆數": len(eng), "帳本筆數": len(led), "一致": eng == led, "差異": diff, "引擎期末權益": res.get("期末權益"),
+            "帳本期末權益": st["equity"] + mtm, "補碼筆數": sum(int(c.get("adds", 0)) > 0 for c in st["closed"]), "欄位": key}
+
+
 def markdown(out: dict, range_: str, stamp: str, md_table) -> str:
     """報告全文。md_table＝DataFrame → Markdown 表格的函式（cli._md_table）。"""
     def sec(title: str, intro: str, df: pd.DataFrame | None) -> list[str]:

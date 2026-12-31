@@ -3818,6 +3818,15 @@ def _backtest_strong(data, futures, index_df, rates, range_: str) -> None:
     tag = re.sub(r"[^0-9A-Za-z]+", "", range_) or "all"
     out = strong_backtest.run_all(data, futures, index_df, rates)
     md = strong_backtest.markdown(out, range_, f"{now_tw():%Y-%m-%d %H:%M}", _md_table)
+    try:      # 真實資料上對一次：S 帳本逐日重播和回測引擎是不是逐筆一樣（上線的預設設定）；失敗只在報告裡寫一行，不影響其他結果
+        par = strong_backtest.ledger_parity(data, futures, index_df, rates)
+        md += ("\n## D 帳本對照（真實資料）\n\n強勢股交易員 S 帳本逐日重播（和盤後結算同一份程式）對回測引擎的強勢股模式，用上線的預設設定：\n\n"
+               f"- 引擎 {par['筆數']} 筆、帳本 {par['帳本筆數']} 筆（其中補過碼 {par['補碼筆數']} 筆）：**{'逐筆一致' if par['一致'] else '有差異！'}**\n"
+               f"- 期末權益：引擎 {par['引擎期末權益']}、帳本 {par['帳本期末權益']:,.0f}\n"
+               + ("" if par["一致"] else "- 前幾筆差異（引擎 vs 帳本）：" + "；".join(f"{e} ≠ {l}" for e, l in par["差異"]) + "\n"))
+    except Exception as e:  # noqa: BLE001
+        log.warning("S 帳本對照失敗：%s", e)
+        md += f"\n## D 帳本對照（真實資料）\n\n沒跑成：{e}\n"
     print(md)
     d = research.RESEARCH_DIR / "backtest"
     d.mkdir(parents=True, exist_ok=True)

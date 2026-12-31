@@ -37,7 +37,7 @@ import pandas as pd
 from .. import config, notify
 from ..utils import ROOT, now_tw
 from . import backtest as bt
-from . import holidays, paper
+from . import holidays, liquidity, paper
 
 log = logging.getLogger(__name__)
 
@@ -299,24 +299,30 @@ def _market(index_df: pd.DataFrame | None, shorts_on: bool = False) -> dict:
 def candidate(code: str, name: str, *, ref: float, atr: float, info: dict, rate: float, equity: float, reserved: float,
               p: bt.Params, setup: str = "", sources=(), themes=(), research=(), events=(), alerts=(), quality: int = 0,
               close: float | None = None, pct: float | None = None, vr: float | None = None, gap: float | None = None,
-              above_ma60: bool | None = None, pace: float | None = None, live: bool = False, side: int = 1) -> dict:
+              above_ma60: bool | None = None, pace: float | None = None, live: bool = False, side: int = 1,
+              val20: float | None = None) -> dict:
     """決策包裡的一檔候選：停損、+2R、一口虧損、口數都由程式算好；Claude 只決定要不要做。
-    side＝-1（放空）：停損在參考價上方、+2R 在下方；gap_pct 是離 20 日低還差幾 %（做多是離 20 日高）。做多的候選不帶 side 欄位。"""
+    side＝-1（放空）：停損在參考價上方、+2R 在下方；gap_pct 是離 20 日低還差幾 %（做多是離 20 日高）。做多的候選不帶 side 欄位。
+    val20＝20 日平均成交值（元）：低於 trade_liquidity.min_value_yi 就不做（blocked 寫流動性不足）；liq_yi 是億元，所有候選都帶，讓 Claude 看得到冷熱。"""
     stop = ref - side * p.atr_mult * atr
-    contract, mult, qty = bt.size(equity, ref, stop, info, p, rate, reserved, side)
+    floor = liquidity.min_value()
+    cold = liquidity.thin(val20, floor)
+    contract, mult, qty = ("", 0, 0) if cold else bt.size(equity, ref, stop, info, p, rate, reserved, side)
     m = bt.MINI if info.get("mini") else bt.STD
     dist = (ref - stop) * side
     one = dist * m
     blocked = ""
     if not qty:
         cap = equity * p.risk_pct
-        blocked = (f"一口停損虧損約 {one:,.0f} 超過每筆上限 {cap:,.0f}（要做 1 口需本金約 {one / p.risk_pct:,.0f}）"
+        blocked = (liquidity.why(val20, floor) if cold else
+                   f"一口停損虧損約 {one:,.0f} 超過每筆上限 {cap:,.0f}（要做 1 口需本金約 {one / p.risk_pct:,.0f}）"
                    if one > cap else "3 倍保證金準備不足（扣掉其他持倉後）")
     return {"code": code, "name": name, "setup": setup, "sources": list(dict.fromkeys(sources)), "themes": list(themes)[:3],
             "research": list(research)[:3], "events": list(events)[:3], "alerts": list(alerts)[:3],
             "ref": _num(ref), "close": _num(close if close is not None else ref), "pct": _num(pct, 1), "vr": _num(vr, 1),
             "pace": _num(pace, 1), "gap_pct": _num(gap, 1), "above_ma60": above_ma60, "quality": int(quality), "live": live,
             "atr": _num(atr, 3), "stop": _num(stop), "target": _num(ref + p.take_r * (ref - stop)),
+            "liq_yi": None if val20 is None else _num(val20 / liquidity.YI, 2),
             "one_lot_loss": _num(one, 0), "info": {k: v for k, v in info.items() if k in ("std", "mini")}, "rate": _num(rate, 4),
             "doable": bool(qty), "blocked": blocked,
             "sizing": ({"contract": contract, "mult": mult, "qty": qty, "risk": _num(dist * mult * qty, 0),
@@ -408,9 +414,12 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
             old["sources"] = list(dict.fromkeys(old["sources"] + src))
             return
         short = int(kw.get("side", 1)) < 0
+        val20 = liquidity.value_of(inp.prepped.get(code), day)
+        if val20 is None:      # 日 K 沒有成交值（盤中才冒出來的標的等）：用關卡的 20 日均量 × 價格估
+            val20 = liquidity.from_levels((inp.levels or {}).get(code), ref)
         rows[code] = candidate(code, inp.names.get(code, code), ref=ref, atr=atr, info=info,
                                rate=inp.rates.get(code, p.margin_rate), equity=equity, reserved=exp["reserved"], p=p,
-                               themes=inp.themes_of.get(code, []),
+                               themes=inp.themes_of.get(code, []), val20=val20,
                                research=(inp.hurt_of if short else inp.research_of).get(code, []),   # 放空：研究判定受傷的題材
                                events=inp.events_of.get(code, []), alerts=inp.alerts.get(code, []),
                                quality=0 if short else quality.get(code, 0), sources=src, **kw)   # 品質分數是看強勢的，放空用不到
@@ -463,6 +472,7 @@ def build_packet(slot: str, now: datetime, inp: PacketInput, cfg: dict | None = 
         "market": {**mk, "overnight": ov_text, "overnight_light": ov_light},
         "rules": {"risk_pct": p.risk_pct, "max_pos": p.max_pos, "atr_mult": p.atr_mult, "take_r": p.take_r,
                   "margin_mult": p.margin_mult, "time_stop_days": p.time_stop, "counter_regime_max": cfg["counter_regime_max"],
+                  "min_value_yi": round(liquidity.min_value() / liquidity.YI, 2),
                   "exit_ma": p.exit_ma, "note": "停損＝進場價−1.5ATR、+2R 先出一半並把停損移到成本、收盤跌破 20 日線隔天出場、"
                                                 "10 天未達 +1R 出場；口數與停損由程式算，決策只能決定要不要做、做幾口、不追高價",
                   **({"shorts": True, "short_note": "放空（候選有 side＝-1）：停損＝進場價＋1.5ATR（在上方）、+2R 在下方先補一半並把停損移到成本、"
@@ -531,7 +541,8 @@ def _overlay_live(rows: dict, inp: PacketInput, p: bt.Params, equity: float, exp
                                    setup=old["setup"], sources=old["sources"], themes=old["themes"], research=old["research"],
                                    events=old["events"], alerts=old["alerts"], quality=old["quality"], close=old["close"],
                                    pct=getattr(q, "change_pct", None), vr=old["vr"], gap=old["gap_pct"],
-                                   above_ma60=old["above_ma60"], pace=pace, live=True, side=int(old.get("side", 1)))
+                                   above_ma60=old["above_ma60"], pace=pace, live=True, side=int(old.get("side", 1)),
+                                   val20=(None if old.get("liq_yi") is None else float(old["liq_yi"]) * liquidity.YI))
     if levels:
         for s in intraday.check(inp.quotes or {}, levels, frac):
             if s["code"] in exp["held"]:

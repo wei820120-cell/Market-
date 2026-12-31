@@ -123,11 +123,11 @@ def test_cost_note_line(cfg):
 # ---------------------------------------------------------------- 新帳與舊帳轉換
 
 def test_new_sim_ledgers_start_at_500k_and_others_stay_at_100k(cfg):
-    for name in ("B", "A", "T3", "Q3", "L"):
+    for name in ("B", "A", "T3", "Q3", "L", "S"):             # S＝強勢股交易員（trade/strong.py），一樣是 50 萬純模擬帳
         st = paper.load(name)
         assert st["capital"] == 500_000 and st["equity"] == 500_000 and st["sim"] is True, name
         assert st["positions"] == [] and st["closed"] == [] and st["plan"] == [] and st["last_date"] is None
-    assert set(paper.SIM_NAMES) == {"B", "A", "T3", "Q3", "L"}
+    assert set(paper.SIM_NAMES) == {"B", "A", "T3", "Q3", "L", "S"}
     ai = paper.load("AI")                         # AI 模擬帳不是這次要改的：照舊 10 萬、沒有 sim 標記
     assert ai["capital"] == 100_000 and ai["equity"] == 100_000 and "sim" not in ai
     r = real.load()                               # 實單帳同樣照舊

@@ -60,7 +60,7 @@
 id, slot, date, applies(進場時機), built_at, bar_date(日 K 最後一天), weekday(1=週一), market_open_today, deadline, heal／futures_note／bars_fixed／bars_note(有才有，見下)
 market   { ok(大盤多頭?), ok_short(大盤空頭?，放空開著才有), regime(放空開著＝多頭／空頭／盤整三種；放空關掉＝只有「多頭」與「空頭／盤整」兩種),
            index_close, ma20, ma60, overnight(隔夜環境文字), overnight_light(green/yellow/red) }
-rules    { risk_pct, max_pos, atr_mult, take_r, margin_mult, time_stop_days, counter_regime_max, exit_ma, note,
+rules    { risk_pct, max_pos, atr_mult, take_r, margin_mult, time_stop_days, counter_regime_max, min_value_yi(流動性下限：20 日平均成交值低於這個億數不做；0＝不限), exit_ma, note,
            shorts／short_note(放空開著才有：放空的規則說明) }
 account  { equity, risk_cap(每筆最大虧損), slots_used, slots_free, reserved, margin_free, counter_used, counter_max,
            sim／note(AI 模擬帳才有：sim＝true，數字只看 AI 模擬帳，不含實單帳) }
@@ -71,9 +71,11 @@ candidates[ 候選（只有算得出 1 口的才列）：
     code, name, setup(突破／拉回／接近突破／盤中突破；放空候選是 跌破／反彈／接近跌破／盤中跌破), sources(從哪來的；選股組、研究組的放空名單寫成「放空名單·…」),
     themes, research(做多候選是研究看好的題材；放空候選是研究判定「受傷」的題材), events, alerts(處置／注意股),
     ref(參考價), close, pct(今日漲跌%), vr(量比), pace(盤中量能步調), gap_pct(離 20 日高還差幾 %；放空候選是離 20 日低還差幾 %), above_ma60,
+    liq_yi(20 日平均成交值，億元；現貨的，不是期貨——股票期貨比現貨冷門，這個數字低就代表期貨更難成交),
     quality(品質分數 0～4；放空候選固定 0，品質分數是看強勢的), atr, stop, target(+2R), one_lot_loss, sizing{contract,mult,qty(口數上限),risk,margin,reserve},
     live(是否用即時價)；放空候選另有 side(-1)、direction("放空")：stop 在 ref 上方、target 在下方 ]
-blocked[  列出但算不出口數的（只供參考，不能選）：code, name, setup, why ]
+blocked[  列出但算不出口數的（只供參考，不能選）：code, name, setup, why（「流動性不足」＝20 日平均成交值低於 rules.min_value_yi 億；程式直接擋掉，
+          不要為了湊候選去碰；成交值剛好在下限附近的，口數也要保守——你的單在日成交量裡的占比越大，滑價越大）]
 events_today  今天已推過的重大事件
 recent_reviews[ 最近幾天你自己寫過的檢討與教訓（舊→新）：date, text, lessons[] ]
 review   （只有盤後的決策包有）今天的賺賠檢討資料，數字都是程式算好的：

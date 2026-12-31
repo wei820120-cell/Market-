@@ -35,6 +35,11 @@ def _futures_state_in_tmp(tmp_path_factory, monkeypatch):
     monkeypatch.setattr(ai_judge, "PROCESSED_PATH", t / "ai_processed.json")
     monkeypatch.setattr(exit_watch, "STATE_PATH", t / "exit_alerts.json")
     monkeypatch.setattr(ai_judge, "REVIEW_PATH", t / "ai_review.json")                   # Claude 盤後寫的檢討
+    from market_intel.trade import liquidity
+    from market_intel.trade import strong
+    _strong_settings = strong.settings
+    monkeypatch.setattr(strong, "settings", lambda: {**_strong_settings(), "enabled": False})   # 強勢股交易員 S：真的設定檔開著，測試預設當成關（要測的測試自己換回 strong.settings）
+    monkeypatch.setattr(liquidity, "min_value", lambda: 0.0)                             # 流動性濾網：真的設定檔有下限（trade_liquidity），測試預設不限（舊行為），要測的測試自己再開
     monkeypatch.setattr(paper, "ai_sim_account", lambda: False)                          # AI 帳是不是 50 萬純模擬帳：真的設定檔開著，測試預設不開（要測的測試自己再開）
     _ai_settings = ai_judge.settings
     monkeypatch.setattr(ai_judge, "settings", lambda: {**_ai_settings(), "enabled": False})   # AI 判斷：真的設定檔 2026-12-25 起開著（trade_ai.enabled: true），測試預設當成關（舊行為），要測的測試自己再開

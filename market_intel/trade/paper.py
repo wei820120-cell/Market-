@@ -36,6 +36,7 @@ from .. import config, notify
 from ..analysis.indicators import sma
 from ..utils import ROOT, now_tw
 from . import backtest as bt
+from . import liquidity
 
 log = logging.getLogger(__name__)
 
@@ -54,7 +55,7 @@ VARIANTS = {
 }
 
 
-SIM_NAMES = ("B", *VARIANTS)  # 純模擬帳：本金與交易成本照 config 的 trade_paper；AI 帳（paper_AI.json）只有 trade_ai.sim_account 開著才算（見 is_sim）
+SIM_NAMES = ("B", *VARIANTS, "S")  # 純模擬帳：本金與交易成本照 config 的 trade_paper（S＝強勢股交易員，trade/strong.py）；AI 帳（paper_AI.json）只有 trade_ai.sim_account 開著才算（見 is_sim）
 SIM_DEFAULTS = {"capital": 500_000.0, "fee_per_side": 20.0, "tax_rate": 0.00002, "slippage": bt.SLIP}
 
 
@@ -418,10 +419,14 @@ def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: 
     大盤多頭和空頭不會同時成立；萬一都給 True 以做多為主。空單不看研究題材（題材是做多的理由），也不進 blocked 清單。
     short_themes：{代號: "研究判定受傷的題材"}，只有放空的計劃會看：有的排前面（trade_paper.short_hurt_priority 開著、cli 才會給；
     沒給＝空單不看研究，和以前一樣）。
+    流動性（2026-12-31 使用者：B 帳放空了成交量很小的股票）：訊號日前 20 日平均成交值低於 trade_liquidity.min_value_yi 的股票不做，
+    記在 st["thin"]（報告上列出來）；沒設定＝不限，和以前一樣。
     """
     p = p or PARAMS
     themes = themes or {}
     st["blocked"] = []
+    st["thin"] = []
+    floor = liquidity.min_value()
     if not market_ok and not short_ok:
         return []
     cands = []
@@ -437,6 +442,11 @@ def make_plan(st: dict, day: pd.Timestamp, prepped: dict, futures: dict, names: 
         else:
             setup = "跌破" if row["sig_a_s"] else ("反彈" if row["sig_b_s"] else "")
         if not setup:
+            continue
+        val = liquidity.value_of(d, day)
+        if liquidity.thin(val, floor):
+            st["thin"].append({"code": code, "name": names.get(code, code), "setup": setup, "side": side,
+                               "val": None if val is None else round(val)})
             continue
         close, a = float(row["close"]), float(row["atr"])
         stop = close - side * p.atr_mult * a
@@ -561,6 +571,20 @@ def blocked_text(st: dict) -> str:
     return "\n".join(lines)
 
 
+def thin_text(st: dict, limit: int = 4, floor: float | None = None) -> str:
+    """有訊號、但 20 日均成交值太低（trade_liquidity.min_value_yi；強勢股交易員 S 帶自己的下限）而不做的股票；沒有就是空字串。"""
+    rows = st.get("thin") or []
+    if not rows:
+        return ""
+    floor = liquidity.min_value() if floor is None else floor
+    lines = ["", f"💧 流動性不足、不做（20 日均成交值低於 {floor / liquidity.YI:g} 億；太冷門進出會滑價，股票期貨更難成交）"]
+    for b in rows[:limit]:
+        lines.append(f"・{b['code']} {b['name']}｜{b['setup']}｜20 日均成交值 {liquidity.yi(b.get('val'))}")
+    if len(rows) > limit:
+        lines.append(f"…另有 {len(rows) - limit} 檔")
+    return "\n".join(lines)
+
+
 def plan_text(st: dict, market_ok: bool, when: str = "今天", regime: str | None = None) -> str:
     """regime：多頭／空頭／盤整（放空打開時）；沒給＝舊格式，只分多空兩種。"""
     short = regime == "空頭"
@@ -570,7 +594,7 @@ def plan_text(st: dict, market_ok: bool, when: str = "今天", regime: str | Non
         return f"📋 {when}計劃：大盤空頭／盤整，不開新倉（持倉照停損與出場規則處理）"
     if not st.get("plan"):
         what = "大盤空頭，可以放空，但沒有符合條件的標的" if short else "沒有符合條件的標的"
-        return f"📋 {when}計劃：{what}（或持倉已滿 {PARAMS.max_pos} 檔）" + blocked_text(st)
+        return f"📋 {when}計劃：{what}（或持倉已滿 {PARAMS.max_pos} 檔）" + blocked_text(st) + thin_text(st)
     scale = f"模擬本金 {st['capital'] / 10000:g} 萬，" if st.get("sim") else ""  # 口數照模擬本金算，不是實單帳的 10 萬
     if short:
         lines = [f"📋 {when}計劃（{scale}開盤放空；停損＝進場價 + 1.5×ATR，在進場價上方，依實際開盤價重算口數）"]
@@ -583,7 +607,7 @@ def plan_text(st: dict, market_ok: bool, when: str = "今天", regime: str | Non
                      f"｜參考價 {c['close']:,.1f}｜停損約 {c['stop_est']:,.1f}｜+2R 約 {c['target_est']:,.1f}"
                      f"｜最大虧損約 {c['risk_est']:,.0f}｜保證金約 {c['margin_est']:,.0f}"
                      f"（準備 3 倍 {c['margin_est'] * PARAMS.margin_mult:,.0f}）")
-    return "\n".join(lines) + blocked_text(st)
+    return "\n".join(lines) + blocked_text(st) + thin_text(st)
 
 
 def run_post(data: dict, index_df: pd.DataFrame, futures: dict, names: dict, rates: dict, alerts: dict,
@@ -609,7 +633,13 @@ def run_post(data: dict, index_df: pd.DataFrame, futures: dict, names: dict, rat
     save(st)
     write_statement("B", st, day, prepped)
     extra = run_variants(st, day, data, prepped, index_df, futures, names, rates, alerts, today, themes, mkt)
-    return msg + ("\n\n" + extra if extra else "")
+    strong_text = ""
+    try:      # 強勢股交易員 S（trade_strong.enabled 才有；出任何錯都不能影響 B 與其他帳）
+        from . import strong
+        strong_text = strong.run_post(day, today, prepped, index_df, futures, names, rates, alerts, themes)
+    except Exception as e:  # noqa: BLE001
+        log.warning("強勢股交易員 S 結算失敗：%s", e)
+    return msg + ("\n\n" + extra if extra else "") + ("\n\n" + strong_text if strong_text else "")
 
 
 def write_statement(name: str, st: dict, day: pd.Timestamp, prepped: dict) -> None:

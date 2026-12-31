@@ -101,6 +101,10 @@ class Params:
     add_r: float = 1.0           # 突破加碼：第 k 次補在 試單價 + k×add_r×R（盤中觸價，成交價 ＝ max(開盤, 觸價)）
     pb_ma: str = "ma10"          # 拉回加碼：最低碰到這條均線 +1% 內、收盤在均線之上，隔天開盤補
     pb_min_r: float = 1.0        # 拉回加碼：進場後最大浮盈至少到這個 R，才算「漲過再拉回」
+    # ---- 交易成本（模擬帳要用自己的手續費、期交稅、滑價時才給；None＝用回測預設 FEE／TAX／SLIP，所有舊回測不受影響）----
+    fee: float | None = None     # 每口單邊手續費（元）
+    tax: float | None = None     # 期交稅率（契約價值的比例）
+    slip: float | None = None    # 滑價（每邊契約價值的比例）
 
 
 @dataclass
@@ -262,6 +266,12 @@ def cost(price: float, mult: int, qty: int, fee: float | None = None, tax: float
     return qty * (f + price * mult * (t + s))
 
 
+def pcost(p: Params, price: float, mult: int, qty: int) -> float:
+    """依這組參數的成本設定（Params.fee／tax／slip，沒給＝回測預設）算一次成交的成本。引擎裡每一處成本都走這裡，
+    模擬帳（trade/paper.py、trade/strong.py）用自己的手續費、期交稅、滑價時，和回測才能逐筆對得上。"""
+    return cost(price, mult, qty, p.fee, p.tax, p.slip)
+
+
 def slots_full(open_t: list[Trade], setup: str, p: Params) -> bool:
     """這個訊號現在有沒有位置（True＝沒位置，不進）。
     空方有專用名額（short_slots）就只和空方比，不佔也不被多方占；否則所有持倉共用 max_pos（空方有專用名額時，多方只算多單）。
@@ -304,7 +314,7 @@ def _short_day(t: Trade, row, p: Params, prev_close: float) -> tuple[float | Non
         target = min(float(row["open"]), goal)
         half = t.qty // 2
         if half >= 1:
-            t.realized += (t.entry - target) * t.mult * half - cost(target, t.mult, half)
+            t.realized += (t.entry - target) * t.mult * half - pcost(p, target, t.mult, half)
             t.qty -= half
         t.half_done, t.stop = True, t.entry
     if t.days >= p.ma_exit_from and row["close"] > row[p.exit_ma]:
@@ -427,7 +437,7 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
             if p.strong and p.scale and q_full >= 2:
                 qty = max(1, int(q_full * p.init_frac))
                 unit = max(1, int(round(q_full * p.add_frac)))
-            entry_cost = cost(entry, mult, qty)  # 記在這筆的損益裡，出場時一起結算
+            entry_cost = pcost(p, entry, mult, qty)  # 記在這筆的損益裡，出場時一起結算
             t_new = Trade(code, setup, contract, mult, qty, str(day.date()), entry, stop,
                           realized=-entry_cost, r0=(entry - stop) * side, qty0=q_full, unit=unit, base=entry, feat=feat,
                           side=side, bought=qty, peak=entry)
@@ -464,7 +474,7 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
                     target = max(float(row["open"]), t.entry + p.take_r * t.r0)
                     half = t.qty // 2
                     if half >= 1:
-                        t.realized += (target - t.entry) * t.mult * half - cost(target, t.mult, half)
+                        t.realized += (target - t.entry) * t.mult * half - pcost(p, target, t.mult, half)
                         t.qty -= half
                     t.half_done, t.stop = True, t.entry
                 if t.days >= p.ma_exit_from and row["close"] < row[p.exit_ma]:
@@ -472,7 +482,7 @@ def run(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_df: pd.Da
                 elif t.days >= p.time_stop and not t.half_done and row["close"] < t.entry + t.r0:
                     t.exit_next = "時間停損"
             if px is not None:
-                t.pnl = t.realized + t.side * (px - t.entry) * t.mult * t.qty - cost(px, t.mult, t.qty)
+                t.pnl = t.realized + t.side * (px - t.entry) * t.mult * t.qty - pcost(p, px, t.mult, t.qty)
                 t.r = t.pnl / (t.r0 * t.mult * t.qty0) if t.r0 > 0 else 0
                 t.exit, t.reason, t.exit_date = px, reason, str(day.date())
                 equity += t.pnl
@@ -553,7 +563,7 @@ def run_daytrade(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_
 
     def settle(t: Trade, px: float, day, reason: str):
         nonlocal equity
-        t.pnl = t.realized + (px - t.entry) * t.mult * t.qty - cost(px, t.mult, t.qty)
+        t.pnl = t.realized + (px - t.entry) * t.mult * t.qty - pcost(p, px, t.mult, t.qty)
         t.r = t.pnl / (t.r0 * t.mult * t.qty0) if t.r0 > 0 else 0
         t.exit, t.reason, t.exit_date = px, reason, str(day.date())
         equity += t.pnl
@@ -593,7 +603,7 @@ def run_daytrade(data: dict[str, pd.DataFrame], futures: dict[str, dict], index_
             if not qty:
                 continue
             t = Trade(code, "當沖突破", contract, mult, qty, str(day.date()), entry, stop,
-                      realized=-cost(entry, mult, qty), r0=entry - stop, qty0=qty, unit=qty, base=entry, feat=feat)
+                      realized=-pcost(p, entry, mult, qty), r0=entry - stop, qty0=qty, unit=qty, base=entry, feat=feat)
             if row["low"] <= stop:
                 settle(t, stop, day, "當沖停損")
                 continue
@@ -615,7 +625,7 @@ def _pyramid_day(t: Trade, row, p: Params, rates: dict, open_t: list, equity: fl
     if t.reduce_next and t.qty >= 2:
         half = t.qty // 2
         px = float(row["open"])
-        t.realized += (px - t.entry) * t.mult * half - cost(px, t.mult, half)
+        t.realized += (px - t.entry) * t.mult * half - pcost(p, px, t.mult, half)
         t.qty -= half
         t.reduced, t.reduce_next = True, False
     if row["low"] <= t.stop:
@@ -635,7 +645,7 @@ def _pyramid_day(t: Trade, row, p: Params, rates: dict, open_t: list, equity: fl
         t.entry = (t.entry * t.qty + fill * add) / (t.qty + add)
         t.qty += add
         t.qty0 += add
-        t.realized -= cost(fill, t.mult, add)
+        t.realized -= pcost(p, fill, t.mult, add)
         t.adds = k
         t.stop = max(t.stop, t.base + p.add_stops[min(k, len(p.add_stops)) - 1] * t.r0)
     if t.days > 1 and row["close"] < row[p.exit_ma]:
@@ -647,10 +657,11 @@ def _pyramid_day(t: Trade, row, p: Params, rates: dict, open_t: list, equity: fl
     return None, ""
 
 
-def _strong_add(t: Trade, fill: float, p: Params, rates: dict, open_t: list, equity: float) -> bool:
+def _strong_add(t: Trade, fill: float, p: Params, rates: dict, open_t: list, equity: float, rec: list | None = None) -> bool:
     """強勢股模式補一批：口數＝每批口數，但不超過計劃的滿額口數（t.qty0）、也不超過準備金還剩的額度。
     補得到才更新均價、成本、加碼次數，並把停損拉到 試單價 + add_stops[第幾次補]×R（只往上）。回傳有沒有補。
-    成交價在新停損以下就不補（補了馬上被停損，等於攤平；拉回加碼遇到跳空下殺會碰到）。"""
+    成交價在新停損以下就不補（補了馬上被停損，等於攤平；拉回加碼遇到跳空下殺會碰到）。
+    rec 有給（模擬帳記帳用）：補成功時加一筆 ("add", 成交價, 口數)；回測不給，行為不變。"""
     new_stop = t.base + p.add_stops[min(t.adds + 1, len(p.add_stops)) - 1] * t.r0
     if fill <= new_stop:
         return False
@@ -663,39 +674,45 @@ def _strong_add(t: Trade, fill: float, p: Params, rates: dict, open_t: list, equ
     t.entry = (t.entry * t.qty + fill * add) / (t.qty + add)
     t.qty += add
     t.bought += add
-    t.realized -= cost(fill, t.mult, add)
+    t.realized -= pcost(p, fill, t.mult, add)
     t.adds += 1
     t.stop = max(t.stop, new_stop)
+    if rec is not None:
+        rec.append(("add", fill, add))
     return True
 
 
-def _strong_day(t: Trade, row, p: Params, rates: dict, open_t: list, equity: float) -> tuple[float | None, str]:
+def _strong_day(t: Trade, row, p: Params, rates: dict, open_t: list, equity: float,
+                rec: list | None = None) -> tuple[float | None, str]:
     """強勢股模式（只做多）的一天，回傳（出場價, 原因）；沒出場回（None, ""）。
     順序：開盤先執行前一天收盤觸發的出場 → 前一天確認的拉回加碼（用開盤價補）→ 盤中停損（跳空跌破用開盤價）
     → 突破加碼（盤中觸價，成交價 max(開盤, 觸價)）→ 漲到 +take_r 先賣一半（half_out 才有）→ 更新最高價與移動停損
     → 收盤檢查：拉回加碼條件（隔天開盤補）、跌破均線（隔天開盤出）、時間停損。
     不分批（scale＝""）、half_out、不移動停損時，和一般模式逐筆相同（回測有對照測試）；差別只在分批、不賣一半、移動停損這三個選項。
-    同一天同時碰到停損和補碼價位：先算停損（日 K 看不到先後，保守）。"""
+    同一天同時碰到停損和補碼價位：先算停損（日 K 看不到先後，保守）。
+    rec 有給（模擬帳記帳用）：當天補碼、先賣一半各加一筆 ("add", 成交價, 口數)、("half", 成交價, 賣出口數；1 口不分批＝0)，順序就是發生順序；回測不給，行為不變。"""
     if t.exit_next:
         return float(row["open"]), t.exit_next
     if t.add_next:
         t.add_next = False
         if not t.half_done and float(row["open"]) > t.stop:       # 開盤已經跳空跌破停損：不補，等下面的停損出場
-            _strong_add(t, float(row["open"]), p, rates, open_t, equity)
+            _strong_add(t, float(row["open"]), p, rates, open_t, equity, rec)
     if row["low"] <= t.stop:
         return min(float(row["open"]), t.stop), ("保本出場" if t.half_done else ("停損" if t.stop < t.base else "移動停損"))
     if p.scale == "breakout" and not t.half_done:
         while t.adds < p.max_adds and t.bought < t.qty0:
             price = t.base + (t.adds + 1) * p.add_r * t.r0
-            if row["high"] < price or not _strong_add(t, max(float(row["open"]), price), p, rates, open_t, equity):
+            if row["high"] < price or not _strong_add(t, max(float(row["open"]), price), p, rates, open_t, equity, rec):
                 break
     if p.half_out and not t.half_done and row["high"] >= t.base + p.take_r * t.r0:
         target = max(float(row["open"]), t.base + p.take_r * t.r0)
         half = t.qty // 2
         if half >= 1:
-            t.realized += (target - t.entry) * t.mult * half - cost(target, t.mult, half)
+            t.realized += (target - t.entry) * t.mult * half - pcost(p, target, t.mult, half)
             t.qty -= half
         t.half_done, t.stop = True, max(t.stop, t.entry)
+        if rec is not None:
+            rec.append(("half", target, half if half >= 1 else 0))
     t.peak = max(t.peak, float(row["high"]))
     if p.trail_atr and row["atr"] == row["atr"]:
         t.stop = max(t.stop, t.peak - p.trail_atr * float(row["atr"]))

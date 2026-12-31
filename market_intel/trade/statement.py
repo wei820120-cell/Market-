@@ -23,7 +23,7 @@ from . import paper
 log = logging.getLogger(__name__)
 
 DIR = ROOT / "state" / "trade"
-TITLES = {"B": "模擬帳 B", "AI": "AI 模擬帳"}
+TITLES = {"B": "模擬帳 B", "AI": "AI 模擬帳", "S": "強勢股交易員 S"}
 LAST_IN_REPLY = 6            # 「明細」指令回最近幾筆已平倉（完整的在檔案裡）
 SIDE_WORD = {1: ("做多", "進場", "出場"), -1: ("放空", "放空", "回補")}
 
@@ -74,6 +74,7 @@ def trade(x: dict, closed: bool, close: float | None = None) -> dict:
     t = {"code": x["code"], "name": bt.label(x["name"], mult), "contract": x.get("contract", ""), "side": side, "setup": x.get("setup") or "",
          "why": str(first.get("why") or x.get("entry_reason") or "").strip(), "fills": fills, "entry": entry, "entry_date": x.get("entry_date"),
          "stop0": entry - side * r0 if r0 else None, "qty0": int(x.get("qty0") or x.get("qty") or 0), "days": int(x.get("days") or 0),
+         "bought": int(x.get("bought") or 0),
          "fee": fee, "tax": tax, "slip": slip, "cost": fee + tax + slip, "cost_known": known, "closed": closed,
          "skipped": bool(x.get("user_skipped")), "half_done": bool(x.get("half_done"))}
     if closed:
@@ -143,6 +144,8 @@ def _fill_line(t: dict, f: dict) -> str:
         label = in_word
     elif kind == "half":
         label = "+2R 先" + ("補" if t["side"] < 0 else "出") + "一半"
+    elif kind == "add":
+        label = "補碼"
     else:
         label = out_word + (f"（{t['reason']}）" if t.get("reason") else "")
     c = None if f.get("fee") is None else float(f["fee"]) + float(f.get("tax") or 0) + float(f.get("slip") or 0)
@@ -156,7 +159,8 @@ def trade_text(t: dict, no: int | None = None, md: bool = False) -> str:
         mark = "✅" if t["pnl"] > 0 else "🔻"
     else:
         mark = "📌"
-    head = (f"{no}. " if no else "") + f"{mark} {t['name']}（{t['code']}）{side_word}｜{t['setup'] or '—'}｜{t['contract']} {t['qty0']} 口"
+    lots = f"{t['bought']} 口（計劃滿額 {t['qty0']}）" if t.get("bought") and t["bought"] != t["qty0"] else f"{t['qty0']} 口"   # 強勢股交易員分批進場：顯示實際買進的
+    head = (f"{no}. " if no else "") + f"{mark} {t['name']}（{t['code']}）{side_word}｜{t['setup'] or '—'}｜{t['contract']} {lots}"
     if t["skipped"]:
         head += "｜⏭ 你沒進場（AI 帳照記）"
     lines = [("### " if md else "") + head]
@@ -186,7 +190,7 @@ def _side_line(label: str, s: dict) -> str:
 
 
 def _plan_lines(st: dict) -> list[str]:
-    rows = [c for c in st.get("plan", []) if not c.get("user_skipped")]
+    rows = [c for c in st.get("plan", []) if not c.get("user_skipped") and c.get("qty")]
     if not rows:
         return []
     out = ["", "【等開盤的計劃（模擬委託，還沒成交）】"]
@@ -261,7 +265,7 @@ def reply(which: str | None = None, loader=None, ai_on: bool = False) -> str:
     """「明細」指令的回覆。which＝B／AI／全部（沒給：B；AI 判斷開著就 B 加 AI）。"""
     loader = loader or paper.load
     w = (which or "").strip().upper()
-    names = ["B", "AI"] if w in ("ALL", "全部") else (["AI"] if w == "AI" else (["B"] if w in ("B", "模擬") or not ai_on else ["B", "AI"]))
+    names = ["B", "AI", "S"] if w in ("ALL", "全部") else (["AI"] if w == "AI" else (["S"] if w == "S" else (["B"] if w in ("B", "模擬") or not ai_on else ["B", "AI"])))
     parts = []
     for n in names:
         try:
@@ -272,6 +276,9 @@ def reply(which: str | None = None, loader=None, ai_on: bool = False) -> str:
             continue
         if n == "AI" and not st.get("closed") and not st.get("positions") and not st.get("plan"):
             parts.append("AI 模擬帳：還沒有任何成交（AI 進出場判斷沒開，或還沒有進場）")
+            continue
+        if n == "S" and not st.get("closed") and not st.get("positions") and not st.get("plan") and not st.get("last_date"):
+            parts.append("強勢股交易員 S：還沒有開始（trade_strong 沒開，或還沒結算過）")
             continue
         parts.append(render(st, n, None, LAST_IN_REPLY) + f"\n🔗 完整明細：{url_of(n)}")
     return "\n\n".join(parts)
