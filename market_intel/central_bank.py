@@ -61,6 +61,12 @@ class Decision:
     step: str = ""             # 半碼／1碼／2碼…（升降息才有）
     short: str = ""            # 一句話（推播標題）：『理監事會升息半碼，重貼現率 2% → 2.125%』
     lines: list[str] = field(default_factory=list)       # 官方原文重點，一行一項（推播內文與研究觸發都用）
+    # 以下給事件日記錄（expectations.py）用的結構化欄位（2026-12-31 加；推播不用）
+    at: str = ""               # 官網發布時間 ISO（台灣時區）：聯準會到分鐘（'2026-12-10T03:00+08:00'）、央行只有日期（'2026-12-17'）
+    bp: float | None = None    # 實際調整幅度（基點，升息正、降息負、維持 0；沒讀懂回 None）
+    rate_old: str = ""         # 調整前：聯準會＝目標區間 '4%–4.25%'，央行＝重貼現率 '2%'
+    rate_new: str = ""         # 調整後
+    vote: str = ""             # 聯準會表決 '12–0'
 
     @property
     def changed(self) -> bool:
@@ -173,7 +179,11 @@ def parse_fomc(html_text: str, url: str, released: str = "") -> Decision | None:
             pref = f"，反對者主張{pref_act}{_step(pref_by) if pref_by and pref_act != '維持' else ''}"
         lines.append(f"表決 {v.group(1)}–{v.group(2)}" + (f"（{against} 票反對{pref}）" if against else "（全票通過）"))
     lines.insert(0, f"聯準會官網 {released} 發布（FOMC 聲明）" if released else "聯準會官網 FOMC 聲明")
-    return Decision(bank=FED, action=action, url=url, uid=url, released=released, step=step, short=short, lines=lines)
+    sign = {"升息": 1, "降息": -1}.get(action, 0)
+    bp = 0.0 if action == "維持" else (round(sign * by * 100, 3) if by else None)
+    old = f"{_pct(lo - sign * by)}–{_pct(hi - sign * by)}" if by and sign else (now_rng if action == "維持" else "")
+    return Decision(bank=FED, action=action, url=url, uid=url, released=released, step=step, short=short, lines=lines,
+                    bp=bp, rate_old=old, rate_new=now_rng, vote=f"{v.group(1)}–{v.group(2)}" if v else "")
 
 
 # ---------- 台灣央行 ----------
@@ -235,7 +245,11 @@ def parse_cbc_release(html_text: str, url: str, uid: str, released: str = "") ->
     note = next((x for x in lines if re.match(r"^[一二三四五六七八九十]+、.*選擇性信用管制", x) and len(x) <= 40), "")     # 標題句才算（2025/12 那份的第四點是一長段說明，不是）
     if note:
         lines_out.append("另：" + re.sub(r"^[一二三四五六七八九十]+、", "", note)[:80])
-    return Decision(bank=CBC, action=action, url=url, uid=uid, released=released, step=step, short=short, lines=lines_out)
+    sign = {"升息": 1, "降息": -1}.get(action, 0)
+    bp = 0.0 if action == "維持" else (round(sign * pp * 100, 3) if pp else None)
+    old, new = (f"{chg.group(1)}%", f"{chg.group(4)}%") if chg and action != "維持" else ((f"{keep.group(1)}%",) * 2 if keep else ("", ""))
+    return Decision(bank=CBC, action=action, url=url, uid=uid, released=released, step=step, short=short, lines=lines_out,
+                    bp=bp, rate_old=old, rate_new=new)
 
 
 # ---------- 狀態與每輪檢查 ----------
@@ -252,10 +266,10 @@ def _save(st: dict) -> None:
     STATE_PATH.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def _fallback(bank: str, uid: str, url: str, released: str, why: str) -> Decision:
+def _fallback(bank: str, uid: str, url: str, released: str, why: str, at: str = "") -> Decision:
     """頁面讀不到或看不懂：仍然通知『已發布』，不要靜悄悄漏掉。"""
     who = "FOMC 聲明" if bank == FED else "理監事會決議新聞稿"
-    return Decision(bank=bank, action="未判讀", url=url, uid=uid, released=released,
+    return Decision(bank=bank, action="未判讀", url=url, uid=uid, released=released, at=at,
                     short=f"{who}已發布（{why}，請看原文）",
                     lines=[f"{'聯準會' if bank == FED else '央行'}官網剛發布{who}；{why}，請直接看原文。"])
 
@@ -279,8 +293,14 @@ def _check_fed(b: dict, first: bool, conf: dict) -> list[Decision]:
     def shown(i):
         return i["pub"].astimezone(TW_TZ).strftime("%m/%d %H:%M") if i["pub"] else ""
 
+    def iso(i):
+        return i["pub"].astimezone(TW_TZ).isoformat(timespec="minutes") if i["pub"] else ""
+
     def read(i) -> Decision | None:
-        return parse_fomc(_get(i["link"]).decode("utf-8", errors="replace"), i["link"], shown(i))
+        d = parse_fomc(_get(i["link"]).decode("utf-8", errors="replace"), i["link"], shown(i))
+        if d:
+            d.at = iso(i)
+        return d
 
     if first:
         _remember(b, [i["link"] for i in stmts])
@@ -303,7 +323,7 @@ def _check_fed(b: dict, first: bool, conf: dict) -> list[Decision]:
             log.warning("聯準會 FOMC 聲明頁讀取失敗（%s）：%s", i["link"], e)
             if _try(b, i["link"]) < GIVE_UP_AFTER:
                 continue                                            # 下一輪再試；試太多次才改推『請看原文』
-        out.append(d or _fallback(FED, i["link"], i["link"], shown(i), why))
+        out.append(d or _fallback(FED, i["link"], i["link"], shown(i), why, iso(i)))
         done.append(i["link"])
     if out:
         b["latest"] = asdict(out[-1])
@@ -319,7 +339,10 @@ def _check_cbc(b: dict, first: bool, conf: dict) -> list[Decision]:
         return r["date"][5:].replace("-", "/")
 
     def read(r) -> Decision | None:
-        return parse_cbc_release(_get(r["url"]).decode("utf-8", errors="replace"), r["url"], r["id"], shown(r))
+        d = parse_cbc_release(_get(r["url"]).decode("utf-8", errors="replace"), r["url"], r["id"], shown(r))
+        if d:
+            d.at = r["date"]                      # 央行官網只有日期（沒有時分）
+        return d
 
     if first:
         _remember(b, [r["id"] for r in rows])
@@ -342,7 +365,7 @@ def _check_cbc(b: dict, first: bool, conf: dict) -> list[Decision]:
             log.warning("央行決議新聞稿讀取失敗（%s）：%s", r["url"], e)
             if _try(b, r["id"]) < GIVE_UP_AFTER:
                 continue
-        out.append(d or _fallback(CBC, r["id"], r["url"], shown(r), why))
+        out.append(d or _fallback(CBC, r["id"], r["url"], shown(r), why, r["date"]))
         done.append(r["id"])
     if out:
         b["latest"] = asdict(out[-1])

@@ -253,6 +253,41 @@ def test_new_cbc_hold_decision_is_returned_once(sites):
     assert got[0].released == "03/18" and cb.check() == []
 
 
+def test_decisions_carry_the_structured_fields_the_event_log_needs():
+    """事件日記錄（expectations.py）要配對『預期 vs 實際』：實際幅度（帶正負號的基點）、新舊利率、表決，不能只有給人看的文字。"""
+    fed = {sid: cb.parse_fomc(_text(f"fomc_{sid}.html"), "u", "12/10 03:00") for sid in ("20261209a", "20261028a")}
+    assert (fed["20261209a"].bp, fed["20261209a"].rate_old, fed["20261209a"].rate_new, fed["20261209a"].vote) == (25.0, "3.75%–4%", "4%–4.25%", "12–0")
+    assert (fed["20261028a"].bp, fed["20261028a"].rate_old, fed["20261028a"].rate_new, fed["20261028a"].vote) == (0.0, "3.75%–4%", "3.75%–4%", "10–2")
+    hike = cb.parse_cbc_release(_text("cbc_release_20261217_hike.html"), "u", "197347", "12/17")
+    hold = cb.parse_cbc_release(_text("cbc_release_20260917_hold.html"), "u", "192864", "09/17")
+    assert (hike.bp, hike.rate_old, hike.rate_new) == (12.5, "2%", "2.125%") and (hold.bp, hold.rate_old, hold.rate_new) == (0.0, "2%", "2%")
+    cut = _text("cbc_release_20261217_hike.html").replace("調升", "調降").replace("由年息2%、2.375%及4.25%調整為2.125%、2.5%及4.375%", "由年息2.125%、2.5%及4.375%調整為2%、2.375%及4.25%")
+    d = cb.parse_cbc_release(cut, "u", "1", "12/17")
+    assert (d.action, d.bp, d.rate_old, d.rate_new) == ("降息", -12.5, "2.125%", "2%")                  # 降息是負的
+    old = cb.parse_fomc(_fed("The Committee decided to lower the target range for the federal funds rate to 0 to 1/4 percent."), "u")
+    assert (old.action, old.bp, old.rate_old, old.rate_new) == ("降息", None, "", "0%–0.25%")          # 2020 年寫法沒有幅度：不猜
+
+
+def test_check_stamps_the_official_release_time_for_the_event_log(sites):
+    cb.check()
+    cut = _text("fomc_20261209a.html").replace("decided to raise", "decided to lower").replace("to 4 to 4-1/4 percent", "to 3-1/2 to 3-3/4 percent")
+    sites.new_fed_statement("20270127a", cut)
+    sites.new_cbc_decision("200001", _text("cbc_release_20260917_hold.html"))
+    got = {d.bank: d for d in cb.check()}
+    # 聯準會 RSS 的發布時間是精確的（換成台灣時間）；央行官網只有日期
+    assert got[cb.FED].at == "2027-01-28T03:00+08:00" and got[cb.CBC].at == "2027-03-18"
+
+
+def test_unreadable_announcement_still_carries_its_release_time(sites):
+    cb.check()
+    link = sites.new_fed_statement("20270127a", "")
+    sites.pages[link] = OSError("連線逾時")
+    cb.check()
+    cb.check()
+    d, = cb.check()
+    assert d.action == "未判讀" and d.at == "2027-01-28T03:00+08:00" and d.bp is None
+
+
 def test_decision_page_that_cannot_be_read_is_retried_then_announced_without_details(sites):
     cb.check()
     link = sites.new_fed_statement("20270127a", "")
