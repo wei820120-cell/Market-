@@ -1,0 +1,55 @@
+# 流動性與強勢股交易員研究回測（market_intel/trade/strong_backtest.py；使用者 2026-12-31 的三個問題，上線前先回測）：
+#   1. 成交量太低的股票要不要擋、門檻設多少；
+#   2. 大盤不是多頭（空頭、盤整）時，比大盤強的領漲股值不值得做多；
+#   3. 強勢股交易員（50 萬）的停損寬度、出場方式、風險比例、加碼方式（突破追加 vs 拉回加碼）。
+# 同一批標的、同一段期間，事件研究（不限名額、每筆風險固定，比訊號本身）加投資組合（50 萬、最多 3 檔）。預設跑 5y 和 10y（10y 含 2018、2020、2022 年的下跌）。
+# Yahoo 日 K、期交所保證金在雲端沙盒抓不到，所以在 GitHub 上跑，結果 commit 回去（research/strong_backtest_5y.md、…_10y.md，也印在日誌裡）。
+# 只是回測：不接進模擬帳、盤前計劃、盤中提醒、實單、AI 判斷，也不動任何推播。
+# 手動執行（workflow_dispatch，只在預設分支）；開發分支改這幾個檔時也會跑一次（push 觸發，方便檢查）。
+name: strong-backtest
+on:
+  workflow_dispatch:
+    inputs:
+      ranges:
+        description: "回測資料範圍（Yahoo range，多個用空格隔開，例如 5y 10y）"
+        default: "5y 10y"
+  push:
+    branches: [claude/trade-liquidity-strong]
+    paths: [".github/workflows/strong-backtest.yml", "market_intel/trade/strong_backtest.py", "market_intel/trade/backtest.py"]
+permissions:
+  contents: write
+concurrency:
+  group: strong-backtest
+  cancel-in-progress: false
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 回測
+        env:
+          RANGES: ${{ inputs.ranges || '5y 10y' }}
+        run: |
+          set -o pipefail
+          for r in $RANGES; do
+            python -m market_intel backtest --strong --range "$r" 2>&1 | tee "strong_backtest_$r.log" || echo "::warning::範圍 $r 沒有跑完"
+          done
+      - name: 存檔
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add research/strong_backtest_*.md research/backtest/strong_*.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "流動性與強勢股交易員研究回測 $(TZ=Asia/Taipei date '+%F %H:%M')"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            git rebase --abort 2>/dev/null || true; sleep 5
+          done
+          echo "存檔衝突，放棄這次記錄"
