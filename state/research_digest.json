@@ -1,5 +1,72 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "MCU供需",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：台廠與陸廠 2026 年 MCU 調價",
+   "gain": [
+    {
+     "code": "6907",
+     "name": "雅特力-KY",
+     "fut": false
+    },
+    {
+     "code": "6202",
+     "name": "盛群",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "4919",
+     "name": "新唐",
+     "fut": true
+    },
+    {
+     "code": "5471",
+     "name": "松翰",
+     "fut": false
+    },
+    {
+     "code": "6716",
+     "name": "應廣",
+     "fut": false
+    },
+    {
+     "code": "6494",
+     "name": "九齊",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-31-MCU供需.md",
+   "added": "2026-12-31T08:35:37+08:00"
+  },
+  {
+   "topic": "供需事件：佳邦拿下訂單或認證（傳聞求證）",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：12/30 法說會上公司說電感與天線打入低軌衛星供應鏈（約占營收 2%）、HBM 相關電感取得技術突破（逐字稿摘要稱 2026 年防噴錫工藝電感已大批量量產出貨）…",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6284",
+     "name": "佳邦",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2026-12-31-供需事件：佳邦拿下訂單或認證（傳聞求證）.md",
+   "added": "2026-12-31T08:35:37+08:00"
+  }
+ ],
  "cursor": "2026-12-31T08:05+08:00",
  "last_flush": "2026-12-31T08:09:46+08:00"
 }
