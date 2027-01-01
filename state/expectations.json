@@ -1,0 +1,25 @@
+{
+ "version": 1,
+ "rules": "2026-12-31",
+ "records": [
+  {
+   "id": "330a24571ce7",
+   "seen": "2027-01-02T06:53:42+08:00",
+   "published": "2027-01-02T06:45+08:00",
+   "bank": "聯準會",
+   "action": "升息",
+   "bp": null,
+   "prob": null,
+   "stance": "strong",
+   "marker": "預期",
+   "later": true,
+   "months": [],
+   "days": [],
+   "title": "聯準會會議紀錄放鷹 官員多預期2027年將持續升息 - 商傳媒",
+   "outlet": "SUN MEDIA",
+   "source": "Google新聞[聯準會 利率決策]",
+   "url": "https://news.google.com/rss/articles/CBMi2AJBVV95cUxNZVdwTWxCZVM1d2RGMldGdF91dFR2c3FwcXc2LWsxYnJ6WHd1ZnRHMEVldVNvXzBEamRJQjMxT3VhXzdHV3I0WVBnV1o1X1lmNi1DSDhNcDdkdFRoSUV5djBWcENmSEtOS0tuVUFTRGpyUkZhWVdXLUY0ZHhDY3ZNYXZvc1ZKczY5T0h3YVpWN19XRzB3T01HZWdyN2JGS3lqOTNNN05JRU91OTdPX2h1S0FGekthcXd4X0wyTFZtN3JnSE1HWDNLWFVyV2h1RmdUME8tMjFfTVhsNFJMeDJsVVdNSGhtVWpuWk1pdWVLY3VJMzY3eWRraGRVUnFGMVJheHU1Vk0zOVFmNFV6NTZJZkoxOHplazhjMUxvYXp1ai1IblAtdFBVNkV4dkQ4OFJsTDlfWEVubnlMenB5MkZrLWVTQWI1RGo0djJQU3hzZG80NkE1T0tHWA?oc=5",
+   "rules": "2026-12-31"
+  }
+ ]
+}
