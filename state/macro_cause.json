@@ -1,4 +1,231 @@
 {
- "entries": {},
- "recent": {}
+ "entries": {
+  "HG=F|2027-01-02|up": {
+   "symbol": "HG=F",
+   "name": "銅",
+   "direction": "up",
+   "why": "單日 +10.1%",
+   "fired": "2027-01-02T00:12+08:00",
+   "status": "done",
+   "searches": 1,
+   "last_search": "2027-01-02T00:12+08:00",
+   "pushed": "2027-01-02T00:12+08:00",
+   "found": [
+    {
+     "title": "Trump imposes 15% copper tariffs, sending global prices higher and threatening supply - https://internationalfinance.com/",
+     "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQeWI2VzFDVGE5R214cEs0MGpwOGVzb1VtbE40aFF0U2kybmJHU3lyRFYyLUpXVnlEU0sxR1VXQ3ppMGJKWGduLVYxeXUzbHl0a1NzcFZVR0ZReXJZVWFTajRRVFp6TmFBZFdWS1MzSnpRQVlQNWM0eWd2LWdaMjh0ZFplRXNZRmVEY1ZvbVVUNHg0UmZ2T1N6MGloV1hVeTRSXzMtck0xV1Y4aFY1MWVDajZKSXdCRGx4QktQR3dlaDVjamlh?oc=5",
+     "published": "2027-01-01T20:48+08:00",
+     "score": 4
+    },
+    {
+     "title": "US copper tariff puts Polycab, KEI, RR Kabel in focus—What it means for margins - The Financial Express",
+     "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYlpaMEM2NlBRcU1EdmFiYVk2c1ZIU0VZNkFzMXBoN3A5RXR4YTM4cGRkLVp6NG8yRnFDUUMyRVlmYkl1cnhtdTRaM1BZQWJna3pRTDkyZDJScExJUlA1dm9nMTQ2SjBMelY3TlRJbHp1NmdyLVJpT01ac0J0TnQtR0FaTVBPY1BfOEFTMlNESE1UTWZ2Y21BQlIwMFZLZllLenlfVlNKdmMtZ1ZtR0ExYVdXQTF3ZXZJYUVuMXRkRjdQTnUyUF9zaTBIRjJycDE2cGfSAdgBQVVfeXFMUHZ2cDlqREkyUmhDX1BvUndFLXdoTFZYbV9VRzVWT0RzRmREWkxwY3NXR0tQelV6UndVaXFtV3hJR1poZXZOWl9BTWt1aF9MMHJYQVZiaERYVTBROUhSUFJocUpVa1RlMXM2SERMNDdKVk1FZDNsU0hNbjJZczNwOUtaSmFqWjhhTzlNb1FmM21sTE9JNkZOMVRnOEFnb3ZQNmczVFNDb244dXplcVZzWWJDN016bmpyTC1aYjM4d0lLUUcyQUVlc1dwMm9kSTBENVJLcFBpUC12?oc=5",
+     "published": "2027-01-01T18:16+08:00",
+     "score": 3
+    },
+    {
+     "title": "Trekor Metals’ 49.5x Earnings Multiple Raises the Stakes After Copper Tariffs - JournalArta",
+     "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOV0YwUG00Sm0xMTNPOERGcDNnN1AtemF5dVFic3RxcTNEaVdrZ1RoNHU4NVQ0RkJGbDctOUgxTm15U0tlMVg0a0xac0dIOW16QzgzVzBfUHFzc3piZnJCTkJUU2RxWDh5RnpjNzJMd1hvaHpPdmw3OThTT0xCLS10TzBmWW9aVmhmUExwTVh4ekRBTl9xTVZlME1LMEl0V0RzZmlCZm92UEVHMlYzaVdQb05XYU9rQQ?oc=5",
+     "published": "2027-01-01T18:38+08:00",
+     "score": 3
+    }
+   ]
+  }
+ },
+ "recent": {
+  "HG=F": [
+   {
+    "title": "銅價單日大漲10.1%！川普對進口精煉銅開徵15%關稅，一年後稅率將翻倍 - Yahoo新聞",
+    "url": "https://news.google.com/rss/articles/CBMiiwNBVV95cUxQZl80bUJDeXRBVG9pdDhaQWxMX0lYNi11QV9YbzFrYlFRajZ4Zk5QTEs5VTM5NnZnWC1YTUlYYzd6OC05Zll1LV9SdjdwVC1vUjVSbjNXTEo5TXQ3N1NoNkhhODdZR1NwODZQRkd3di01Sl9LcHZkbnZaQWM2Mk01VFRwdElWRlp4OXhaaDQ4M3N5VmhOaUVOQi1XYmlIaUxxOW51a0NOdXNvT1dTTXlNNHd1ZWNDLXNaQXhJRHhzZjNSd3NFUFotNUZpczRpSEJxb2lTUUpjWlhRbjJLQmNldnZ2eG53emNYcEY3Yzl6RnFTLV8zMlFsSTdHRDF5YVNnMFNXYkN6VjNLMmRzTmNpT2hsWjRhQWtnTmVoM0F3Ri1SLWM4SzJGc1V2U29FbUJnNi1JVlh6dzRMY2g2NWJ4N29MaTlpYTI2Y3NQN1o5ck5TYXNicTRlaG9EMU0talRJX0dNSHJMcUJlZFE5bjl1MksweFRNMy1pcVlnNUxYTFNLb2V3blZXYWI1RQ?oc=5",
+    "source": "Google新聞[精煉銅 關稅]",
+    "published": "2027-01-01T12:46+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 9
+   },
+   {
+    "title": "特朗普對進口精煉銅徵15%關稅 建屋裝修及家電恐加價 - singtao.ca",
+    "url": "https://news.google.com/rss/articles/CBMi7AJBVV95cUxQbXNTaTQ2VE1ZelVJb1NXbUNtUU5uakdlSWZPNTFubVJremVENE1iVTJzNi1rM05BRnotX0R2MkQ1ekZTVE9OZkxLZW5PRTVJX3ZxbE1CMmdjeUFOaWJOeXBEd2FubzV2LVRqaU16TThfcGRkNkxGWDRHei0xbG5BNGZ1ZnRrX1lNX1phZHdoU1poRDNyMG9XUEMwSUFUNng3VkctbEllTm1aQnVnU2FSbUJ0VHdhZjktMHJRdUZKWkczcnFCXzhpVm1uZTUwak1aS1lFVUFKa0JzVXpRZi1yeHZaY2pfZTZveW1QbjRLWl9yUjd6U1B1RFYtRERSbnI4UmFkMnZxQlZXY0dScmI5LTliNXZ5OU56UG9LZnhkLWJ5NkExNEtDRWNlR3F6cHpBWG5TaUpDLTE2NE9HcFR0b3FHc1BSd1JqNmxzVHloNFhHUHl2Ykt5X3JpX2RZcWYwcFhfUW5kM0dXM2FQ0gGKAUFVX3lxTE5lQXVsR0JJODYxcVB5cmFrZHMzWDVmRHFRa1F2VDVzR3VsZmpJNnBoR1FhY3pnZDZGdlRXbGtGendWSkcxbFdkb09FdjNZSzR4dmhrS09lcHAtdk9sTWtDdXgzME9ONDNna2ZCMjFJTlZhdW9mQ0JJMDNFSTFEbGdQTGJnWkxIQW5wQQ?oc=5",
+    "source": "Google新聞[銅價]",
+    "published": "2027-01-01T15:07+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "今日最夯 ETF／川普拍板精煉銅關稅 00763U 跳漲逾14% - 經濟日報",
+    "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE13REREVzU4QzVLQUhlNVhtQ1VMSGVQb0g3V3BsR1A3TTBZWHJucGJlRUlIVVE2YUU3cUZtOWNDZTNSZjRrdVBQM1dlVV8yd1V3UDlwUF9MX2l2QdIBX0FVX3lxTE14VmN4LVk2V3NNWUxORGdVWFhRa09tckhDQXFrdHZXdVF6Ry03RXZiUUFHOFA2eTVvRV9MbFhnS2ZZX1Y3TWpqeWUzRjVNdFlxNTZoOVZkamtQd2xfTUpn?oc=5",
+    "source": "Google新聞[精煉銅 關稅]",
+    "published": "2027-01-01T13:23+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 6
+   },
+   {
+    "title": "對精煉銅徵15%關稅 AI產業成本恐大漲 - Singtaousa",
+    "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE96bFFUWXY4eDBWbmlLS3ZwbXYyTGtnTXNsTzhoektVNVJ2aHJ2NUdXTTVKZWVHRUNmaHJONkRrQVRUVHQ2SHFIVEQ2Y0RzbXBReXNwcEZqQTlLSTBZX1BlblZYRi1zWGQxWnp6VV9SZGpEMHVfN2VKQlJsMzY?oc=5",
+    "source": "Google新聞[精煉銅 關稅]",
+    "published": "2027-01-01T21:00+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "特朗普對精煉銅進口徵收15% 關稅生效 - 巴士的報",
+    "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxQUklvWlRUcnE4MXAxWlUyY05OdXczM3lHRnc3b0hWRHNmbGoweVNISzNlZXI4WVFhZ2xMLXFYa29rbTFObG5BNHgydW1WNXdIVlBVNGV0NDllT2xkckpvc1NWLWNSTzNlR1pIMkttbzRxektjRDBuYmIzQThBZktGZ0M4dFpkUzAzVktiVURaaklQQjlBTjMxYmhHUF9CQk00NjByWXNkQUE1VEpXMlFRR0F4TWFhZzBscU43WHRYVExZak4wY0pQYThWLVpjMnBGWXNNQ1czUmNhTVlpaWJBajBnRWc1bGJ2UVZOSjJGcnZDZ2x4YmdHN0REc1VRanMwRGg4YkdCWGs0c0Vmckl2QkVlRFFjLXRsZTNjUA?oc=5",
+    "source": "Google新聞[精煉銅 關稅]",
+    "published": "2027-01-01T19:50+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "美國關稅｜精煉銅加徵15% 恐增生產成本 - 香港經濟日報HKET",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPUno4YUhyS1pleUl3UUFYLXBFSUhHYXhobEZXaXR4Sm5sbS1GSy1XeDcwaVN0aWpDUjVZQ0o2ZE8ta2l1V3ZRazlDa3R1TWhqS3RwT1JnOThIdWJmb3hVSTlDeTFwMTJYZGhlNXJkZWh6LVppSnBHSnlZZ1dhTTd4bWFncDNseUdXc1VGWkFvTFZDd2FrZjRaQTVvenFsWHg4?oc=5",
+    "source": "Google新聞[精煉銅 關稅]",
+    "published": "2027-01-01T13:25+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 6
+   },
+   {
+    "title": "特朗普擬徵 15% 精煉銅關稅，銅期貨暴漲 18% 作者 智通財經 - Investing.com 香港 - 股市報價& 財經新聞",
+    "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9ZTG9VZV9zQkJ6Q1psZmdXLTVaWGpFUUpoaE5FNktSeU9DT2FvdVVxMWhlUU9DalNVbmV3LVFaR01YYm1zeURjMmRIQjBZNVJxVllpRTlYREJmanhpUE1tRHhzb2RPMVpSY2dIdEVGVmo?oc=5",
+    "source": "Google新聞[精煉銅 關稅]",
+    "published": "2027-01-01T13:27+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "從銅關稅到AI晶片封鎖：華府新一輪「戰略金屬與科技戰」撼動全球供應鏈 - CMoney投資網誌",
+    "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOUFdjVEd6NzZzTTNUbkItY19qYVdSU05CQ0FGd3RIWmhITmpQTkFTN1FHSVFWUnQ0b3RNSHlZVFpSYmJUZkMtT2J4TTlHVUUxQlh2NXpqSUFhV0Z4M2lsRkJWM3FSemE5X05nOFFlRXZtTDdaVEY3U2hybVJDa1hjVUlRcElUMzZoVDdGNnVR?oc=5",
+    "source": "Google新聞[精煉銅 關稅]",
+    "published": "2027-01-01T16:00+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 5
+   },
+   {
+    "title": "Copper Price Forecast: Will Trump's Tariffs Make the Metal More Expensive? - Coinpaper",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPaGpxU005Y0JkRUMxSW5odmhTQXdiTWRXWUZVbUNuaFlLS0p1SU9kMG9tWU5HT3lmbXdYeGJ4S0lNNURCT3pKMzE3ZFVRa3gwS1R5aXpSYkhobDhiRkhRXzJPazdmRDNzZXhSdVk3eWF2RWh3djRvZDBpSGhjanpObThVWlNjVktOWTUyZVQ2Mm1sOGYxdTVEOE5BczFEdlBia3c?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T20:07+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "Trump imposes 15% copper tariffs, sending global prices higher and threatening supply - https://internationalfinance.com/",
+    "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQeWI2VzFDVGE5R214cEs0MGpwOGVzb1VtbE40aFF0U2kybmJHU3lyRFYyLUpXVnlEU0sxR1VXQ3ppMGJKWGduLVYxeXUzbHl0a1NzcFZVR0ZReXJZVWFTajRRVFp6TmFBZFdWS1MzSnpRQVlQNWM0eWd2LWdaMjh0ZFplRXNZRmVEY1ZvbVVUNHg0UmZ2T1N6MGloV1hVeTRSXzMtck0xV1Y4aFY1MWVDajZKSXdCRGx4QktQR3dlaDVjamlh?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T20:48+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 4
+   },
+   {
+    "title": "Trump ends the year with new tariffs on copper pushing up price by 10% - The Maltese Herald",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNWGJqcWVTTnhaYkplQ0ltRHlLTTdyYkNhSGJzU0MxNU5WUkhxU3ZkZ1hPY0hrZ0ozYmJFQlpCdDZBTGZ2cGZGN0pNTS1SN2g5elhMVXppVXh1UjVPYU9fR25NWUZ6d3N3UGY4bEMzS3k0UWUzenJwTmx0YV84TUd3TUxDX0JnT2w3TW04bUphVjFCWkZEa0VHYnQxakhfTngtZF9TbjVtN1lrLXFxUW5V?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-02T00:08+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "Trump's 15% Refined Copper Tariff Takes Effect, Sending Prices Higher: 12 outlets compared - NewsCord",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxPQzBKcGZ6NmxwS2JRV1YxMXI5bEpfWGR2dUFJcXlCQXFRYmQ5cDNEVFJ5RnZIcDhvVXZuM20xU2JBX1BvZm43dnNkZF9SMVhRYzNlZUt6X1NWZzhxcWc1Z3oyM1hMOGZ6X2twbHUydjVVc1BBUjFVQUUxaFFsbzREQ0VOX1BZeXNYcVd1UlNjaTJ0RUdpNFppUkVmLW1ZVHJmM0k0MDM4QUk4cF9udmhFUThMUWVVcEVWZ01RemdmMjdhNHRwdjBoeWdZcUZLa0EzazhuNktBOA?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T16:35+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "Copper Tariff Shock: Can Copper Pull Silver Prices Higher Into 2027? | Metals Minute Phil Streible - The Globe and Mail",
+    "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxPVXFsbjB5M2RCbVg5U1FPR3ZPa3pFbG1pOXd5NGlDS1lnVW1VR0dWVTg3U2ZQbFpjTHBRTXNxWGJBNkVRSU5PLWZFQ081bFVEZ3JhSGRRWmJ1TW43c3R5YVFpUTd1WHp5eEtYX3pvRURBN09YbHVrcDJzcTF3azdfX0RabzA4eElEQXBmdnB2Z1h1UUVFUjdWcDlmdGxXNEtFdHREeTBaRVNDa3E4VHlaMG1zS3ZwQkNRcHIzdzNiMllXMUVKS3psM1ZMQzc3RVdHb2g0ZVdocTVabWZFX0JSeVE0aUNGVVJwMGtvV3dFbGRGRWlNTEJnNFNqQUNuRV8weXVIS3J0ZkxkM1lkMHBKbTdaWQ?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T19:15+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "Copper Starts 2027 With U.S. Tariff as New York Prices Settle 10% Higher After Sharp Rally - Garowe Online",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOd1BPMF9JYms1a09DTWhubWdyVXAtMjZrTHZBZzVvVHJzaHZrTE9KQnZJQ0Z0b25aUHJ2MHo1ejlQWjlwWUFBWlNwXzdQbXJSbTBaVTMxTWhPMW1EVDdZME5VRTVaUUdCNjBEWVhjSnM1dVl4VnBFQXcyaklKZ0NYN19KN0ZoRG5OVjdxSDJlUTRVd3FHWWViX3RWMkJuTUJWR01OVHdGQlBhWWFBbWlJUndtbFVGdUVvSVBsM0JpRWE3MkV4WDIzT1pYYUpzQkZxTmc?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T21:37+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "Which Metals And Mining ETFs Best Capture Trump’s Copper Tariff? - Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOLWxoOUY3bDBHQnlPRkFNNEJCcl9uYklIRjdpbUJVNnFTQWxyYmducFdYUlAyVG5Dc2lBUDBmbThOODdxZlVJRzBHVnM3T2p5Snl3ejhna1d0N3R2YUl0TlAyLXlfMHcwZGE2anFUYjY1SkZnYUxyTXhvX0VyN2NGYXBNMFVKT3poQzEwTlB0OW41Qkhael9kZjA1Q2IzbzItVWdMTkl5TjhCT1JtTmfSAbMBQVVfeXFMTUNsUUM3N2ZMaWdRNC1oWlE4ek8tbTlMdUI5RmFEQWxiYWxIbDNiTmN2QnBCVU9qM1pTcmxOTGl6Z3BmX1hGYnlZRm1QWmcxeUloOXNxQThDdW1tTGwwUWljeWQ3MzFHYm9GSFNLb1pzaTh2T0ZiZHQ0Nkt5amRJUExHVmJYMEhURkt2ZEJodVJKcnc5NHVzUFgwOXU2bDhwUC1kWXY1UDRYRUJzVEpmaG4xWWM?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T21:09+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "Copper Price Forecast 2027: Tariff Rally Meets a Growing Surplus - FXLeaders",
+    "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOcWZ6TmJ3cnpIUDdud3B2dDhjV3htdjdQTUxmQlhURHZMbC1HaU5qYjdNSHNPcW51ck1MX0JDeUE2S25fLS1oYm1CVk5oal9yMXhpV2xRVzMzQVhBNml5X0RuLW10eVM4NlVuakNOeEprT2Uzbjd5dE5aYV9KcS1Uc3h1Qml2d3N1NWRoWFR6bkE?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T16:00+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "US Imposes Copper Tariffs, Prices Surge - Briefs Finance",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5iUnE3d0V2Y3lTYk80ZDA3SVR0OUZaTEkweVB3NWIwZ18yXzdfem1xNnZnajgtYnBLT09obTJNVGIwbHVwaERxZFFvVVhqR3JfamNtb3dwV0xtYVpORFZET29Yd1I?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T21:55+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "US copper tariff puts Polycab, KEI, RR Kabel in focus—What it means for margins - The Financial Express",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNYlpaMEM2NlBRcU1EdmFiYVk2c1ZIU0VZNkFzMXBoN3A5RXR4YTM4cGRkLVp6NG8yRnFDUUMyRVlmYkl1cnhtdTRaM1BZQWJna3pRTDkyZDJScExJUlA1dm9nMTQ2SjBMelY3TlRJbHp1NmdyLVJpT01ac0J0TnQtR0FaTVBPY1BfOEFTMlNESE1UTWZ2Y21BQlIwMFZLZllLenlfVlNKdmMtZ1ZtR0ExYVdXQTF3ZXZJYUVuMXRkRjdQTnUyUF9zaTBIRjJycDE2cGfSAdgBQVVfeXFMUHZ2cDlqREkyUmhDX1BvUndFLXdoTFZYbV9VRzVWT0RzRmREWkxwY3NXR0tQelV6UndVaXFtV3hJR1poZXZOWl9BTWt1aF9MMHJYQVZiaERYVTBROUhSUFJocUpVa1RlMXM2SERMNDdKVk1FZDNsU0hNbjJZczNwOUtaSmFqWjhhTzlNb1FmM21sTE9JNkZOMVRnOEFnb3ZQNmczVFNDb244dXplcVZzWWJDN016bmpyTC1aYjM4d0lLUUcyQUVlc1dwMm9kSTBENVJLcFBpUC12?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T18:16+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "Trump’s copper import tariffs push global prices higher - IDNFinancials",
+    "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQNGZCeUtTOE9pdnVhT1diTVcxRzZ4a3BLaHRuc1V6VTY4bFZwXzNyVXBVU2txYkJUVnVGcW54WGxqSVUwUGtrSnlhSGtvcmpVR3owQnlMamhyZkVmcnNjZnIyNktwRVo3dF9EcFRGc2FENWc1UUR6OXZKaWhTU0o0cUxMbWUydGpMd0Y0ZU9ySDk5QVVLWlNtRDNrSQ?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T23:00+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "US Copper Prices Surge 12% After Trump Announces 15% Tariff on Refined Copper Imports - Tekedia",
+    "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNckpUUkpsWkpVVzZ0amI2Y0xoZUZ0WE5SM3ZuN0ctMUdmV3dlemdKUVVjTzhXRlpFVW0tTXdvVTRQNzlxZVE0Y3NOZXgwRWN4MFNVMmJHTmxFd2VkYkgwcGI0UFZIMC01UlN1UHR4RzhTaUZRdUhoOGlMUzF5V25ydjNOOWR0VExtbHFTMmJ6Q1N0Y0dwd3VsdVRNTl9pdHU5VlF5TmVIN2RXaUU4?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T16:22+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "Copper Tariffs Raise Cost Stakes for Mueller, Watts and nVent - JournalArta",
+    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNVmN6WFpLODl2NGtLelJGLXhqeGpFZmJqUlNJOFJFaXlXc09MRHl5bG4zcEg1NkF4LUhyRURWd0lObWJVYlZQVUY5ajVxZmpva2UzbzhjUlFPMGI2QjVDSVUtRUhSWnVRNmM0U0lEY3F6NmdiTEl3dmViVUdsb0hfTEFuaklvT01BdDlPR0F2NXk0ejJ3OEJmR2NaX2lDV2Zl?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T16:14+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "Trekor Metals’ 49.5x Earnings Multiple Raises the Stakes After Copper Tariffs - JournalArta",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOV0YwUG00Sm0xMTNPOERGcDNnN1AtemF5dVFic3RxcTNEaVdrZ1RoNHU4NVQ0RkJGbDctOUgxTm15U0tlMVg0a0xac0dIOW16QzgzVzBfUHFzc3piZnJCTkJUU2RxWDh5RnpjNzJMd1hvaHpPdmw3OThTT0xCLS10TzBmWW9aVmhmUExwTVh4ekRBTl9xTVZlME1LMEl0V0RzZmlCZm92UEVHMlYzaVdQb05XYU9rQQ?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T18:38+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "Hudbay Minerals’ 318.4% Return Meets a Copper Tariff Cash Flow Challenge - JournalArta",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQT25RYkJoXy1KQmY3V20ydmdhTWlldWk5QXFISGd3UDdkOGRlSS1oVEtFR1RBTGtiVlB0UTBRalpUUk9fdktUckV5aHYtbXJOc1VCem9xN3BsQ2hTTk53NUtrd1RzWk5ncnVFbGFuT2NXMXpwWnctcmZkUk5DUTkwanZqRnpDSVJkMFl5a0dIb0szdEtMNmtpUG5FRkVkSE13amVMMXlLWHNFT0c2OWc?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T21:09+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   },
+   {
+    "title": "Copper Tariffs Usher in Another Year of Rising Costs for American Households and Businesses - Grants Pass Tribune",
+    "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBuUVVmVGNKYnEzVTdoYzVua3o1ZnU1c0lSV1Z4Mm83LXN0aTgtNV80bnFXWlowTVdpSGJsRjRDWmxjWUFYMDE4cXdBUHR5MWVqcjF0a2R5RkN6T2Fw?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-01T20:48+08:00",
+    "seen": "2027-01-02T00:12+08:00",
+    "score": 3
+   }
+  ]
+ }
 }
