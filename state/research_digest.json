@@ -1,5 +1,66 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "威聯通（7805）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：威聯通（7805，上櫃）是 NAS 與企業儲存品牌，企業級產品占營收近 9 成",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "7805",
+     "name": "威聯通",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2027-01-01-威聯通（7805）題材與產業.md",
+   "added": "2027-01-01T18:28:13+08:00"
+  },
+  {
+   "topic": "晟田（4541）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：晟田（4541，上櫃）是精密機械零件廠，航太約占營收 7～7.5 成（引擎懸塊與機匣、起落架、飛控致動器），半導體設備零組件約 1/4（乾式真空幫浦組件）",
+   "gain": [
+    {
+     "code": "4541",
+     "name": "晟田",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2027-01-01-晟田（4541）題材與產業.md",
+   "added": "2027-01-01T18:28:13+08:00"
+  },
+  {
+   "topic": "貝爾威勒（7861）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：貝爾威勒（7861，上市）是連接器、線束、PCBA、MIM 與匯流排廠，伺服器占營收約 7 成（2026 H1 口徑）",
+   "gain": [
+    {
+     "code": "7861",
+     "name": "貝爾威勒",
+     "fut": false
+    }
+   ],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2027-01-01-貝爾威勒（7861）題材與產業.md",
+   "added": "2027-01-01T18:28:13+08:00"
+  }
+ ],
  "cursor": "2027-01-01T17:10+08:00",
  "last_flush": "2027-01-01T12:14:31+08:00"
 }
