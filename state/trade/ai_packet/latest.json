@@ -1,14 +1,14 @@
 {
- "id": "2027-01-01-pre",
- "slot": "pre",
- "slot_label": "盤前",
+ "id": "2027-01-01-mid",
+ "slot": "mid",
+ "slot_label": "收盤前",
  "date": "2027-01-01",
- "applies": "今天開盤",
- "built_at": "2027-01-01 08:20",
+ "applies": "收盤前（現價附近）",
+ "built_at": "2027-01-01 13:02",
  "bar_date": "2026-12-31",
  "weekday": 5,
  "market_open_today": false,
- "deadline": "09:10",
+ "deadline": "13:20",
  "market": {
   "ok": false,
   "ok_short": true,
@@ -17,8 +17,8 @@
   "ma20": 38497.7,
   "ma60": 42014.23,
   "rule": "加權收盤 > 60 日線，且 20 日線 > 60 日線 ＝ 多頭（做多）；加權收盤 < 60 日線，且 20 日線 < 60 日線 ＝ 空頭（可以放空）；其他＝盤整（不開新倉）",
-  "overnight": "🌙 開盤前環境｜🟡 留意跳空（那指期貨 -1.2%）\n  美股收盤：那指 -1.0%｜費半 -1.6%｜標普 -0.9%｜VIX 17.7（01/01 06:15）\n  那指期貨 -1.2%｜日經 +0.5%｜韓國 -1.2%\n  留意開盤跳空：進場不追開盤價，改看開盤 15 分鐘後是否守住。",
-  "overnight_light": "yellow"
+  "overnight": "",
+  "overnight_light": ""
  },
  "rules": {
   "risk_pct": 0.02,
@@ -81,6 +81,8 @@
   "俄烏停火與能源",
   "中東與航道",
   "聯準會與利率",
+  "關稅與晶片管制",
+  "台海局勢",
   "龍頭高層異動與治理風險",
   "低軌衛星與SpaceX"
  ],
@@ -88,7 +90,7 @@
   "2609": 0.2025
  },
  "decision": {
-  "path": "state/trade/ai_pending/2027-01-01-pre.json",
+  "path": "state/trade/ai_pending/2027-01-01-mid.json",
   "branch": "claude/trade-ai-decisions",
   "runbook": "knowledge/trade_ai/RUNBOOK.md"
  },
@@ -108,6 +110,5 @@
    "text": "目前只有一筆持倉：陽明（逆大盤做多）進場 62.0、收 62.7，浮盈約 0.26R，離停損還有 1.26R，照計劃進行；進場理由（帶量突破、航運題材）到目前沒被推翻，但才第 1 天、尚無平倉，樣本太少不下結論。",
    "lessons": []
   }
- ],
- "bars_fixed": "Yahoo 的日線缺前一個交易日（2026-12-31）那一根，已用證交所、櫃買的官方日行情補上：加權指數（Yahoo 停在 2026-12-30）。"
+ ]
 }
