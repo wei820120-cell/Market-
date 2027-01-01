@@ -101,6 +101,26 @@
    "more_flat": 0,
    "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2027-01-01-供需事件：川普封殺中國車15年！全球車廠誰是贏家、誰是輸家.md",
    "added": "2027-01-01T09:23:41+08:00"
+  },
+  {
+   "topic": "偉康科技（6865）題材與產業",
+   "status": "混合",
+   "horizon": "中期（3-12個月）",
+   "brief": "可確認：偉康科技（6865，上櫃）是身分認證與零信任軟體商（OETH FIDO、OETH 身分認證 SaaS、金融 Fast ID、Nous 數據中台），客戶以金融業為主",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6865",
+     "name": "偉康科技",
+     "fut": false
+    }
+   ],
+   "more_flat": 0,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2027-01-01-偉康科技（6865）題材與產業.md",
+   "added": "2027-01-01T10:21:16+08:00"
   }
  ],
  "cursor": "2027-01-01T08:05+08:00",
