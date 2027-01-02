@@ -15,11 +15,16 @@ from market_intel import cli, config, notify, research
 from market_intel.analysis import macro_cause as mc
 from market_intel.fetchers import macro
 from market_intel.fetchers.news import NewsItem
-from market_intel.utils import TW_TZ
+from market_intel.utils import TW_TZ, now_tw
 
 T0 = datetime(2026, 12, 31, 11, 16, tzinfo=TW_TZ)          # 銅警報響起的時間
 ALERT = {"key": "HG=F|2026-12-31|up", "symbol": "HG=F", "name": "銅", "direction": "up", "why": "單日 +3.4%", "last": 5.8, "asof": "12/31 11:15"}
 TARIFF = "川普拍板精煉銅關稅2027元旦起課15％2028年翻倍至30％"
+
+
+def alert_at(t: datetime, **kw) -> dict:
+    """警報的報價時間比警報早 10 分鐘（算新鮮）；測試用真實『現在』時，警報的 asof 要跟著現在走，不然會被當成過時的報價。"""
+    return {**ALERT, "asof": f"{t - timedelta(minutes=10):%m/%d %H:%M}", **kw}
 
 
 def item(title: str, published: str = "", source: str = "鉅亨網", url: str = "") -> NewsItem:
@@ -150,6 +155,42 @@ def test_news_that_came_before_the_alert_is_found_from_the_buffer_without_search
     assert len(msgs) == 1 and TARIFF in msgs[0] and s.calls == []
 
 
+def test_quote_time_reads_month_day_and_handles_the_new_year():
+    now = datetime(2027, 1, 1, 0, 2, tzinfo=TW_TZ)
+    assert mc.quote_time("12/31 23:04", now) == datetime(2026, 12, 31, 23, 4, tzinfo=TW_TZ)          # 跨年：1/1 看 12/31 的報價
+    assert mc.quote_time("01/01 00:04", now) == datetime(2027, 1, 1, 0, 4, tzinfo=TW_TZ)
+    assert mc.quote_time(" 1/1 0:04 ", now) == datetime(2027, 1, 1, 0, 4, tzinfo=TW_TZ)
+    assert mc.quote_time("", now) is None and mc.quote_time("昨天", now) is None and mc.quote_time("02/30 10:00", now) is None
+
+
+def test_an_alert_on_a_frozen_holiday_quote_is_not_searched():
+    """2027/1/2 00:12 的銅：報價停在 1/1 05:59（休市），單日 +10.1% 還是 12/31 那一波；警報鍵含日期，跳日又響一次——不是新異動，不登記、不搜尋、不推。"""
+    now = datetime(2027, 1, 2, 0, 12, tzinfo=TW_TZ)
+    stale = {**ALERT, "key": "HG=F|2027-01-02|up", "why": "單日 +10.1%", "asof": "01/01 05:59"}
+    s = Searcher([item(TARIFF, published=iso(now - timedelta(hours=2)))])
+    assert mc.start([stale], now=now, search=s) == [] and s.calls == [] and not mc.STATE_PATH.exists()
+    mc.check([item(TARIFF, published=iso(now - timedelta(hours=1)))], now=now + timedelta(minutes=5), search=s)       # 之後的新聞掃描：標題照存暫存，但沒有待找原因的警報，不搜尋
+    state = json.loads(mc.STATE_PATH.read_text(encoding="utf-8"))
+    assert s.calls == [] and not state.get("entries") and len(state["recent"]["HG=F"]) == 1
+
+
+def test_the_staleness_limit_is_three_hours_and_unreadable_quote_times_do_not_block():
+    now = datetime(2026, 12, 31, 11, 16, tzinfo=TW_TZ)
+    for n, (asof, searched) in enumerate([("12/31 08:16", True), ("12/31 08:15", False), ("12/31 11:04", True), ("", True), ("報價時間不明", True)]):
+        key = f"HG=F|2026-12-31|up{n}"
+        s = Searcher()
+        mc.start([{**ALERT, "key": key, "asof": asof}], now=now, search=s)
+        assert bool(s.calls) is searched, (asof, s.calls)                                        # 剛好 3 小時還算新鮮，多 1 分鐘就算過時
+
+
+def test_the_staleness_limit_can_be_changed_in_the_setting(monkeypatch):
+    orig = mc.settings
+    monkeypatch.setattr(mc, "settings", lambda: {**orig(), "stale_hours": 24})
+    s = Searcher()
+    mc.start([{**ALERT, "asof": "12/30 13:00"}], now=T0, search=s)
+    assert s.calls                                                                               # 22 小時前的報價，在 24 小時的門檻內照找
+
+
 # ============================== 每輪新聞掃描（check） ==============================
 
 def test_cause_arrives_after_the_alert_and_is_pushed_exactly_once():
@@ -241,8 +282,8 @@ def test_the_same_story_is_not_pushed_again_for_the_next_alert_of_the_same_asset
 def test_an_old_push_does_not_block_a_later_alert_after_a_day():
     mc.start([ALERT], now=T0, search=Searcher())
     mc.check([item(TARIFF, published=iso(T0 + timedelta(minutes=30)))], now=T0 + timedelta(minutes=41), search=Searcher())
-    nxt = {**ALERT, "key": "HG=F|2027-01-02|up"}
     t2 = T0 + timedelta(hours=26)
+    nxt = alert_at(t2, key="HG=F|2027-01-02|up")
     again = Searcher([item(TARIFF, published=iso(t2 - timedelta(hours=1)))])
     assert len(mc.start([nxt], now=t2, search=again)) == 1                                # 一天後同一則消息還在當天頭條：照樣算原因
 
@@ -282,8 +323,10 @@ def test_removing_the_setting_ends_a_pending_search_quietly(monkeypatch):
 
 # ============================== 掛進行情警報與推播流程 ==============================
 
-def _rows(pct: float) -> list[dict]:
-    return [{"symbol": "HG=F", "name": "銅", "group": "工業金屬", "last": 5.8, "prev": 5.6, "d1_pct": pct, "d1_abs": 0.2, "d5_pct": 4.0, "d20_pct": 6.0, "asof": "12/31 11:15"}]
+def _rows(pct: float, asof: str | None = None) -> list[dict]:
+    """asof 不給＝10 分鐘前（新鮮）；cmd_macro 用真實的『現在』，所以不能寫死日期。"""
+    asof = asof or f"{now_tw() - timedelta(minutes=10):%m/%d %H:%M}"
+    return [{"symbol": "HG=F", "name": "銅", "group": "工業金屬", "last": 5.8, "prev": 5.6, "d1_pct": pct, "d1_abs": 0.2, "d5_pct": 4.0, "d20_pct": 6.0, "asof": asof}]
 
 
 def test_alerts_leave_structured_records_for_the_cause_search(tmp_path, monkeypatch):
@@ -292,6 +335,7 @@ def test_alerts_leave_structured_records_for_the_cause_search(tmp_path, monkeypa
     assert len(msgs) == 1 and "國際行情異動｜銅" in msgs[0]
     a, = macro.LAST_ALERTS
     assert (a["symbol"], a["name"], a["direction"], a["why"]) == ("HG=F", "銅", "up", "單日 +3.6%") and a["key"].startswith("HG=F|") and a["key"].endswith("|up")
+    assert a["asof"] == _rows(3.6)[0]["asof"]                                            # 報價時間一併帶出（找原因用它判斷報價是不是過時）
     assert macro.alerts(_rows(3.6)) == [] and macro.LAST_ALERTS == []                    # 同方向一天一次：第二次沒有新警報，記錄也清掉
     assert macro.alerts(_rows(1.0)) == [] and macro.LAST_ALERTS == []                    # 沒到門檻
 
@@ -336,6 +380,17 @@ def test_cmd_macro_keeps_the_alert_when_nothing_is_found_or_the_search_breaks(tm
     assert len(sent) == 1 and "國際行情異動｜銅" in sent[0][1]
 
 
+def test_cmd_macro_on_a_frozen_quote_pushes_the_alert_but_does_not_look_for_a_cause(tmp_path, monkeypatch):
+    sent = _macro_env(tmp_path, monkeypatch)
+    frozen = f"{now_tw() - timedelta(days=1):%m/%d %H:%M}"
+    monkeypatch.setattr(macro, "snapshot", lambda: _rows(10.1, asof=frozen))
+    searched: list[str] = []
+    monkeypatch.setattr(mc, "_default_search", lambda q, lang="zh-TW": searched.append(q) or [item(TARIFF)])
+    cli.cmd_macro(SimpleNamespace(force=True, every=15, no_push=False))
+    assert [c for c, _ in sent] == ["news"] and "國際行情異動｜銅" in sent[0][1]                  # 原本的行情警報照推（那是另一個功能）
+    assert searched == [] and not mc.STATE_PATH.exists()
+
+
 def _push_env(tmp_path, monkeypatch):
     monkeypatch.setattr(research, "ROOT", tmp_path)
     (tmp_path / "state").mkdir(exist_ok=True)
@@ -361,7 +416,7 @@ MLCC = "國巨(2327)、華新科(2492)發漲價信 MLCC 調漲報價10% 供應�
 def test_push_news_follows_up_a_pending_alert_with_the_cause(tmp_path, monkeypatch):
     sent = _push_env(tmp_path, monkeypatch)
     now = datetime.now(TW_TZ)
-    mc.start([ALERT], now=now - timedelta(minutes=41), search=Searcher())                # 41 分鐘前響過銅警報，還沒找到
+    mc.start([alert_at(now - timedelta(minutes=41))], now=now - timedelta(minutes=41), search=Searcher())     # 41 分鐘前響過銅警報，還沒找到
     monkeypatch.setattr(cli, "collect_news", lambda full=False: [item(TARIFF, url="https://example.com/t"), item(MLCC, source="Google新聞", url="https://example.com/m")])
     cli.push_news(LISTINGS, 3)
     follow = [t for c, t in sent if t.startswith("🔎 銅")]
@@ -372,11 +427,11 @@ def test_push_news_follows_up_a_pending_alert_with_the_cause(tmp_path, monkeypat
 def test_push_news_first_scan_does_not_search_and_a_failure_never_blocks_the_other_pushes(tmp_path, monkeypatch):
     sent = _push_env(tmp_path, monkeypatch)
     now = datetime.now(TW_TZ)
-    mc.start([ALERT], now=now - timedelta(minutes=5), search=Searcher())
+    mc.start([alert_at(now - timedelta(minutes=5))], now=now - timedelta(minutes=5), search=Searcher())
     (tmp_path / "state" / "seen_news.json").unlink()
     monkeypatch.setattr(cli, "collect_news", lambda full=False: [item(TARIFF)])
     cli.push_news(LISTINGS, 3)                                                            # 第一次掃描：既有新聞只記錄，不當成原因
-    assert sent == [] and entries()[ALERT["key"]]["status"] == "searching"
+    assert sent == [] and list(entries().values())[0]["status"] == "searching"
 
     def boom(*a, **k):
         raise RuntimeError("壞了")

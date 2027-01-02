@@ -41,9 +41,10 @@ _SKIP_SOURCES = ("MOPS", "SEC")      # 公司重大訊息不是行情原因
 REPEAT_HOURS = 24         # 同一品項的前一則警報已經推過的標題，這段時間內不在下一則警報再推一次
 
 DEFAULTS = {"enabled": True, "window_hours": 6, "lookback_hours": 6, "search_every_min": 10, "max_searches": 8, "show": 3, "keep_days": 3,
-            "weak_min": 2, "cause_words": [], "weak_words": [], "exclude_words": []}
+            "weak_min": 2, "stale_hours": 3, "cause_words": [], "weak_words": [], "exclude_words": []}
 
 SearchFn = Callable[[str, str], list]
+ASOF = re.compile(r"\s*(\d{1,2})/(\d{1,2})\s+(\d{1,2}):(\d{2})\s*")
 
 
 def settings() -> dict:
@@ -79,6 +80,26 @@ def score_title(title: str, spec: dict, cfg: dict) -> int:
     if strong:
         return 3 * len(strong) + len(weak)
     return len(weak) if len(weak) >= int(cfg.get("weak_min", 2)) else 0
+
+
+def quote_time(asof: str, now: datetime) -> datetime | None:
+    """macro 快照的報價時間是『月/日 時:分』（台灣時間、沒有年份）：補上年份；跨年（1/1 看 12/31 的報價）退回去年。看不懂就回 None。"""
+    m = ASOF.fullmatch(asof or "")
+    if not m:
+        return None
+    mo, d, h, mi = (int(x) for x in m.groups())
+    try:
+        t = datetime(now.year, mo, d, h, mi, tzinfo=TW_TZ)
+    except ValueError:
+        return None
+    return t.replace(year=now.year - 1) if t - now > timedelta(days=1) else t
+
+
+def is_stale(alert: dict, now: datetime, cfg: dict) -> bool:
+    """警報當下的報價已經很舊＝休市或資料凍結。macro.alerts 的警報鍵含日期，休市日每次跳日都會『再響一次』同一個漲幅
+    （2027/1/2 00:12 銅：報價停在 1/1 05:59、單日 +10.1% 還是 12/31 那一波），那不是新的異動，不該再去找原因、多推一則。報價時間看不懂時不擋。"""
+    t = quote_time(str(alert.get("asof") or ""), now)
+    return t is not None and now - t > timedelta(hours=float(cfg["stale_hours"]))
 
 
 # ====================================================================== 狀態
@@ -276,6 +297,9 @@ def start(alerts: list[dict], now: datetime | None = None, search: SearchFn | No
     ents = st.setdefault("entries", {})
     new: set[str] = set()
     for a in alerts:
+        if a.get("symbol") in sp and a.get("key") and is_stale(a, now, cfg):
+            log.info("行情異動找原因：%s 的報價時間 %s 已過時（休市或資料凍結），警報是日期跳日的重複，不找原因", a.get("name"), a.get("asof"))
+            continue
         if a.get("symbol") in sp and a.get("key") and a["key"] not in ents:
             ents[a["key"]] = {"symbol": a["symbol"], "name": a.get("name") or sp[a["symbol"]]["name"], "direction": a.get("direction", ""),
                               "why": a.get("why", ""), "fired": _iso(now), "status": "searching", "searches": 0, "last_search": ""}
