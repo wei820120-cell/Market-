@@ -30,7 +30,129 @@
      "score": 3
     }
    ]
+  },
+  "HG=F|2027-01-03|up": {
+   "symbol": "HG=F",
+   "name": "銅",
+   "direction": "up",
+   "why": "單日 +10.1%",
+   "fired": "2027-01-03T00:08+08:00",
+   "status": "done",
+   "searches": 1,
+   "last_search": "2027-01-03T00:08+08:00",
+   "pushed": "2027-01-03T00:08+08:00",
+   "found": [
+    {
+     "title": "Freeport-McMoRan (FCX) Jumps On Copper Tariffs, Is It Still 24% Undervalued? - Simply Wall St",
+     "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVE9zUkIwbloyNU9DQm80SFA2ZDZBSndtMEY3LS1qZ3oyWThlbVZpLTZEdXZrSkJyN2RXRzZndlJadDd4VHRYdjF3X0UwZGdVak5sR2kwTndEZkN0ZzMweXk5NnN1VUlLZVlSNU0xRl81OEprdENlbEg2czR6MG5JLWoybDBKSFpDTzRBbXcwOHg1TGlUTWlOOXhPZExtYXlUU2VqMTh4a1ZEZnM3OU13N2x3TnlSdWw0azNPQUFqdVltX3gybGQzeWxhby3SAdIBQVVfeXFMT292d2VQQjIwMU13UE5zNnNaU01XMkJMX2N1TF9ieWFtYWtLMHc4M1p2RXNqTHZfNkN3RkF1RlJZVUlucG40REVBWHhObVF5akxKeUVzOWtVS3NEckRtMUhMUXVyWnNhM3JhWlFjYUI1c0U5eW93ZHFCTVVMQWV2cFEyN25ZeWVEWm5sbG5JRFYwVFAyQks3Q1JNQVROaTJtYURiNFo4WkRnaG5xS2djamdQdVBQamNycUtYM1pjM0N0Q1BScE43T0Nfa2ZsVjRHNGx3?oc=5",
+     "published": "2027-01-02T20:10+08:00",
+     "score": 3
+    },
+    {
+     "title": "Why Capstone Copper Stock Is In Focus After Refined Copper Tariffs - Simply Wall St",
+     "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTkhaZ3EtUGxaeFN6bnRPa0lWaUg3bUZIXzhELXlCbWdjek9jaUU5Und1dWtFWDh3Z2xmMEd1RzdUZk5nUTA5ZHhQQ29ZOEM5WVRTc1BKS1dGMmVqZnZIR016TUR0TVg2NVB4dGdnSC02ZFIzUElzOHNhRmU1WkI5WjQ4bTJ1ZFcwbFU4N0lPTHFHc0NmOEpXMUllRm9XSDljcm1sRlNyQnJ6WXBqT1hUZGNYWmk2TXNTVjUtczlYYUtLZHBLT1lGREs1bmdLdXBYQ1JV?oc=5",
+     "published": "2027-01-02T21:08+08:00",
+     "score": 3
+    },
+    {
+     "title": "U.S. Copper Tariffs 2027: Impact on Mexican Exports - Vallarta Daily",
+     "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNVTZLTVJHYUVqTGNvVDNHY2dOM3dhN2dHeXhxYzBBT1FsRmdScXNmamoySWdaeGZaeXptUDZwdFJTSmpiMWg4c3l1TUxxUWhWZW9IQ1pBZWx6VGZ3QjVSY1VaeVFGcjRNRnJKMjhWQXpwbWNJMWFLV0ZPR2FreGxzZlg1MA?oc=5",
+     "published": "2027-01-02T21:32+08:00",
+     "score": 3
+    }
+   ]
   }
  },
- "recent": {}
+ "recent": {
+  "HG=F": [
+   {
+    "title": "【財經100秒】美精煉銅15%關稅上路 全球銅價飆漲 - 新唐人電視台",
+    "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1TZXMySEs3SWhEcUhfU09CWjFlQ043LUx6eHRhLWE5YjRtcFBOWmdvckdLY0ZCNUxWNXQzclMtNTVQYlZaZkNtcV9JTEFQb19yS3VZbHYtTERIQXVvSGk4R9IBZkFVX3lxTE1PMFVYRzk3c001VVRkNGhxYUNaTmtOUnBSdGhXUjZzWG9aQllWek96Y1o4bmR5bUJtUVNXRVh1d3dzUUhYclNOdERMZjY5TzVseHRvaTRjTmQ1eDJYOHlSbXNVUEZTQQ?oc=5",
+    "source": "Google新聞[銅價]",
+    "published": "2027-01-02T14:30+08:00",
+    "seen": "2027-01-03T00:08+08:00",
+    "score": 3
+   },
+   {
+    "title": "討論牆 | 〈焦點股〉川普拍板精煉銅關稅推升銅價大漲 線纜族群急拉走揚 - LINE TODAY",
+    "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OX01rMHBJWXl5TE5ETTZiX0Yxa2FTOTltNlJtdHRQNHNtb2tWZzEwdTRpYVlwTW5aZVp0allwb0I5Z0cxQlZkUXBGRGdIV3hQTjluV2tlSWJ5SmFGVGVzQlRCWnA?oc=5",
+    "source": "Google新聞[精煉銅 關稅]",
+    "published": "2027-01-02T18:04+08:00",
+    "seen": "2027-01-03T00:08+08:00",
+    "score": 6
+   },
+   {
+    "title": "Freeport-McMoRan, Southern Copper Rally in Pre-Market as Trump Imposes 15% Tariff on Refined Copper Imports, Rate Set to Double in 2028 (UPDATED) - NewsBreak: Local News & Alerts",
+    "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxORm9wdmhKSlRlUk5FX19udTJhdzYwOUJtZzZpZGxxNkFpVWZvUDIzWUxjd3FkdWhFcF9RMTlUQ0NRZF9CQ2hEeXFTTDN1TEVFRXpBeEZzWGFDWlFwWnQxUTJhQVNWMkxWZmFWeGJJWkR6bkUzVXExMVVhWENHMHRVdjV4b2lKVHZfczRwenlJblNwY2lVSTI0TTE5UldHbWRoMVBmQmpGMzFscUhGM3RRQWNuTGU3a3VWd2hLbTlXZWoyS0dvcWEyOVdqX0RxZ0R5OU5aUmRzVjM4X09GVXNCdS1WbmtXS0hVaEpVSW1YTzlmNVFUbHRnNWtFaUpvazBLWTA1REJDMEJrcVhuOVE?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-02T16:10+08:00",
+    "seen": "2027-01-03T00:08+08:00",
+    "score": 3
+   },
+   {
+    "title": "Freeport shares jump 12.5% after US copper tariff announcement - Antigua News",
+    "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQelJxZHpoOXlkVWp4WmdDLTZlZ2ExMF9qWXNOQmNjMlVmajVRb0I5aG9YRDlRWTNpMXp6QmVrYlV2MEY5SndQeUZweVVfY3RYdElyM2xJTklfbkI1TWFtODBNVHNPUTk5T0lTOFpWUWNYYnRyUFZPelF5a2Y0SDRJSm5lbU0?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-02T22:06+08:00",
+    "seen": "2027-01-03T00:08+08:00",
+    "score": 3
+   },
+   {
+    "title": "How Copper Tariffs Will Impact Hycroft Stock Investors - Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOM1pkY1Q4WEJxR1dTNkFmWTVZdERkUFZ5Mm1WN2ItVXVZWDh2SHByN2RlenM5Vy1IcWQxeXVoWTNwbE1qUENuaHJXdWp6UkVaY18yX0w3ZVRoSU5oN0dOSk9HWEsySTZzb1dqczJDb0g2a3ZwcHNlVXk2WW9uX0MzN1pXNkhBZG1NYjFZeWxoeG10aEhIR016azVzWFBuazhidUpybXpnRkpneDRFRHFWei1Hb1JfX1p3cWxERVJIRnd3TEZGQkFadEpiX1B0X1lGbFHSAdcBQVVfeXFMTkxxaVVkTklkOHd5OGYwREF4NXFPTXQ3Ql8wYVBKQmFubGg1eDRqSUpOM0hUdG01Z0NRdXdYcDdGS0JJbkhVU0RFOXhWbUpKOFBPREU0Sm9FeWRER1NldDEwa0hYenh0cFRyTjFkNWUxaFBvcUtDcmxCamZicUk5LUpMZVc2S2o5X3lGRW1qUTBXY2tuOXJPT3U3MkxUV3NFdmJ3QVhydVM5bHhpSW5JU3hUemw2X2RBcGpXTzU1dXliWnJUSDlYRVE2YnY0RE52NlZFXzhDUEU?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-02T17:08+08:00",
+    "seen": "2027-01-03T00:08+08:00",
+    "score": 3
+   },
+   {
+    "title": "India: Copper prices rally on US import tariffs, supply concerns; domestic demand remains subdued - BigMint",
+    "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNaDBkNmNxbEpMQXZJb2xqQ2NaS2Q4SFdHbHVJMi14Y0NReEZpYnpjRVdtOElvcWh1NFk5YzYwWWh5S0NfVWc0cHBUeWl4OEZCZHVldm93dkR1WV9aVVlOV3dnMmU1YlQ5NzRyMWwyS0o2REtiaUctMkNUSW9yaXFRTWJpZVAyVEF6UDBJMlpfQm9mMUptZlBoZVJEcXZSVDJFdVBiWWkxeWtUZEVyNW9zSVdTVjYzY3BOb2tRa2dnTTY5SUtYLTllS2JodUxrY1VtVDg5M1BGTQ?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-02T14:03+08:00",
+    "seen": "2027-01-03T00:08+08:00",
+    "score": 5
+   },
+   {
+    "title": "Hudbay Minerals (TSX:HBM) As Copper Tariffs Lift Prices, Bargain Or Priced In? - Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNZk5iWDNFX0s2Qy1hLW9aaVpRaFdFVjlMY0xkU1JDWHpKVm00QjBSQXhQOGVKZGxYaVd4MmZBWmszU2J4dDhCa0ZDS0RYdXo1OWhSU3hBUmtxZHE1aUlPeThlcWJDejUwZVVaV3R2YkFrNmh3dDNqVTN3VTFxS2hyckJtckNUNHFkU3J5UENSclQyYV82d3JOdXlpVG1HY0NDWUJxQVB0b3JIaWZqeXphUHZJTlBSNWoxWXlibVYzMWpMSDEtclpJOW4xbkJaSmNsZE5padIB2gFBVV95cUxQcGpibEd2d05lQWJ3bm1lNXNhS3RGWUVYSkFTd1ZwM0JGYWdzTEx1dU1oM3RTdDNwOWxiRXcxNVRSS29jZ1RhZkpaVkxiWTJkS1V4ZklyRllUdFp2VDJ2MHozcmVQSGFrcE1GczVMcExMMmxBdzhhMzdjcmRqdk8zUWhneXpCMWJjdXRBdzlxU1BnNnJiT25Cc2tyU2E0a1VBdk83WVA0TmVocGlKdjMtUUxFNEEzS1VuRUxOSk5Kd3pLYkFBU3FyVkZkeDREb0l1c0dCa01jUDBGQQ?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-02T22:11+08:00",
+    "seen": "2027-01-03T00:08+08:00",
+    "score": 3
+   },
+   {
+    "title": "Why Capstone Copper Stock Is In Focus After Refined Copper Tariffs - Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTkhaZ3EtUGxaeFN6bnRPa0lWaUg3bUZIXzhELXlCbWdjek9jaUU5Und1dWtFWDh3Z2xmMEd1RzdUZk5nUTA5ZHhQQ29ZOEM5WVRTc1BKS1dGMmVqZnZIR016TUR0TVg2NVB4dGdnSC02ZFIzUElzOHNhRmU1WkI5WjQ4bTJ1ZFcwbFU4N0lPTHFHc0NmOEpXMUllRm9XSDljcm1sRlNyQnJ6WXBqT1hUZGNYWmk2TXNTVjUtczlYYUtLZHBLT1lGREs1bmdLdXBYQ1JV?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-02T21:08+08:00",
+    "seen": "2027-01-03T00:08+08:00",
+    "score": 3
+   },
+   {
+    "title": "Trekor Metals (TSX:TKO) Rallies On Copper Tariffs But Still Faces A Valuation Test - Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNN3RYVTkzWFpZV1ZsRUdza21hZHBCTFJqSlpTNDRsNWREMjRGNUhTV1BtLUxRdnJwd1k5U3ZxcHZKVmVuNmZtbFZITkcwZ0xueUJza29oME02OE9oOFR5MXdQVDdJZVRYRnlhMWNYSFZnSjNHYU9Od0dJdzJVVXV5dmtMTGQ0VnFVVEp2bS1sNExBNmZOZVNfaDBPRVUzZjFvSW5YUGxrSVNHZm5QSWRBUEZtUHZ5TlM2bDIwMmphbzlNaEdOaTR1OFZwY1d5RmtMSGfSAdcBQVVfeXFMTmdiOFZFQWE1bEtibm82Q2tFVE5VN0p1cHNsb1MyQ1J4bmxpYVRXRHJYWjJjVndWTGM0VTB5dHNrbzRZaGtzcmktb3ZXMHFMd3Y3QXVVdDdINC1CS1VpZC1Xaml1WWNCTmF0c2d2M2l2NXF2aVdPcWpZb1NfSV9wSEtldTdlOUYyV0lPSGxQSnA3YW1oUmZfdmI1UlNoRWJheVJHajh0N0pqemdPbkY3MDAxU1pRQmE3d0RFSkZRT2UxNTFybWpYSTliWW95Y2dmVUdYQzhTUEU?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-02T12:11+08:00",
+    "seen": "2027-01-03T00:08+08:00",
+    "score": 3
+   },
+   {
+    "title": "Freeport-McMoRan (FCX) Jumps On Copper Tariffs, Is It Still 24% Undervalued? - Simply Wall St",
+    "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVE9zUkIwbloyNU9DQm80SFA2ZDZBSndtMEY3LS1qZ3oyWThlbVZpLTZEdXZrSkJyN2RXRzZndlJadDd4VHRYdjF3X0UwZGdVak5sR2kwTndEZkN0ZzMweXk5NnN1VUlLZVlSNU0xRl81OEprdENlbEg2czR6MG5JLWoybDBKSFpDTzRBbXcwOHg1TGlUTWlOOXhPZExtYXlUU2VqMTh4a1ZEZnM3OU13N2x3TnlSdWw0azNPQUFqdVltX3gybGQzeWxhby3SAdIBQVVfeXFMT292d2VQQjIwMU13UE5zNnNaU01XMkJMX2N1TF9ieWFtYWtLMHc4M1p2RXNqTHZfNkN3RkF1RlJZVUlucG40REVBWHhObVF5akxKeUVzOWtVS3NEckRtMUhMUXVyWnNhM3JhWlFjYUI1c0U5eW93ZHFCTVVMQWV2cFEyN25ZeWVEWm5sbG5JRFYwVFAyQks3Q1JNQVROaTJtYURiNFo4WkRnaG5xS2djamdQdVBQamNycUtYM1pjM0N0Q1BScE43T0Nfa2ZsVjRHNGx3?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-02T20:10+08:00",
+    "seen": "2027-01-03T00:08+08:00",
+    "score": 3
+   },
+   {
+    "title": "U.S. Copper Tariffs 2027: Impact on Mexican Exports - Vallarta Daily",
+    "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNVTZLTVJHYUVqTGNvVDNHY2dOM3dhN2dHeXhxYzBBT1FsRmdScXNmamoySWdaeGZaeXptUDZwdFJTSmpiMWg4c3l1TUxxUWhWZW9IQ1pBZWx6VGZ3QjVSY1VaeVFGcjRNRnJKMjhWQXpwbWNJMWFLV0ZPR2FreGxzZlg1MA?oc=5",
+    "source": "Google新聞[copper price]",
+    "published": "2027-01-02T21:32+08:00",
+    "seen": "2027-01-03T00:08+08:00",
+    "score": 3
+   }
+  ]
+ }
 }
