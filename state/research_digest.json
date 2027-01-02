@@ -1,5 +1,41 @@
 {
- "pending": [],
+ "pending": [
+  {
+   "topic": "供需事件：美國與以色列空襲伊朗（油價、荷莫茲與台灣傳導；轉錄說法核對）",
+   "status": "混合",
+   "horizon": "短期（3個月內）",
+   "brief": "可確認：美以 1/1 起聯合空襲伊朗（維基、CNN、Axios 等多家）",
+   "gain": [],
+   "more_gain": 0,
+   "hurt": [],
+   "more_hurt": 0,
+   "flat": [
+    {
+     "code": "6505",
+     "name": "台塑化",
+     "fut": false
+    },
+    {
+     "code": "2603",
+     "name": "長榮",
+     "fut": false
+    },
+    {
+     "code": "2609",
+     "name": "陽明",
+     "fut": false
+    },
+    {
+     "code": "2615",
+     "name": "萬海",
+     "fut": false
+    }
+   ],
+   "more_flat": 2,
+   "url": "https://github.com/wei820120-cell/Market-/blob/main/research/2027-01-02-供需事件：美國與以色列空襲伊朗（油價、荷莫茲與台灣傳導；轉錄說法核對）.md",
+   "added": "2027-01-02T14:30:51+08:00"
+  }
+ ],
  "cursor": "2027-01-02T12:10+08:00",
  "last_flush": "2027-01-02T12:11:21+08:00"
 }
